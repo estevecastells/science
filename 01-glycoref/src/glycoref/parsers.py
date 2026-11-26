@@ -1,17 +1,23 @@
 """Offline, privacy-preserving genotype parsers for VCF (.vcf / .vcf.gz),
 consumer raw DNA text files (23andMe / AncestryDNA), and manual SNP dictionaries.
 
-All processing happens strictly in local memory. No DNA data is ever transmitted.
+v0.2 adds whole-gene rare coding/pLoF scanning across FUT2, FUT3, CEACAM5, and ASGR1
+against the curated gnomAD v4.1 rare variant catalog (data/curated/rare_variants_v02.json).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 import gzip
+import json
 from pathlib import Path
 from typing import Mapping
 
 from .catalog import VariantCatalog
+
+DEFAULT_RARE_CATALOG_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "curated" / "rare_variants_v02.json"
+)
 
 
 @dataclass(frozen=True)
@@ -25,6 +31,29 @@ class GenotypeCall:
     def count_allele(self, allele: str) -> int:
         target = allele.upper()
         return sum(1 for a in self.alleles if a.upper() == target)
+
+
+@dataclass(frozen=True)
+class RareCodingFinding:
+    """Rare truncating or high-confidence damaging missense variant detected in a WGS/WES VCF."""
+
+    variant_id: str
+    gene: str
+    rsid: str | None
+    consequence: str
+    hgvsp: str | None
+    tier: str       # "truncating_lof" or "damaging_missense"
+    dosage: int     # 1 = het, 2 = hom
+    cadd: float | None = None
+    revel: float | None = None
+
+
+def load_rare_catalog(path: Path | str | None = None) -> dict[str, dict]:
+    target = Path(path) if path else DEFAULT_RARE_CATALOG_PATH
+    if not target.exists():
+        return {}
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    return payload.get("variants_by_key", {})
 
 
 def parse_genotype_string(rsid: str, raw_gt: str) -> GenotypeCall | None:
@@ -65,7 +94,7 @@ def parse_consumer_raw_txt(
     path: Path | str,
     catalog: VariantCatalog | None = None,
 ) -> dict[str, GenotypeCall]:
-    """Parse 23andMe (4-col: rsid, chr, pos, genotype) or AncestryDNA (5-col: rsid, chr, pos, a1, a2) files."""
+    """Parse 23andMe (4-col) or AncestryDNA (5-col) files locally."""
     cat = catalog or VariantCatalog.load()
     target_rsids = set(cat.variants.keys())
     calls: dict[str, GenotypeCall] = {}
@@ -85,7 +114,6 @@ def parse_consumer_raw_txt(
             if len(parts) == 4:
                 parsed = parse_genotype_string(rsid, parts[3])
             else:
-                # AncestryDNA format: rsid, chrom, pos, allele1, allele2
                 a1, a2 = parts[3].upper(), parts[4].upper()
                 if a1 in {"0", "-"} or a2 in {"0", "-"}:
                     parsed = None
@@ -96,21 +124,18 @@ def parse_consumer_raw_txt(
     return calls
 
 
-def parse_vcf(
+def parse_vcf_with_rare(
     path: Path | str,
     catalog: VariantCatalog | None = None,
+    rare_catalog_path: Path | str | None = None,
     sample_index: int = 0,
-) -> dict[str, GenotypeCall]:
-    """Parse a standard VCF / VCF.gz (GRCh38) matching by rsID or (chrom, pos_grch38).
-
-    Supports phased (0|1) and unphased (0/1) genotypes, multi-allelic ALT lists, and indels.
-    Note: VCF files that omit homozygous-reference sites (e.g. variant-only WGS VCFs)
-    will only return sites present in the file; callers can optionally treat missing
-    WGS sites as reference when using a gVCF/coverage-verified genome.
-    """
+) -> tuple[dict[str, GenotypeCall], list[RareCodingFinding]]:
+    """Parse a GRCh38 VCF / VCF.gz for BOTH catalog markers AND rare gnomAD v4.1 coding variants."""
     cat = catalog or VariantCatalog.load()
+    rare_index = load_rare_catalog(rare_catalog_path)
     target_rsids = set(cat.variants.keys())
     calls: dict[str, GenotypeCall] = {}
+    rare_findings: list[RareCodingFinding] = []
 
     file_path = Path(path)
     opener = gzip.open if file_path.suffix == ".gz" else open
@@ -123,19 +148,8 @@ def parse_vcf(
                 continue
             chrom_raw, pos_str, vid, ref, alt_str = fields[0], fields[1], fields[2], fields[3], fields[4]
             chrom = chrom_raw.removeprefix("chr").removeprefix("CHR")
-
-            spec = None
-            for token in vid.split(";"):
-                if token in target_rsids:
-                    spec = cat.variants[token]
-                    break
-            if spec is None:
-                try:
-                    spec = cat.by_pos_grch38.get((chrom, int(pos_str)))
-                except ValueError:
-                    spec = None
-            if spec is None:
-                continue
+            ref_u = ref.upper()
+            alts = [a.upper() for a in alt_str.split(",")]
 
             fmt_keys = fields[8].split(":")
             if "GT" not in fmt_keys:
@@ -147,24 +161,65 @@ def parse_vcf(
             gt_token = sample_col[gt_idx]
             if "." in gt_token:
                 continue
-
             phased = "|" in gt_token
-            sep = "|" if phased else "/"
-            idx_parts = gt_token.split(sep)
+            idx_parts = gt_token.split("|" if phased else "/")
             if len(idx_parts) != 2:
                 continue
-
-            allele_pool = [ref.upper()] + [a.upper() for a in alt_str.split(",")]
+            allele_pool = [ref_u] + alts
             try:
-                a1 = allele_pool[int(idx_parts[0])]
-                a2 = allele_pool[int(idx_parts[1])]
+                i1, i2 = int(idx_parts[0]), int(idx_parts[1])
+                a1, a2 = allele_pool[i1], allele_pool[i2]
             except (ValueError, IndexError):
                 continue
 
-            # Normalize ABO 261delG (rs8176719) indel representation to '-' (O del) vs 'C' (non-O)
-            if spec.rsid == "rs8176719":
-                a1 = "C" if len(a1) > len(ref) or a1 == "C" else "-"
-                a2 = "C" if len(a2) > len(ref) or a2 == "C" else "-"
+            # 1. Check common/named catalog match
+            spec = None
+            for token in vid.split(";"):
+                if token in target_rsids:
+                    spec = cat.variants[token]
+                    break
+            if spec is None:
+                try:
+                    spec = cat.by_pos_grch38.get((chrom, int(pos_str)))
+                except ValueError:
+                    spec = None
+            if spec is not None:
+                c1, c2 = a1, a2
+                if spec.rsid == "rs8176719":
+                    c1 = "C" if len(c1) > len(ref_u) or c1 == "C" else "-"
+                    c2 = "C" if len(c2) > len(ref_u) or c2 == "C" else "-"
+                calls[spec.rsid] = GenotypeCall(rsid=spec.rsid, alleles=(c1, c2), phased=phased)
 
-            calls[spec.rsid] = GenotypeCall(rsid=spec.rsid, alleles=(a1, a2), phased=phased)
+            # 2. Check curated rare gnomAD v4.1 coding/pLoF match (chrom:pos:ref:alt)
+            if rare_index:
+                for alt_idx, alt_allele in enumerate(alts, start=1):
+                    dosage = (1 if i1 == alt_idx else 0) + (1 if i2 == alt_idx else 0)
+                    if dosage <= 0:
+                        continue
+                    key = f"{chrom}:{pos_str}:{ref_u}:{alt_allele}"
+                    meta = rare_index.get(key)
+                    if meta is not None:
+                        rare_findings.append(
+                            RareCodingFinding(
+                                variant_id=meta["variant_id"],
+                                gene=meta["gene"],
+                                rsid=meta.get("rsid"),
+                                consequence=meta["consequence"],
+                                hgvsp=meta.get("hgvsp"),
+                                tier=meta["tier"],
+                                dosage=dosage,
+                                cadd=meta.get("cadd"),
+                                revel=meta.get("revel"),
+                            )
+                        )
+    return calls, rare_findings
+
+
+def parse_vcf(
+    path: Path | str,
+    catalog: VariantCatalog | None = None,
+    sample_index: int = 0,
+) -> dict[str, GenotypeCall]:
+    """Backwards-compatible wrapper returning catalog calls from a GRCh38 VCF."""
+    calls, _ = parse_vcf_with_rare(path, catalog=catalog, sample_index=sample_index)
     return calls

@@ -15,6 +15,7 @@ from glycoref import (
     parse_consumer_raw_txt,
     parse_manual_dict,
     parse_vcf,
+    parse_vcf_with_rare,
     simulate_ancestry,
 )
 
@@ -181,3 +182,42 @@ def test_simulation_reproduces_ancestry_equity_and_pleiotropy() -> None:
     # Personalized 99th-percentile cutoffs calibrate close to 1% marginally
     assert 0.7 <= eur.pers_fpr_cea_pct <= 1.3
     assert 0.7 <= eur.pers_fpr_ca199_pct <= 1.3
+
+    # v0.2 South Asian FUT2 se302 blind spot verification
+    sas, _ = simulate_ancestry("SAS", n=25_000, residual_corr=0.0, seed=42)
+    assert sas.pct_fut_high >= 14.0
+    assert sas.two_snp_fut2_missed_fut_high_pct >= 50.0
+
+
+def test_v02_south_asian_se302_and_rare_wgs_scanning(tmp_path: Path) -> None:
+    model = GlycoRefModel()
+    # South Asian compound het (rs601338 G/A + rs200157007 C/T) -> se/se FUT-high!
+    sas_calls = parse_manual_dict({"rs601338": "G/A", "rs200157007": "C/T", "rs812936": "A/A"})
+    res_sas = model.score(sas_calls, ancestry="SAS")
+    assert res_sas.fut2 is not None and res_sas.fut2.functional_copies == 0
+    assert res_sas.fut_group == "FUT-high"
+    assert res_sas.ca199.personalized_p99 == pytest.approx(89.2, abs=0.2)
+
+    # African frameshift rs1799761 + rs601338 het -> se/se FUT-high!
+    afr_calls = parse_manual_dict({"rs601338": "G/A", "rs1799761": "AC/A", "rs812936": "A/A"})
+    res_afr = model.score(afr_calls, ancestry="AFR")
+    assert res_afr.fut_group == "FUT-high"
+
+    # WGS rare coding VCF scan: rare CEACAM5 stop-gain (rs562531881) + rare UKB rs41309437-A
+    vcf = tmp_path / "wgs_rare.vcf"
+    vcf.write_text(
+        "##fileformat=VCFv4.2\n"
+        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tSAMPLE1\n"
+        "chr19\t48703417\trs601338\tG\tA\t.\tPASS\t.\tGT\t0/0\n"
+        "chr19\t5844638\trs812936\tA\tG\t.\tPASS\t.\tGT\t0/0\n"
+        "chr19\t41887886\trs41309437\tG\tA\t.\tPASS\t.\tGT\t0/1\n"
+        "chr19\t41720042\trs562531881\tG\tA\t.\tPASS\t.\tGT\t0/1\n",
+        encoding="utf-8",
+    )
+    calls, rare = parse_vcf_with_rare(vcf)
+    assert "rs41309437" in calls
+    assert any(rf.gene == "CEACAM5" and rf.tier == "truncating_lof" for rf in rare)
+    res_wgs = model.score(calls, ancestry="EUR", rare_findings=rare)
+    assert res_wgs.cea.personalized_p99 > 5.0
+    assert any("CEACAM5 pLoF" in w for w in res_wgs.clinical_warnings)
+

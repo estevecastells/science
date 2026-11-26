@@ -8,7 +8,7 @@ Inspired by open research notebooks like [`solved-conjectures`](https://github.c
 
 | # | Project | Field | Core Question | Live Tool | Status |
 |---|---|---|---|---|---|
-| 01 | [`01-glycoref`](./01-glycoref) | Computational Genomics / Clinical Biomarkers | How often do shared germline glycosylation & clearance variants (`FUT2`, `FUT3`, `FUT6`, `ABO`, `ASGR1`, `CEACAM5`) simultaneously push *both* **CEA** and **CA 19-9** above standard clinical cutoffs in healthy people across world ancestries? | [Interactive Explorer](https://estevecastells.github.io/science/glycoref/) | **v0.1 Shipped — 500k Sim + Live Tool** |
+| 01 | [`01-glycoref`](./01-glycoref) | Computational Genomics / Clinical Biomarkers | How often do shared germline glycosylation & clearance variants (`FUT2`, `FUT3`, `FUT6`, `ABO`, `ASGR1`, `CEACAM5`) simultaneously push *both* **CEA** and **CA 19-9** above standard clinical cutoffs in healthy people across world ancestries—and what rare variants (807k gnomAD v4.1 exomes) do standard panels miss? | [Interactive Explorer](https://estevecastells.github.io/science/glycoref/) | **v0.2 Shipped — 500k Sim + 807k gnomAD Rare Scan + Live Tool** |
 
 ## Operating Principles
 

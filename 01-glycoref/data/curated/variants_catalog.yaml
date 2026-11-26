@@ -1,12 +1,12 @@
-# GlycoRef Curated Multi-Ancestry Variant & Reference Catalog
-# Version: 0.1.0
-# Build: GRCh38 (genomic + strand alleles verified via Ensembl REST API)
-# Allele frequencies: 1000 Genomes Phase 3 (EUR, EAS, AFR, AMR, SAS)
+# GlycoRef Curated Multi-Ancestry Common + Rare Variant & Reference Catalog
+# Version: 0.2.0
+# Build: GRCh38 (genomic + strand alleles verified via Ensembl REST API & gnomAD v4.1)
+# Common allele frequencies: 1000 Genomes Phase 3 & gnomAD v4.1 (807,162 exomes/genomes)
 # Effect sizes: EMBL-EBI GWAS Catalog v2 (GCST009650, GCST009648, GCST90468696,
 #               GCST90860080, GCST90662869, GCST90429169) & Dbouk et al. (Clin Cancer Res 2023)
 
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   genome_build: "GRCh38"
   provenance:
     - id: "Dbouk_2023"
@@ -19,36 +19,30 @@ metadata:
     - id: "UKB_CEACAM5_2025"
       citation: "GWAS Catalog OBA_2051089 (GCST90468696 N=47,745; GCST90860080 N=49,718)"
       accessions: ["GCST90468696", "GCST90860080"]
-      role: "European plasma CEACAM5 pQTL replication & glycosylation/clearance loci (ST3GAL4, B3GALT5, ASGR1, FAM3B)"
+      role: "European plasma CEACAM5 common & rare pQTLs (rs41309437, rs200489612, ST3GAL4, B3GALT5, ASGR1, FAM3B)"
     - id: "Jee_2025"
       citation: "Jee YH et al. GWAS Catalog EFO_0005760 (GCST90662869 N=153,950 Korean)"
       accessions: ["GCST90662869", "GCST90429169"]
       role: "East Asian CEA replication (FUT2 rs1047781, FUT3 rs28362459, ABO, ST3GAL4, B3GALT5, FAM3B)"
+    - id: "gnomAD_v4.1"
+      citation: "gnomAD v4.1 (807,162 exomes/genomes) via Broad Institute GraphQL API"
+      role: "Multi-ancestry FUT2 se302 (rs200157007), African/EAS truncating FUT2 alleles, and rare coding pLoF/damaging catalog across FUT2, FUT3, CEACAM5, ASGR1"
     - id: "1000G_Phase3"
       citation: "1000 Genomes Project Phase 3 via Ensembl REST API"
-      role: "GRCh38 coordinates, genomic + strand alleles, and 5-superpopulation allele frequencies"
+      role: "GRCh38 coordinates, genomic + strand alleles, and 5-superpopulation common allele frequencies"
 
-# Standard unadjusted clinical thresholds (non-smoker CEA, universal CA 19-9)
 standard_cutoffs:
   cea_nonsmoker_ng_ml: 3.0
   cea_smoker_ng_ml: 5.0
   ca199_u_ml: 36.0
 
-# Healthy clinical log-normal baseline calibration parameters
-# ln(biomarker) ~ Normal(mu, sigma^2)
 clinical_calibration:
   cea:
-    # Calibrated so marginal unadjusted healthy non-smoker distribution has:
-    # median ~1.35 ng/mL, 95th ~3.07 ng/mL, 99th ~4.32 ng/mL (matches standard non-smoker reference <= 3.0-5.0)
     population_median_nonsmoker_ng_ml: 1.35
     total_sd_log: 0.50
     smoker_shift_sd: 0.65
-    # Clinical residual environmental correlation between ln(CEA) and ln(CA 19-9) after genetics
     residual_corr_with_ca199: 0.15
   ca199_fut_groups:
-    # Directly calibrated to Dbouk, Abe, Goggins et al. (Clin Cancer Res, 2023)
-    # 99th-percentile upper limits: FUT3-null=3.0, FUT-low=34.9, FUT-intermediate=41.8, FUT-high=89.2 U/mL
-    # With log-normal within-group SD ~ 0.62 (0.45 for FUT3-null assay floor)
     FUT3-null:
       upper_99_u_ml: 3.0
       within_group_sd_log: 0.45
@@ -66,18 +60,20 @@ clinical_calibration:
       within_group_sd_log: 0.62
       description: "1 or 2 functional FUT3 copies + non-functional FUT2 non-secretor (se/se)"
 
-# Multi-ancestry FUT2 & FUT3 haplotype frequencies derived from Ensembl 1000G Phase 3
-# Accounts explicitly for cis linkage disequilibrium:
-#   FUT3 le_202_314 carries rs812936-G + rs778986-A on the same chromosome
-#   FUT3 le_59_508  carries rs28362459-C + rs3745635-T on the same chromosome
-#   FUT3 le_59_1067 carries rs28362459-C + rs3894326-T on the same chromosome
+# Multi-ancestry FUT2 & FUT3 haplotype frequencies (v0.2: updated with gnomAD v4.1 se_302 & truncating alleles!)
+# FUT2 alleles:
+#   Se            : functional wild-type secretor
+#   se_428        : rs601338-A (p.Trp154Ter; EUR/AFR/AMR/SAS)
+#   se_385        : rs1047781-T (p.Ile140Phe; EAS)
+#   se_302        : rs200157007-T (p.Pro112Leu; SAS 13.66% — missed by standard 2-SNP FUT2 panels!)
+#   se_rare_trunc : ancestry-specific truncating null alleles (rs1799761 AFR 1.55%, rs144566043 AFR 0.65%, rs1800030/rs1800028 EAS 1.09%)
 haplotype_frequencies:
   FUT2:
-    EUR: {Se: 0.558648, se_428: 0.441352, se_385: 0.000000}
-    EAS: {Se: 0.556548, se_428: 0.003968, se_385: 0.439484}
-    AFR: {Se: 0.509077, se_428: 0.490923, se_385: 0.000000}
-    AMR: {Se: 0.657060, se_428: 0.341499, se_385: 0.001441}
-    SAS: {Se: 0.708589, se_428: 0.283231, se_385: 0.008180}
+    EUR: {Se: 0.558230, se_428: 0.441352, se_385: 0.000000, se_302: 0.000119, se_rare_trunc: 0.000299}
+    EAS: {Se: 0.544743, se_428: 0.003968, se_385: 0.439484, se_302: 0.000334, se_rare_trunc: 0.011471}
+    AFR: {Se: 0.484674, se_428: 0.490923, se_385: 0.000000, se_302: 0.000893, se_rare_trunc: 0.023510}
+    AMR: {Se: 0.651777, se_428: 0.341499, se_385: 0.001441, se_302: 0.001483, se_rare_trunc: 0.003800}
+    SAS: {Se: 0.571139, se_428: 0.283231, se_385: 0.008180, se_302: 0.136640, se_rare_trunc: 0.000810}
   FUT3:
     EUR: {Le: 0.722663, le_202_314: 0.188867, le_59_508: 0.015905, le_59_1067: 0.072565}
     EAS: {Le: 0.676588, le_202_314: 0.030754, le_59_508: 0.144841, le_59_1067: 0.147817}
@@ -99,8 +95,8 @@ variants:
     role: "functional_fut2"
     cea_beta_sd: 0.270
     ca199_beta_sd: 0.570
-    include_in_cea_prs: false   # Modeled via unified multi-ancestry FUT2 functional allele count (avoids double-counting with rs1047781)
-    include_in_ca199_modifier: false  # Captured by Dbouk 4-group FUT classification
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
     sources: ["GCST009650", "GCST009648", "GCST90860080", "Dbouk_2023"]
     eaf: {EUR: 0.441352, EAS: 0.003968, AFR: 0.490923, AMR: 0.341499, SAS: 0.283231}
 
@@ -112,15 +108,101 @@ variants:
     ref: "A"
     alt: "T"
     effect_allele: "T"
-    consequence: "missense_variant (p.Ile129Phe)"
+    consequence: "missense_variant (p.Ile140Phe / se385)"
     role: "functional_fut2"
     cea_beta_sd: 0.270
     ca199_beta_sd: 0.570
-    include_in_cea_prs: false   # Modeled via unified multi-ancestry FUT2 functional allele count
+    include_in_cea_prs: false
     include_in_ca199_modifier: false
-    notes: "Palindromic A/T SNP; T is East Asian hypomorphic non-secretor allele (increases CEA & CA 19-9, confirmed in GCST90429169 and Dbouk 2023)"
+    notes: "Palindromic A/T SNP; T is East Asian hypomorphic non-secretor allele"
     sources: ["GCST90429169", "Dbouk_2023"]
     eaf: {EUR: 0.000000, EAS: 0.439484, AFR: 0.000000, AMR: 0.001441, SAS: 0.008180}
+
+  - rsid: "rs200157007"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703291
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "missense_variant (p.Pro112Leu / se302; South Asian non-secretor null)"
+    role: "functional_fut2"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    notes: "gnomAD v4.1 SAS AF=13.66% (REVEL 0.734); confirmed South Asian se302 non-secretor allele missed by standard 2-SNP FUT2 panels"
+    sources: ["gnomAD_v4.1"]
+    eaf: {EUR: 0.000119, EAS: 0.000334, AFR: 0.000893, AMR: 0.001483, SAS: 0.136640}
+
+  - rsid: "rs1799761"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703766
+    ref: "AC"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "frameshift_variant (p.Pro271LeufsTer16; African non-secretor null)"
+    role: "functional_fut2_trunc"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["gnomAD_v4.1"]
+    eaf: {EUR: 0.000006, EAS: 0.000000, AFR: 0.015461, AMR: 0.001150, SAS: 0.000044}
+
+  - rsid: "rs144566043"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703647
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "stop_gained (p.Arg231Ter; CADD=40; African non-secretor null)"
+    role: "functional_fut2_trunc"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["gnomAD_v4.1"]
+    eaf: {EUR: 0.000008, EAS: 0.000134, AFR: 0.006449, AMR: 0.000267, SAS: 0.000033}
+
+  - rsid: "rs1800030"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703838
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "stop_gained (p.Trp294Ter; CADD=45; East Asian non-secretor null)"
+    role: "functional_fut2_trunc"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["gnomAD_v4.1"]
+    eaf: {EUR: 0.000003, EAS: 0.006196, AFR: 0.000013, AMR: 0.000150, SAS: 0.000022}
+
+  - rsid: "rs1800028"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703560
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "stop_gained (p.Arg202Ter; CADD=38; East Asian non-secretor null)"
+    role: "functional_fut2_trunc"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["gnomAD_v4.1"]
+    eaf: {EUR: 0.000044, EAS: 0.004679, AFR: 0.000467, AMR: 0.000367, SAS: 0.000055}
 
   - rsid: "rs492602"
     gene: "FUT2"
@@ -220,10 +302,28 @@ variants:
     role: "functional_fut3_59g_backbone"
     cea_beta_sd: 0.068
     ca199_beta_sd: -0.400
-    include_in_cea_prs: false   # Captured via rs708686 / FUT3-FUT6 locus in CEA model to avoid LD double-counting
+    include_in_cea_prs: false
     include_in_ca199_modifier: false
     sources: ["Dbouk_2023", "GCST90662869"]
     eaf: {EUR: 0.098410, EAS: 0.295635, AFR: 0.337368, AMR: 0.270893, SAS: 0.240286}
+
+  - rsid: "rs28362463"
+    gene: "FUT3"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5844356
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "missense_variant (c.484G>A, p.Asp162Asn; composite African le haplotype)"
+    role: "functional_fut3_afr_cis"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: -0.520
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    notes: "Frequently cis-linked with 59G/508A in AFR; used as cis-aware fallback, never double-counted with rs3745635"
+    sources: ["gnomAD_v4.1"]
+    eaf: {EUR: 0.000120, EAS: 0.000010, AFR: 0.144640, AMR: 0.008500, SAS: 0.000200}
 
   # --- FUT3/FUT6 opposite-sign pleiotropic locus ---
   - rsid: "rs708686"
@@ -239,7 +339,7 @@ variants:
     cea_beta_sd: 0.100
     ca199_beta_sd: -0.520
     include_in_cea_prs: true
-    include_in_ca199_modifier: false  # Strongly correlated with FUT3 null status already modeled in Dbouk groups
+    include_in_ca199_modifier: false
     sources: ["GCST009650", "GCST009648", "GCST90468696", "GCST90860080"]
     eaf: {EUR: 0.288270, EAS: 0.361111, AFR: 0.874433, AMR: 0.443804, SAS: 0.350716}
 
@@ -261,7 +361,7 @@ variants:
     sources: ["GCST009648"]
     eaf: {EUR: 0.299205, EAS: 0.244048, AFR: 0.301815, AMR: 0.273775, SAS: 0.187117}
 
-  # --- CEACAM5 cis-pQTLs (direct CEA protein expression/epitope) ---
+  # --- CEACAM5 cis-pQTLs (common + v0.2 replicated low-frequency/rare UKB & deCODE variants) ---
   - rsid: "rs9621"
     gene: "CEACAM5"
     pathway: "ceacam_cis"
@@ -270,7 +370,7 @@ variants:
     ref: "G"
     alt: "A"
     effect_allele: "A"
-    consequence: "3_prime_UTR_variant (large-effect European cis-pQTL)"
+    consequence: "missense_variant (large-effect European cis-pQTL; NFE AF=4.26%)"
     role: "cea_cis"
     cea_beta_sd: 0.710
     cea_beta_sd_olink: 0.955
@@ -278,7 +378,79 @@ variants:
     include_in_cea_prs: true
     include_in_ca199_modifier: false
     sources: ["GCST009650", "GCST90860080", "GCST90277825"]
-    eaf: {EUR: 0.032803, EAS: 0.000000, AFR: 0.000000, AMR: 0.012968, SAS: 0.001022}
+    eaf: {EUR: 0.042640, EAS: 0.000000, AFR: 0.006449, AMR: 0.021100, SAS: 0.003317}
+
+  - rsid: "rs41309437"
+    gene: "ARHGEF1/CEACAM5"
+    pathway: "ceacam_cis"
+    chr: "19"
+    pos_grch38: 41887886
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "intron_variant (low-frequency European 19q13.2 cis-pQTL; NFE AF=1.02%)"
+    role: "cea_cis_rare"
+    cea_beta_sd: 0.605
+    cea_beta_sd_olink: 0.817
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    notes: "UKB-PPP Olink beta=+0.817 SD (p=1e-161); conservatively scaled by clinical/Olink ratio (0.71/0.955=0.74x -> +0.605 SD)"
+    sources: ["GCST90468696"]
+    eaf: {EUR: 0.010190, EAS: 0.000000, AFR: 0.001347, AMR: 0.005097, SAS: 0.000207}
+
+  - rsid: "rs770162662"
+    gene: "CEACAM6"
+    pathway: "ceacam_cis"
+    chr: "19"
+    pos_grch38: 41755473
+    ref: "G"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "5_prime_UTR_variant (rare clinical CEA variant; deCODE beta=+0.63 SD)"
+    role: "cea_cis_rare"
+    cea_beta_sd: 0.630
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650"]
+    eaf: {EUR: 0.000294, EAS: 0.000000, AFR: 0.000097, AMR: 0.000000, SAS: 0.000207}
+
+  - rsid: "rs757625335"
+    gene: "LMTK3/FUT2_region"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48505357
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "intron_variant (rare clinical CEA variant; deCODE beta=+0.52 SD)"
+    role: "cea_trans_rare"
+    cea_beta_sd: 0.520
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650"]
+    eaf: {EUR: 0.002370, EAS: 0.000196, AFR: 0.000121, AMR: 0.000131, SAS: 0.000000}
+
+  - rsid: "rs200489612"
+    gene: "DLG4/ASGR1"
+    pathway: "sialylation_clearance"
+    chr: "17"
+    pos_grch38: 7203059
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "splice_polypyrimidine_tract_variant (ASGR1 del12 clearance locus; NFE AF=0.48%)"
+    role: "cea_clearance_rare"
+    cea_beta_sd: 0.245
+    cea_beta_sd_olink: 0.332
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    notes: "Replicated in GCST90468696 (+0.298 SD, p=1e-15) & GCST90860080 (+0.366 SD, p=2e-16); scaled conservatively to clinical CEA SD"
+    sources: ["GCST90468696", "GCST90860080"]
+    eaf: {EUR: 0.004807, EAS: 0.000193, AFR: 0.000866, AMR: 0.006016, SAS: 0.000000}
 
   - rsid: "rs12985771"
     gene: "CEACAM5"
@@ -346,7 +518,6 @@ variants:
     ca199_beta_sd: 0.000
     include_in_cea_prs: true
     include_in_ca199_modifier: false
-    notes: "Mean of GCST009650 (rs635634-T=-0.13) and GCST90468696 (rs2519093-T=-0.181); perfect LD r2~1 with rs635634"
     sources: ["GCST009650", "GCST90468696", "GCST90860080"]
     eaf: {EUR: 0.184891, EAS: 0.190476, AFR: 0.086989, AMR: 0.121037, SAS: 0.133947}
 

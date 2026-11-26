@@ -14,13 +14,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import math
-from typing import Mapping
+from typing import Mapping, Sequence
 import numpy as np
 from scipy.stats import multivariate_normal, norm
 
 from .catalog import VALID_ANCESTRIES, VariantCatalog
 from .haplotypes import ABOResult, FUT2Result, FUT3Result, call_abo, call_dbouk_fut_group, call_fut2, call_fut3
-from .parsers import GenotypeCall
+from .parsers import GenotypeCall, RareCodingFinding
 
 Z_95 = float(norm.ppf(0.95))
 Z_975 = float(norm.ppf(0.975))
@@ -62,19 +62,19 @@ class JointAssessment:
     joint_enrichment_ratio: float | None = None
     mahalanobis_distance: float | None = None
     plain_english_summary: str = ""
+    rare_findings: tuple[RareCodingFinding, ...] = field(default_factory=tuple)
     clinical_warnings: tuple[str, ...] = field(default_factory=tuple)
 
 
 class GlycoRefModel:
-    """Joint genotype-adjusted CEA & CA 19-9 reference range engine."""
+    """Joint genotype-adjusted CEA & CA 19-9 reference range engine (v0.2 with rare WGS scanning)."""
 
     def __init__(self, catalog: VariantCatalog | None = None) -> None:
         self.catalog = catalog or VariantCatalog.load()
 
-    def _fut2_mean_non_secretor_alleles(self, ancestry: str) -> float:
+    def _fut2_q_se(self, ancestry: str) -> float:
         haps = self.catalog.haplotype_frequencies["FUT2"][ancestry]
-        q_se = haps["se_428"] + haps["se_385"]
-        return 2.0 * q_se
+        return float(1.0 - haps["Se"])
 
     def _compute_cea_genetic_shift(
         self,
@@ -90,14 +90,13 @@ class GlycoRefModel:
 
         # 1. Unified multi-ancestry FUT2 non-secretor effect on CEA (+0.27 SD per non-secretor allele)
         fut2_beta = self.catalog.variants["rs601338"].cea_beta_sd
-        haps = self.catalog.haplotype_frequencies["FUT2"][ancestry]
-        q_se = haps["se_428"] + haps["se_385"]
+        q_se = self._fut2_q_se(ancestry)
         if fut2 is not None:
             shift += (fut2.non_secretor_alleles - 2.0 * q_se) * fut2_beta
             r2 += 2.0 * q_se * (1.0 - q_se) * (fut2_beta ** 2)
             used["FUT2"] = f"{fut2.status} ({','.join(fut2.called_from)})"
         else:
-            missing.append("FUT2(rs601338/rs1047781)")
+            missing.append("FUT2(rs601338/rs1047781/rs200157007)")
 
         # 2. Additive replicated CEA GWAS/pQTL loci (centered to ancestry population mean)
         for spec in self.catalog.cea_prs_variants:
@@ -164,6 +163,7 @@ class GlycoRefModel:
         smoker: bool = False,
         observed_cea: float | None = None,
         observed_ca199: float | None = None,
+        rare_findings: Sequence[RareCodingFinding] = (),
         assume_ref_if_missing: bool = False,
     ) -> JointAssessment:
         """Compute personalized marginal and joint (CEA, CA 19-9) healthy baselines."""
@@ -171,8 +171,8 @@ class GlycoRefModel:
         if anc not in VALID_ANCESTRIES:
             raise ValueError(f"Unsupported ancestry {ancestry!r}; choose from {VALID_ANCESTRIES}")
 
-        fut2 = call_fut2(calls, assume_ref_if_missing=assume_ref_if_missing)
-        fut3 = call_fut3(calls, assume_ref_if_missing=assume_ref_if_missing)
+        fut2 = call_fut2(calls, rare_findings=rare_findings, assume_ref_if_missing=assume_ref_if_missing)
+        fut3 = call_fut3(calls, rare_findings=rare_findings, assume_ref_if_missing=assume_ref_if_missing)
         fut_group = call_dbouk_fut_group(fut2, fut3)
         abo = call_abo(calls)
 
@@ -335,6 +335,20 @@ class GlycoRefModel:
                 f"Observed CA 19-9 ({observed_ca199} U/mL) remains above the personalized 99th-percentile limit ({ca_p99:.1f} U/mL): investigate standard clinical causes and assay interference."
             )
 
+        for rf in rare_findings:
+            if rf.gene == "CEACAM5" and rf.tier == "truncating_lof":
+                warnings.append(
+                    f"RARE FINDING (CEACAM5 pLoF {rf.hgvsp or rf.variant_id}): truncating mutation in the CEA gene itself can suppress baseline CEA production (potential false-negative CEA)."
+                )
+            elif rf.gene == "ASGR1" and rf.tier == "truncating_lof":
+                warnings.append(
+                    f"RARE FINDING (ASGR1 pLoF {rf.hgvsp or rf.variant_id}): impaired hepatic asialoglycoprotein clearance receptor can constitutionally elevate serum alkaline phosphatase (ALP), B12, and circulating glycoproteins."
+                )
+            elif rf.gene in ("FUT2", "FUT3") and rf.tier == "damaging_missense":
+                warnings.append(
+                    f"RARE FINDING ({rf.gene} damaging missense {rf.hgvsp or rf.variant_id}, REVEL={rf.revel}, CADD={rf.cadd}): predicted deleterious allele outside standard SNP panels; consider phased WGS or Lewis/secretor phenotyping."
+                )
+
         summary = self._build_plain_summary(
             fut_group, cea_range, ca_range, enrichment_ratio
         )
@@ -356,6 +370,7 @@ class GlycoRefModel:
             joint_enrichment_ratio=enrichment_ratio,
             mahalanobis_distance=round(mahalanobis, 2) if mahalanobis is not None else None,
             plain_english_summary=summary,
+            rare_findings=tuple(rare_findings),
             clinical_warnings=tuple(warnings),
         )
 

@@ -26,10 +26,11 @@ class AncestrySimulationSummary:
     pct_fut_low: float
     pct_fut_intermediate: float
     pct_fut_high: float
-    # European-only genotyping panel equity audit (%)
+    # European-only & 2-SNP FUT2 genotyping panel equity audits (%)
     eur_only_panel_misclass_pct: float
     eur_only_missed_fut_high_pct: float
     eur_only_missed_fut3_null_pct: float
+    two_snp_fut2_missed_fut_high_pct: float
     # Unadjusted standard cutoff false-positive rates (%)
     std_fpr_cea_pct: float
     std_fpr_ca199_pct: float
@@ -86,16 +87,17 @@ def simulate_ancestry(
     anc_offset = VALID_ANCESTRIES.index(anc) * 1009
     rng = np.random.default_rng(seed + anc_offset)
 
-    # 1. Sample diploid FUT2 haplotypes: 0=Se, 1=se_428 (rs601338-A), 2=se_385 (rs1047781-T)
+    # 1. Sample diploid FUT2 haplotypes (v0.2: Se, se_428, se_385, se_302, se_rare_trunc)
     f2_h1, f2_h2, f2_names = _sample_diploid_haplotypes(
         rng, cat.haplotype_frequencies["FUT2"][anc], n
     )
+    se_wt_idx = f2_names.index("Se")
     se428_idx = f2_names.index("se_428")
     se385_idx = f2_names.index("se_385")
     fut2_se428 = (f2_h1 == se428_idx).astype(np.int8) + (f2_h2 == se428_idx).astype(np.int8)
     fut2_se385 = (f2_h1 == se385_idx).astype(np.int8) + (f2_h2 == se385_idx).astype(np.int8)
-    fut2_nonsec = fut2_se428 + fut2_se385
-    fut2_func = 2 - fut2_nonsec
+    fut2_func = (f2_h1 == se_wt_idx).astype(np.int8) + (f2_h2 == se_wt_idx).astype(np.int8)
+    fut2_nonsec = 2 - fut2_func
 
     # 2. Sample diploid FUT3 haplotypes: 0=Le, 1=le_202_314, 2=le_59_508, 3=le_59_1067
     f3_h1, f3_h2, f3_names = _sample_diploid_haplotypes(
@@ -135,9 +137,18 @@ def simulate_ancestry(
         else 0.0
     )
 
+    # Also audit a standard 2-SNP FUT2 panel (rs601338 + rs1047781, missing SAS se302 & rare truncating LoF)
+    two_snp_fut2_func = 2 - (fut2_se428 + fut2_se385)
+    two_snp_is_high = (fut3_func >= 1) & (two_snp_fut2_func == 0)
+    two_snp_missed_high_pct = (
+        float(np.mean(~two_snp_is_high[mask_true_high]) * 100.0)
+        if np.any(mask_true_high)
+        else 0.0
+    )
+
     # 3. Compute genetic shift for CEA across all replicated loci
     fut2_beta = cat.variants["rs601338"].cea_beta_sd
-    q_se = cat.haplotype_frequencies["FUT2"][anc]["se_428"] + cat.haplotype_frequencies["FUT2"][anc]["se_385"]
+    q_se = 1.0 - cat.haplotype_frequencies["FUT2"][anc]["Se"]
     cea_shift_sd = (fut2_nonsec - 2.0 * q_se) * fut2_beta
     cea_r2_analytic = 2.0 * q_se * (1.0 - q_se) * (fut2_beta ** 2)
 
@@ -263,6 +274,7 @@ def simulate_ancestry(
         eur_only_panel_misclass_pct=round(misclass_pct, 2),
         eur_only_missed_fut_high_pct=round(missed_high_pct, 2),
         eur_only_missed_fut3_null_pct=round(missed_null_pct, 2),
+        two_snp_fut2_missed_fut_high_pct=round(two_snp_missed_high_pct, 2),
         std_fpr_cea_pct=round(fpr_cea_std * 100.0, 3),
         std_fpr_ca199_pct=round(fpr_ca_std * 100.0, 3),
         std_dual_fpr_observed_pct=round(fpr_dual_obs * 100.0, 4),

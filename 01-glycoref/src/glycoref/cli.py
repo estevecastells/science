@@ -10,7 +10,7 @@ import sys
 
 from .catalog import VALID_ANCESTRIES, VariantCatalog
 from .model import GlycoRefModel
-from .parsers import parse_consumer_raw_txt, parse_manual_dict, parse_vcf
+from .parsers import parse_consumer_raw_txt, parse_manual_dict, parse_vcf_with_rare
 from .simulate import simulate_all_ancestries
 
 
@@ -27,8 +27,11 @@ def _parse_snp_args(pairs: list[str]) -> dict[str, str]:
 def cmd_score(args: argparse.Namespace) -> int:
     cat = VariantCatalog.load()
     calls = {}
+    rare_findings = []
     if args.vcf:
-        calls.update(parse_vcf(args.vcf, catalog=cat))
+        vcf_calls, vcf_rare = parse_vcf_with_rare(args.vcf, catalog=cat)
+        calls.update(vcf_calls)
+        rare_findings.extend(vcf_rare)
     if args.raw_txt:
         calls.update(parse_consumer_raw_txt(args.raw_txt, catalog=cat))
     if args.snp:
@@ -41,6 +44,7 @@ def cmd_score(args: argparse.Namespace) -> int:
         smoker=args.smoker,
         observed_cea=args.cea,
         observed_ca199=args.ca199,
+        rare_findings=rare_findings,
         assume_ref_if_missing=args.assume_ref,
     )
 

@@ -1,0 +1,1657 @@
+{
+  "associations": [
+    {
+      "rsid": "rs28362459",
+      "effect_allele": "C",
+      "trait_efo": "EFO_0010584",
+      "accession": "GCST90104259",
+      "genes": [
+        "FUT3"
+      ],
+      "beta_sd": 3.3213,
+      "beta_raw": "3.32132 U/mL increase",
+      "raf": "0.322085",
+      "p_value": 1e-46
+    },
+    {
+      "rsid": "rs1047781",
+      "effect_allele": "T",
+      "trait_efo": "EFO_0010584",
+      "accession": "GCST90104259",
+      "genes": [
+        "FUT2"
+      ],
+      "beta_sd": -3.296,
+      "beta_raw": "3.29604 U/mL decrease",
+      "raf": "0.490743",
+      "p_value": 4e-53
+    },
+    {
+      "rsid": "rs539130342",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "CEACAM7",
+        "DNAJC19P3"
+      ],
+      "beta_sd": -1.1959,
+      "beta_raw": "1.19593 unit decrease",
+      "raf": "NR",
+      "p_value": 3e-45
+    },
+    {
+      "rsid": "rs541973119",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "CEACAM7"
+      ],
+      "beta_sd": 1.1087,
+      "beta_raw": "1.1086857 unit increase",
+      "raf": "NR",
+      "p_value": 1e-78
+    },
+    {
+      "rsid": "rs9621",
+      "effect_allele": "A",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90277825",
+      "genes": [
+        "CEACAM5"
+      ],
+      "beta_sd": 1.043,
+      "beta_raw": "1.043 unit increase",
+      "raf": "NR",
+      "p_value": 3.0000000000000003e-13
+    },
+    {
+      "rsid": "rs9621",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "CEACAM5"
+      ],
+      "beta_sd": 0.9549,
+      "beta_raw": "0.9548927 unit increase",
+      "raf": "NR",
+      "p_value": 0.0
+    },
+    {
+      "rsid": "rs41309437",
+      "effect_allele": "A",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90468696",
+      "genes": [
+        "ARHGEF1"
+      ],
+      "beta_sd": 0.8174,
+      "beta_raw": "0.8174313 unit increase",
+      "raf": "0.00855833",
+      "p_value": 1e-161
+    },
+    {
+      "rsid": "rs117907504",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "GRIK5"
+      ],
+      "beta_sd": -0.8128,
+      "beta_raw": "0.8128406 unit decrease",
+      "raf": "NR",
+      "p_value": 5e-134
+    },
+    {
+      "rsid": "rs9621",
+      "effect_allele": "A",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST009650",
+      "genes": [
+        "CEACAM5"
+      ],
+      "beta_sd": 0.71,
+      "beta_raw": "0.71 unit increase",
+      "raf": "0.056",
+      "p_value": 5e-201
+    },
+    {
+      "rsid": "rs539737093",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "TGFB1"
+      ],
+      "beta_sd": 0.6764,
+      "beta_raw": "0.6764341 unit increase",
+      "raf": "NR",
+      "p_value": 2.9999999999999997e-20
+    },
+    {
+      "rsid": "rs770162662",
+      "effect_allele": "T",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST009650",
+      "genes": [
+        "CEACAM6"
+      ],
+      "beta_sd": 0.63,
+      "beta_raw": "0.63 unit increase",
+      "raf": "0.003",
+      "p_value": 5e-10
+    },
+    {
+      "rsid": "rs140148192",
+      "effect_allele": "G",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90468696",
+      "genes": [
+        "HNRNPUL1"
+      ],
+      "beta_sd": 0.613,
+      "beta_raw": "0.61298275 unit increase",
+      "raf": "9.423E-4",
+      "p_value": 4e-12
+    },
+    {
+      "rsid": "rs601338",
+      "effect_allele": "G",
+      "trait_efo": "EFO_0010584",
+      "accession": "GCST009648",
+      "genes": [
+        "FUT2"
+      ],
+      "beta_sd": -0.57,
+      "beta_raw": "0.57 unit decrease",
+      "raf": "0.393",
+      "p_value": 1e-291
+    },
+    {
+      "rsid": "rs1047781",
+      "effect_allele": "A",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST90429169",
+      "genes": [
+        "FUT2"
+      ],
+      "beta_sd": -0.5527,
+      "beta_raw": "0.55269 unit decrease",
+      "raf": "NR",
+      "p_value": 1e-75
+    },
+    {
+      "rsid": "rs757625335",
+      "effect_allele": "A",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST009650",
+      "genes": [
+        "LMTK3"
+      ],
+      "beta_sd": 0.52,
+      "beta_raw": "0.52 unit increase",
+      "raf": "0.003",
+      "p_value": 7e-08
+    },
+    {
+      "rsid": "rs708686",
+      "effect_allele": "T",
+      "trait_efo": "EFO_0010584",
+      "accession": "GCST009648",
+      "genes": [
+        "FUT3",
+        "FUT6"
+      ],
+      "beta_sd": -0.52,
+      "beta_raw": "0.52 unit decrease",
+      "raf": "0.231",
+      "p_value": 2e-179
+    },
+    {
+      "rsid": "rs12611143",
+      "effect_allele": "A",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST90429169",
+      "genes": [
+        "MAMSTR"
+      ],
+      "beta_sd": -0.4054,
+      "beta_raw": "0.405449 unit decrease",
+      "raf": "NR",
+      "p_value": 5.999999999999999e-39
+    },
+    {
+      "rsid": "rs2071699",
+      "effect_allele": "A",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST90429169",
+      "genes": [
+        "FUT1"
+      ],
+      "beta_sd": 0.3785,
+      "beta_raw": "0.378531 unit increase",
+      "raf": "NR",
+      "p_value": 3e-33
+    },
+    {
+      "rsid": "rs200489612",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "DLG4"
+      ],
+      "beta_sd": 0.3664,
+      "beta_raw": "0.366379 unit increase",
+      "raf": "NR",
+      "p_value": 2e-16
+    },
+    {
+      "rsid": "rs570794",
+      "effect_allele": "C",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90277825",
+      "genes": [
+        "FUT2"
+      ],
+      "beta_sd": 0.3559,
+      "beta_raw": "0.3559 unit increase",
+      "raf": "NR",
+      "p_value": 2e-10
+    },
+    {
+      "rsid": "rs79343853",
+      "effect_allele": "C",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST90429169",
+      "genes": [
+        "ABO"
+      ],
+      "beta_sd": 0.3392,
+      "beta_raw": "0.33918 unit increase",
+      "raf": "NR",
+      "p_value": 3.0000000000000002e-18
+    },
+    {
+      "rsid": "rs601338",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "FUT2"
+      ],
+      "beta_sd": 0.3084,
+      "beta_raw": "0.3084163 unit increase",
+      "raf": "NR",
+      "p_value": 0.0
+    },
+    {
+      "rsid": "rs200489612",
+      "effect_allele": "A",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90468696",
+      "genes": [
+        "DLG4"
+      ],
+      "beta_sd": 0.2977,
+      "beta_raw": "0.2976572 unit increase",
+      "raf": "0.0050963",
+      "p_value": 1e-15
+    },
+    {
+      "rsid": "rs3826837",
+      "effect_allele": "A",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST90429169",
+      "genes": [
+        "SEC1P"
+      ],
+      "beta_sd": 0.2949,
+      "beta_raw": "0.294921 unit increase",
+      "raf": "NR",
+      "p_value": 3e-19
+    },
+    {
+      "rsid": "rs601338",
+      "effect_allele": "G",
+      "trait_efo": "EFO_0005760",
+      "accession": "GCST009650",
+      "genes": [
+        "FUT2"
+      ],
+      "beta_sd": -0.27,
+      "beta_raw": "0.27 unit decrease",
+      "raf": "0.393",
+      "p_value": 5.0000000000000004e-130
+    },
+    {
+      "rsid": "rs8176693",
+      "effect_allele": "?",
+      "trait_efo": "OBA_2051089",
+      "accession": "GCST90860080",
+      "genes": [
+        "ABO"
+      ],
+      "beta_sd": 0.2598,
+      "beta_raw": "0.2598227 unit increase",
+      "raf": "NR",
+      "p_value": 8e-111
+    }
+  ],
+  "ensembl": {
+    "rs1047781": {
+      "rsid": "rs1047781",
+      "chr": "19",
+      "pos_grch38": 48703374,
+      "allele_string": "A/C/T",
+      "consequence": "missense_variant",
+      "frequencies": {
+        "gnomADe:amr": {
+          "T": 0.0008274,
+          "A": 0.9992
+        },
+        "gnomADe:sas": {
+          "T": 0.01009,
+          "A": 0.9899
+        },
+        "gnomADe:nfe": {
+          "T": 0.0001961,
+          "A": 0.9998
+        },
+        "gnomADe:afr": {
+          "A": 0.9992,
+          "T": 0.0008065
+        },
+        "gnomADe:eas": {
+          "T": 0.4405,
+          "A": 0.5595
+        },
+        "gnomADe:ALL": {
+          "A": 0.9862,
+          "T": 0.01383
+        },
+        "gnomADg:amr": {
+          "A": 0.9963,
+          "T": 0.003664
+        },
+        "gnomADg:nfe": {
+          "A": 0.9997,
+          "T": 0.0003234
+        },
+        "gnomADg:sas": {
+          "T": 0.01896,
+          "A": 0.981
+        },
+        "gnomADg:ALL": {
+          "A": 0.9832,
+          "T": 0.01681
+        },
+        "gnomADg:afr": {
+          "T": 0.001082,
+          "A": 0.9989
+        },
+        "gnomADg:eas": {
+          "T": 0.4461,
+          "A": 0.5539
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "T": 0.0902556,
+          "A": 0.9097444
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 0.9985591,
+          "T": 0.0014409
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "T": 0.4394841,
+          "A": 0.5605159
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "T": 0.00818,
+          "A": 0.99182
+        }
+      }
+    },
+    "rs117907504": {
+      "rsid": "rs117907504",
+      "chr": "19",
+      "pos_grch38": 42008694,
+      "allele_string": "A/G",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:amr": {
+          "A": 0.996,
+          "G": 0.003986
+        },
+        "gnomADg:nfe": {
+          "A": 0.9884,
+          "G": 0.01164
+        },
+        "gnomADg:sas": {
+          "A": 0.9996,
+          "G": 0.0004143
+        },
+        "gnomADg:ALL": {
+          "G": 0.006565,
+          "A": 0.9934
+        },
+        "gnomADg:afr": {
+          "G": 0.001732,
+          "A": 0.9983
+        },
+        "gnomADg:eas": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "A": 0.9992013,
+          "G": 0.0007987
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.0039761,
+          "A": 0.9960239
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "A": 1.0
+        }
+      }
+    },
+    "rs12611143": {
+      "rsid": "rs12611143",
+      "chr": "19",
+      "pos_grch38": 48717113,
+      "allele_string": "A/C/G/T",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADe:amr": {
+          "A": 0.8915,
+          "C": 0.1088
+        },
+        "gnomADe:sas": {
+          "C": 0.1689,
+          "A": 0.8314
+        },
+        "gnomADe:nfe": {
+          "G": 7.1e-06,
+          "A": 0.9266,
+          "C": 0.07347
+        },
+        "gnomADe:afr": {
+          "C": 0.03026,
+          "A": 0.9697
+        },
+        "gnomADe:eas": {
+          "C": 0.5458,
+          "A": 0.4569
+        },
+        "gnomADe:ALL": {
+          "A": 0.9189,
+          "C": 0.08124,
+          "G": 6.3e-06
+        },
+        "gnomADg:amr": {
+          "C": 0.1135,
+          "A": 0.8865
+        },
+        "gnomADg:nfe": {
+          "A": 0.9156,
+          "C": 0.08441
+        },
+        "gnomADg:sas": {
+          "A": 0.775,
+          "C": 0.225
+        },
+        "gnomADg:ALL": {
+          "A": 0.9023,
+          "C": 0.09769
+        },
+        "gnomADg:afr": {
+          "C": 0.04021,
+          "A": 0.9598
+        },
+        "gnomADg:eas": {
+          "A": 0.4417,
+          "C": 0.5583
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "A": 0.9773071,
+          "C": 0.0226929
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "A": 0.8230831,
+          "C": 0.1769169
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "C": 0.0864553,
+          "A": 0.9135447
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "C": 0.5376984,
+          "A": 0.4623016
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "C": 0.0765408,
+          "A": 0.9234592
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "A": 0.8190184,
+          "C": 0.1809816
+        }
+      }
+    },
+    "rs140148192": {
+      "rsid": "rs140148192",
+      "chr": "19",
+      "pos_grch38": 41279821,
+      "allele_string": "A/G",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:amr": {
+          "G": 0.0001961,
+          "A": 0.9998
+        },
+        "gnomADg:nfe": {
+          "A": 0.9988,
+          "G": 0.00119
+        },
+        "gnomADg:sas": {
+          "A": 1.0
+        },
+        "gnomADg:ALL": {
+          "A": 0.9994,
+          "G": 0.0006169
+        },
+        "gnomADg:afr": {
+          "G": 0.0001923,
+          "A": 0.9998
+        },
+        "gnomADg:eas": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.0001997,
+          "A": 0.9998003
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "A": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.000994,
+          "A": 0.999006
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "A": 1.0
+        }
+      }
+    },
+    "rs200489612": {
+      "rsid": "rs200489612",
+      "chr": "17",
+      "pos_grch38": 7203059,
+      "allele_string": "G/A",
+      "consequence": "splice_polypyrimidine_tract_variant",
+      "frequencies": {
+        "gnomADe:amr": {
+          "A": 0.003514,
+          "G": 0.9965
+        },
+        "gnomADe:sas": {
+          "G": 1.0,
+          "A": 2.34e-05
+        },
+        "gnomADe:nfe": {
+          "A": 0.005558,
+          "G": 0.9944
+        },
+        "gnomADe:afr": {
+          "G": 0.9995,
+          "A": 0.0005115
+        },
+        "gnomADe:eas": {
+          "G": 1.0
+        },
+        "gnomADe:ALL": {
+          "A": 0.004548,
+          "G": 0.9955
+        },
+        "gnomADg:amr": {
+          "G": 0.994,
+          "A": 0.006016
+        },
+        "gnomADg:nfe": {
+          "G": 0.9952,
+          "A": 0.004807
+        },
+        "gnomADg:sas": {
+          "G": 1.0
+        },
+        "gnomADg:ALL": {
+          "A": 0.00306,
+          "G": 0.9969
+        },
+        "gnomADg:afr": {
+          "G": 0.9991,
+          "A": 0.0008663
+        },
+        "gnomADg:eas": {
+          "A": 0.0001928,
+          "G": 0.9998
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.9980032,
+          "A": 0.0019968
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 0.0014409,
+          "G": 0.9985591
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "A": 0.0089463,
+          "G": 0.9910537
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs2071699": {
+      "rsid": "rs2071699",
+      "chr": "19",
+      "pos_grch38": 48751247,
+      "allele_string": "G/A/T",
+      "consequence": "missense_variant",
+      "frequencies": {
+        "gnomADe:amr": {
+          "A": 0.07385,
+          "G": 0.9261
+        },
+        "gnomADe:sas": {
+          "G": 0.9004,
+          "A": 0.09964
+        },
+        "gnomADe:nfe": {
+          "G": 0.9827,
+          "A": 0.01732
+        },
+        "gnomADe:afr": {
+          "A": 0.003345,
+          "G": 0.9967
+        },
+        "gnomADe:eas": {
+          "G": 0.6564,
+          "A": 0.3436
+        },
+        "gnomADe:ALL": {
+          "A": 0.03462,
+          "G": 0.9654
+        },
+        "gnomADg:amr": {
+          "G": 0.964,
+          "A": 0.03603
+        },
+        "gnomADg:nfe": {
+          "G": 0.9795,
+          "A": 0.02055
+        },
+        "gnomADg:sas": {
+          "G": 0.8874,
+          "A": 0.1126
+        },
+        "gnomADg:ALL": {
+          "A": 0.03166,
+          "G": 0.9683
+        },
+        "gnomADg:afr": {
+          "A": 0.004114,
+          "G": 0.9959
+        },
+        "gnomADg:eas": {
+          "A": 0.2906,
+          "G": 0.7094
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.9001597,
+          "A": 0.0998403
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "G": 0.9538905,
+          "A": 0.0461095
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "A": 0.3125,
+          "G": 0.6875
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "A": 0.0218688,
+          "G": 0.9781312
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "A": 0.1339468,
+          "G": 0.8660532
+        }
+      }
+    },
+    "rs28362459": {
+      "rsid": "rs28362459",
+      "chr": "19",
+      "pos_grch38": 5844781,
+      "allele_string": "A/C/G/T",
+      "consequence": "missense_variant",
+      "frequencies": {
+        "gnomADe:amr": {
+          "T": 2.24e-05,
+          "C": 0.2878,
+          "A": 0.7122
+        },
+        "gnomADe:sas": {
+          "A": 0.7655,
+          "C": 0.2345
+        },
+        "gnomADe:nfe": {
+          "A": 0.9077,
+          "C": 0.09234,
+          "T": 2.7e-06,
+          "G": 9e-06
+        },
+        "gnomADe:afr": {
+          "A": 0.7041,
+          "C": 0.2958,
+          "T": 2.99e-05
+        },
+        "gnomADe:eas": {
+          "C": 0.2997,
+          "A": 0.7003
+        },
+        "gnomADe:ALL": {
+          "A": 0.8784,
+          "C": 0.1216,
+          "T": 4.1e-06,
+          "G": 6.8e-06
+        },
+        "gnomADg:amr": {
+          "A": 0.7411,
+          "C": 0.2592
+        },
+        "gnomADg:nfe": {
+          "G": 1.47e-05,
+          "C": 0.09395,
+          "A": 0.906
+        },
+        "gnomADg:sas": {
+          "A": 0.7672,
+          "C": 0.2328
+        },
+        "gnomADg:ALL": {
+          "A": 0.8186,
+          "C": 0.1814,
+          "T": 1.97e-05,
+          "G": 6.6e-06
+        },
+        "gnomADg:afr": {
+          "T": 7.23e-05,
+          "C": 0.2913,
+          "A": 0.7088
+        },
+        "gnomADg:eas": {
+          "A": 0.6989,
+          "C": 0.3012
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "A": 0.6626324,
+          "C": 0.3373676
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "A": 0.7472045,
+          "C": 0.2527955
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 0.7291066,
+          "C": 0.2708934
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "C": 0.2956349,
+          "A": 0.7043651
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "A": 0.9015905,
+          "C": 0.0984095
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "C": 0.2402863,
+          "A": 0.7597137
+        }
+      }
+    },
+    "rs3826837": {
+      "rsid": "rs3826837",
+      "chr": "19",
+      "pos_grch38": 48679969,
+      "allele_string": "G/A",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADe:amr": {
+          "G": 0.9699,
+          "A": 0.0301
+        },
+        "gnomADe:sas": {
+          "A": 0.082,
+          "G": 0.918
+        },
+        "gnomADe:nfe": {
+          "G": 0.9878,
+          "A": 0.0122
+        },
+        "gnomADe:afr": {
+          "G": 0.9957,
+          "A": 0.004305
+        },
+        "gnomADe:eas": {
+          "G": 0.6673,
+          "A": 0.3327
+        },
+        "gnomADe:ALL": {
+          "A": 0.04286,
+          "G": 0.9571
+        },
+        "gnomADg:amr": {
+          "A": 0.01844,
+          "G": 0.9816
+        },
+        "gnomADg:nfe": {
+          "A": 0.01294,
+          "G": 0.9871
+        },
+        "gnomADg:sas": {
+          "G": 0.9025,
+          "A": 0.09747
+        },
+        "gnomADg:ALL": {
+          "A": 0.02612,
+          "G": 0.9739
+        },
+        "gnomADg:afr": {
+          "G": 0.9966,
+          "A": 0.003392
+        },
+        "gnomADg:eas": {
+          "G": 0.6726,
+          "A": 0.3274
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.9025559,
+          "A": 0.0974441
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "G": 0.9827089,
+          "A": 0.0172911
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "G": 0.6507937,
+          "A": 0.3492063
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.9821074,
+          "A": 0.0178926
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "G": 0.8916155,
+          "A": 0.1083845
+        }
+      }
+    },
+    "rs41309437": {
+      "rsid": "rs41309437",
+      "chr": "19",
+      "pos_grch38": 41887886,
+      "allele_string": "G/A/C",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:sas": {
+          "G": 0.9998,
+          "A": 0.0002071
+        },
+        "gnomADg:ALL": {
+          "C": 6.6e-06,
+          "A": 0.005732,
+          "G": 0.9943
+        },
+        "gnomADg:eas": {
+          "G": 1.0
+        },
+        "gnomADg:amr": {
+          "G": 0.9949,
+          "A": 0.005097
+        },
+        "gnomADg:nfe": {
+          "A": 0.01019,
+          "C": 1.47e-05,
+          "G": 0.9898
+        },
+        "gnomADg:afr": {
+          "A": 0.001347,
+          "G": 0.9986
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.9980032,
+          "A": 0.0019968
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 0.0043228,
+          "G": 0.9956772
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.9930417,
+          "A": 0.0069583
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs539130342": {
+      "rsid": "rs539130342",
+      "chr": "19",
+      "pos_grch38": 41658755,
+      "allele_string": "A/C/G",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:sas": {
+          "A": 1.0
+        },
+        "gnomADg:ALL": {
+          "C": 0.0008992,
+          "A": 0.9991,
+          "G": 6.6e-06
+        },
+        "gnomADg:eas": {
+          "A": 1.0
+        },
+        "gnomADg:amr": {
+          "A": 0.9996,
+          "C": 0.000392
+        },
+        "gnomADg:nfe": {
+          "C": 0.001617,
+          "A": 0.9984
+        },
+        "gnomADg:afr": {
+          "G": 2.41e-05,
+          "C": 0.0004089,
+          "A": 0.9996
+        }
+      }
+    },
+    "rs539737093": {
+      "rsid": "rs539737093",
+      "chr": "19",
+      "pos_grch38": 41343414,
+      "allele_string": "G/A/T",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:sas": {
+          "G": 1.0
+        },
+        "gnomADg:ALL": {
+          "G": 0.9973,
+          "A": 0.00266
+        },
+        "gnomADg:eas": {
+          "G": 1.0
+        },
+        "gnomADg:amr": {
+          "A": 0.004185,
+          "G": 0.9958
+        },
+        "gnomADg:nfe": {
+          "A": 0.003956,
+          "G": 0.996
+        },
+        "gnomADg:afr": {
+          "A": 0.0005053,
+          "G": 0.9995
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.9992013,
+          "A": 0.0007987
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "A": 0.0028818,
+          "G": 0.9971182
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.9980119,
+          "A": 0.0019881
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs541973119": {
+      "rsid": "rs541973119",
+      "chr": "19",
+      "pos_grch38": 41698673,
+      "allele_string": "G/A",
+      "consequence": "intergenic_variant",
+      "frequencies": {
+        "gnomADg:sas": {
+          "G": 1.0
+        },
+        "gnomADg:ALL": {
+          "G": 0.9972,
+          "A": 0.002758
+        },
+        "gnomADg:eas": {
+          "G": 1.0
+        },
+        "gnomADg:amr": {
+          "G": 0.9951,
+          "A": 0.004916
+        },
+        "gnomADg:nfe": {
+          "G": 0.9964,
+          "A": 0.00363
+        },
+        "gnomADg:afr": {
+          "A": 0.0008087,
+          "G": 0.9992
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "A": 0.0003994,
+          "G": 0.9996006
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "A": 0.0019881,
+          "G": 0.9980119
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs570794": {
+      "rsid": "rs570794",
+      "chr": "19",
+      "pos_grch38": 48704394,
+      "allele_string": "T/A/C",
+      "consequence": "3_prime_UTR_variant",
+      "frequencies": {
+        "gnomADe:nfe": {
+          "T": 0.4649,
+          "C": 0.5351
+        },
+        "gnomADe:amr": {
+          "C": 0.3448,
+          "T": 0.6552
+        },
+        "gnomADe:afr": {
+          "C": 0.588,
+          "T": 0.412
+        },
+        "gnomADe:eas": {
+          "C": 0.001447,
+          "T": 0.9986
+        },
+        "gnomADe:sas": {
+          "C": 0.3264,
+          "T": 0.6736
+        },
+        "gnomADe:ALL": {
+          "T": 0.5343,
+          "C": 0.4657
+        },
+        "gnomADg:sas": {
+          "T": 0.698,
+          "C": 0.302
+        },
+        "gnomADg:ALL": {
+          "T": 0.5056,
+          "C": 0.4944
+        },
+        "gnomADg:eas": {
+          "C": 0.004234,
+          "T": 0.9958
+        },
+        "gnomADg:amr": {
+          "T": 0.5782,
+          "C": 0.4218
+        },
+        "gnomADg:nfe": {
+          "T": 0.4916,
+          "C": 0.5084
+        },
+        "gnomADg:afr": {
+          "T": 0.4102,
+          "C": 0.5898
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "T": 0.4478064,
+          "C": 0.5521936
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "C": 0.3442492,
+          "T": 0.6557508
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "C": 0.3501441,
+          "T": 0.6498559
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "C": 0.0039683,
+          "T": 0.9960317
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "C": 0.4671968,
+          "T": 0.5328032
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "T": 0.7167689,
+          "C": 0.2832311
+        }
+      }
+    },
+    "rs601338": {
+      "rsid": "rs601338",
+      "chr": "19",
+      "pos_grch38": 48703417,
+      "allele_string": "G/A",
+      "consequence": "stop_gained",
+      "frequencies": {
+        "gnomADe:nfe": {
+          "G": 0.5029,
+          "A": 0.4971
+        },
+        "gnomADe:amr": {
+          "G": 0.7231,
+          "A": 0.2769
+        },
+        "gnomADe:afr": {
+          "G": 0.4999,
+          "A": 0.5001
+        },
+        "gnomADe:eas": {
+          "G": 0.9984,
+          "A": 0.001588
+        },
+        "gnomADe:sas": {
+          "G": 0.6798,
+          "A": 0.3202
+        },
+        "gnomADe:ALL": {
+          "A": 0.46,
+          "G": 0.54
+        },
+        "gnomADg:sas": {
+          "A": 0.2954,
+          "G": 0.7046
+        },
+        "gnomADg:ALL": {
+          "A": 0.4411,
+          "G": 0.5589
+        },
+        "gnomADg:eas": {
+          "G": 0.9961,
+          "A": 0.00387
+        },
+        "gnomADg:amr": {
+          "G": 0.6316,
+          "A": 0.3684
+        },
+        "gnomADg:nfe": {
+          "G": 0.5224,
+          "A": 0.4776
+        },
+        "gnomADg:afr": {
+          "A": 0.4986,
+          "G": 0.5014
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "A": 0.4909228,
+          "G": 0.5090772
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.6783147,
+          "A": 0.3216853
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "G": 0.6585014,
+          "A": 0.3414986
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "A": 0.0039683,
+          "G": 0.9960317
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.5586481,
+          "A": 0.4413519
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "G": 0.7167689,
+          "A": 0.2832311
+        }
+      }
+    },
+    "rs708686": {
+      "rsid": "rs708686",
+      "chr": "19",
+      "pos_grch38": 5840608,
+      "allele_string": "C/T",
+      "consequence": "intergenic_variant",
+      "frequencies": {
+        "gnomADg:sas": {
+          "T": 0.3854,
+          "C": 0.6146
+        },
+        "gnomADg:ALL": {
+          "C": 0.5443,
+          "T": 0.4557
+        },
+        "gnomADg:eas": {
+          "C": 0.6337,
+          "T": 0.3663
+        },
+        "gnomADg:amr": {
+          "C": 0.5533,
+          "T": 0.4467
+        },
+        "gnomADg:nfe": {
+          "C": 0.7091,
+          "T": 0.2909
+        },
+        "gnomADg:afr": {
+          "C": 0.2101,
+          "T": 0.7899
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "T": 0.8744327,
+          "C": 0.1255673
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "T": 0.4914137,
+          "C": 0.5085863
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "C": 0.556196,
+          "T": 0.443804
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "C": 0.6388889,
+          "T": 0.3611111
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "T": 0.2882704,
+          "C": 0.7117296
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "T": 0.3507157,
+          "C": 0.6492843
+        }
+      }
+    },
+    "rs757625335": {
+      "rsid": "rs757625335",
+      "chr": "19",
+      "pos_grch38": 48505357,
+      "allele_string": "G/A/T",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:sas": {
+          "G": 1.0
+        },
+        "gnomADg:ALL": {
+          "A": 0.001337,
+          "G": 0.9987
+        },
+        "gnomADg:eas": {
+          "A": 0.0001961,
+          "G": 0.9998
+        },
+        "gnomADg:amr": {
+          "G": 0.9999,
+          "A": 0.0001313
+        },
+        "gnomADg:nfe": {
+          "A": 0.00237,
+          "G": 0.9976
+        },
+        "gnomADg:afr": {
+          "G": 0.9999,
+          "A": 0.0001206
+        }
+      }
+    },
+    "rs770162662": {
+      "rsid": "rs770162662",
+      "chr": "19",
+      "pos_grch38": 41755473,
+      "allele_string": "G/A/T",
+      "consequence": "5_prime_UTR_variant",
+      "frequencies": {
+        "gnomADe:sas": {
+          "A": 8.31e-05,
+          "G": 0.9998,
+          "T": 0.0001038
+        },
+        "gnomADe:ALL": {
+          "G": 0.9998,
+          "T": 0.0001804,
+          "A": 3.11e-05
+        },
+        "gnomADe:nfe": {
+          "G": 0.9997,
+          "T": 0.0002719,
+          "A": 1.39e-05
+        },
+        "gnomADe:afr": {
+          "A": 9.14e-05,
+          "T": 9.14e-05,
+          "G": 0.9998
+        },
+        "gnomADe:amr": {
+          "T": 5.4e-05,
+          "G": 0.9999,
+          "A": 5.4e-05
+        },
+        "gnomADe:eas": {
+          "G": 1.0
+        },
+        "gnomADg:eas": {
+          "G": 1.0
+        },
+        "gnomADg:afr": {
+          "T": 9.66e-05,
+          "G": 0.9999
+        },
+        "gnomADg:amr": {
+          "G": 1.0
+        },
+        "gnomADg:nfe": {
+          "A": 1.47e-05,
+          "G": 0.9997,
+          "T": 0.000294
+        },
+        "gnomADg:ALL": {
+          "A": 6.6e-06,
+          "G": 0.9998,
+          "T": 0.0001643
+        },
+        "gnomADg:sas": {
+          "T": 0.0002073,
+          "G": 0.9998
+        }
+      }
+    },
+    "rs79343853": {
+      "rsid": "rs79343853",
+      "chr": "9",
+      "pos_grch38": 133270880,
+      "allele_string": "T/C",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADg:eas": {
+          "C": 0.1801,
+          "T": 0.8199
+        },
+        "gnomADg:afr": {
+          "T": 0.9326,
+          "C": 0.06737
+        },
+        "gnomADg:amr": {
+          "C": 0.05956,
+          "T": 0.9404
+        },
+        "gnomADg:nfe": {
+          "C": 0.07812,
+          "T": 0.9219
+        },
+        "gnomADg:ALL": {
+          "T": 0.9125,
+          "C": 0.08746
+        },
+        "gnomADg:sas": {
+          "T": 0.7503,
+          "C": 0.2497
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "C": 0.0658094,
+          "T": 0.9341906
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "T": 0.8775958,
+          "C": 0.1224042
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "C": 0.0403458,
+          "T": 0.9596542
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "C": 0.1904762,
+          "T": 0.8095238
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "T": 0.917495,
+          "C": 0.082505
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "C": 0.2280164,
+          "T": 0.7719836
+        }
+      }
+    },
+    "rs8176693": {
+      "rsid": "rs8176693",
+      "chr": "9",
+      "pos_grch38": 133262254,
+      "allele_string": "C/T",
+      "consequence": "intron_variant",
+      "frequencies": {
+        "gnomADe:sas": {
+          "T": 0.2596,
+          "C": 0.7404
+        },
+        "gnomADe:ALL": {
+          "C": 0.9067,
+          "T": 0.09329
+        },
+        "gnomADe:nfe": {
+          "C": 0.9301,
+          "T": 0.06992
+        },
+        "gnomADe:afr": {
+          "T": 0.1126,
+          "C": 0.8874
+        },
+        "gnomADe:amr": {
+          "C": 0.9453,
+          "T": 0.05471
+        },
+        "gnomADe:eas": {
+          "T": 0.18,
+          "C": 0.82
+        },
+        "gnomADg:eas": {
+          "T": 0.1811,
+          "C": 0.8189
+        },
+        "gnomADg:afr": {
+          "C": 0.8927,
+          "T": 0.1073
+        },
+        "gnomADg:amr": {
+          "T": 0.07076,
+          "C": 0.9292
+        },
+        "gnomADg:nfe": {
+          "T": 0.07955,
+          "C": 0.9204
+        },
+        "gnomADg:ALL": {
+          "C": 0.8993,
+          "T": 0.1007
+        },
+        "gnomADg:sas": {
+          "C": 0.7455,
+          "T": 0.2545
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "C": 0.8910741,
+          "T": 0.1089259
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "C": 0.8640176,
+          "T": 0.1359824
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "C": 0.9538905,
+          "T": 0.0461095
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "C": 0.8065476,
+          "T": 0.1934524
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "C": 0.915507,
+          "T": 0.084493
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "T": 0.2300613,
+          "C": 0.7699387
+        }
+      }
+    },
+    "rs9621": {
+      "rsid": "rs9621",
+      "chr": "19",
+      "pos_grch38": 41727239,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "frequencies": {
+        "gnomADe:sas": {
+          "A": 0.004476,
+          "G": 0.9955
+        },
+        "gnomADe:ALL": {
+          "G": 0.9649,
+          "A": 0.03514
+        },
+        "gnomADe:nfe": {
+          "A": 0.04203,
+          "G": 0.958
+        },
+        "gnomADe:afr": {
+          "A": 0.005977,
+          "G": 0.994
+        },
+        "gnomADe:amr": {
+          "G": 0.9837,
+          "A": 0.01635
+        },
+        "gnomADe:eas": {
+          "A": 0.0001008,
+          "G": 0.9999
+        },
+        "gnomADg:eas": {
+          "G": 1.0
+        },
+        "gnomADg:afr": {
+          "G": 0.9936,
+          "A": 0.006449
+        },
+        "gnomADg:amr": {
+          "A": 0.0211,
+          "G": 0.9789
+        },
+        "gnomADg:nfe": {
+          "A": 0.04264,
+          "G": 0.9574
+        },
+        "gnomADg:ALL": {
+          "A": 0.02517,
+          "G": 0.9748
+        },
+        "gnomADg:sas": {
+          "G": 0.9967,
+          "A": 0.003317
+        },
+        "1000GENOMES:phase_3:AFR": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:ALL": {
+          "G": 0.9914137,
+          "A": 0.0085863
+        },
+        "1000GENOMES:phase_3:AMR": {
+          "G": 0.9870317,
+          "A": 0.0129683
+        },
+        "1000GENOMES:phase_3:EAS": {
+          "G": 1.0
+        },
+        "1000GENOMES:phase_3:EUR": {
+          "G": 0.9671968,
+          "A": 0.0328032
+        },
+        "1000GENOMES:phase_3:SAS": {
+          "A": 0.0010225,
+          "G": 0.9989775
+        }
+      }
+    }
+  }
+}

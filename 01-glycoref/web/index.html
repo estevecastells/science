@@ -416,9 +416,9 @@
     </div>
 
     <footer>
-      GlycoRef v0.1.0 &middot; Calibrated to Dbouk, Abe, Goggins et al. (<em>Clin Cancer Res</em> 2023),
+      GlycoRef v0.2.0 &middot; Calibrated to Dbouk, Abe, Goggins et al. (<em>Clin Cancer Res</em> 2023),
       &Oacute;lafsson et al. (<em>CEBP</em> 2020; GCST009650/GCST009648), UKB-PPP (GCST90468696/GCST90860080),
-      and 1000 Genomes Phase 3. Open-source MIT License &middot;
+      gnomAD v4.1 (807,162 exomes/genomes), and 1000 Genomes Phase 3. Open-source MIT License &middot;
       <a href="https://github.com/estevecastells/science/tree/main/01-glycoref">Audit code &amp; data on GitHub</a>.
     </footer>
   </div>
@@ -428,8 +428,8 @@
     const Z99 = 2.3263479;
     const RHO_RESID = 0.15;
 
-    const FUT2_Q_SE = { EUR: 0.441352, EAS: 0.443452, AFR: 0.490923, AMR: 0.342940, SAS: 0.291411 };
-    const EAF_RS9621 = { EUR: 0.032803, EAS: 0.0, AFR: 0.0, AMR: 0.012968, SAS: 0.001022 };
+    const FUT2_Q_SE = { EUR: 0.441770, EAS: 0.455257, AFR: 0.515326, AMR: 0.348223, SAS: 0.428861 };
+    const EAF_RS9621 = { EUR: 0.042640, EAS: 0.0, AFR: 0.006449, AMR: 0.021100, SAS: 0.003317 };
     const EAF_A1 = { EUR: 0.184891, EAS: 0.190476, AFR: 0.086989, AMR: 0.121037, SAS: 0.133947 };
     const EAF_B = { EUR: 0.084493, EAS: 0.201389, AFR: 0.176248, AMR: 0.047550, SAS: 0.228016 };
 
@@ -672,7 +672,7 @@
       document.getElementById(id).addEventListener("change", updateUI);
     });
 
-    const TARGETS = new Set(["rs601338", "rs1047781", "rs492602", "rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459", "rs9621", "rs2519093", "rs10901252", "rs8176719", "rs8176746"]);
+    const TARGETS = new Set(["rs601338", "rs1047781", "rs200157007", "rs1799761", "rs144566043", "rs1800030", "rs1800028", "rs492602", "rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459", "rs28362463", "rs9621", "rs2519093", "rs10901252", "rs8176719", "rs8176746"]);
     document.getElementById("dnaFile").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -706,6 +706,11 @@
       if (found.rs601338) nonSec += countAllele("rs601338", "A");
       else if (found.rs492602) nonSec += countAllele("rs492602", "G");
       if (found.rs1047781) nonSec += countAllele("rs1047781", "T");
+      if (found.rs200157007) nonSec += countAllele("rs200157007", "T");
+      if (found.rs1799761) nonSec += countAllele("rs1799761", "A");
+      if (found.rs144566043) nonSec += countAllele("rs144566043", "T");
+      if (found.rs1800030) nonSec += countAllele("rs1800030", "A");
+      if (found.rs1800028) nonSec += countAllele("rs1800028", "T");
       document.getElementById("fut2").value = String(Math.min(2, nonSec));
 
       const le2 = Math.max(countAllele("rs812936", "G"), countAllele("rs778986", "A"));

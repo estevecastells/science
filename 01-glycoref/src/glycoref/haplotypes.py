@@ -1,23 +1,24 @@
 """Multi-ancestry functional diplotype callers for FUT2, FUT3, Dbouk FUT groups, and ABO.
 
-Key scientific safeguards implemented here:
-1. FUT2 evaluates BOTH EUR/AFR stop-gain rs601338 (G>A) AND EAS missense rs1047781 (A>T),
-   with fallback to proxy rs492602 if direct typing is missing.
-2. FUT3 accounts explicitly for cis-linkage disequilibrium across the three major
-   inactivating haplotypes:
-     - le_202_314: rs812936-G + rs778986-A (travel on the SAME chromosome!)
-     - le_59_508:  rs28362459-C + rs3745635-T (travel on the SAME chromosome!)
-     - le_59_1067: rs28362459-C + rs3894326-T (travel on the SAME chromosome!)
-   This prevents naive SNP-counting scripts from falsely calling a single-haplotype
-   heterozygote (Le/le) as FUT3-null (le/le).
+v0.2 upgrades:
+1. FUT2 now evaluates ALL major world non-secretor null/hypomorphic alleles:
+   - EUR/AFR/AMR/SAS: rs601338 (p.Trp154Ter, se428) [or proxy rs492602]
+   - EAS:             rs1047781 (p.Ile140Phe, se385)
+   - SAS:             rs200157007 (p.Pro112Leu, se302; 13.66% in South Asians!)
+   - AFR truncating:  rs1799761 (p.Pro271fs; 1.55%), rs144566043 (p.Arg231Ter; 0.65%)
+   - EAS truncating:  rs1800030 (p.Trp294Ter; 0.62%), rs1800028 (p.Arg202Ter; 0.47%)
+   - WGS rare:        any additional gnomAD v4.1 truncating/damaging FUT2 variant
+2. FUT3 preserves full cis-linkage safety across le_202_314, le_59_508, le_59_1067,
+   adds cis-aware African fallback rs28362463 (c.484G>A), and incorporates rare WGS
+   FUT3 truncating/damaging variants.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Mapping
+from typing import Mapping, Sequence
 
-from .parsers import GenotypeCall
+from .parsers import GenotypeCall, RareCodingFinding
 
 
 @dataclass(frozen=True)
@@ -49,24 +50,41 @@ class ABOResult:
 
 def call_fut2(
     calls: Mapping[str, GenotypeCall],
+    *,
+    rare_findings: Sequence[RareCodingFinding] = (),
     assume_ref_if_missing: bool = False,
 ) -> FUT2Result | None:
-    """Call multi-ancestry FUT2 secretor status from rs601338, rs1047781, and proxy rs492602."""
+    """Call global multi-ancestry FUT2 secretor status including SAS se302 & rare truncating alleles."""
     used: list[str] = []
-    null_428 = 0
-    null_385 = 0
+    null_total = 0
 
     if "rs601338" in calls:
-        null_428 = calls["rs601338"].count_allele("A")
+        null_total += calls["rs601338"].count_allele("A")
         used.append("rs601338")
     elif "rs492602" in calls:
-        # rs492602-G is in r^2 ~ 1.0 LD with rs601338-A in EUR/AFR/AMR/SAS
-        null_428 = calls["rs492602"].count_allele("G")
+        null_total += calls["rs492602"].count_allele("G")
         used.append("rs492602(proxy)")
 
-    if "rs1047781" in calls:
-        null_385 = calls["rs1047781"].count_allele("T")
-        used.append("rs1047781")
+    # Mutually exclusive ancestral non-secretor & truncating alleles
+    ancestry_nulls = [
+        ("rs1047781", "T"),      # EAS se385
+        ("rs200157007", "T"),    # SAS se302 (13.66% SAS!)
+        ("rs1799761", "A"),      # AFR frameshift p.Pro271fs (1.55% AFR)
+        ("rs144566043", "T"),    # AFR stop-gain p.Arg231Ter (0.65% AFR)
+        ("rs1800030", "A"),      # EAS stop-gain p.Trp294Ter (0.62% EAS)
+        ("rs1800028", "T"),      # EAS stop-gain p.Arg202Ter (0.47% EAS)
+    ]
+    for rsid, alt in ancestry_nulls:
+        if rsid in calls:
+            c = calls[rsid].count_allele(alt)
+            null_total += c
+            used.append(rsid)
+
+    # Include any rare WGS truncating/damaging FUT2 alleles from gnomAD v4.1 scan
+    for rf in rare_findings:
+        if rf.gene == "FUT2" and rf.tier == "truncating_lof":
+            null_total += rf.dosage
+            used.append(f"rare:{rf.hgvsp or rf.variant_id}")
 
     if not used:
         if not assume_ref_if_missing:
@@ -79,8 +97,7 @@ def call_fut2(
             assumed_ref_for_missing=True,
         )
 
-    # rs601338-A and rs1047781-T are mutually exclusive ancestral alleles (trans if both het)
-    total_null = min(2, null_428 + null_385)
+    total_null = min(2, null_total)
     func = 2 - total_null
     status_map = {
         2: "Secretor (Se/Se)",
@@ -98,20 +115,16 @@ def call_fut2(
 
 def call_fut3(
     calls: Mapping[str, GenotypeCall],
+    *,
+    rare_findings: Sequence[RareCodingFinding] = (),
     assume_ref_if_missing: bool = False,
 ) -> FUT3Result | None:
-    """Haplotype-aware FUT3 Lewis enzyme activity caller.
-
-    Correctly handles cis-linkage:
-    - le_202_314: rs812936-G (primary) / rs778986-A (cis companion)
-    - le_59_508:  rs3745635-T (cis on rs28362459-C)
-    - le_59_1067: rs3894326-T (cis on rs28362459-C)
-    - Fallback:   if rs3745635 and rs3894326 are both missing, rs28362459-C acts as
-                  a high-sensitivity tag for (le_59_508 + le_59_1067).
-    """
-    fut3_snps = ("rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459")
+    """Haplotype-aware FUT3 Lewis enzyme activity caller with cis-LD & rare-LoF support."""
+    fut3_snps = ("rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459", "rs28362463")
     present = [s for s in fut3_snps if s in calls]
-    if not present:
+    rare_fut3 = [rf for rf in rare_findings if rf.gene == "FUT3" and rf.tier == "truncating_lof"]
+
+    if not present and not rare_fut3:
         if not assume_ref_if_missing:
             return None
         return FUT3Result(
@@ -123,8 +136,7 @@ def call_fut3(
             called_from=("assumed_ref",),
         )
 
-    # Check if all present FUT3 SNPs are phased so we can resolve chromosomes directly
-    all_phased = all(calls[s].phased for s in present)
+    all_phased = bool(present) and all(calls[s].phased for s in present) and not rare_fut3
     if all_phased:
         chr_null = [False, False]
         haps: list[str] = []
@@ -135,9 +147,15 @@ def call_fut3(
             )
             is_le1 = "rs3745635" in calls and calls["rs3745635"].alleles[idx] == "T"
             is_le3 = "rs3894326" in calls and calls["rs3894326"].alleles[idx] == "T"
+            is_afr484 = (
+                "rs3745635" not in calls
+                and "rs28362463" in calls
+                and calls["rs28362463"].alleles[idx] == "T"
+            )
             is_59_only = (
                 "rs3745635" not in calls
                 and "rs3894326" not in calls
+                and "rs28362463" not in calls
                 and "rs28362459" in calls
                 and calls["rs28362459"].alleles[idx] == "C"
             )
@@ -150,6 +168,9 @@ def call_fut3(
             elif is_le3:
                 chr_null[idx] = True
                 haps.append("le_59_1067")
+            elif is_afr484:
+                chr_null[idx] = True
+                haps.append("le_484_afr")
             elif is_59_only:
                 chr_null[idx] = True
                 haps.append("le_59_tag")
@@ -167,31 +188,29 @@ def call_fut3(
             called_from=tuple(present),
         )
 
-    # Unphased haplotype resolution using known mutually exclusive FUT3 null lineages:
-    # 1. le_202_314 count: take max(rs812936-G, rs778986-A) — NEVER sum them (they are cis!)
+    # Unphased cis-aware haplotype resolution
     le2_copies = 0
     if "rs812936" in calls:
         le2_copies = max(le2_copies, calls["rs812936"].count_allele("G"))
     if "rs778986" in calls:
         le2_copies = max(le2_copies, calls["rs778986"].count_allele("A"))
 
-    # 2. le_59_508 and le_59_1067 counts (distinct downstream mutations on the 59G backbone)
     has_downstream_59 = ("rs3745635" in calls) or ("rs3894326" in calls)
     le1_copies = calls["rs3745635"].count_allele("T") if "rs3745635" in calls else 0
     le3_copies = calls["rs3894326"].count_allele("T") if "rs3894326" in calls else 0
 
     if has_downstream_59:
+        # Cis-safe: never double-count rs28362463 (484A) when rs3745635 (508A) is already typed
         le59_lineage_copies = le1_copies + le3_copies
+    elif "rs28362463" in calls:
+        le59_lineage_copies = calls["rs28362463"].count_allele("T")
     elif "rs28362459" in calls:
-        # High-sensitivity tag when 508A and 1067A were not directly genotyped
         le59_lineage_copies = calls["rs28362459"].count_allele("C")
     else:
         le59_lineage_copies = 0
 
-    # Because le_202_314, le_59_508, and le_59_1067 arose independently on distinct haplotypes,
-    # carrying 1 of each (double heterozygote) is almost always in trans -> compound het FUT3-null.
-    # Flag phase_ambiguous=True whenever two distinct lineages are both heterozygous.
-    het_lineages = sum(1 for c in (le2_copies, le1_copies, le3_copies) if c == 1)
+    rare_copies = sum(rf.dosage for rf in rare_fut3)
+    het_lineages = sum(1 for c in (le2_copies, le1_copies, le3_copies, rare_copies) if c == 1)
     phase_ambiguous = het_lineages >= 2
 
     detected: list[str] = []
@@ -200,9 +219,12 @@ def call_fut3(
         detected.extend(["le_59_508"] * le1_copies)
         detected.extend(["le_59_1067"] * le3_copies)
     elif le59_lineage_copies:
-        detected.extend(["le_59_tag"] * le59_lineage_copies)
+        detected.extend(["le_59_or_484_tag"] * le59_lineage_copies)
+    for rf in rare_fut3:
+        detected.extend([f"rare:{rf.hgvsp or rf.variant_id}"] * rf.dosage)
 
-    null_copies = min(2, le2_copies + le59_lineage_copies)
+    called_list = list(present) + [f"rare:{rf.hgvsp or rf.variant_id}" for rf in rare_fut3]
+    null_copies = min(2, le2_copies + le59_lineage_copies + rare_copies)
     func = 2 - null_copies
     dip_map = {2: "Le/Le", 1: "Le/le", 0: "le/le (FUT3-null)"}
     return FUT3Result(
@@ -211,19 +233,12 @@ def call_fut3(
         diplotype=dip_map[func],
         haplotypes_detected=tuple(detected),
         phase_ambiguous=phase_ambiguous,
-        called_from=tuple(present),
+        called_from=tuple(called_list),
     )
 
 
 def call_dbouk_fut_group(fut2: FUT2Result | None, fut3: FUT3Result | None) -> str:
-    """Assign exact Dbouk, Abe, Goggins et al. (Clin Cancer Res 2023) 4-group FUT class.
-
-    Rules:
-    - FUT3-null:        0 functional FUT3 copies (regardless of FUT2)
-    - FUT-high:         >= 1 functional FUT3 copy AND 0 functional FUT2 copies (se/se)
-    - FUT-intermediate: 2 functional FUT3 copies AND >= 1 functional FUT2 copy (Se/-)
-    - FUT-low:          1 functional FUT3 copy AND >= 1 functional FUT2 copy (Se/-)
-    """
+    """Assign exact Dbouk, Abe, Goggins et al. (Clin Cancer Res 2023) 4-group FUT class."""
     if fut3 is None:
         return "Unknown"
     if fut3.functional_copies == 0:
