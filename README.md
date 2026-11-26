@@ -11,6 +11,8 @@ Inspired by open research notebooks like [`solved-conjectures`](https://github.c
 | 01 | [`01-glycoref`](./01-glycoref) | Computational Genomics / Clinical Biomarkers | How do shared germline glycosylation & clearance variants (`FUT2`, `FUT3`, `ABO`, `CEACAM5`, `ASGR1`) push **CEA** and **CA 19-9** up together across world ancestries—and what rare/continental blind spots exist across 807k gnomAD exomes & 2,504 real 1000G genomes? | [GlycoRef Explorer](https://estevecastells.github.io/science/glycoref/) | **v0.3 Shipped — 2,504 Real Genomes + Preprint Draft + AMY1/Panel** |
 | 02 | [`02-cholu`](./02-cholu) | Translational Immunology / Pharmacology | Why do H1 antihistamines fail inconsistently in **Cholinergic Urticaria**, which non-H1 mast-cell/eosinophil targets (`TSLP`, `HRH4`, `SIGLEC8`, `BTK`, `MRGPRX2`) sit in the low-safety-liability sweet spot, and how can patients map triggers via safe N-of-1 logging? | [CholU N-of-1 Logger](https://estevecastells.github.io/science/cholu/) | **v0.1 Shipped — Open Targets v4 + ChEMBL Audit + Private N-of-1 App** |
 
+> **What's next?** See the prioritized research roadmap in [`BACKLOG.md`](./BACKLOG.md) (including upcoming Investigation #03 on **euhydrated nocturnal dry mouth & thirst–hydration dissociation**, lab reference-range bias, and circadian immunology).
+
 ## Operating Principles
 
 1. **Real public data only:** Every effect size, allele frequency, target safety flag, and benchmark is pulled directly from curated public repositories (EMBL-EBI GWAS Catalog, Ensembl / 1000 Genomes Phase 3, gnomAD v4.1, Open Targets Platform v4, ChEMBL) with raw API provenance preserved.
