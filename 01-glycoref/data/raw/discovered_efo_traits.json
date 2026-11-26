@@ -1,0 +1,62 @@
+{
+  "OBA_2051089": {
+    "efo_trait": "amount of carcinoembryonic antigen-related cell adhesion molecule 5 in blood",
+    "uri": "http://purl.obolibrary.org/obo/OBA_2051089",
+    "efo_id": "OBA_2051089",
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/OBA_2051089"
+      }
+    }
+  },
+  "EFO_0005760": {
+    "efo_trait": "serum carcinoembryonic antigen measurement",
+    "uri": "http://www.ebi.ac.uk/efo/EFO_0005760",
+    "efo_id": "EFO_0005760",
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/EFO_0005760"
+      }
+    }
+  },
+  "EFO_0010584": {
+    "efo_trait": "cancer antigen 19.9 measurement",
+    "uri": "http://www.ebi.ac.uk/efo/EFO_0010584",
+    "efo_id": "EFO_0010584",
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/EFO_0010584"
+      }
+    }
+  },
+  "EFO_0009180": {
+    "efo_trait": "rosacea severity measurement",
+    "uri": "http://www.ebi.ac.uk/efo/EFO_0009180",
+    "efo_id": "EFO_0009180",
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/EFO_0009180"
+      }
+    }
+  },
+  "EFO_0008023": {
+    "efo_trait": "angiopoietin-1 receptor, soluble measurement",
+    "uri": "http://www.ebi.ac.uk/efo/EFO_0008023",
+    "efo_id": "EFO_0008023",
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/EFO_0008023"
+      }
+    }
+  },
+  "EFO_0004732": {
+    "efo_trait": "lipoprotein measurement",
+    "uri": "http://www.ebi.ac.uk/efo/EFO_0004732",
+    "efo_id": "EFO_0004732",
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/efo-traits/EFO_0004732"
+      }
+    }
+  }
+}

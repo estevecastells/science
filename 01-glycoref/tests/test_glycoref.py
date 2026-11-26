@@ -1,0 +1,183 @@
+"""Automated scientific verification & replication tests for GlycoRef."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import pytest
+
+from glycoref import (
+    GlycoRefModel,
+    VariantCatalog,
+    call_abo,
+    call_dbouk_fut_group,
+    call_fut2,
+    call_fut3,
+    parse_consumer_raw_txt,
+    parse_manual_dict,
+    parse_vcf,
+    simulate_ancestry,
+)
+
+
+def test_catalog_loads_and_matches_known_variants() -> None:
+    cat = VariantCatalog.load()
+    assert "rs601338" in cat.variants
+    assert "rs1047781" in cat.variants
+    assert "rs9621" in cat.variants
+    assert cat.variants["rs601338"].pos_grch38 == 48703417
+    assert cat.variants["rs601338"].effect_allele == "A"
+    assert cat.variants["rs1047781"].effect_allele == "T"
+    # Verify Dbouk et al. (2023) exact 4-group clinical upper limits
+    ca_cfg = cat.clinical_calibration["ca199_fut_groups"]
+    assert ca_cfg["FUT3-null"]["upper_99_u_ml"] == pytest.approx(3.0)
+    assert ca_cfg["FUT-low"]["upper_99_u_ml"] == pytest.approx(34.9)
+    assert ca_cfg["FUT-intermediate"]["upper_99_u_ml"] == pytest.approx(41.8)
+    assert ca_cfg["FUT-high"]["upper_99_u_ml"] == pytest.approx(89.2)
+
+
+def test_multi_ancestry_fut2_secretor_calling() -> None:
+    # European non-secretor via rs601338 A/A
+    eur_ns = call_fut2(parse_manual_dict({"rs601338": "A/A", "rs1047781": "A/A"}))
+    assert eur_ns is not None
+    assert eur_ns.functional_copies == 0
+    assert eur_ns.non_secretor_alleles == 2
+
+    # East Asian non-secretor via rs1047781 T/T (even though rs601338 is wild-type G/G!)
+    eas_ns = call_fut2(parse_manual_dict({"rs601338": "G/G", "rs1047781": "T/T"}))
+    assert eas_ns is not None
+    assert eas_ns.functional_copies == 0
+    assert eas_ns.non_secretor_alleles == 2
+
+    # Proxy rs492602 fallback when rs601338 is missing
+    proxy_ns = call_fut2(parse_manual_dict({"rs492602": "G/G"}))
+    assert proxy_ns is not None
+    assert proxy_ns.functional_copies == 0
+
+
+def test_fut3_cis_linkage_does_not_double_count() -> None:
+    """CRITICAL BIOINFORMATICS TEST:
+    rs812936-G (c.202T>C) and rs778986-A (c.314C>T) travel in cis on le^2.
+    A heterozygote for both MUST be called Le/le (1 functional copy), NOT FUT3-null!
+    """
+    het_le2 = call_fut3(parse_manual_dict({"rs812936": "A/G", "rs778986": "G/A"}))
+    assert het_le2 is not None
+    assert het_le2.functional_copies == 1
+    assert het_le2.diplotype == "Le/le"
+    assert not het_le2.phase_ambiguous
+
+    # Similarly rs28362459-C (59G) + rs3745635-T (508A) ride in cis on le_59_508!
+    het_le1 = call_fut3(parse_manual_dict({"rs28362459": "A/C", "rs3745635": "C/T"}))
+    assert het_le1 is not None
+    assert het_le1.functional_copies == 1
+    assert het_le1.diplotype == "Le/le"
+
+    # Compound heterozygote across TWO distinct haplotypes (le^2 + le_59_508) -> FUT3-null
+    comp_het = call_fut3(parse_manual_dict({"rs812936": "A/G", "rs3745635": "C/T"}))
+    assert comp_het is not None
+    assert comp_het.functional_copies == 0
+    assert comp_het.phase_ambiguous is True
+
+    # Phased cis vs trans verification
+    phased_cis = call_fut3(parse_manual_dict({"rs812936": "G|A", "rs3745635": "T|C"}))
+    assert phased_cis is not None
+    assert phased_cis.functional_copies == 1
+    assert phased_cis.phase_ambiguous is False
+
+    phased_trans = call_fut3(parse_manual_dict({"rs812936": "G|A", "rs3745635": "C|T"}))
+    assert phased_trans is not None
+    assert phased_trans.functional_copies == 0
+    assert phased_trans.phase_ambiguous is False
+
+
+def test_dbouk_2023_four_group_replication() -> None:
+    model = GlycoRefModel()
+
+    # 1. FUT3-null -> 3.0 U/mL
+    r_null = model.score(parse_manual_dict({"rs601338": "A/A", "rs812936": "G/G"}))
+    assert r_null.fut_group == "FUT3-null"
+    assert r_null.ca199.personalized_p99 == pytest.approx(3.0, abs=0.05)
+
+    # 2. FUT-low -> 34.9 U/mL
+    r_low = model.score(parse_manual_dict({"rs601338": "G/G", "rs812936": "A/G"}))
+    assert r_low.fut_group == "FUT-low"
+    assert r_low.ca199.personalized_p99 == pytest.approx(34.9, abs=0.1)
+
+    # 3. FUT-intermediate -> 41.8 U/mL
+    r_int = model.score(parse_manual_dict({"rs601338": "G/A", "rs812936": "A/A"}))
+    assert r_int.fut_group == "FUT-intermediate"
+    assert r_int.ca199.personalized_p99 == pytest.approx(41.8, abs=0.1)
+
+    # 4. FUT-high -> 89.2 U/mL
+    r_high = model.score(parse_manual_dict({"rs601338": "A/A", "rs812936": "A/A"}))
+    assert r_high.fut_group == "FUT-high"
+    assert r_high.ca199.personalized_p99 == pytest.approx(89.2, abs=0.2)
+
+
+def test_pleiotropic_joint_scoring_and_warnings() -> None:
+    model = GlycoRefModel()
+    # Healthy FUT-high + CEACAM5 rs9621-A carrier with CEA=7.5, CA19-9=75
+    calls = parse_manual_dict(
+        {
+            "rs601338": "A/A",
+            "rs812936": "A/A",
+            "rs9621": "G/A",
+            "rs2519093": "C/C",
+            "rs10901252": "G/C",
+        }
+    )
+    res = model.score(calls, ancestry="EUR", observed_cea=7.5, observed_ca199=75.0)
+    assert res.fut_group == "FUT-high"
+    assert res.cea.personalized_p99 > 6.0
+    assert res.ca199.personalized_p99 == pytest.approx(89.2, abs=0.2)
+    assert res.joint_enrichment_ratio is not None
+    assert res.joint_enrichment_ratio > 10.0
+    assert any("NEVER rule out cancer" in w for w in res.clinical_warnings)
+
+
+def test_vcf_and_23andme_parsers(tmp_path: Path) -> None:
+    vcf = tmp_path / "sample.vcf"
+    vcf.write_text(
+        "##fileformat=VCFv4.2\n"
+        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tSAMPLE1\n"
+        "chr19\t48703417\trs601338\tG\tA\t.\tPASS\t.\tGT\t1|1\n"
+        "chr19\t5844638\t.\tA\tG\t.\tPASS\t.\tGT\t0|0\n"
+        "chr19\t41727239\trs9621\tG\tA\t.\tPASS\t.\tGT\t0/1\n"
+        "chr9\t133257522\trs8176719\tT\tTC\t.\tPASS\t.\tGT\t0/0\n"
+        "chr9\t133255935\trs8176746\tG\tT\t.\tPASS\t.\tGT\t0/0\n",
+        encoding="utf-8",
+    )
+    calls = parse_vcf(vcf)
+    assert set(calls.keys()) == {"rs601338", "rs812936", "rs9621", "rs8176719", "rs8176746"}
+    assert calls["rs601338"].alleles == ("A", "A")
+    assert calls["rs812936"].alleles == ("A", "A")
+    assert call_abo(calls).blood_group == "O"
+
+    raw_23 = tmp_path / "23andme.txt"
+    raw_23.write_text(
+        "# rsid\tchromosome\tposition\tgenotype\n"
+        "rs601338\t19\t48703417\tAA\n"
+        "rs812936\t19\t5844638\tAG\n"
+        "rs778986\t19\t5844526\tGA\n",
+        encoding="utf-8",
+    )
+    calls_23 = parse_consumer_raw_txt(raw_23)
+    assert call_dbouk_fut_group(call_fut2(calls_23), call_fut3(calls_23)) == "FUT-high"
+
+
+def test_simulation_reproduces_ancestry_equity_and_pleiotropy() -> None:
+    eur, _ = simulate_ancestry("EUR", n=25_000, residual_corr=0.0, seed=42)
+    eas, _ = simulate_ancestry("EAS", n=25_000, residual_corr=0.0, seed=42)
+    afr, _ = simulate_ancestry("AFR", n=25_000, residual_corr=0.0, seed=42)
+
+    # Known biological prevalence benchmarks
+    assert 6.0 <= eur.pct_fut3_null <= 10.0
+    assert 16.0 <= eur.pct_fut_high <= 20.5
+    assert 17.0 <= afr.pct_fut3_null <= 23.0
+    # European-only panel misses almost all East Asian FUT-high individuals!
+    assert eas.eur_only_missed_fut_high_pct > 95.0
+    # Even at rho_resid = 0 (pure genetic pleiotropy), dual FP is enriched over naive independence
+    assert eur.std_dual_fpr_pleiotropy_ratio > 1.2
+    assert eur.fut_high_dual_vs_naive_ratio > 4.0
+    # Personalized 99th-percentile cutoffs calibrate close to 1% marginally
+    assert 0.7 <= eur.pers_fpr_cea_pct <= 1.3
+    assert 0.7 <= eur.pers_fpr_ca199_pct <= 1.3

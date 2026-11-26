@@ -1,0 +1,488 @@
+# GlycoRef Curated Multi-Ancestry Variant & Reference Catalog
+# Version: 0.1.0
+# Build: GRCh38 (genomic + strand alleles verified via Ensembl REST API)
+# Allele frequencies: 1000 Genomes Phase 3 (EUR, EAS, AFR, AMR, SAS)
+# Effect sizes: EMBL-EBI GWAS Catalog v2 (GCST009650, GCST009648, GCST90468696,
+#               GCST90860080, GCST90662869, GCST90429169) & Dbouk et al. (Clin Cancer Res 2023)
+
+metadata:
+  version: "0.1.0"
+  genome_build: "GRCh38"
+  provenance:
+    - id: "Dbouk_2023"
+      citation: "Dbouk M, Abe T, Goggins M et al. Clinical Cancer Research (2023)"
+      role: "4-group FUT2 x FUT3 clinical CA 19-9 personalized 99th-percentile upper reference limits"
+    - id: "Olafsson_2020"
+      citation: "Olafsson S et al. Cancer Epidemiol Biomarkers Prev (2020); PMID 31666285"
+      accessions: ["GCST009650", "GCST009648"]
+      role: "Icelandic clinical CEA (N=22,309) and CA 19-9 (N=9,945) GWAS effect sizes (SD scale)"
+    - id: "UKB_CEACAM5_2025"
+      citation: "GWAS Catalog OBA_2051089 (GCST90468696 N=47,745; GCST90860080 N=49,718)"
+      accessions: ["GCST90468696", "GCST90860080"]
+      role: "European plasma CEACAM5 pQTL replication & glycosylation/clearance loci (ST3GAL4, B3GALT5, ASGR1, FAM3B)"
+    - id: "Jee_2025"
+      citation: "Jee YH et al. GWAS Catalog EFO_0005760 (GCST90662869 N=153,950 Korean)"
+      accessions: ["GCST90662869", "GCST90429169"]
+      role: "East Asian CEA replication (FUT2 rs1047781, FUT3 rs28362459, ABO, ST3GAL4, B3GALT5, FAM3B)"
+    - id: "1000G_Phase3"
+      citation: "1000 Genomes Project Phase 3 via Ensembl REST API"
+      role: "GRCh38 coordinates, genomic + strand alleles, and 5-superpopulation allele frequencies"
+
+# Standard unadjusted clinical thresholds (non-smoker CEA, universal CA 19-9)
+standard_cutoffs:
+  cea_nonsmoker_ng_ml: 3.0
+  cea_smoker_ng_ml: 5.0
+  ca199_u_ml: 36.0
+
+# Healthy clinical log-normal baseline calibration parameters
+# ln(biomarker) ~ Normal(mu, sigma^2)
+clinical_calibration:
+  cea:
+    # Calibrated so marginal unadjusted healthy non-smoker distribution has:
+    # median ~1.35 ng/mL, 95th ~3.07 ng/mL, 99th ~4.32 ng/mL (matches standard non-smoker reference <= 3.0-5.0)
+    population_median_nonsmoker_ng_ml: 1.35
+    total_sd_log: 0.50
+    smoker_shift_sd: 0.65
+    # Clinical residual environmental correlation between ln(CEA) and ln(CA 19-9) after genetics
+    residual_corr_with_ca199: 0.15
+  ca199_fut_groups:
+    # Directly calibrated to Dbouk, Abe, Goggins et al. (Clin Cancer Res, 2023)
+    # 99th-percentile upper limits: FUT3-null=3.0, FUT-low=34.9, FUT-intermediate=41.8, FUT-high=89.2 U/mL
+    # With log-normal within-group SD ~ 0.62 (0.45 for FUT3-null assay floor)
+    FUT3-null:
+      upper_99_u_ml: 3.0
+      within_group_sd_log: 0.45
+      description: "0 functional FUT3 copies (Lewis-negative; cannot synthesize CA 19-9)"
+    FUT-low:
+      upper_99_u_ml: 34.9
+      within_group_sd_log: 0.62
+      description: "1 functional FUT3 copy + functional FUT2 secretor (Se/Se or Se/se)"
+    FUT-intermediate:
+      upper_99_u_ml: 41.8
+      within_group_sd_log: 0.62
+      description: "2 functional FUT3 copies + functional FUT2 secretor (Se/Se or Se/se)"
+    FUT-high:
+      upper_99_u_ml: 89.2
+      within_group_sd_log: 0.62
+      description: "1 or 2 functional FUT3 copies + non-functional FUT2 non-secretor (se/se)"
+
+# Multi-ancestry FUT2 & FUT3 haplotype frequencies derived from Ensembl 1000G Phase 3
+# Accounts explicitly for cis linkage disequilibrium:
+#   FUT3 le_202_314 carries rs812936-G + rs778986-A on the same chromosome
+#   FUT3 le_59_508  carries rs28362459-C + rs3745635-T on the same chromosome
+#   FUT3 le_59_1067 carries rs28362459-C + rs3894326-T on the same chromosome
+haplotype_frequencies:
+  FUT2:
+    EUR: {Se: 0.558648, se_428: 0.441352, se_385: 0.000000}
+    EAS: {Se: 0.556548, se_428: 0.003968, se_385: 0.439484}
+    AFR: {Se: 0.509077, se_428: 0.490923, se_385: 0.000000}
+    AMR: {Se: 0.657060, se_428: 0.341499, se_385: 0.001441}
+    SAS: {Se: 0.708589, se_428: 0.283231, se_385: 0.008180}
+  FUT3:
+    EUR: {Le: 0.722663, le_202_314: 0.188867, le_59_508: 0.015905, le_59_1067: 0.072565}
+    EAS: {Le: 0.676588, le_202_314: 0.030754, le_59_508: 0.144841, le_59_1067: 0.147817}
+    AFR: {Le: 0.555976, le_202_314: 0.104387, le_59_508: 0.298790, le_59_1067: 0.040847}
+    AMR: {Le: 0.590779, le_202_314: 0.139769, le_59_508: 0.219020, le_59_1067: 0.050432}
+    SAS: {Le: 0.623721, le_202_314: 0.140082, le_59_508: 0.061350, le_59_1067: 0.174847}
+
+variants:
+  # --- FUT2 (Secretor locus, chr19q13.33, + strand) ---
+  - rsid: "rs601338"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703417
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "stop_gained (p.Trp154Ter)"
+    role: "functional_fut2"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false   # Modeled via unified multi-ancestry FUT2 functional allele count (avoids double-counting with rs1047781)
+    include_in_ca199_modifier: false  # Captured by Dbouk 4-group FUT classification
+    sources: ["GCST009650", "GCST009648", "GCST90860080", "Dbouk_2023"]
+    eaf: {EUR: 0.441352, EAS: 0.003968, AFR: 0.490923, AMR: 0.341499, SAS: 0.283231}
+
+  - rsid: "rs1047781"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703374
+    ref: "A"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "missense_variant (p.Ile129Phe)"
+    role: "functional_fut2"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false   # Modeled via unified multi-ancestry FUT2 functional allele count
+    include_in_ca199_modifier: false
+    notes: "Palindromic A/T SNP; T is East Asian hypomorphic non-secretor allele (increases CEA & CA 19-9, confirmed in GCST90429169 and Dbouk 2023)"
+    sources: ["GCST90429169", "Dbouk_2023"]
+    eaf: {EUR: 0.000000, EAS: 0.439484, AFR: 0.000000, AMR: 0.001441, SAS: 0.008180}
+
+  - rsid: "rs492602"
+    gene: "FUT2"
+    pathway: "secretor_fucosylation"
+    chr: "19"
+    pos_grch38: 48703160
+    ref: "A"
+    alt: "G"
+    effect_allele: "G"
+    consequence: "synonymous_variant (proxy for rs601338-A in EUR/AFR/AMR/SAS)"
+    role: "proxy_fut2"
+    cea_beta_sd: 0.270
+    ca199_beta_sd: 0.570
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["1000G_Phase3"]
+    eaf: {EUR: 0.441352, EAS: 0.003968, AFR: 0.490923, AMR: 0.341499, SAS: 0.283231}
+
+  # --- FUT3 (Lewis locus, chr19p13.3, - strand; genomic + strand alleles shown) ---
+  - rsid: "rs812936"
+    gene: "FUT3"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5844638
+    ref: "A"
+    alt: "G"
+    effect_allele: "G"
+    consequence: "missense_variant (c.202T>C, p.Trp68Arg; le^2 haplotype)"
+    role: "functional_fut3_le2"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: -0.520
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["Dbouk_2023"]
+    eaf: {EUR: 0.188867, EAS: 0.030754, AFR: 0.104387, AMR: 0.139769, SAS: 0.140082}
+
+  - rsid: "rs778986"
+    gene: "FUT3"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5844526
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "missense_variant (c.314C>T, p.Thr105Met; cis with rs812936 on le^2)"
+    role: "functional_fut3_le2_cis"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: -0.520
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["Dbouk_2023"]
+    eaf: {EUR: 0.179920, EAS: 0.030754, AFR: 0.100605, AMR: 0.134006, SAS: 0.123722}
+
+  - rsid: "rs3745635"
+    gene: "FUT3"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5844332
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "missense_variant (c.508G>A, p.Gly170Ser; le_59_508 haplotype)"
+    role: "functional_fut3_le1"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: -0.520
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["Dbouk_2023"]
+    eaf: {EUR: 0.015905, EAS: 0.144841, AFR: 0.298790, AMR: 0.219020, SAS: 0.061350}
+
+  - rsid: "rs3894326"
+    gene: "FUT3"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5843773
+    ref: "A"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "missense_variant (c.1067T>A, p.Ile356Lys; le_59_1067 haplotype)"
+    role: "functional_fut3_le3"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: -0.520
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["Dbouk_2023"]
+    eaf: {EUR: 0.072565, EAS: 0.147817, AFR: 0.040847, AMR: 0.050432, SAS: 0.174847}
+
+  - rsid: "rs28362459"
+    gene: "FUT3"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5844781
+    ref: "A"
+    alt: "C"
+    effect_allele: "C"
+    consequence: "missense_variant (c.59T>G, p.Leu20Arg; backbone of le_59_508 & le_59_1067)"
+    role: "functional_fut3_59g_backbone"
+    cea_beta_sd: 0.068
+    ca199_beta_sd: -0.400
+    include_in_cea_prs: false   # Captured via rs708686 / FUT3-FUT6 locus in CEA model to avoid LD double-counting
+    include_in_ca199_modifier: false
+    sources: ["Dbouk_2023", "GCST90662869"]
+    eaf: {EUR: 0.098410, EAS: 0.295635, AFR: 0.337368, AMR: 0.270893, SAS: 0.240286}
+
+  # --- FUT3/FUT6 opposite-sign pleiotropic locus ---
+  - rsid: "rs708686"
+    gene: "FUT3/FUT6"
+    pathway: "lewis_fucosylation"
+    chr: "19"
+    pos_grch38: 5840608
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "intergenic_variant (opposite-direction pleiotropy: +CEA, -CA19-9)"
+    role: "gwas_pleiotropic"
+    cea_beta_sd: 0.100
+    ca199_beta_sd: -0.520
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false  # Strongly correlated with FUT3 null status already modeled in Dbouk groups
+    sources: ["GCST009650", "GCST009648", "GCST90468696", "GCST90860080"]
+    eaf: {EUR: 0.288270, EAS: 0.361111, AFR: 0.874433, AMR: 0.443804, SAS: 0.350716}
+
+  # --- B3GNT3 (Type-1 glycan chain elongation — independent CA 19-9 modifier) ---
+  - rsid: "rs34262244"
+    gene: "B3GNT3"
+    pathway: "glycan_chain_synthesis"
+    chr: "19"
+    pos_grch38: 17795098
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "regulatory_region_variant"
+    role: "ca199_modifier"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: -0.130
+    include_in_cea_prs: false
+    include_in_ca199_modifier: true
+    sources: ["GCST009648"]
+    eaf: {EUR: 0.299205, EAS: 0.244048, AFR: 0.301815, AMR: 0.273775, SAS: 0.187117}
+
+  # --- CEACAM5 cis-pQTLs (direct CEA protein expression/epitope) ---
+  - rsid: "rs9621"
+    gene: "CEACAM5"
+    pathway: "ceacam_cis"
+    chr: "19"
+    pos_grch38: 41727239
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "3_prime_UTR_variant (large-effect European cis-pQTL)"
+    role: "cea_cis"
+    cea_beta_sd: 0.710
+    cea_beta_sd_olink: 0.955
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650", "GCST90860080", "GCST90277825"]
+    eaf: {EUR: 0.032803, EAS: 0.000000, AFR: 0.000000, AMR: 0.012968, SAS: 0.001022}
+
+  - rsid: "rs12985771"
+    gene: "CEACAM5"
+    pathway: "ceacam_cis"
+    chr: "19"
+    pos_grch38: 41725256
+    ref: "A"
+    alt: "C"
+    effect_allele: "C"
+    consequence: "downstream_gene_variant"
+    role: "cea_cis"
+    cea_beta_sd: 0.100
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650"]
+    eaf: {EUR: 0.311133, EAS: 0.295635, AFR: 0.136914, AMR: 0.334294, SAS: 0.367076}
+
+  - rsid: "rs59654817"
+    gene: "CEACAM5"
+    pathway: "ceacam_cis"
+    chr: "19"
+    pos_grch38: 41709489
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "intron_variant"
+    role: "cea_cis"
+    cea_beta_sd: 0.100
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650"]
+    eaf: {EUR: 0.280318, EAS: 0.539683, AFR: 0.293495, AMR: 0.364553, SAS: 0.515337}
+
+  - rsid: "rs7247317"
+    gene: "CEACAM5"
+    pathway: "ceacam_cis"
+    chr: "19"
+    pos_grch38: 41712945
+    ref: "G"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "intron_variant"
+    role: "cea_cis"
+    cea_beta_sd: 0.100
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650"]
+    eaf: {EUR: 0.484095, EAS: 0.705357, AFR: 0.372163, AMR: 0.485591, SAS: 0.571575}
+
+  # --- ABO blood group locus (chr9q34.2) ---
+  - rsid: "rs2519093"
+    gene: "ABO"
+    pathway: "abo_glycosylation"
+    chr: "9"
+    pos_grch38: 133266456
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "intron_variant (tags ABO blood group A1)"
+    role: "abo_cea_a1"
+    cea_beta_sd: -0.155
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    notes: "Mean of GCST009650 (rs635634-T=-0.13) and GCST90468696 (rs2519093-T=-0.181); perfect LD r2~1 with rs635634"
+    sources: ["GCST009650", "GCST90468696", "GCST90860080"]
+    eaf: {EUR: 0.184891, EAS: 0.190476, AFR: 0.086989, AMR: 0.121037, SAS: 0.133947}
+
+  - rsid: "rs10901252"
+    gene: "ABO"
+    pathway: "abo_glycosylation"
+    chr: "9"
+    pos_grch38: 133252613
+    ref: "G"
+    alt: "C"
+    effect_allele: "C"
+    consequence: "3_prime_UTR_variant (tags ABO blood group B)"
+    role: "abo_cea_b"
+    cea_beta_sd: 0.120
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650"]
+    eaf: {EUR: 0.084493, EAS: 0.201389, AFR: 0.176248, AMR: 0.047550, SAS: 0.228016}
+
+  - rsid: "rs8176719"
+    gene: "ABO"
+    pathway: "abo_glycosylation"
+    chr: "9"
+    pos_grch38: 133257522
+    ref: "T"
+    alt: "TC"
+    effect_allele: "C"
+    consequence: "frameshift_variant (261delG O blood group allele)"
+    role: "abo_typing"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["1000G_Phase3"]
+    eaf: {EUR: 0.394632, EAS: 0.379960, AFR: 0.294251, AMR: 0.231988, SAS: 0.400818}
+
+  - rsid: "rs8176746"
+    gene: "ABO"
+    pathway: "abo_glycosylation"
+    chr: "9"
+    pos_grch38: 133255935
+    ref: "G"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "missense_variant (ABO B allele)"
+    role: "abo_typing"
+    cea_beta_sd: 0.000
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: false
+    include_in_ca199_modifier: false
+    sources: ["1000G_Phase3"]
+    eaf: {EUR: 0.084493, EAS: 0.193452, AFR: 0.169440, AMR: 0.047550, SAS: 0.233129}
+
+  # --- Glycan synthesis, sialylation & hepatic clearance (trans-pQTLs for CEA) ---
+  - rsid: "rs441810"
+    gene: "FAM3B"
+    pathway: "mucosal_secretion"
+    chr: "21"
+    pos_grch38: 41326980
+    ref: "A"
+    alt: "G"
+    effect_allele: "G"
+    consequence: "intron_variant"
+    role: "cea_trans"
+    cea_beta_sd: 0.086
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST90468696", "GCST90662869", "GCST002485"]
+    eaf: {EUR: 0.208748, EAS: 0.222222, AFR: 0.776097, AMR: 0.302594, SAS: 0.127812}
+
+  - rsid: "rs2837113"
+    gene: "B3GALT5"
+    pathway: "glycan_chain_synthesis"
+    chr: "21"
+    pos_grch38: 39676197
+    ref: "G"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "intron_variant (Type-1 chain beta-1,3-galactosyltransferase)"
+    role: "cea_trans"
+    cea_beta_sd: -0.043
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST90468696", "GCST90860080", "GCST90662869"]
+    eaf: {EUR: 0.504970, EAS: 0.169643, AFR: 0.409228, AMR: 0.402017, SAS: 0.421268}
+
+  - rsid: "rs11220477"
+    gene: "ST3GAL4"
+    pathway: "sialylation_clearance"
+    chr: "11"
+    pos_grch38: 126405507
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "intron_variant (alpha-2,3-sialyltransferase; protects glycoproteins from ASGR1 clearance)"
+    role: "cea_trans"
+    cea_beta_sd: -0.102
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST90468696", "GCST90860080", "GCST90662869"]
+    eaf: {EUR: 0.041750, EAS: 0.232143, AFR: 0.046142, AMR: 0.061960, SAS: 0.172802}
+
+  - rsid: "rs55714927"
+    gene: "ASGR1"
+    pathway: "sialylation_clearance"
+    chr: "17"
+    pos_grch38: 7176997
+    ref: "C"
+    alt: "T"
+    effect_allele: "T"
+    consequence: "intron_variant (Ashwell-Morell hepatic asialoglycoprotein clearance receptor)"
+    role: "cea_trans"
+    cea_beta_sd: 0.041
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST90860080"]
+    eaf: {EUR: 0.183897, EAS: 0.316468, AFR: 0.046899, AMR: 0.283862, SAS: 0.105317}
+
+  - rsid: "rs7041150"
+    gene: "LINC01505"
+    pathway: "other_replicated"
+    chr: "9"
+    pos_grch38: 106732343
+    ref: "C"
+    alt: "A"
+    effect_allele: "A"
+    consequence: "intron_variant"
+    role: "cea_trans"
+    cea_beta_sd: -0.080
+    ca199_beta_sd: 0.000
+    include_in_cea_prs: true
+    include_in_ca199_modifier: false
+    sources: ["GCST009650", "GCST90662869", "GCST90860080"]
+    eaf: {EUR: 0.391650, EAS: 0.545635, AFR: 0.958396, AMR: 0.381844, SAS: 0.602249}

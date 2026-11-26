@@ -1,0 +1,6 @@
+ancestry,n_simulated,residual_corr,pct_fut3_null,pct_fut_low,pct_fut_intermediate,pct_fut_high,eur_only_panel_misclass_pct,eur_only_missed_fut_high_pct,eur_only_missed_fut3_null_pct,std_fpr_cea_pct,std_fpr_ca199_pct,std_dual_fpr_observed_pct,std_dual_fpr_naive_indep_pct,std_dual_fpr_pleiotropy_ratio,fut_high_std_ca199_fpr_pct,fut_high_std_cea_fpr_pct,fut_high_std_dual_fpr_pct,fut_high_dual_vs_naive_ratio,fut_high_top10_cea_dual_fpr_pct,pers_fpr_cea_pct,pers_fpr_ca199_pct,pers_dual_fpr_pct,dual_fpr_reduction_pct,cea_r2_empirical,ca199_r2_empirical,total_corr_ln_markers
+EUR,100000,0.15,7.68,32.41,42.03,17.89,14.37,0.0,51.77,5.532,4.572,0.53,0.2529,2.1,19.53,8.95,2.354,9.31,3.86,1.036,1.006,0.033,93.8,0.102,0.5717,0.1092
+EAS,100000,0.15,10.22,35.27,36.89,17.63,59.63,99.99,99.23,5.542,4.387,0.504,0.2431,2.07,19.43,9.13,2.417,9.94,3.08,0.994,0.984,0.026,94.8,0.0765,0.6239,0.0991
+AFR,100000,0.15,19.62,37.45,23.51,19.42,47.06,0.0,94.37,5.662,4.541,0.543,0.2571,2.11,19.47,9.0,2.498,9.71,3.55,1.022,0.994,0.024,95.6,0.0627,0.7389,0.1049
+AMR,100000,0.15,16.53,42.92,30.76,9.79,42.81,0.82,88.48,5.386,2.907,0.341,0.1566,2.18,19.85,9.2,2.605,16.64,3.74,0.933,1.003,0.025,92.7,0.08,0.6844,0.0668
+SAS,100000,0.15,14.04,42.99,35.85,7.11,39.45,5.55,86.44,5.589,2.332,0.281,0.1303,2.16,18.66,10.48,2.672,20.5,3.28,1.027,0.955,0.027,90.4,0.0697,0.6444,0.0703

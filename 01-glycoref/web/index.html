@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlycoRef — Local-First Genotype-Adjusted CEA &amp; CA 19-9 Explorer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --blue: #2563eb;
+      --rose: #e11d48;
+      --amber: #d97706;
+      --teal: #0d9488;
+      --slate: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .warning-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      border: 1px solid var(--line);
+      background: #f1f5f9;
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { background: #e2e8f0; border-color: #cbd5e1; }
+    .preset-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field .hint {
+      font-size: 0.75rem;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: white;
+      color: var(--ink);
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .dropzone {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover { border-color: var(--blue); background: #eff6ff; }
+    .dropzone input { display: none; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi .label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      font-weight: 700;
+    }
+    .kpi .value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+    .kpi .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fee2e2; color: #991b1b; }
+    .pill-null { background: #e2e8f0; color: #334155; }
+    .chart-box {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      margin-bottom: 14px;
+    }
+    .explain-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+    .explain-box h3 { margin: 0 0 6px; font-size: 0.95rem; }
+    .explain-box p { margin: 6px 0; color: #334155; }
+    .file-status {
+      font-size: 0.78rem;
+      color: #065f46;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    footer {
+      margin-top: 26px;
+      font-size: 0.8rem;
+      color: var(--slate);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>GlycoRef</h1>
+        <p class="subtitle">
+          Interactive, open-source explorer for <strong>joint genotype-adjusted healthy baselines</strong> of
+          <strong>CEA</strong> and <strong>CA 19-9</strong>—showing how shared DNA "feature flags"
+          (<code>FUT2</code>, <code>FUT3</code>, <code>ABO</code>, <code>CEACAM5</code>) move both tumor markers together.
+        </p>
+      </div>
+      <div class="badge">100% Offline &amp; Private — Zero Data Leaves Your Browser</div>
+    </header>
+
+    <div class="warning-banner">
+      <strong>Research &amp; Educational Tool Only:</strong> Personalized reference ceilings model expected
+      <em>healthy baseline variation</em> from germline DNA. They <strong>never</strong> diagnose or rule out cancer
+      and must never replace colonoscopy, imaging, heterophile-antibody checks, or follow-up recommended by a physician.
+    </div>
+
+    <div class="grid">
+      <!-- Left controls -->
+      <section class="card">
+        <h2>1. DNA Config &amp; Lab Values</h2>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="dnaFile" accept=".txt,.vcf,.tsv,.csv" />
+          <strong>Drop a local 23andMe / Ancestry .txt or small GRCh38 .vcf</strong><br />
+          <span>Parsed locally in JS memory. For multi-GB WGS VCFs, use the Python CLI.</span>
+          <div class="file-status" id="fileStatus"></div>
+        </label>
+
+        <div class="presets">
+          <button class="preset-btn active" data-preset="typical">Typical Baseline</button>
+          <button class="preset-btn" data-preset="fut_high">FUT-high (~18% pop)</button>
+          <button class="preset-btn" data-preset="fut_high_ceacam">FUT-high + CEACAM5</button>
+          <button class="preset-btn" data-preset="fut3_null">FUT3-null (Non-producer)</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="ancestry">Ancestry Reference</label>
+            <select id="ancestry">
+              <option value="EUR">European (EUR)</option>
+              <option value="EAS">East Asian (EAS)</option>
+              <option value="AFR">African (AFR)</option>
+              <option value="AMR">Admixed American (AMR)</option>
+              <option value="SAS">South Asian (SAS)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smoker">Smoking Status</label>
+            <select id="smoker">
+              <option value="0">Non-smoker (std &le; 3.0)</option>
+              <option value="1">Smoker (std &le; 5.0)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fut2">FUT2 Secretor Flag (rs601338 / rs1047781)</label>
+          <select id="fut2">
+            <option value="0">Se/Se — Active Secretor (0 non-secretor alleles)</option>
+            <option value="1">Se/se — Carrier Secretor (1 non-secretor allele)</option>
+            <option value="2">se/se — Non-Secretor (raises BOTH CEA &amp; CA 19-9)</option>
+          </select>
+          <div class="hint">~20% of Europeans, East Asians &amp; Africans are non-secretors (se/se).</div>
+        </div>
+
+        <div class="field">
+          <label for="fut3">FUT3 Lewis Enzyme Flag (le&sup1; / le&sup2; / le&sup3; haplotypes)</label>
+          <select id="fut3">
+            <option value="2">Le/Le — 2 functional copies (full CA 19-9 synthesis)</option>
+            <option value="1">Le/le — 1 functional copy (reduced synthesis)</option>
+            <option value="0">le/le — FUT3-null (Lewis-negative; cannot make CA 19-9)</option>
+          </select>
+          <div class="hint">~8% of Europeans, ~10% of East Asians &amp; ~20% of Africans are FUT3-null.</div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="rs9621">CEACAM5 (rs9621-A)</label>
+            <select id="rs9621">
+              <option value="0">G/G (0 copies)</option>
+              <option value="1">G/A (+0.71 SD CEA)</option>
+              <option value="2">A/A (+1.42 SD CEA)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="abo">ABO Blood Group</label>
+            <select id="abo">
+              <option value="O">O / A2 (neutral)</option>
+              <option value="A1">A1 (lowers CEA)</option>
+              <option value="B">B (raises CEA)</option>
+              <option value="AB">A1B (mixed)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
+
+        <div class="row2">
+          <div class="field">
+            <label for="obsCea">Observed CEA (ng/mL)</label>
+            <input type="number" id="obsCea" min="0.1" max="100" step="0.1" value="5.5" />
+          </div>
+          <div class="field">
+            <label for="obsCa">Observed CA 19-9 (U/mL)</label>
+            <input type="number" id="obsCa" min="0.1" max="500" step="0.5" value="65" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right outputs -->
+      <section class="card">
+        <h2>
+          <span>2. Personalized Healthy Baseline &amp; Joint Map</span>
+          <span id="futGroupPill" class="pill pill-ok">FUT-intermediate</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Personalized CEA Ceiling (99th)</div>
+            <div class="value" id="kpiCea">--</div>
+            <div class="sub" id="kpiCeaSub">Standard: &le; 3.0 ng/mL</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Personalized CA 19-9 Ceiling (99th)</div>
+            <div class="value" id="kpiCa">--</div>
+            <div class="sub" id="kpiCaSub">Standard: &le; 36.0 U/mL</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Pleiotropy Reality Factor</div>
+            <div class="value" id="kpiRatio">--</div>
+            <div class="sub" id="kpiRatioSub">vs. naive independent math</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="chart" viewBox="0 0 700 410" width="100%" height="auto" role="img" aria-label="Joint CEA and CA 19-9 healthy reference contour chart"></svg>
+        </div>
+
+        <div class="explain-box" id="explainBox">
+          <h3>Plain-English Interpretation</h3>
+          <p id="explainText"></p>
+          <p id="explainNote" style="font-size:0.82rem;color:#64748b;"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      GlycoRef v0.1.0 &middot; Calibrated to Dbouk, Abe, Goggins et al. (<em>Clin Cancer Res</em> 2023),
+      &Oacute;lafsson et al. (<em>CEBP</em> 2020; GCST009650/GCST009648), UKB-PPP (GCST90468696/GCST90860080),
+      and 1000 Genomes Phase 3. Open-source MIT License.
+    </footer>
+  </div>
+
+  <script>
+    const Z95 = 1.6448536;
+    const Z99 = 2.3263479;
+    const RHO_RESID = 0.15;
+
+    const FUT2_Q_SE = { EUR: 0.441352, EAS: 0.443452, AFR: 0.490923, AMR: 0.342940, SAS: 0.291411 };
+    const EAF_RS9621 = { EUR: 0.032803, EAS: 0.0, AFR: 0.0, AMR: 0.012968, SAS: 0.001022 };
+    const EAF_A1 = { EUR: 0.184891, EAS: 0.190476, AFR: 0.086989, AMR: 0.121037, SAS: 0.133947 };
+    const EAF_B = { EUR: 0.084493, EAS: 0.201389, AFR: 0.176248, AMR: 0.047550, SAS: 0.228016 };
+
+    const DBOUK_GROUPS = {
+      "FUT3-null":        { p99: 3.0,  sd: 0.45, color: "#64748b" },
+      "FUT-low":          { p99: 34.9, sd: 0.62, color: "#0284c7" },
+      "FUT-intermediate": { p99: 41.8, sd: 0.62, color: "#2563eb" },
+      "FUT-high":         { p99: 89.2, sd: 0.62, color: "#e11d48" },
+    };
+
+    // High-accuracy Abramowitz & Stegun erf approximation for standard normal CDF
+    function normCdf(x) {
+      const sign = x < 0 ? -1 : 1;
+      const ax = Math.abs(x) / Math.SQRT2;
+      const t = 1 / (1 + 0.3275911 * ax);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+      return 0.5 * (1 + sign * y);
+    }
+
+    // Bivariate standard normal survival P(Z1 >= a, Z2 >= b) via Gauss-Legendre numerical integration
+    function bvnUpperTail(a, b, rho) {
+      // Integrate over z1 from a to a + 10 using 80-step midpoint rule
+      const upper = Math.max(a + 8.5, 8.5);
+      const steps = 120;
+      const h = (upper - a) / steps;
+      const denom = Math.sqrt(1 - rho * rho);
+      let total = 0;
+      for (let i = 0; i < steps; i++) {
+        const z = a + (i + 0.5) * h;
+        const pdf = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+        const cond = 1 - normCdf((b - rho * z) / denom);
+        total += pdf * cond * h;
+      }
+      return Math.max(total, 1e-15);
+    }
+
+    function computeModel() {
+      const anc = document.getElementById("ancestry").value;
+      const smoker = document.getElementById("smoker").value === "1";
+      const fut2NonSec = parseInt(document.getElementById("fut2").value, 10);
+      const fut3Func = parseInt(document.getElementById("fut3").value, 10);
+      const rs9621Dose = parseInt(document.getElementById("rs9621").value, 10);
+      const abo = document.getElementById("abo").value;
+      const obsCea = Math.max(0.05, parseFloat(document.getElementById("obsCea").value) || 1.5);
+      const obsCa = Math.max(0.05, parseFloat(document.getElementById("obsCa").value) || 10.0);
+
+      // Determine exact Dbouk et al. (2023) FUT group
+      let futGroup = "FUT-intermediate";
+      if (fut3Func === 0) futGroup = "FUT3-null";
+      else if (fut2NonSec === 2) futGroup = "FUT-high";
+      else if (fut3Func === 1) futGroup = "FUT-low";
+
+      // CEA genetic shift (centered to ancestry population mean)
+      const qSe = FUT2_Q_SE[anc];
+      const p9621 = EAF_RS9621[anc];
+      const pA1 = EAF_A1[anc];
+      const pB = EAF_B[anc];
+      const a1Dose = (abo === "A1" || abo === "AB") ? 1 : 0;
+      const bDose = (abo === "B" || abo === "AB") ? 1 : 0;
+
+      let ceaShiftSd = (fut2NonSec - 2 * qSe) * 0.270
+                     + (rs9621Dose - 2 * p9621) * 0.710
+                     + (a1Dose - 2 * pA1) * (-0.155)
+                     + (bDose - 2 * pB) * 0.120;
+      // Add subtle FUT3 null opposite-sign CEA effect (+0.10 SD per null copy)
+      const qLeNull = 1 - (anc === "EUR" ? 0.723 : anc === "EAS" ? 0.677 : anc === "AFR" ? 0.556 : anc === "AMR" ? 0.591 : 0.624);
+      ceaShiftSd += ((2 - fut3Func) - 2 * qLeNull) * 0.100;
+
+      const r2 = Math.min(0.40,
+        2 * qSe * (1 - qSe) * (0.27 ** 2)
+        + 2 * p9621 * (1 - p9621) * (0.71 ** 2)
+        + 2 * pA1 * (1 - pA1) * (0.155 ** 2)
+        + 2 * pB * (1 - pB) * (0.12 ** 2)
+        + 2 * qLeNull * (1 - qLeNull) * (0.10 ** 2)
+      );
+
+      const ceaTotalSd = 0.50;
+      const ceaBaseMu = Math.log(1.35);
+      const smokerShift = smoker ? 0.65 : 0.0;
+      const ceaResidSd = ceaTotalSd * Math.sqrt(1 - r2);
+      const ceaMu = ceaBaseMu + (ceaShiftSd + smokerShift) * ceaTotalSd;
+      const ceaMed = Math.exp(ceaMu);
+      const ceaP95 = Math.exp(ceaMu + Z95 * ceaResidSd);
+      const ceaP99 = Math.exp(ceaMu + Z99 * ceaResidSd);
+      const ceaStd = smoker ? 5.0 : 3.0;
+
+      // CA 19-9 personalized log-normal calibrated to Dbouk et al. (2023)
+      const grp = DBOUK_GROUPS[futGroup];
+      const caSd = grp.sd;
+      const caMu = Math.log(grp.p99) - Z99 * caSd;
+      const caMed = Math.exp(caMu);
+      const caP95 = Math.exp(caMu + Z95 * caSd);
+      const caP99 = grp.p99;
+      const caStd = 36.0;
+
+      // Observed percentiles & joint enrichment
+      const zCeaPers = (Math.log(obsCea) - ceaMu) / ceaResidSd;
+      const zCaPers = (Math.log(obsCa) - caMu) / caSd;
+      const pctCea = normCdf(zCeaPers) * 100;
+      const pctCa = normCdf(zCaPers) * 100;
+
+      const zCeaNaive = (Math.log(obsCea) - (ceaBaseMu + smokerShift * ceaTotalSd)) / ceaTotalSd;
+      const unadjCaMu = Math.log(36.0) - Z99 * 0.78;
+      const zCaNaive = (Math.log(obsCa) - unadjCaMu) / 0.78;
+      const naiveJoint = Math.max(1e-15, (1 - normCdf(zCeaNaive)) * (1 - normCdf(zCaNaive)));
+      const persJoint = bvnUpperTail(zCeaPers, zCaPers, RHO_RESID);
+      const ratio = persJoint / naiveJoint;
+
+      return {
+        anc, smoker, futGroup, color: grp.color,
+        ceaMu, ceaResidSd, ceaMed, ceaP95, ceaP99, ceaStd, pctCea, obsCea,
+        caMu, caSd, caMed, caP95, caP99, caStd, pctCa, obsCa,
+        naiveJoint, persJoint, ratio,
+      };
+    }
+
+    function renderChart(m) {
+      const svg = document.getElementById("chart");
+      const W = 700, H = 410;
+      const pad = { l: 64, r: 24, t: 24, b: 48 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const xMin = Math.log(0.3), xMax = Math.log(25.0);
+      const yMin = Math.log(0.25), yMax = Math.log(200.0);
+      const sx = v => pad.l + ((Math.log(Math.min(25, Math.max(0.3, v))) - xMin) / (xMax - xMin)) * pw;
+      const sy = v => pad.t + ph - ((Math.log(Math.min(200, Math.max(0.25, v))) - yMin) / (yMax - yMin)) * ph;
+
+      function ellipsePath(muX, muY, sdX, sdY, rho, prob) {
+        const r = Math.sqrt(-2 * Math.log(1 - prob));
+        // 2x2 symmetric eigen decomposition
+        const a = sdX * sdX, b = rho * sdX * sdY, c = sdY * sdY;
+        const tr = a + c, det = a * c - b * b;
+        const disc = Math.sqrt(Math.max(0, tr * tr / 4 - det));
+        const l1 = tr / 2 + disc, l2 = Math.max(1e-9, tr / 2 - disc);
+        const angle = 0.5 * Math.atan2(2 * b, a - c);
+        const cosA = Math.cos(angle), sinA = Math.sin(angle);
+        const pts = [];
+        for (let i = 0; i <= 120; i++) {
+          const th = (i / 120) * 2 * Math.PI;
+          const ux = Math.sqrt(l1) * r * Math.cos(th);
+          const uy = Math.sqrt(l2) * r * Math.sin(th);
+          const lx = muX + cosA * ux - sinA * uy;
+          const ly = muY + sinA * ux + cosA * uy;
+          pts.push(`${i === 0 ? "M" : "L"}${sx(Math.exp(lx)).toFixed(1)},${sy(Math.exp(ly)).toFixed(1)}`);
+        }
+        return pts.join(" ") + " Z";
+      }
+
+      const xTicks = [0.5, 1, 2, 3, 5, 10, 20];
+      const yTicks = [0.5, 1, 3, 10, 36, 90, 180];
+
+      const xStdPx = sx(m.ceaStd);
+      const yStdPx = sy(m.caStd);
+
+      let html = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#ffffff" />`;
+      // Dual alarm red quadrant
+      html += `<rect x="${xStdPx}" y="${pad.t}" width="${pad.l + pw - xStdPx}" height="${yStdPx - pad.t}" fill="#fee2e2" opacity="0.55" />`;
+      html += `<text x="${xStdPx + (pad.l + pw - xStdPx) / 2}" y="${pad.t + 22}" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">STANDARD DUAL-ALARM ZONE</text>`;
+
+      // Grid lines & ticks
+      for (const xt of xTicks) {
+        const px = sx(xt);
+        html += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${pad.t + ph}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+        html += `<text x="${px}" y="${pad.t + ph + 18}" text-anchor="middle" fill="#475569" font-size="11">${xt}</text>`;
+      }
+      for (const yt of yTicks) {
+        const py = sy(yt);
+        html += `<line x1="${pad.l}" y1="${py}" x2="${pad.l + pw}" y2="${py}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+        html += `<text x="${pad.l - 10}" y="${py + 4}" text-anchor="end" fill="#475569" font-size="11">${yt}</text>`;
+      }
+
+      // Standard cutoff dashed lines
+      html += `<line x1="${xStdPx}" y1="${pad.t}" x2="${xStdPx}" y2="${pad.t + ph}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6,4" />`;
+      html += `<line x1="${pad.l}" y1="${yStdPx}" x2="${pad.l + pw}" y2="${yStdPx}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,3" />`;
+
+      // Personalized 99% & 95% contours
+      const p99Path = ellipsePath(m.ceaMu, m.caMu, m.ceaResidSd, m.caSd, RHO_RESID, 0.99);
+      const p95Path = ellipsePath(m.ceaMu, m.caMu, m.ceaResidSd, m.caSd, RHO_RESID, 0.95);
+      html += `<path d="${p99Path}" fill="${m.color}" fill-opacity="0.10" stroke="${m.color}" stroke-width="2.2" />`;
+      html += `<path d="${p95Path}" fill="${m.color}" fill-opacity="0.16" stroke="${m.color}" stroke-width="1.3" stroke-dasharray="5,4" />`;
+
+      // Personalized median dot
+      html += `<circle cx="${sx(m.ceaMed)}" cy="${sy(m.caMed)}" r="5" fill="${m.color}" stroke="white" stroke-width="1.5" />`;
+
+      // Observed patient lab point
+      const ox = sx(m.obsCea), oy = sy(m.obsCa);
+      html += `<circle cx="${ox}" cy="${oy}" r="7.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.2" />`;
+      html += `<text x="${ox + 11}" y="${oy + 4}" fill="#0f172a" font-size="11.5" font-weight="800">Labs (${m.obsCea}, ${m.obsCa})</text>`;
+
+      // Axes border & labels
+      html += `<line x1="${pad.l}" y1="${pad.t + ph}" x2="${pad.l + pw}" y2="${pad.t + ph}" stroke="#94a3b8" />`;
+      html += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#94a3b8" />`;
+      html += `<text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Serum CEA (ng/mL, log scale)</text>`;
+      html += `<text transform="rotate(-90)" x="${-(pad.t + ph / 2)}" y="18" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Serum CA 19-9 (U/mL, log scale)</text>`;
+
+      // Legend
+      html += `<rect x="${pad.l + 10}" y="${pad.t + ph - 52}" width="228" height="44" rx="8" fill="white" fill-opacity="0.92" stroke="#e2e8f0" />`;
+      html += `<line x1="${pad.l + 20}" y1="${pad.t + ph - 36}" x2="${pad.l + 42}" y2="${pad.t + ph - 36}" stroke="${m.color}" stroke-width="2.2" />`;
+      html += `<text x="${pad.l + 50}" y="${pad.t + ph - 32}" fill="#1e293b" font-size="10.5">Personalized 99% &amp; 95% healthy zone</text>`;
+      html += `<circle cx="${pad.l + 31}" cy="${pad.t + ph - 18}" r="4.5" fill="#0f172a" />`;
+      html += `<text x="${pad.l + 50}" y="${pad.t + ph - 14}" fill="#1e293b" font-size="10.5">Entered lab values (CEA, CA 19-9)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function updateUI() {
+      const m = computeModel();
+      const pill = document.getElementById("futGroupPill");
+      pill.textContent = m.futGroup;
+      pill.className = "pill " + (m.futGroup === "FUT-high" ? "pill-warn" : m.futGroup === "FUT3-null" ? "pill-null" : "pill-ok");
+
+      document.getElementById("kpiCea").textContent = `${m.ceaP99.toFixed(1)} ng/mL`;
+      document.getElementById("kpiCeaSub").textContent = `Median ${m.ceaMed.toFixed(1)} · Std <= ${m.ceaStd} · Yours: ${m.pctCea.toFixed(1)}th pct`;
+
+      document.getElementById("kpiCa").textContent = `${m.caP99.toFixed(1)} U/mL`;
+      document.getElementById("kpiCaSub").textContent = `Median ${m.caMed.toFixed(1)} · Std <= ${m.caStd} · Yours: ${m.pctCa.toFixed(1)}th pct`;
+
+      const ratioStr = m.ratio >= 1000 ? `${(m.ratio / 1000).toFixed(1)}k×` : `${m.ratio.toFixed(1)}×`;
+      document.getElementById("kpiRatio").textContent = ratioStr;
+      document.getElementById("kpiRatioSub").textContent = `Joint healthy prob ${(m.persJoint * 100).toFixed(3)}% vs naive ${(m.naiveJoint * 100).toFixed(4)}%`;
+
+      const ceaStatus = m.obsCea <= m.ceaP99 ? "inside" : "ABOVE";
+      const caStatus = m.obsCa <= m.caP99 ? "inside" : "ABOVE";
+      let msg = `With this DNA configuration (${m.futGroup}), your personalized healthy 99th-percentile ceiling is ${m.ceaP99.toFixed(1)} ng/mL for CEA and ${m.caP99.toFixed(1)} U/mL for CA 19-9. Your entered values (${m.obsCea} and ${m.obsCa}) sit ${ceaStatus} your CEA ceiling and ${caStatus} your CA 19-9 ceiling.`;
+      if (m.futGroup === "FUT3-null") {
+        msg += " IMPORTANT: FUT3-null individuals cannot synthesize CA 19-9 at all—a 'normal' CA 19-9 below 36 U/mL can be a false negative, and even values above 3.0 U/mL warrant attention.";
+      }
+      document.getElementById("explainText").textContent = msg;
+      document.getElementById("explainNote").textContent =
+        m.obsCea > m.ceaP99 || m.obsCa > m.caP99
+          ? "Note: At least one marker sits above even the personalized 99th-percentile ceiling. Always complete standard clinical evaluation (imaging, endoscopy, heterophile-antibody check) with your physician."
+          : "Note: Even when values fall inside a genotype-adjusted ceiling, genetics only explains baseline set-point—never skip clinical workup for symptoms, positive stool blood tests, or upward marker trends.";
+
+      renderChart(m);
+    }
+
+    // Presets
+    const PRESETS = {
+      typical:         { fut2: "0", fut3: "2", rs9621: "0", abo: "O", obsCea: 1.5, obsCa: 12 },
+      fut_high:        { fut2: "2", fut3: "2", rs9621: "0", abo: "O", obsCea: 4.2, obsCa: 68 },
+      fut_high_ceacam: { fut2: "2", fut3: "2", rs9621: "1", abo: "B", obsCea: 8.5, obsCa: 75 },
+      fut3_null:       { fut2: "0", fut3: "0", rs9621: "0", abo: "O", obsCea: 1.8, obsCa: 1.2 },
+    };
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        Object.entries(p).forEach(([id, val]) => { document.getElementById(id).value = val; });
+        updateUI();
+      });
+    });
+
+    ["ancestry", "smoker", "fut2", "fut3", "rs9621", "abo", "obsCea", "obsCa"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateUI);
+      document.getElementById(id).addEventListener("change", updateUI);
+    });
+
+    // Local-only file parser for 23andMe/Ancestry .txt and GRCh38 .vcf
+    const TARGETS = new Set(["rs601338", "rs1047781", "rs492602", "rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459", "rs9621", "rs2519093", "rs10901252", "rs8176719", "rs8176746"]);
+    document.getElementById("dnaFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const status = document.getElementById("fileStatus");
+      status.textContent = `Parsing ${file.name} locally...`;
+      const text = await file.text();
+      const found = {};
+      const isVcf = file.name.toLowerCase().endsWith(".vcf");
+      for (const line of text.split(/\r?\n/)) {
+        if (!line || line.startsWith("#")) continue;
+        const parts = line.trim().split(/\s+/);
+        if (isVcf && parts.length >= 10) {
+          const rs = parts[2];
+          if (!TARGETS.has(rs)) continue;
+          const ref = parts[3].toUpperCase();
+          const alts = parts[4].toUpperCase().split(",");
+          const pool = [ref, ...alts];
+          const gtIdx = parts[8].split(":").indexOf("GT");
+          if (gtIdx < 0) continue;
+          const gt = parts[9].split(":")[gtIdx];
+          if (gt.includes(".")) continue;
+          const [i1, i2] = gt.split(/[|/]/).map(Number);
+          found[rs] = [pool[i1], pool[i2]];
+        } else if (!isVcf && parts.length >= 4 && TARGETS.has(parts[0])) {
+          const g = parts.length === 4 ? parts[3].toUpperCase() : (parts[3] + parts[4]).toUpperCase();
+          if (g.length === 2 && !g.includes("-") && !g.includes("0")) found[parts[0]] = [g[0], g[1]];
+        }
+      }
+      const countAllele = (rs, a) => (found[rs] ? found[rs].filter(x => x === a).length : 0);
+      // Apply FUT2
+      let nonSec = 0;
+      if (found.rs601338) nonSec += countAllele("rs601338", "A");
+      else if (found.rs492602) nonSec += countAllele("rs492602", "G");
+      if (found.rs1047781) nonSec += countAllele("rs1047781", "T");
+      document.getElementById("fut2").value = String(Math.min(2, nonSec));
+
+      // Apply haplotype-aware FUT3
+      const le2 = Math.max(countAllele("rs812936", "G"), countAllele("rs778986", "A"));
+      const hasDown59 = Boolean(found.rs3745635 || found.rs3894326);
+      const le59 = hasDown59
+        ? countAllele("rs3745635", "T") + countAllele("rs3894326", "T")
+        : countAllele("rs28362459", "C");
+      document.getElementById("fut3").value = String(Math.max(0, 2 - Math.min(2, le2 + le59)));
+
+      if (found.rs9621) document.getElementById("rs9621").value = String(countAllele("rs9621", "A"));
+      const a1 = countAllele("rs2519093", "T") > 0;
+      const b = countAllele("rs10901252", "C") > 0 || countAllele("rs8176746", "T") > 0;
+      document.getElementById("abo").value = (a1 && b) ? "AB" : a1 ? "A1" : b ? "B" : "O";
+
+      status.textContent = `Loaded ${Object.keys(found).length} GlycoRef markers from ${file.name} (locally in browser).`;
+      updateUI();
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>

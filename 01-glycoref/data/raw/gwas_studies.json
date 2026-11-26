@@ -1,0 +1,598 @@
+{
+  "GCST90662869": {
+    "initial_sample_size": "153,950 Korean ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 6809738,
+    "imputed": true,
+    "pooled": false,
+    "accession_id": "GCST90662869",
+    "full_summary_stats_available": false,
+    "pubmed_id": 40436827,
+    "platforms": "NR [6809738] (imputed)",
+    "disease_trait": "Carcinoembryonic antigen levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0005760",
+        "efo_trait": "serum carcinoembryonic antigen measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "153950 East Asian (Republic of Korea)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "KCPS"
+    ],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90662869"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90662869/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90429169": {
+    "initial_sample_size": "1,916 Korean ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 7782381,
+    "imputed": false,
+    "pooled": false,
+    "accession_id": "GCST90429169",
+    "full_summary_stats_available": false,
+    "pubmed_id": 38626723,
+    "platforms": "Illumina [7782381]",
+    "disease_trait": "Carcinoembryonic antigen levels",
+    "genotyping_technologies": [
+      "Genome-wide sequencing"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0005760",
+        "efo_trait": "serum carcinoembryonic antigen measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "1916 East Asian (Republic of Korea)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "Korea4K"
+    ],
+    "array_manufacturer": [
+      "Illumina"
+    ],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90429169"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90429169/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90104261": {
+    "initial_sample_size": "7,744 Korean ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxg": false,
+    "snp_count": 6860342,
+    "imputed": true,
+    "accession_id": "GCST90104261",
+    "full_summary_stats_available": false,
+    "pubmed_id": 35121771,
+    "platforms": "Affymetrix [6860342] (imputed)",
+    "disease_trait": "Carcinoembryonic antigen levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0005760",
+        "efo_trait": "serum carcinoembryonic antigen measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "7744 East Asian (Republic of Korea)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "GENIE"
+    ],
+    "array_manufacturer": [
+      "Affymetrix"
+    ],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90104261"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90104261/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90103746": {
+    "initial_sample_size": "424 Han Chinese ancestry individuals",
+    "replication_sample_size": "398 Han Chinese ancestry individuals",
+    "gxg": false,
+    "snp_count": 6423076,
+    "imputed": true,
+    "accession_id": "GCST90103746",
+    "full_summary_stats_available": false,
+    "pubmed_id": 35144566,
+    "platforms": "NR [6423076] (imputed)",
+    "disease_trait": "Serum carcinoembryonic antigen levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0005760",
+        "efo_trait": "serum carcinoembryonic antigen measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "424 East Asian (China)"
+    ],
+    "replication_ancestry": [
+      "398 East Asian (China)"
+    ],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90103746"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90103746/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST009650": {
+    "initial_sample_size": "22,309 Icelandic ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "imputed": true,
+    "pooled": false,
+    "accession_id": "GCST009650",
+    "full_summary_stats_available": false,
+    "user_requested": false,
+    "pubmed_id": 31666285,
+    "platforms": "Illumina [NR] (imputed)",
+    "disease_trait": "Serum carcinoembryonic antigen levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0005760",
+        "efo_trait": "serum carcinoembryonic antigen measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "22309 European (Iceland)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "array_manufacturer": [
+      "Illumina"
+    ],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009650"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009650/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST002485": {
+    "initial_sample_size": "1,999 Chinese ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 709211,
+    "imputed": true,
+    "pooled": false,
+    "accession_id": "GCST002485",
+    "full_summary_stats_available": false,
+    "user_requested": false,
+    "pubmed_id": 24941225,
+    "platforms": "Illumina [709211] (imputed)",
+    "disease_trait": "Elevated serum carcinoembryonic antigen levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0005760",
+        "efo_trait": "serum carcinoembryonic antigen measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "1999 East Asian (China)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "array_manufacturer": [
+      "Illumina"
+    ],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST002485"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST002485/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90104259": {
+    "initial_sample_size": "7,617 Korean ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxg": false,
+    "snp_count": 6860342,
+    "imputed": true,
+    "accession_id": "GCST90104259",
+    "full_summary_stats_available": false,
+    "pubmed_id": 35121771,
+    "platforms": "Affymetrix [6860342] (imputed)",
+    "disease_trait": "Carbohydrate antigen 19-9 levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0010584",
+        "efo_trait": "cancer antigen 19.9 measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "7617 East Asian (Republic of Korea)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "GENIE"
+    ],
+    "array_manufacturer": [
+      "Affymetrix"
+    ],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90104259"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90104259/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90103745": {
+    "initial_sample_size": "415 Han Chinese ancestry individuals",
+    "replication_sample_size": "398 Han Chinese ancestry individuals",
+    "gxg": false,
+    "snp_count": 6423076,
+    "imputed": true,
+    "accession_id": "GCST90103745",
+    "full_summary_stats_available": false,
+    "pubmed_id": 35144566,
+    "platforms": "NR [6423076] (imputed)",
+    "disease_trait": "Serum cancer antigen 19.9 levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0010584",
+        "efo_trait": "cancer antigen 19.9 measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "415 East Asian (China)"
+    ],
+    "replication_ancestry": [
+      "398 East Asian (China)"
+    ],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90103745"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90103745/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST009648": {
+    "initial_sample_size": "9,945 Icelandic ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "imputed": true,
+    "pooled": false,
+    "accession_id": "GCST009648",
+    "full_summary_stats_available": false,
+    "user_requested": false,
+    "pubmed_id": 31666285,
+    "platforms": "Illumina [NR] (imputed)",
+    "disease_trait": "Serum cancer antigen 19.9 levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "EFO_0010584",
+        "efo_trait": "cancer antigen 19.9 measurement"
+      }
+    ],
+    "discovery_ancestry": [
+      "9945 European (Iceland)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "array_manufacturer": [
+      "Illumina"
+    ],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009648"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009648/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90860080": {
+    "initial_sample_size": "49,718 European ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "imputed": true,
+    "accession_id": "GCST90860080",
+    "full_summary_stats_available": false,
+    "user_requested": false,
+    "pubmed_id": 42097137,
+    "platforms": "NR [NR] (imputed)",
+    "disease_trait": "Circulating CEACAM5 levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "OBA_2051089",
+        "efo_trait": "amount of carcinoembryonic antigen-related cell adhesion molecule 5 in blood"
+      }
+    ],
+    "discovery_ancestry": [
+      "49718 European (NR)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "SCALLOP",
+      "UKB"
+    ],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90860080"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90860080/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90648573": {
+    "initial_sample_size": "525 Sub-Saharan African ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 15800632,
+    "imputed": true,
+    "pooled": false,
+    "accession_id": "GCST90648573",
+    "full_summary_stats_available": true,
+    "pubmed_id": 41507467,
+    "platforms": "NR [15800632] (imputed)",
+    "disease_trait": "CEACAM5 levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "OBA_2051089",
+        "efo_trait": "amount of carcinoembryonic antigen-related cell adhesion molecule 5 in blood"
+      }
+    ],
+    "discovery_ancestry": [
+      "525 Sub-Saharan African (Uganda)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "http://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90648001-GCST90649000/GCST90648573",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "UGR"
+    ],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90648573"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90648573/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90468696": {
+    "initial_sample_size": "47,745 European ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 13308244,
+    "imputed": true,
+    "pooled": true,
+    "accession_id": "GCST90468696",
+    "full_summary_stats_available": true,
+    "pubmed_id": 39789286,
+    "platforms": "NR [13308244] (imputed)",
+    "disease_trait": "CEACAM5 protein levels",
+    "genotyping_technologies": [
+      "Genome-wide genotyping array"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "OBA_2051089",
+        "efo_trait": "amount of carcinoembryonic antigen-related cell adhesion molecule 5 in blood"
+      }
+    ],
+    "discovery_ancestry": [
+      "47745 European (U.K.)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "http://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90468001-GCST90469000/GCST90468696",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "UKB"
+    ],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90468696"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90468696/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90432705": {
+    "initial_sample_size": "46,327 European ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 617073,
+    "imputed": false,
+    "pooled": false,
+    "accession_id": "GCST90432705",
+    "full_summary_stats_available": false,
+    "pubmed_id": 37794183,
+    "platforms": "NR [617073]",
+    "disease_trait": "Carcinoembryonic antigen-related cell adhesion molecule 5 levels",
+    "genotyping_technologies": [
+      "Exome-wide sequencing"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "OBA_2051089",
+        "efo_trait": "amount of carcinoembryonic antigen-related cell adhesion molecule 5 in blood"
+      }
+    ],
+    "discovery_ancestry": [
+      "46327 European (U.K.)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "NA",
+    "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "UKB-PPP"
+    ],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90432705"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90432705/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  },
+  "GCST90277825": {
+    "initial_sample_size": "488 European ancestry individuals",
+    "replication_sample_size": "NA",
+    "gxe": false,
+    "gxg": false,
+    "snp_count": 8856032,
+    "imputed": false,
+    "pooled": false,
+    "accession_id": "GCST90277825",
+    "full_summary_stats_available": true,
+    "pubmed_id": 38565889,
+    "platforms": "NR [8856032]",
+    "disease_trait": "CEACAM5 protein levels",
+    "genotyping_technologies": [
+      "Genome-wide sequencing"
+    ],
+    "efo_traits": [
+      {
+        "efo_id": "OBA_2051089",
+        "efo_trait": "amount of carcinoembryonic antigen-related cell adhesion molecule 5 in blood"
+      }
+    ],
+    "discovery_ancestry": [
+      "488 European (Estonia)"
+    ],
+    "replication_ancestry": [],
+    "full_summary_stats": "http://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90277001-GCST90278000/GCST90277825",
+    "terms_of_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bg_efo_traits": [],
+    "cohort": [
+      "EB"
+    ],
+    "array_manufacturer": [],
+    "_links": {
+      "self": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90277825"
+      },
+      "ancestries": {
+        "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST90277825/ancestries{?sort,direction}",
+        "templated": true
+      }
+    }
+  }
+}
