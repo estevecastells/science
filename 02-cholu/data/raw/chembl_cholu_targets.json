@@ -1,0 +1,1078 @@
+{
+  "CHRM3": {
+    "target_chembl_id": "CHEMBL245",
+    "pref_name": "Muscarinic acetylcholine receptor M3",
+    "potent_bioactivities_pchembl_ge_6": 2979,
+    "approved_mechanisms_count": 45,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1200771",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1722209",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1240",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200906",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1724",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1626570",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200880",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200479",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1768",
+        "action_type": "AGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 agonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1578",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2146146",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL517712",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200604",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200803",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200935",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL551466",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200764",
+        "action_type": "AGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 agonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545181",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201765",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200473",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+        "max_phase": 4
+      }
+    ]
+  },
+  "AQP5": {
+    "target_chembl_id": "CHEMBL4523244",
+    "pref_name": "Aquaporin-5",
+    "potent_bioactivities_pchembl_ge_6": 0,
+    "approved_mechanisms_count": 0,
+    "mechanisms_sample": []
+  },
+  "ACHE": {
+    "target_chembl_id": "CHEMBL220",
+    "pref_name": "Acetylcholinesterase",
+    "potent_bioactivities_pchembl_ge_6": 4518,
+    "approved_mechanisms_count": 21,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL211471",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1678",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200933",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL812",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1555",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1025",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1128",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200367",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200514",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200541",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL748",
+        "action_type": "ACTIVATOR",
+        "mechanism_of_action": "Acetylcholinesterase activator",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201341",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2105345",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1364551",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL278819",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2107308",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL338975",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2107457",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1199307",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL395280",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Acetylcholinesterase inhibitor",
+        "max_phase": 2
+      }
+    ]
+  },
+  "CLDN3": {},
+  "MRGPRX2": {
+    "target_chembl_id": "CHEMBL5849",
+    "pref_name": "Mas-related G-protein coupled receptor member X2",
+    "potent_bioactivities_pchembl_ge_6": 32,
+    "approved_mechanisms_count": 0,
+    "mechanisms_sample": []
+  },
+  "BTK": {
+    "target_chembl_id": "CHEMBL5251",
+    "pref_name": "Tyrosine-protein kinase BTK",
+    "potent_bioactivities_pchembl_ge_6": 15863,
+    "approved_mechanisms_count": 22,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1873475",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3301600",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4163691",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4071161",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545193",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3707348",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3936761",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4297674",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3900554",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4072833",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4594348",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4065122",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4163691",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3702854",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4297866",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4297865",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4297640",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4650321",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4650485",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4650338",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+        "max_phase": 2
+      }
+    ]
+  },
+  "KIT": {
+    "target_chembl_id": "CHEMBL1936",
+    "pref_name": "Mast/stem cell growth factor receptor Kit",
+    "potent_bioactivities_pchembl_ge_6": 4603,
+    "approved_mechanisms_count": 34,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1421",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201733",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1946170",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200485",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1567",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1642",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1721885",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545427",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1614710",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4303201",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2079588",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL482968",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1230609",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL124660",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2103851",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3813873",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1278146",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545402",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5314391",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1908391",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+        "max_phase": 3
+      }
+    ]
+  },
+  "SYK": {
+    "target_chembl_id": "CHEMBL2599",
+    "pref_name": "Tyrosine-protein kinase SYK",
+    "potent_bioactivities_pchembl_ge_6": 6468,
+    "approved_mechanisms_count": 14,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL4116008",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5095034",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545138",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5314384",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4594253",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3265032",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL515271",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545159",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2170582",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL475251",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2103830",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3989516",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4594275",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3986824",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Tyrosine-protein kinase SYK inhibitor",
+        "max_phase": 2
+      }
+    ]
+  },
+  "HRH1": {
+    "target_chembl_id": "CHEMBL231",
+    "pref_name": "Histamine H1 receptor",
+    "potent_bioactivities_pchembl_ge_6": 1817,
+    "approved_mechanisms_count": 50,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1201659",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3989885",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200491",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200497",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200618",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1716",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3544908",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200638",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200750",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200809",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200961",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201006",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1607273",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1719",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200532",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200927",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL998",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1659",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200795",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1237102",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H1 receptor antagonist",
+        "max_phase": 4
+      }
+    ]
+  },
+  "HRH4": {
+    "target_chembl_id": "CHEMBL3759",
+    "pref_name": "Histamine H4 receptor",
+    "potent_bioactivities_pchembl_ge_6": 1945,
+    "approved_mechanisms_count": 3,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1915540",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H4 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3301609",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H4 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5314396",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Histamine H4 receptor antagonist",
+        "max_phase": 2
+      }
+    ]
+  },
+  "FCER1A": {
+    "target_chembl_id": "CHEMBL2248",
+    "pref_name": "High affinity immunoglobulin epsilon receptor subunit alpha",
+    "potent_bioactivities_pchembl_ge_6": 0,
+    "approved_mechanisms_count": 0,
+    "mechanisms_sample": []
+  },
+  "IL5RA": {
+    "target_chembl_id": "CHEMBL3580483",
+    "pref_name": "Interleukin-5 receptor subunit alpha",
+    "potent_bioactivities_pchembl_ge_6": 0,
+    "approved_mechanisms_count": 1,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1742991",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Interleukin-5 receptor subunit alpha inhibitor",
+        "max_phase": 4
+      }
+    ]
+  },
+  "SIGLEC8": {
+    "target_chembl_id": "CHEMBL4630877",
+    "pref_name": "Sialic acid-binding Ig-like lectin 8",
+    "potent_bioactivities_pchembl_ge_6": 0,
+    "approved_mechanisms_count": 1,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL4297878",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Sialic acid-binding Ig-like lectin 8 inhibitor",
+        "max_phase": 3
+      }
+    ]
+  },
+  "IL4R": {
+    "target_chembl_id": "CHEMBL3580490",
+    "pref_name": "Interleukin-4 receptor subunit alpha",
+    "potent_bioactivities_pchembl_ge_6": 0,
+    "approved_mechanisms_count": 1,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL2108675",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Interleukin-4 receptor subunit alpha antagonist",
+        "max_phase": 4
+      }
+    ]
+  },
+  "TSLP": {
+    "target_chembl_id": "CHEMBL3712931",
+    "pref_name": "Thymic stromal lymphopoietin",
+    "potent_bioactivities_pchembl_ge_6": 48,
+    "approved_mechanisms_count": 2,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL3707229",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Thymic stromal lymphopoietin inhibitor",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3707229",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Thymic stromal lymphopoietin inhibitor",
+        "max_phase": 4
+      }
+    ]
+  },
+  "IL31RA": {
+    "target_chembl_id": "CHEMBL4630894",
+    "pref_name": "Interleukin-31 receptor subunit alpha",
+    "potent_bioactivities_pchembl_ge_6": 0,
+    "approved_mechanisms_count": 1,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL4297794",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Interleukin-31 receptor subunit alpha inhibitor",
+        "max_phase": 4
+      }
+    ]
+  },
+  "TRPV1": {
+    "target_chembl_id": "CHEMBL4794",
+    "pref_name": "Transient receptor potential cation channel subfamily V member 1",
+    "potent_bioactivities_pchembl_ge_6": 4504,
+    "approved_mechanisms_count": 18,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL294199",
+        "action_type": "OPENER",
+        "mechanism_of_action": "Vanilloid receptor opener",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL112",
+        "action_type": "OPENER",
+        "mechanism_of_action": "Vanilloid receptor opener",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL229430",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL398338",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545148",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2364618",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3707397",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 1
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3707398",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL207433",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545039",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL214796",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5314398",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5314399",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL5314400",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3544953",
+        "action_type": "INHIBITOR",
+        "mechanism_of_action": "Vanilloid receptor inhibitor",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3707293",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Vanilloid receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL313971",
+        "action_type": "AGONIST",
+        "mechanism_of_action": "Vanilloid receptor agonist",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL17976",
+        "action_type": "AGONIST",
+        "mechanism_of_action": "Vanilloid receptor agonist",
+        "max_phase": 3
+      }
+    ]
+  },
+  "TACR1": {
+    "target_chembl_id": "CHEMBL249",
+    "pref_name": "Substance-P receptor",
+    "potent_bioactivities_pchembl_ge_6": 2992,
+    "approved_mechanisms_count": 16,
+    "mechanisms_sample": [
+      {
+        "molecule_chembl_id": "CHEMBL1471",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201782",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL206253",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3707330",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2104927",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL105060",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2104992",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2105667",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL447955",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3544984",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3544947",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL522302",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL515966",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 2
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1672054",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 3
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3989919",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 4
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4802157",
+        "action_type": "ANTAGONIST",
+        "mechanism_of_action": "Neurokinin 1 receptor antagonist",
+        "max_phase": 3
+      }
+    ]
+  }
+}

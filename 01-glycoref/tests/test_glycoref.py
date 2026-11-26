@@ -7,6 +7,7 @@ import pytest
 
 from glycoref import (
     GlycoRefModel,
+    MultiMarkerPanel,
     VariantCatalog,
     call_abo,
     call_dbouk_fut_group,
@@ -18,6 +19,7 @@ from glycoref import (
     parse_vcf_with_rare,
     simulate_ancestry,
 )
+from glycoref.parsers import parse_genotype_string
 
 
 def test_catalog_loads_and_matches_known_variants() -> None:
@@ -220,4 +222,27 @@ def test_v02_south_asian_se302_and_rare_wgs_scanning(tmp_path: Path) -> None:
     res_wgs = model.score(calls, ancestry="EUR", rare_findings=rare)
     assert res_wgs.cea.personalized_p99 > 5.0
     assert any("CEACAM5 pLoF" in w for w in res_wgs.clinical_warnings)
+
+
+def test_v03_multimarker_panel_and_amy1_amylase() -> None:
+    panel = MultiMarkerPanel()
+    # CA 15-3 MUC1 rs760077 A/A pushes personalized ceiling well above A/A-unadjusted G/G
+    ca15_high = panel.score_marker("CA15_3", {"rs760077": parse_genotype_string("rs760077", "A/A")})
+    ca15_low = panel.score_marker("CA15_3", {"rs760077": parse_genotype_string("rs760077", "T/T")})
+    assert ca15_high.personalized_p99 > ca15_low.personalized_p99 * 1.5
+
+    # AFP SERPINA1 Pi*Z carrier has substantially lower personalized baseline
+    afp_z = panel.score_marker("AFP", {"rs28929474": parse_genotype_string("rs28929474", "C/T")})
+    assert afp_z.genetic_shift_sd < -0.7
+
+    # ALP ASGR1/DLG4 del12 carrier has benignly elevated expected ALP ceiling
+    alp_asgr = panel.score_marker("ALP", {"rs200489612": parse_genotype_string("rs200489612", "G/A")})
+    assert alp_asgr.personalized_p99 > 140.0
+
+    # AMY1 CNV: high diploid copy number (14 copies) yields constitutional amylase ceiling > 130 U/L
+    amy_low = panel.score_amy1_amylase(4, observed_amylase_u_l=125.0)
+    amy_high = panel.score_amy1_amylase(14, observed_amylase_u_l=125.0)
+    assert amy_high.personalized_p99_u_l > amy_low.personalized_p99_u_l + 50.0
+    assert amy_high.observed_percentile < amy_low.observed_percentile
+
 

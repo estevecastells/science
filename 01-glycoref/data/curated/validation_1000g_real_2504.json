@@ -1,0 +1,182 @@
+{
+  "n_real_humans_total": 2504,
+  "haplotype_and_ld_audit": {
+    "fut3_top_haplotypes_by_ancestry": {
+      "EUR": {
+        "Le(WT)": 725,
+        "202C+314T": 181,
+        "59G+1067A": 63,
+        "59G+508A": 16,
+        "59G": 11,
+        "59G+202C+1067A": 9,
+        "1067A": 1
+      },
+      "EAS": {
+        "Le(WT)": 671,
+        "59G+508A": 144,
+        "59G+1067A": 142,
+        "202C+314T": 31,
+        "59G": 11,
+        "1067A": 6,
+        "508A": 2,
+        "59G+484A+1067A": 1
+      },
+      "AFR": {
+        "Le(WT)": 491,
+        "59G+508A": 392,
+        "484A": 243,
+        "202C+314T": 133,
+        "59G+1067A": 53,
+        "202C": 5,
+        "508A": 3,
+        "1067A": 1
+      },
+      "AMR": {
+        "Le(WT)": 401,
+        "59G+508A": 152,
+        "202C+314T": 93,
+        "59G+1067A": 31,
+        "484A": 12,
+        "59G+202C+1067A": 4,
+        "59G": 1
+      },
+      "SAS": {
+        "Le(WT)": 614,
+        "59G+1067A": 156,
+        "202C+314T": 121,
+        "59G+508A": 58,
+        "59G+202C+1067A": 12,
+        "59G": 9,
+        "202C": 3,
+        "508A": 2
+      }
+    },
+    "fut2_haplotypes_by_ancestry": {
+      "EUR": {
+        "Se(WT)": 562,
+        "se428": 444
+      },
+      "EAS": {
+        "Se(WT)": 559,
+        "se385": 443,
+        "se428": 4,
+        "se302": 2
+      },
+      "AFR": {
+        "Se(WT)": 673,
+        "se428": 648,
+        "se428+se302": 1
+      },
+      "AMR": {
+        "Se(WT)": 451,
+        "se428": 237,
+        "se302": 5,
+        "se385": 1
+      },
+      "SAS": {
+        "Se(WT)": 514,
+        "se428": 277,
+        "se302": 179,
+        "se385": 8
+      }
+    },
+    "cis_ld_verification": {
+      "fut3_202C_chroms": 593,
+      "fut3_314T_chroms": 559,
+      "fut3_both_202C_314T_chroms": 559,
+      "pct_314T_cis_with_202C": 100.0,
+      "fut3_508A_chroms": 769,
+      "pct_508A_cis_with_59G": 99.09,
+      "fut3_1067A_chroms": 482,
+      "pct_1067A_cis_with_59G": 97.72,
+      "afr_484A_total_chroms": 243,
+      "afr_484A_with_508A_chroms": 0,
+      "afr_484A_with_59G_chroms": 0,
+      "afr_484A_independent_of_508A_chroms": 243,
+      "afr_484A_breakdown": {
+        "484A": 243
+      },
+      "sas_se302_total_chroms": 179,
+      "sas_se302_cis_with_se428_chroms": 0
+    }
+  },
+  "superpopulation_summary": [
+    {
+      "ancestry": "EUR",
+      "n_real_humans": 503,
+      "real_fut3_null_pct": 5.96,
+      "real_fut_high_2snp_pct": 19.88,
+      "real_fut_high_v02_pct": 19.88,
+      "real_sas_or_other_flips_into_fut_high": 0,
+      "real_2snp_missed_fut_high_pct": 0.0,
+      "real_naive_cis_false_null_pct": 29.03,
+      "real_eur_min_misclass_pct": 12.72,
+      "real_max_personalized_cea_p99": 9.27,
+      "real_genetic_corr_all": 0.181,
+      "real_genetic_corr_producers": 0.48
+    },
+    {
+      "ancestry": "EAS",
+      "n_real_humans": 504,
+      "real_fut3_null_pct": 11.71,
+      "real_fut_high_2snp_pct": 17.66,
+      "real_fut_high_v02_pct": 17.66,
+      "real_sas_or_other_flips_into_fut_high": 0,
+      "real_2snp_missed_fut_high_pct": 0.0,
+      "real_naive_cis_false_null_pct": 3.77,
+      "real_eur_min_misclass_pct": 58.93,
+      "real_max_personalized_cea_p99": 6.54,
+      "real_genetic_corr_all": 0.033,
+      "real_genetic_corr_producers": 0.503
+    },
+    {
+      "ancestry": "AFR",
+      "n_real_humans": 661,
+      "real_fut3_null_pct": 21.48,
+      "real_fut_high_2snp_pct": 20.12,
+      "real_fut_high_v02_pct": 20.12,
+      "real_sas_or_other_flips_into_fut_high": 0,
+      "real_2snp_missed_fut_high_pct": 0.0,
+      "real_naive_cis_false_null_pct": 10.29,
+      "real_eur_min_misclass_pct": 45.08,
+      "real_max_personalized_cea_p99": 6.54,
+      "real_genetic_corr_all": 0.121,
+      "real_genetic_corr_producers": 0.58
+    },
+    {
+      "ancestry": "AMR",
+      "n_real_humans": 347,
+      "real_fut3_null_pct": 15.27,
+      "real_fut_high_2snp_pct": 12.68,
+      "real_fut_high_v02_pct": 12.68,
+      "real_sas_or_other_flips_into_fut_high": 0,
+      "real_2snp_missed_fut_high_pct": 0.0,
+      "real_naive_cis_false_null_pct": 19.02,
+      "real_eur_min_misclass_pct": 40.63,
+      "real_max_personalized_cea_p99": 7.62,
+      "real_genetic_corr_all": -0.049,
+      "real_genetic_corr_producers": 0.402
+    },
+    {
+      "ancestry": "SAS",
+      "n_real_humans": 489,
+      "real_fut3_null_pct": 14.52,
+      "real_fut_high_2snp_pct": 9.41,
+      "real_fut_high_v02_pct": 22.29,
+      "real_sas_or_other_flips_into_fut_high": 63,
+      "real_2snp_missed_fut_high_pct": 57.8,
+      "real_naive_cis_false_null_pct": 16.16,
+      "real_eur_min_misclass_pct": 46.42,
+      "real_max_personalized_cea_p99": 6.62,
+      "real_genetic_corr_all": 0.069,
+      "real_genetic_corr_producers": 0.577
+    }
+  ],
+  "ibs_subpopulation": {
+    "pop": "IBS (Iberian Spain)",
+    "n": 107,
+    "fut3_null_pct": 7.48,
+    "fut_high_pct": 19.63,
+    "max_cea_p99": 7.23
+  }
+}

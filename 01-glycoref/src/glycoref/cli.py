@@ -10,7 +10,8 @@ import sys
 
 from .catalog import VALID_ANCESTRIES, VariantCatalog
 from .model import GlycoRefModel
-from .parsers import parse_consumer_raw_txt, parse_manual_dict, parse_vcf_with_rare
+from .panel import MultiMarkerPanel
+from .parsers import parse_consumer_raw_txt, parse_genotype_string, parse_manual_dict, parse_vcf_with_rare
 from .simulate import simulate_all_ancestries
 
 
@@ -90,10 +91,30 @@ def cmd_simulate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_panel(args: argparse.Namespace) -> int:
+    panel = MultiMarkerPanel()
+    calls = {}
+    for pair in args.snp:
+        rsid, gt = pair.split("=", 1)
+        parsed = parse_genotype_string(rsid.strip(), gt.strip())
+        if parsed is not None:
+            calls[rsid.strip()] = parsed
+    res = panel.score_marker(args.marker, calls, observed_value=args.observed)
+    print(json.dumps(asdict(res), indent=2))
+    return 0
+
+
+def cmd_amylase(args: argparse.Namespace) -> int:
+    panel = MultiMarkerPanel()
+    res = panel.score_amy1_amylase(args.amy1_cn, observed_amylase_u_l=args.observed)
+    print(json.dumps(asdict(res), indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="glycoref",
-        description="Joint genotype-adjusted reference ranges for CEA and CA 19-9 (100% local).",
+        description="Joint genotype-adjusted reference ranges for CEA, CA 19-9, multi-marker panel & AMY1 (100% local).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -115,6 +136,17 @@ def main(argv: list[str] | None = None) -> int:
     p_sim.add_argument("--seed", type=int, default=20261126)
     p_sim.add_argument("--out", type=str, default=None, help="Optional output JSON path")
     p_sim.set_defaults(func=cmd_simulate)
+
+    p_panel = sub.add_parser("panel", help="Score secondary deCODE biomarkers (AFP, CA125, CA15_3, ALP).")
+    p_panel.add_argument("--marker", required=True, choices=["AFP", "CA125", "CA15_3", "ALP"])
+    p_panel.add_argument("--snp", action="append", default=[], help="Manual SNP e.g. --snp rs760077=A/A")
+    p_panel.add_argument("--observed", type=float, default=None)
+    p_panel.set_defaults(func=cmd_panel)
+
+    p_amy = sub.add_parser("amylase", help="Estimate constitutional serum amylase range from diploid AMY1 copy number.")
+    p_amy.add_argument("--amy1-cn", type=int, required=True, help="Diploid AMY1 copy number (typically 2-18)")
+    p_amy.add_argument("--observed", type=float, default=None, help="Observed total serum amylase (U/L)")
+    p_amy.set_defaults(func=cmd_amylase)
 
     args = parser.parse_args(argv)
     return args.func(args)

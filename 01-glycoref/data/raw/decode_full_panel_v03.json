@@ -1,0 +1,6741 @@
+{
+  "studies": {
+    "GCST009647": {
+      "initial_sample_size": "9,824 Icelandic ancestry individuals",
+      "replication_sample_size": "NA",
+      "gxe": false,
+      "gxg": false,
+      "imputed": true,
+      "pooled": false,
+      "accession_id": "GCST009647",
+      "full_summary_stats_available": false,
+      "user_requested": false,
+      "pubmed_id": 31666285,
+      "platforms": "Illumina [NR] (imputed)",
+      "disease_trait": "Serum cancer antigen 125 (CA 125) levels",
+      "genotyping_technologies": [
+        "Genome-wide genotyping array"
+      ],
+      "efo_traits": [
+        {
+          "efo_id": "EFO_0010603",
+          "efo_trait": "cancer antigen 125 measurement"
+        }
+      ],
+      "discovery_ancestry": [
+        "9824 European (Iceland)"
+      ],
+      "replication_ancestry": [],
+      "full_summary_stats": "NA",
+      "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "bg_efo_traits": [],
+      "array_manufacturer": [
+        "Illumina"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009647"
+        },
+        "ancestries": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009647/ancestries{?sort,direction}",
+          "templated": true
+        }
+      }
+    },
+    "GCST009648": {
+      "initial_sample_size": "9,945 Icelandic ancestry individuals",
+      "replication_sample_size": "NA",
+      "gxe": false,
+      "gxg": false,
+      "imputed": true,
+      "pooled": false,
+      "accession_id": "GCST009648",
+      "full_summary_stats_available": false,
+      "user_requested": false,
+      "pubmed_id": 31666285,
+      "platforms": "Illumina [NR] (imputed)",
+      "disease_trait": "Serum cancer antigen 19.9 levels",
+      "genotyping_technologies": [
+        "Genome-wide genotyping array"
+      ],
+      "efo_traits": [
+        {
+          "efo_id": "EFO_0010584",
+          "efo_trait": "cancer antigen 19.9 measurement"
+        }
+      ],
+      "discovery_ancestry": [
+        "9945 European (Iceland)"
+      ],
+      "replication_ancestry": [],
+      "full_summary_stats": "NA",
+      "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "bg_efo_traits": [],
+      "array_manufacturer": [
+        "Illumina"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009648"
+        },
+        "ancestries": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009648/ancestries{?sort,direction}",
+          "templated": true
+        }
+      }
+    },
+    "GCST009649": {
+      "initial_sample_size": "7,107 Icelandic ancestry individuals",
+      "replication_sample_size": "NA",
+      "gxe": false,
+      "gxg": false,
+      "imputed": true,
+      "pooled": false,
+      "accession_id": "GCST009649",
+      "full_summary_stats_available": false,
+      "user_requested": false,
+      "pubmed_id": 31666285,
+      "platforms": "Illumina [NR] (imputed)",
+      "disease_trait": "Serum cancer antigen 15.3 levels",
+      "genotyping_technologies": [
+        "Genome-wide genotyping array"
+      ],
+      "efo_traits": [
+        {
+          "efo_id": "EFO_0010585",
+          "efo_trait": "cancer antigen 15.3 measurement"
+        }
+      ],
+      "discovery_ancestry": [
+        "7107 European (Iceland)"
+      ],
+      "replication_ancestry": [],
+      "full_summary_stats": "NA",
+      "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "bg_efo_traits": [],
+      "array_manufacturer": [
+        "Illumina"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009649"
+        },
+        "ancestries": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009649/ancestries{?sort,direction}",
+          "templated": true
+        }
+      }
+    },
+    "GCST009650": {
+      "initial_sample_size": "22,309 Icelandic ancestry individuals",
+      "replication_sample_size": "NA",
+      "gxe": false,
+      "gxg": false,
+      "imputed": true,
+      "pooled": false,
+      "accession_id": "GCST009650",
+      "full_summary_stats_available": false,
+      "user_requested": false,
+      "pubmed_id": 31666285,
+      "platforms": "Illumina [NR] (imputed)",
+      "disease_trait": "Serum carcinoembryonic antigen levels",
+      "genotyping_technologies": [
+        "Genome-wide genotyping array"
+      ],
+      "efo_traits": [
+        {
+          "efo_id": "EFO_0005760",
+          "efo_trait": "serum carcinoembryonic antigen measurement"
+        }
+      ],
+      "discovery_ancestry": [
+        "22309 European (Iceland)"
+      ],
+      "replication_ancestry": [],
+      "full_summary_stats": "NA",
+      "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "bg_efo_traits": [],
+      "array_manufacturer": [
+        "Illumina"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009650"
+        },
+        "ancestries": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009650/ancestries{?sort,direction}",
+          "templated": true
+        }
+      }
+    },
+    "GCST009651": {
+      "initial_sample_size": "22,686 Icelandic ancestry individuals",
+      "replication_sample_size": "NA",
+      "gxe": false,
+      "gxg": false,
+      "imputed": true,
+      "pooled": false,
+      "accession_id": "GCST009651",
+      "full_summary_stats_available": false,
+      "user_requested": false,
+      "pubmed_id": 31666285,
+      "platforms": "Illumina [NR] (imputed)",
+      "disease_trait": "Serum alpha-fetoprotein levels",
+      "genotyping_technologies": [
+        "Genome-wide genotyping array"
+      ],
+      "efo_traits": [
+        {
+          "efo_id": "OBA_1000942",
+          "efo_trait": "amount of alpha-fetoprotein"
+        }
+      ],
+      "discovery_ancestry": [
+        "22686 European (Iceland)"
+      ],
+      "replication_ancestry": [],
+      "full_summary_stats": "NA",
+      "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "bg_efo_traits": [],
+      "array_manufacturer": [
+        "Illumina"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009651"
+        },
+        "ancestries": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009651/ancestries{?sort,direction}",
+          "templated": true
+        }
+      }
+    },
+    "GCST009652": {
+      "initial_sample_size": "162,774 Icelandic ancestry individuals",
+      "replication_sample_size": "NA",
+      "gxe": false,
+      "gxg": false,
+      "imputed": true,
+      "pooled": false,
+      "accession_id": "GCST009652",
+      "full_summary_stats_available": false,
+      "user_requested": false,
+      "pubmed_id": 31666285,
+      "platforms": "Illumina [NR] (imputed)",
+      "disease_trait": "Serum alkaline phosphatase levels",
+      "genotyping_technologies": [
+        "Genome-wide genotyping array"
+      ],
+      "efo_traits": [
+        {
+          "efo_id": "EFO_0004533",
+          "efo_trait": "alkaline phosphatase measurement"
+        }
+      ],
+      "discovery_ancestry": [
+        "162774 European (Iceland)"
+      ],
+      "replication_ancestry": [],
+      "full_summary_stats": "NA",
+      "terms_of_license": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "bg_efo_traits": [],
+      "array_manufacturer": [
+        "Illumina"
+      ],
+      "_links": {
+        "self": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009652"
+        },
+        "ancestries": {
+          "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/studies/GCST009652/ancestries{?sort,direction}",
+          "templated": true
+        }
+      }
+    }
+  },
+  "associations_by_accession": {
+    "GCST009647": [
+      {
+        "association_id": 55622427,
+        "risk_frequency": "0.004",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.98-0.50]",
+        "beta": "0.74 unit decrease",
+        "p_value": 4e-09,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "16:768452"
+        ],
+        "mapped_genes": [
+          "MSLN"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.98,
+        "ci_upper": 0.5,
+        "snp_effect_allele": [
+          "rs150425699-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs150425699",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622427"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622427/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs150425699"
+          }
+        }
+      },
+      {
+        "association_id": 55622422,
+        "risk_frequency": "0.015",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -13,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.58-0.34]",
+        "beta": "0.46 unit decrease",
+        "p_value": 3.0000000000000003e-13,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "16:764058"
+        ],
+        "mapped_genes": [
+          "MSLN"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.58,
+        "ci_upper": 0.34,
+        "snp_effect_allele": [
+          "rs9927389-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs9927389",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622422"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622422/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs9927389"
+          }
+        }
+      },
+      {
+        "association_id": 55622417,
+        "risk_frequency": "0.386",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -11,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.16-0.09]",
+        "beta": "0.12 unit decrease",
+        "p_value": 2e-11,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "2:241764203"
+        ],
+        "mapped_genes": [
+          "D2HGDH"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.16,
+        "ci_upper": 0.09,
+        "snp_effect_allele": [
+          "rs5839764-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs5839764",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622417"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622417/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs5839764"
+          }
+        }
+      },
+      {
+        "association_id": 55622412,
+        "risk_frequency": "0.009",
+        "pvalue_description": "",
+        "pvalue_mantissa": 8,
+        "pvalue_exponent": -16,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.51-0.84]",
+        "beta": "0.68 unit increase",
+        "p_value": 8e-16,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "2:241803427"
+        ],
+        "mapped_genes": [
+          "GAL3ST2"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.51,
+        "ci_upper": 0.84,
+        "snp_effect_allele": [
+          "rs139344622-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs139344622",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622412"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622412/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs139344622"
+          }
+        }
+      },
+      {
+        "association_id": 55622407,
+        "risk_frequency": "0.019",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -23,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.49-0.73]",
+        "beta": "0.61 unit increase",
+        "p_value": 2e-23,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "2:241804117"
+        ],
+        "mapped_genes": [
+          "GAL3ST2"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.49,
+        "ci_upper": 0.73,
+        "snp_effect_allele": [
+          "rs150107870-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs150107870",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622407"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622407/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs150107870"
+          }
+        }
+      },
+      {
+        "association_id": 55622402,
+        "risk_frequency": "0.009",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -28,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.75-1.07]",
+        "beta": "0.91 unit increase",
+        "p_value": 1e-28,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "2:241803397"
+        ],
+        "mapped_genes": [
+          "GAL3ST2"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.75,
+        "ci_upper": 1.07,
+        "snp_effect_allele": [
+          "rs141828605-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs141828605",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622402"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622402/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs141828605"
+          }
+        }
+      },
+      {
+        "association_id": 55622397,
+        "risk_frequency": "0.397",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -17,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.11-0.17]",
+        "beta": "0.14 unit increase",
+        "p_value": 2e-17,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "19:8896954"
+        ],
+        "mapped_genes": [
+          "MUC16"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.11,
+        "ci_upper": 0.17,
+        "snp_effect_allele": [
+          "rs73005873-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs73005873",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622397"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622397/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs73005873"
+          }
+        }
+      },
+      {
+        "association_id": 55622392,
+        "risk_frequency": "0.236",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -15,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.18-0.11]",
+        "beta": "0.15 unit decrease",
+        "p_value": 3.0000000000000002e-15,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "16:760143"
+        ],
+        "mapped_genes": [
+          "CIAO3",
+          "MSLN"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.18,
+        "ci_upper": 0.11,
+        "snp_effect_allele": [
+          "rs3764246-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs3764246",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622392"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622392/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs3764246"
+          }
+        }
+      },
+      {
+        "association_id": 55622387,
+        "risk_frequency": "0.206",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -57,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.36-0.28]",
+        "beta": "0.32 unit decrease",
+        "p_value": 3e-57,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010603",
+            "efo_trait": "cancer antigen 125 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 125 (CA 125) levels"
+        ],
+        "accession_id": "GCST009647",
+        "locations": [
+          "2:241800675"
+        ],
+        "mapped_genes": [
+          "GAL3ST2"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.36,
+        "ci_upper": 0.28,
+        "snp_effect_allele": [
+          "rs62193080-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs62193080",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622387"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622387/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs62193080"
+          }
+        }
+      }
+    ],
+    "GCST009648": [
+      {
+        "association_id": 55622375,
+        "risk_frequency": "0.171",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.27-0.14]",
+        "beta": "0.21 unit decrease",
+        "p_value": 4e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010584",
+            "efo_trait": "cancer antigen 19.9 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 19.9 levels"
+        ],
+        "accession_id": "GCST009648",
+        "locations": [
+          "19:5847989"
+        ],
+        "mapped_genes": [
+          "FUT3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.27,
+        "ci_upper": 0.14,
+        "snp_effect_allele": [
+          "rs2608894-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs2608894",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622375"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622375/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2608894"
+          }
+        }
+      },
+      {
+        "association_id": 55622371,
+        "risk_frequency": "0.285",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -13,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.17-0.10]",
+        "beta": "0.13 unit decrease",
+        "p_value": 3.0000000000000003e-13,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010584",
+            "efo_trait": "cancer antigen 19.9 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 19.9 levels"
+        ],
+        "accession_id": "GCST009648",
+        "locations": [
+          "19:17795098"
+        ],
+        "mapped_genes": [
+          "B3GNT3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.17,
+        "ci_upper": 0.1,
+        "snp_effect_allele": [
+          "rs34262244-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs34262244",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622371"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622371/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs34262244"
+          }
+        }
+      },
+      {
+        "association_id": 55622366,
+        "risk_frequency": "0.393",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -291,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.61-0.54]",
+        "beta": "0.57 unit decrease",
+        "p_value": 1e-291,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010584",
+            "efo_trait": "cancer antigen 19.9 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 19.9 levels"
+        ],
+        "accession_id": "GCST009648",
+        "locations": [
+          "19:48703417"
+        ],
+        "mapped_genes": [
+          "FUT2"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.61,
+        "ci_upper": 0.54,
+        "snp_effect_allele": [
+          "rs601338-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs601338",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622366"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622366/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs601338"
+          }
+        }
+      },
+      {
+        "association_id": 55622362,
+        "risk_frequency": "0.231",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -179,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.56-0.49]",
+        "beta": "0.52 unit decrease",
+        "p_value": 2e-179,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010584",
+            "efo_trait": "cancer antigen 19.9 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 19.9 levels"
+        ],
+        "accession_id": "GCST009648",
+        "locations": [
+          "19:5840608"
+        ],
+        "mapped_genes": [
+          "FUT3",
+          "FUT6"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.56,
+        "ci_upper": 0.49,
+        "snp_effect_allele": [
+          "rs708686-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs708686",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622362"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622362/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs708686"
+          }
+        }
+      }
+    ],
+    "GCST009649": [
+      {
+        "association_id": 55622349,
+        "risk_frequency": "0.033",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.16-0.33]",
+        "beta": "0.25 unit increase",
+        "p_value": 3.0000000000000004e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010585",
+            "efo_trait": "cancer antigen 15.3 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 15.3 levels"
+        ],
+        "accession_id": "GCST009649",
+        "locations": [
+          "1:155855602"
+        ],
+        "mapped_genes": [
+          "GON4L"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.16,
+        "ci_upper": 0.33,
+        "snp_effect_allele": [
+          "rs822493-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs822493",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622349"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622349/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs822493"
+          }
+        }
+      },
+      {
+        "association_id": 55622344,
+        "risk_frequency": "0.02",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -11,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.48-0.27]",
+        "beta": "0.37 unit decrease",
+        "p_value": 1e-11,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010585",
+            "efo_trait": "cancer antigen 15.3 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 15.3 levels"
+        ],
+        "accession_id": "GCST009649",
+        "locations": [
+          "1:155614403"
+        ],
+        "mapped_genes": [
+          "MSTO1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.48,
+        "ci_upper": 0.27,
+        "snp_effect_allele": [
+          "rs564968560-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs564968560",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622344"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622344/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs564968560"
+          }
+        }
+      },
+      {
+        "association_id": 55622339,
+        "risk_frequency": "0.03",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -14,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.48-0.28]",
+        "beta": "0.38 unit decrease",
+        "p_value": 1e-14,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010585",
+            "efo_trait": "cancer antigen 15.3 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 15.3 levels"
+        ],
+        "accession_id": "GCST009649",
+        "locations": [
+          "1:155205298"
+        ],
+        "mapped_genes": [
+          "THBS3",
+          "THBS3-AS1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.48,
+        "ci_upper": 0.28,
+        "snp_effect_allele": [
+          "rs72704117-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs72704117",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622339"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622339/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs72704117"
+          }
+        }
+      },
+      {
+        "association_id": 55622334,
+        "risk_frequency": "0.142",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -63,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.34-0.43]",
+        "beta": "0.38 unit increase",
+        "p_value": 3.0000000000000003e-63,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010585",
+            "efo_trait": "cancer antigen 15.3 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 15.3 levels"
+        ],
+        "accession_id": "GCST009649",
+        "locations": [
+          "1:155197995"
+        ],
+        "mapped_genes": [
+          "THBS3",
+          "THBS3-AS1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.34,
+        "ci_upper": 0.43,
+        "snp_effect_allele": [
+          "rs41264915-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs41264915",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622334"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622334/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs41264915"
+          }
+        }
+      },
+      {
+        "association_id": 55622329,
+        "risk_frequency": "0.195",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -47,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.38-0.29]",
+        "beta": "0.33 unit decrease",
+        "p_value": 2e-47,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010585",
+            "efo_trait": "cancer antigen 15.3 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 15.3 levels"
+        ],
+        "accession_id": "GCST009649",
+        "locations": [],
+        "mapped_genes": [],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.38,
+        "ci_upper": 0.29,
+        "snp_effect_allele": [
+          "chr9:133264504-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "chr9:133264504",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622329"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622329/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/chr9:133264504"
+          }
+        }
+      },
+      {
+        "association_id": 55622325,
+        "risk_frequency": "0.354",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -300,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.81-0.90]",
+        "beta": "0.86 unit increase",
+        "p_value": 1e-300,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0010585",
+            "efo_trait": "cancer antigen 15.3 measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum cancer antigen 15.3 levels"
+        ],
+        "accession_id": "GCST009649",
+        "locations": [
+          "1:155208991"
+        ],
+        "mapped_genes": [
+          "MTX1",
+          "THBS3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.81,
+        "ci_upper": 0.9,
+        "snp_effect_allele": [
+          "rs760077-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs760077",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622325"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622325/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs760077"
+          }
+        }
+      }
+    ],
+    "GCST009650": [
+      {
+        "association_id": 55622303,
+        "risk_frequency": "0.003",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.33-0.71]",
+        "beta": "0.52 unit increase",
+        "p_value": 7e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:48505357"
+        ],
+        "mapped_genes": [
+          "LMTK3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.33,
+        "ci_upper": 0.71,
+        "snp_effect_allele": [
+          "rs757625335-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs757625335",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622303"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622303/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs757625335"
+          }
+        }
+      },
+      {
+        "association_id": 55622299,
+        "risk_frequency": "0.49",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.06-0.13]",
+        "beta": "0.1 unit increase",
+        "p_value": 7.000000000000001e-09,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:41712945"
+        ],
+        "mapped_genes": [
+          "CEACAM5"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.06,
+        "ci_upper": 0.13,
+        "snp_effect_allele": [
+          "rs7247317-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs7247317",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622299"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622299/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs7247317"
+          }
+        }
+      },
+      {
+        "association_id": 55622295,
+        "risk_frequency": "0.003",
+        "pvalue_description": "",
+        "pvalue_mantissa": 5,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.43-0.83]",
+        "beta": "0.63 unit increase",
+        "p_value": 5e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:41755473"
+        ],
+        "mapped_genes": [
+          "CEACAM6"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.43,
+        "ci_upper": 0.83,
+        "snp_effect_allele": [
+          "rs770162662-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs770162662",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622295"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622295/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs770162662"
+          }
+        }
+      },
+      {
+        "association_id": 55622291,
+        "risk_frequency": "0.363",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -18,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.08-0.13]",
+        "beta": "0.1 unit increase",
+        "p_value": 2e-18,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:41725256"
+        ],
+        "mapped_genes": [
+          "CEACAM5"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.08,
+        "ci_upper": 0.13,
+        "snp_effect_allele": [
+          "rs12985771-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs12985771",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622291"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622291/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs12985771"
+          }
+        }
+      },
+      {
+        "association_id": 55622287,
+        "risk_frequency": "0.334",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -20,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.08-0.13]",
+        "beta": "0.1 unit increase",
+        "p_value": 4e-20,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:41709489"
+        ],
+        "mapped_genes": [
+          "CEACAM5"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.08,
+        "ci_upper": 0.13,
+        "snp_effect_allele": [
+          "rs59654817-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs59654817",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622287"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622287/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs59654817"
+          }
+        }
+      },
+      {
+        "association_id": 55622283,
+        "risk_frequency": "0.065",
+        "pvalue_description": "",
+        "pvalue_mantissa": 9,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.07-0.16]",
+        "beta": "0.12 unit increase",
+        "p_value": 9e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "9:133252613"
+        ],
+        "mapped_genes": [
+          "ABO"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.07,
+        "ci_upper": 0.16,
+        "snp_effect_allele": [
+          "rs10901252-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs10901252",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622283"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622283/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs10901252"
+          }
+        }
+      },
+      {
+        "association_id": 55622279,
+        "risk_frequency": "0.393",
+        "pvalue_description": "",
+        "pvalue_mantissa": 5,
+        "pvalue_exponent": -130,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.29-0.25]",
+        "beta": "0.27 unit decrease",
+        "p_value": 5.0000000000000004e-130,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:48703417"
+        ],
+        "mapped_genes": [
+          "FUT2"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.29,
+        "ci_upper": 0.25,
+        "snp_effect_allele": [
+          "rs601338-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs601338",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622279"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622279/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs601338"
+          }
+        }
+      },
+      {
+        "association_id": 55622275,
+        "risk_frequency": "0.056",
+        "pvalue_description": "",
+        "pvalue_mantissa": 5,
+        "pvalue_exponent": -201,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.67-0.76]",
+        "beta": "0.71 unit increase",
+        "p_value": 5e-201,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:41727239"
+        ],
+        "mapped_genes": [
+          "CEACAM5"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.67,
+        "ci_upper": 0.76,
+        "snp_effect_allele": [
+          "rs9621-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs9621",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622275"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622275/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs9621"
+          }
+        }
+      },
+      {
+        "association_id": 55622271,
+        "risk_frequency": "0.231",
+        "pvalue_description": "",
+        "pvalue_mantissa": 5,
+        "pvalue_exponent": -16,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.08-0.13]",
+        "beta": "0.1 unit increase",
+        "p_value": 5e-16,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "19:5840608"
+        ],
+        "mapped_genes": [
+          "FUT3",
+          "FUT6"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.08,
+        "ci_upper": 0.13,
+        "snp_effect_allele": [
+          "rs708686-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs708686",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622271"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622271/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs708686"
+          }
+        }
+      },
+      {
+        "association_id": 55622267,
+        "risk_frequency": "0.13",
+        "pvalue_description": "",
+        "pvalue_mantissa": 9,
+        "pvalue_exponent": -16,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.16-0.10]",
+        "beta": "0.13 unit decrease",
+        "p_value": 9e-16,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "9:133279427"
+        ],
+        "mapped_genes": [
+          "ABO",
+          "Y_RNA"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.16,
+        "ci_upper": 0.1,
+        "snp_effect_allele": [
+          "rs635634-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs635634",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622267"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622267/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs635634"
+          }
+        }
+      },
+      {
+        "association_id": 55622263,
+        "risk_frequency": "0.378",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -12,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.10-0.06]",
+        "beta": "0.08 unit decrease",
+        "p_value": 2e-12,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0005760",
+            "efo_trait": "serum carcinoembryonic antigen measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum carcinoembryonic antigen levels"
+        ],
+        "accession_id": "GCST009650",
+        "locations": [
+          "9:106732343"
+        ],
+        "mapped_genes": [
+          "LINC01505"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.1,
+        "ci_upper": 0.06,
+        "snp_effect_allele": [
+          "rs7041150-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs7041150",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622263"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622263/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs7041150"
+          }
+        }
+      }
+    ],
+    "GCST009651": [
+      {
+        "association_id": 55622158,
+        "risk_frequency": "0.476",
+        "pvalue_description": "",
+        "pvalue_mantissa": 8,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.08]",
+        "beta": "0.06 unit increase",
+        "p_value": 8e-09,
+        "efo_traits": [
+          {
+            "efo_id": "OBA_1000942",
+            "efo_trait": "amount of alpha-fetoprotein"
+          }
+        ],
+        "reported_trait": [
+          "Serum alpha-fetoprotein levels"
+        ],
+        "accession_id": "GCST009651",
+        "locations": [
+          "14:94399800"
+        ],
+        "mapped_genes": [
+          "SERPINA1",
+          "SERPINA11"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.08,
+        "snp_effect_allele": [
+          "rs2402446-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs2402446",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622158"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622158/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2402446"
+          }
+        }
+      },
+      {
+        "association_id": 55622153,
+        "risk_frequency": "0.033",
+        "pvalue_description": "",
+        "pvalue_mantissa": 8,
+        "pvalue_exponent": -38,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.43-0.32]",
+        "beta": "0.38 unit decrease",
+        "p_value": 8e-38,
+        "efo_traits": [
+          {
+            "efo_id": "OBA_1000942",
+            "efo_trait": "amount of alpha-fetoprotein"
+          }
+        ],
+        "reported_trait": [
+          "Serum alpha-fetoprotein levels"
+        ],
+        "accession_id": "GCST009651",
+        "locations": [
+          "14:94380925"
+        ],
+        "mapped_genes": [
+          "SERPINA1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.43,
+        "ci_upper": 0.32,
+        "snp_effect_allele": [
+          "rs17580-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs17580",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622153"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622153/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs17580"
+          }
+        }
+      },
+      {
+        "association_id": 55622149,
+        "risk_frequency": "0.008",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -47,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.96-0.74]",
+        "beta": "0.85 unit decrease",
+        "p_value": 1e-47,
+        "efo_traits": [
+          {
+            "efo_id": "OBA_1000942",
+            "efo_trait": "amount of alpha-fetoprotein"
+          }
+        ],
+        "reported_trait": [
+          "Serum alpha-fetoprotein levels"
+        ],
+        "accession_id": "GCST009651",
+        "locations": [
+          "14:94378610"
+        ],
+        "mapped_genes": [
+          "SERPINA1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.96,
+        "ci_upper": 0.74,
+        "snp_effect_allele": [
+          "rs28929474-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs28929474",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622149"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622149/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs28929474"
+          }
+        }
+      }
+    ],
+    "GCST009652": [
+      {
+        "association_id": 55622142,
+        "risk_frequency": "0.21",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -48,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.06-0.09]",
+        "beta": "0.07 unit increase",
+        "p_value": 3e-48,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "17:7176997"
+        ],
+        "mapped_genes": [
+          "ASGR1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.06,
+        "ci_upper": 0.09,
+        "snp_effect_allele": [
+          "rs55714927-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs55714927",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622142"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622142/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs55714927"
+          }
+        }
+      },
+      {
+        "association_id": 55622137,
+        "risk_frequency": "0.175",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.02-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 4e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [],
+        "mapped_genes": [],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.02,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "chr17:7156651-?"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "chr17:7156651",
+            "effect_allele": "?"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622137"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622137/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/chr17:7156651"
+          }
+        }
+      },
+      {
+        "association_id": 55622133,
+        "risk_frequency": "0.182",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -7,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.02-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 2e-07,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "16:72045758"
+        ],
+        "mapped_genes": [
+          "DHODH",
+          "HP"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.02,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs77303550-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs77303550",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622133"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622133/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs77303550"
+          }
+        }
+      },
+      {
+        "association_id": 55622129,
+        "risk_frequency": "0.004",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.11-0.24]",
+        "beta": "0.18 unit increase",
+        "p_value": 3.0000000000000004e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "12:552099"
+        ],
+        "mapped_genes": [
+          "B4GALNT3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.11,
+        "ci_upper": 0.24,
+        "snp_effect_allele": [
+          "rs200173452-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs200173452",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622129"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622129/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs200173452"
+          }
+        }
+      },
+      {
+        "association_id": 55622125,
+        "risk_frequency": "0.105",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -12,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.06-0.03]",
+        "beta": "0.05 unit decrease",
+        "p_value": 2e-12,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "11:126364925"
+        ],
+        "mapped_genes": [
+          "ST3GAL4"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.06,
+        "ci_upper": 0.03,
+        "snp_effect_allele": [
+          "rs78689694-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs78689694",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622125"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622125/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs78689694"
+          }
+        }
+      },
+      {
+        "association_id": 55622121,
+        "risk_frequency": "0.188",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -7,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 3e-07,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "11:62432797"
+        ],
+        "mapped_genes": [
+          "AHNAK",
+          "SCGB1A1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs17145892-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs17145892",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622121"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622121/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs17145892"
+          }
+        }
+      },
+      {
+        "association_id": 55622117,
+        "risk_frequency": "0.006",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.09-0.19]",
+        "beta": "0.14 unit increase",
+        "p_value": 4e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "11:62072649"
+        ],
+        "mapped_genes": [
+          "LINC02733"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.09,
+        "ci_upper": 0.19,
+        "snp_effect_allele": [
+          "rs527478501-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs527478501",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622117"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622117/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs527478501"
+          }
+        }
+      },
+      {
+        "association_id": 55622113,
+        "risk_frequency": "0.065",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -21,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.08-0.12]",
+        "beta": "0.1 unit increase",
+        "p_value": 1e-21,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "9:133255670"
+        ],
+        "mapped_genes": [
+          "ABO"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.08,
+        "ci_upper": 0.12,
+        "snp_effect_allele": [
+          "rs56392308-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs56392308",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622113"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622113/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs56392308"
+          }
+        }
+      },
+      {
+        "association_id": 55622109,
+        "risk_frequency": "0.278",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.02-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 1e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "9:101456893"
+        ],
+        "mapped_genes": [
+          "ALDOB",
+          "TMEM246-AS1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.02,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs2183745-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs2183745",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622109"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622109/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2183745"
+          }
+        }
+      },
+      {
+        "association_id": 55622105,
+        "risk_frequency": "0.044",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.08-0.04]",
+        "beta": "0.06 unit decrease",
+        "p_value": 1e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "8:125496809"
+        ],
+        "mapped_genes": [
+          "TRIB1AL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.08,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs6993155-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs6993155",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622105"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622105/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs6993155"
+          }
+        }
+      },
+      {
+        "association_id": 55622101,
+        "risk_frequency": "0.001",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -11,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.54-0.30]",
+        "beta": "0.42 unit decrease",
+        "p_value": 4e-11,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "6:24473963"
+        ],
+        "mapped_genes": [
+          "GPLD1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.54,
+        "ci_upper": 0.3,
+        "snp_effect_allele": [
+          "rs183821586-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs183821586",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622101"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622101/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs183821586"
+          }
+        }
+      },
+      {
+        "association_id": 55622097,
+        "risk_frequency": "0.085",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -13,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.08]",
+        "beta": "0.06 unit increase",
+        "p_value": 1e-13,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "6:24456679"
+        ],
+        "mapped_genes": [
+          "GPLD1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.08,
+        "snp_effect_allele": [
+          "rs116287860-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs116287860",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622097"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622097/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs116287860"
+          }
+        }
+      },
+      {
+        "association_id": 55622093,
+        "risk_frequency": "0.001",
+        "pvalue_description": "",
+        "pvalue_mantissa": 9,
+        "pvalue_exponent": -17,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.63-0.39]",
+        "beta": "0.51 unit decrease",
+        "p_value": 9.000000000000001e-17,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "6:24473633"
+        ],
+        "mapped_genes": [
+          "GPLD1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.63,
+        "ci_upper": 0.39,
+        "snp_effect_allele": [
+          "rs146221974-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs146221974",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622093"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622093/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs146221974"
+          }
+        }
+      },
+      {
+        "association_id": 55622089,
+        "risk_frequency": "0.27",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -29,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.06]",
+        "beta": "0.05 unit increase",
+        "p_value": 2e-29,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "6:24435774"
+        ],
+        "mapped_genes": [
+          "GPLD1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.06,
+        "snp_effect_allele": [
+          "rs9467148-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs9467148",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622089"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622089/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs9467148"
+          }
+        }
+      },
+      {
+        "association_id": 55622085,
+        "risk_frequency": "0.116",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -43,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.10-0.08]",
+        "beta": "0.09 unit decrease",
+        "p_value": 3.0000000000000004e-43,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "6:24462792"
+        ],
+        "mapped_genes": [
+          "GPLD1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.1,
+        "ci_upper": 0.08,
+        "snp_effect_allele": [
+          "rs17300770-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs17300770",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622085"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622085/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs17300770"
+          }
+        }
+      },
+      {
+        "association_id": 55622081,
+        "risk_frequency": "0.439",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -18,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.05]",
+        "beta": "0.037 unit increase",
+        "p_value": 7e-18,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21625531"
+        ],
+        "mapped_genes": [
+          "RAP1GAP"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.05,
+        "snp_effect_allele": [
+          "rs1318236-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs1318236",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622081"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622081/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1318236"
+          }
+        }
+      },
+      {
+        "association_id": 55622077,
+        "risk_frequency": "0.405",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -19,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.05-0.03]",
+        "beta": "0.042 unit decrease",
+        "p_value": 3e-19,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21577713"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.05,
+        "ci_upper": 0.03,
+        "snp_effect_allele": [
+          "rs1697405-?"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs1697405",
+            "effect_allele": "?"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622077"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622077/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1697405"
+          }
+        }
+      },
+      {
+        "association_id": 55622073,
+        "risk_frequency": "0.023",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -20,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.16-0.11]",
+        "beta": "0.14 unit decrease",
+        "p_value": 2e-20,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21570934"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.16,
+        "ci_upper": 0.11,
+        "snp_effect_allele": [
+          "rs115257434-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs115257434",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622073"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622073/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs115257434"
+          }
+        }
+      },
+      {
+        "association_id": 55622069,
+        "risk_frequency": "0.212",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -35,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.08-0.05]",
+        "beta": "0.07 unit decrease",
+        "p_value": 1e-35,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21540323"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.08,
+        "ci_upper": 0.05,
+        "snp_effect_allele": [
+          "rs11463187-TG"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs11463187",
+            "effect_allele": "TG"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622069"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622069/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs11463187"
+          }
+        }
+      },
+      {
+        "association_id": 55622065,
+        "risk_frequency": "0.165",
+        "pvalue_description": "",
+        "pvalue_mantissa": 6,
+        "pvalue_exponent": -52,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.09-0.07]",
+        "beta": "0.08 unit decrease",
+        "p_value": 6e-52,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21576457"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.09,
+        "ci_upper": 0.07,
+        "snp_effect_allele": [
+          "rs1780329-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs1780329",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622065"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622065/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1780329"
+          }
+        }
+      },
+      {
+        "association_id": 55622061,
+        "risk_frequency": "0.434",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -118,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.10-0.09]",
+        "beta": "0.1 unit decrease",
+        "p_value": 2e-118,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21459575"
+        ],
+        "mapped_genes": [
+          "NBPF3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.1,
+        "ci_upper": 0.09,
+        "snp_effect_allele": [
+          "rs4654748-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs4654748",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622061"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622061/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs4654748"
+          }
+        }
+      },
+      {
+        "association_id": 55622057,
+        "risk_frequency": "9.0E-5",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -12,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[1.98-1.11]",
+        "beta": "1.54 unit decrease",
+        "p_value": 4e-12,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21564094"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 1.98,
+        "ci_upper": 1.11,
+        "snp_effect_allele": [
+          "rs121918019-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs121918019",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622057"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622057/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs121918019"
+          }
+        }
+      },
+      {
+        "association_id": 55622053,
+        "risk_frequency": "1.0E-4",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -27,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[2.42-1.67]",
+        "beta": "2.05 unit decrease",
+        "p_value": 7e-27,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21563143"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 2.42,
+        "ci_upper": 1.67,
+        "snp_effect_allele": [
+          "rs773257111-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs773257111",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622053"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622053/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs773257111"
+          }
+        }
+      },
+      {
+        "association_id": 55622049,
+        "risk_frequency": "6.0E-4",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -51,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[1.43-1.10]",
+        "beta": "1.27 unit decrease",
+        "p_value": 3e-51,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21564139"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 1.43,
+        "ci_upper": 1.1,
+        "snp_effect_allele": [
+          "rs121918007-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs121918007",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622049"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622049/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs121918007"
+          }
+        }
+      },
+      {
+        "association_id": 55622045,
+        "risk_frequency": "0.0012",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -110,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[1.22-1.03]",
+        "beta": "1.12 unit decrease",
+        "p_value": 4e-110,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21563248"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 1.22,
+        "ci_upper": 1.03,
+        "snp_effect_allele": [
+          "rs138587317-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs138587317",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622045"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622045/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs138587317"
+          }
+        }
+      },
+      {
+        "association_id": 55622041,
+        "risk_frequency": "0.009",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -8,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.17-0.08]",
+        "beta": "0.12 unit decrease",
+        "p_value": 3.0000000000000004e-08,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "20:57565383"
+        ],
+        "mapped_genes": [
+          "PCK1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.17,
+        "ci_upper": 0.08,
+        "snp_effect_allele": [
+          "rs41302559-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs41302559",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622041"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622041/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs41302559"
+          }
+        }
+      },
+      {
+        "association_id": 55622037,
+        "risk_frequency": "0.492",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 7.000000000000001e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "20:25298327"
+        ],
+        "mapped_genes": [
+          "ABHD12"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs2500430-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs2500430",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622037"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622037/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2500430"
+          }
+        }
+      },
+      {
+        "association_id": 55622033,
+        "risk_frequency": "0.416",
+        "pvalue_description": "",
+        "pvalue_mantissa": 8,
+        "pvalue_exponent": -16,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 8e-16,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "19:54173495"
+        ],
+        "mapped_genes": [
+          "MBOAT7"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs8736-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs8736",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622033"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622033/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs8736"
+          }
+        }
+      },
+      {
+        "association_id": 55622029,
+        "risk_frequency": "0.486",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -16,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.03]",
+        "beta": "0.03 unit decrease",
+        "p_value": 2e-16,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "19:44927023"
+        ],
+        "mapped_genes": [
+          "APOC1P1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.03,
+        "snp_effect_allele": [
+          "rs5112-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs5112",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622029"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622029/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs5112"
+          }
+        }
+      },
+      {
+        "association_id": 55622025,
+        "risk_frequency": "0.004",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -89,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.57-0.69]",
+        "beta": "0.63 unit increase",
+        "p_value": 7.000000000000001e-89,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "17:7166093"
+        ],
+        "mapped_genes": [
+          "ASGR1",
+          "RPL7AP64"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.57,
+        "ci_upper": 0.69,
+        "snp_effect_allele": [
+          "rs186021206-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs186021206",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622025"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622025/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs186021206"
+          }
+        }
+      },
+      {
+        "association_id": 55622021,
+        "risk_frequency": "0.181",
+        "pvalue_description": "",
+        "pvalue_mantissa": 5,
+        "pvalue_exponent": -13,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.05]",
+        "beta": "0.04 unit increase",
+        "p_value": 5e-13,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "16:72171123"
+        ],
+        "mapped_genes": [
+          "PMFBP1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.05,
+        "snp_effect_allele": [
+          "rs71391445-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs71391445",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622021"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622021/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs71391445"
+          }
+        }
+      },
+      {
+        "association_id": 55622017,
+        "risk_frequency": "0.219",
+        "pvalue_description": "",
+        "pvalue_mantissa": 8,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.02-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 8e-09,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "14:103100498"
+        ],
+        "mapped_genes": [
+          "EXOC3L4"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.02,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs2297066-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs2297066",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622017"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622017/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2297066"
+          }
+        }
+      },
+      {
+        "association_id": 55622013,
+        "risk_frequency": "0.008",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -17,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.15-0.24]",
+        "beta": "0.2 unit increase",
+        "p_value": 3e-17,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "14:94378610"
+        ],
+        "mapped_genes": [
+          "SERPINA1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.15,
+        "ci_upper": 0.24,
+        "snp_effect_allele": [
+          "rs28929474-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs28929474",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622013"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622013/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs28929474"
+          }
+        }
+      },
+      {
+        "association_id": 55622009,
+        "risk_frequency": "0.435",
+        "pvalue_description": "",
+        "pvalue_mantissa": 8,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 8e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "13:42394913"
+        ],
+        "mapped_genes": [
+          "LINC02341"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs9533095-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs9533095",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622009"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622009/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs9533095"
+          }
+        }
+      },
+      {
+        "association_id": 55622005,
+        "risk_frequency": "0.354",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -13,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.02-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 3.0000000000000003e-13,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "12:120986153"
+        ],
+        "mapped_genes": [
+          "HNF1A"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.02,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs2393791-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs2393791",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622005"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622005/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs2393791"
+          }
+        }
+      },
+      {
+        "association_id": 55622001,
+        "risk_frequency": "0.271",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 1e-09,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "12:4540899"
+        ],
+        "mapped_genes": [
+          "RAD51AP1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs10849087-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs10849087",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622001"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55622001/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs10849087"
+          }
+        }
+      },
+      {
+        "association_id": 55621997,
+        "risk_frequency": "0.445",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -14,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 1e-14,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "12:461781"
+        ],
+        "mapped_genes": [
+          "B4GALNT3"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs7955258-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs7955258",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621997"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621997/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs7955258"
+          }
+        }
+      },
+      {
+        "association_id": 55621993,
+        "risk_frequency": "0.481",
+        "pvalue_description": "",
+        "pvalue_mantissa": 9,
+        "pvalue_exponent": -18,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.04]",
+        "beta": "0.04 unit increase",
+        "p_value": 9.000000000000001e-18,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "11:126416693"
+        ],
+        "mapped_genes": [
+          "ST3GAL4"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs10893507-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs10893507",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621993"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621993/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs10893507"
+          }
+        }
+      },
+      {
+        "association_id": 55621989,
+        "risk_frequency": "0.222",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 1e-09,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "11:118663373"
+        ],
+        "mapped_genes": [
+          "TREH"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs10790256-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs10790256",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621989"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621989/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs10790256"
+          }
+        }
+      },
+      {
+        "association_id": 55621985,
+        "risk_frequency": "0.476",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -29,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.06-0.04]",
+        "beta": "0.05 unit decrease",
+        "p_value": 2e-29,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "10:63168063"
+        ],
+        "mapped_genes": [
+          "JMJD1C"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.06,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs1935-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs1935",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621985"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621985/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1935"
+          }
+        }
+      },
+      {
+        "association_id": 55621980,
+        "risk_frequency": "0.195",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -300,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.21-0.19]",
+        "beta": "0.2 unit decrease",
+        "p_value": 1e-300,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [],
+        "mapped_genes": [],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.21,
+        "ci_upper": 0.19,
+        "snp_effect_allele": [
+          "chr9:133264504-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "chr9:133264504",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621980"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621980/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/chr9:133264504"
+          }
+        }
+      },
+      {
+        "association_id": 55621976,
+        "risk_frequency": "0.043",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -14,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.06-0.10]",
+        "beta": "0.08 unit increase",
+        "p_value": 1e-14,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "9:101487225"
+        ],
+        "mapped_genes": [
+          "PGAP4"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.06,
+        "ci_upper": 0.1,
+        "snp_effect_allele": [
+          "rs41282145-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs41282145",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621976"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621976/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs41282145"
+          }
+        }
+      },
+      {
+        "association_id": 55621972,
+        "risk_frequency": "0.43",
+        "pvalue_description": "",
+        "pvalue_mantissa": 4,
+        "pvalue_exponent": -15,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 4e-15,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "8:125487789"
+        ],
+        "mapped_genes": [
+          "TRIB1AL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs28601761-G"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs28601761",
+            "effect_allele": "G"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621972"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621972/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs28601761"
+          }
+        }
+      },
+      {
+        "association_id": 55621968,
+        "risk_frequency": "0.479",
+        "pvalue_description": "",
+        "pvalue_mantissa": 3,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.03-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 3e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "8:118956736"
+        ],
+        "mapped_genes": [
+          "RNU6-12P",
+          "TNFRSF11B"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.03,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs4242592-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs4242592",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621968"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621968/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs4242592"
+          }
+        }
+      },
+      {
+        "association_id": 55621964,
+        "risk_frequency": "0.084",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -16,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.05-0.08]",
+        "beta": "0.06 unit increase",
+        "p_value": 2e-16,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "8:9320758"
+        ],
+        "mapped_genes": [
+          "PPP1R3B-DT"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.05,
+        "ci_upper": 0.08,
+        "snp_effect_allele": [
+          "rs6984305-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs6984305",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621964"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621964/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs6984305"
+          }
+        }
+      },
+      {
+        "association_id": 55621960,
+        "risk_frequency": "0.025",
+        "pvalue_description": "",
+        "pvalue_mantissa": 7,
+        "pvalue_exponent": -9,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.10-0.05]",
+        "beta": "0.08 unit decrease",
+        "p_value": 7.000000000000001e-09,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "7:127375029"
+        ],
+        "mapped_genes": [
+          "ZNF800"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.1,
+        "ci_upper": 0.05,
+        "snp_effect_allele": [
+          "rs62621812-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs62621812",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621960"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621960/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs62621812"
+          }
+        }
+      },
+      {
+        "association_id": 55621956,
+        "risk_frequency": "0.008",
+        "pvalue_description": "",
+        "pvalue_mantissa": 2,
+        "pvalue_exponent": -111,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.58-0.48]",
+        "beta": "0.53 unit decrease",
+        "p_value": 2e-111,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "6:24429113"
+        ],
+        "mapped_genes": [
+          "GPLD1"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.58,
+        "ci_upper": 0.48,
+        "snp_effect_allele": [
+          "rs573778305-C"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs573778305",
+            "effect_allele": "C"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621956"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621956/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs573778305"
+          }
+        }
+      },
+      {
+        "association_id": 55621952,
+        "risk_frequency": "0.341",
+        "pvalue_description": "",
+        "pvalue_mantissa": 5,
+        "pvalue_exponent": -11,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.02-0.04]",
+        "beta": "0.03 unit increase",
+        "p_value": 4.9999999999999995e-11,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "2:27508073"
+        ],
+        "mapped_genes": [
+          "GCKR"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.02,
+        "ci_upper": 0.04,
+        "snp_effect_allele": [
+          "rs1260326-T"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs1260326",
+            "effect_allele": "T"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621952"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621952/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1260326"
+          }
+        }
+      },
+      {
+        "association_id": 55621948,
+        "risk_frequency": "0.496",
+        "pvalue_description": "",
+        "pvalue_mantissa": 6,
+        "pvalue_exponent": -10,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.04-0.02]",
+        "beta": "0.03 unit decrease",
+        "p_value": 6e-10,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "2:169077231"
+        ],
+        "mapped_genes": [
+          "DHRS9"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.04,
+        "ci_upper": 0.02,
+        "snp_effect_allele": [
+          "rs1862069-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs1862069",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621948"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621948/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs1862069"
+          }
+        }
+      },
+      {
+        "association_id": 55621944,
+        "risk_frequency": "0.015",
+        "pvalue_description": "",
+        "pvalue_mantissa": 1,
+        "pvalue_exponent": -157,
+        "multi_snp_haplotype": false,
+        "snp_interaction": false,
+        "range": "[0.49-0.43]",
+        "beta": "0.46 unit decrease",
+        "p_value": 1e-157,
+        "efo_traits": [
+          {
+            "efo_id": "EFO_0004533",
+            "efo_trait": "alkaline phosphatase measurement"
+          }
+        ],
+        "reported_trait": [
+          "Serum alkaline phosphatase levels"
+        ],
+        "accession_id": "GCST009652",
+        "locations": [
+          "1:21563267"
+        ],
+        "mapped_genes": [
+          "ALPL"
+        ],
+        "bg_efo_traits": [],
+        "pubmed_id": "31666285",
+        "first_author": "Olafsson S",
+        "ci_lower": 0.49,
+        "ci_upper": 0.43,
+        "snp_effect_allele": [
+          "rs149344982-A"
+        ],
+        "snp_allele": [
+          {
+            "rs_id": "rs149344982",
+            "effect_allele": "A"
+          }
+        ],
+        "_links": {
+          "self": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621944"
+          },
+          "loci": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/associations/55621944/loci"
+          },
+          "snp": {
+            "href": "https://www.ebi.ac.uk/gwas/rest/api/v2/single-nucleotide-polymorphisms/rs149344982"
+          }
+        }
+      }
+    ]
+  },
+  "ensembl": {
+    "rs10790256": {
+      "rsid": "rs10790256",
+      "chr": "11",
+      "pos_grch38": 118663373,
+      "allele_string": "C/T",
+      "consequence": "synonymous_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.96823,
+          "T": 0.03177
+        },
+        "AMR": {
+          "C": 0.804035,
+          "T": 0.195965
+        },
+        "EAS": {
+          "T": 0.22619,
+          "C": 0.77381
+        },
+        "EUR": {
+          "C": 0.786282,
+          "T": 0.213718
+        },
+        "SAS": {
+          "T": 0.374233,
+          "C": 0.625767
+        }
+      }
+    },
+    "rs10849087": {
+      "rsid": "rs10849087",
+      "chr": "12",
+      "pos_grch38": 4540899,
+      "allele_string": "C/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.379728,
+          "C": 0.620272
+        },
+        "AMR": {
+          "C": 0.801153,
+          "T": 0.198847
+        },
+        "EAS": {
+          "C": 0.977183,
+          "T": 0.022817
+        },
+        "EUR": {
+          "T": 0.218688,
+          "C": 0.781312
+        },
+        "SAS": {
+          "C": 0.853783,
+          "T": 0.146217
+        }
+      }
+    },
+    "rs10893507": {
+      "rsid": "rs10893507",
+      "chr": "11",
+      "pos_grch38": 126416693,
+      "allele_string": "A/C/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.591528,
+          "C": 0.408472
+        },
+        "AMR": {
+          "C": 0.544669,
+          "A": 0.455331
+        },
+        "EAS": {
+          "A": 0.65377,
+          "C": 0.34623
+        },
+        "EUR": {
+          "C": 0.514911,
+          "A": 0.485089
+        },
+        "SAS": {
+          "A": 0.393661,
+          "C": 0.606339
+        }
+      }
+    },
+    "rs10901252": {
+      "rsid": "rs10901252",
+      "chr": "9",
+      "pos_grch38": 133252613,
+      "allele_string": "G/A/C/T",
+      "consequence": "3_prime_UTR_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.176248,
+          "G": 0.823752
+        },
+        "AMR": {
+          "G": 0.95245,
+          "C": 0.04755
+        },
+        "EAS": {
+          "C": 0.201389,
+          "G": 0.798611
+        },
+        "EUR": {
+          "G": 0.915507,
+          "C": 0.084493
+        },
+        "SAS": {
+          "G": 0.771984,
+          "C": 0.228016
+        }
+      }
+    },
+    "rs11463187": {
+      "rsid": "rs11463187",
+      "chr": "1",
+      "pos_grch38": 21540323,
+      "allele_string": "-/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "-": 0.770045,
+          "G": 0.229955
+        },
+        "AMR": {
+          "-": 0.79683,
+          "G": 0.20317
+        },
+        "EAS": {
+          "-": 0.854167,
+          "G": 0.145833
+        },
+        "EUR": {
+          "G": 0.297217,
+          "-": 0.702783
+        },
+        "SAS": {
+          "-": 0.890593,
+          "G": 0.109407
+        }
+      }
+    },
+    "rs115257434": {
+      "rsid": "rs115257434",
+      "chr": "1",
+      "pos_grch38": 21570934,
+      "allele_string": "G/A/C",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "G": 0.985591,
+          "A": 0.014409
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "G": 0.981113,
+          "A": 0.018887
+        },
+        "SAS": {
+          "A": 0.001022,
+          "G": 0.998978
+        }
+      }
+    },
+    "rs116287860": {
+      "rsid": "rs116287860",
+      "chr": "6",
+      "pos_grch38": 24456679,
+      "allele_string": "A/C/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.994705,
+          "C": 0.005295
+        },
+        "AMR": {
+          "C": 0.0317,
+          "A": 0.9683
+        },
+        "EAS": {
+          "A": 0.994048,
+          "C": 0.005952
+        },
+        "EUR": {
+          "C": 0.039761,
+          "A": 0.960239
+        },
+        "SAS": {
+          "A": 0.96728,
+          "C": 0.03272
+        }
+      }
+    },
+    "rs121918007": {
+      "rsid": "rs121918007",
+      "chr": "1",
+      "pos_grch38": 21564139,
+      "allele_string": "G/A/C/T",
+      "consequence": "stop_gained",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "G": 1.0
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "A": 0.003976,
+          "G": 0.996024
+        },
+        "SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs121918019": {
+      "rsid": "rs121918019",
+      "chr": "1",
+      "pos_grch38": 21564094,
+      "allele_string": "G/A/C",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.999244,
+          "A": 0.000756
+        },
+        "AMR": {
+          "G": 1.0
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "G": 1.0
+        },
+        "SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs1260326": {
+      "rsid": "rs1260326",
+      "chr": "2",
+      "pos_grch38": 27508073,
+      "allele_string": "T/C/G",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.906203,
+          "T": 0.093797
+        },
+        "AMR": {
+          "C": 0.638329,
+          "T": 0.361671
+        },
+        "EAS": {
+          "T": 0.481151,
+          "C": 0.518849
+        },
+        "EUR": {
+          "C": 0.589463,
+          "T": 0.410537
+        },
+        "SAS": {
+          "C": 0.799591,
+          "T": 0.200409
+        }
+      }
+    },
+    "rs12985771": {
+      "rsid": "rs12985771",
+      "chr": "19",
+      "pos_grch38": 41725256,
+      "allele_string": "A/C/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.863086,
+          "C": 0.136914
+        },
+        "AMR": {
+          "A": 0.665706,
+          "C": 0.334294
+        },
+        "EAS": {
+          "A": 0.704365,
+          "C": 0.295635
+        },
+        "EUR": {
+          "A": 0.688867,
+          "C": 0.311133
+        },
+        "SAS": {
+          "C": 0.367076,
+          "A": 0.632924
+        }
+      }
+    },
+    "rs1318236": {
+      "rsid": "rs1318236",
+      "chr": "1",
+      "pos_grch38": 21625531,
+      "allele_string": "C/A/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.781392,
+          "T": 0.218608
+        },
+        "AMR": {
+          "T": 0.525937,
+          "C": 0.474063
+        },
+        "EAS": {
+          "T": 0.55754,
+          "C": 0.44246
+        },
+        "EUR": {
+          "T": 0.460239,
+          "C": 0.539761
+        },
+        "SAS": {
+          "T": 0.619632,
+          "C": 0.380368
+        }
+      }
+    },
+    "rs138587317": {
+      "rsid": "rs138587317",
+      "chr": "1",
+      "pos_grch38": 21563248,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {}
+    },
+    "rs139344622": {
+      "rsid": "rs139344622",
+      "chr": "2",
+      "pos_grch38": 241803427,
+      "allele_string": "A/G",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 1.0
+        },
+        "AMR": {
+          "A": 0.997118,
+          "G": 0.002882
+        },
+        "EAS": {
+          "A": 1.0
+        },
+        "EUR": {
+          "A": 0.997018,
+          "G": 0.002982
+        },
+        "SAS": {
+          "A": 0.998978,
+          "G": 0.001022
+        }
+      }
+    },
+    "rs141828605": {
+      "rsid": "rs141828605",
+      "chr": "2",
+      "pos_grch38": 241803397,
+      "allele_string": "C/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 1.0
+        },
+        "AMR": {
+          "C": 1.0
+        },
+        "EAS": {
+          "C": 1.0
+        },
+        "EUR": {
+          "C": 0.999006,
+          "T": 0.000994
+        },
+        "SAS": {
+          "C": 1.0
+        }
+      }
+    },
+    "rs146221974": {
+      "rsid": "rs146221974",
+      "chr": "6",
+      "pos_grch38": 24473633,
+      "allele_string": "G/A/C",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "G": 0.998559,
+          "A": 0.001441
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "G": 1.0
+        },
+        "SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs149344982": {
+      "rsid": "rs149344982",
+      "chr": "1",
+      "pos_grch38": 21563267,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.998487,
+          "A": 0.001513
+        },
+        "AMR": {
+          "G": 0.992795,
+          "A": 0.007205
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "A": 0.010934,
+          "G": 0.989066
+        },
+        "SAS": {
+          "G": 0.965235,
+          "A": 0.034765
+        }
+      }
+    },
+    "rs150107870": {
+      "rsid": "rs150107870",
+      "chr": "2",
+      "pos_grch38": 241804117,
+      "allele_string": "T/C",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.998487,
+          "C": 0.001513
+        },
+        "AMR": {
+          "C": 0.002882,
+          "T": 0.997118
+        },
+        "EAS": {
+          "T": 1.0
+        },
+        "EUR": {
+          "T": 0.991054,
+          "C": 0.008946
+        },
+        "SAS": {
+          "T": 0.998978,
+          "C": 0.001022
+        }
+      }
+    },
+    "rs150425699": {
+      "rsid": "rs150425699",
+      "chr": "16",
+      "pos_grch38": 768452,
+      "allele_string": "G/A/C/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.000756,
+          "G": 0.999244
+        },
+        "AMR": {
+          "A": 0.01585,
+          "G": 0.98415
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "A": 0.016899,
+          "G": 0.983101
+        },
+        "SAS": {
+          "A": 0.002045,
+          "G": 0.997955
+        }
+      }
+    },
+    "rs1697405": {
+      "rsid": "rs1697405",
+      "chr": "1",
+      "pos_grch38": 21577713,
+      "allele_string": "C/A/G/T",
+      "consequence": "3_prime_UTR_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.043116,
+          "C": 0.716339,
+          "T": 0.240545
+        },
+        "AMR": {
+          "T": 0.383285,
+          "C": 0.612392,
+          "A": 0.004323
+        },
+        "EAS": {
+          "T": 0.313492,
+          "C": 0.686508
+        },
+        "EUR": {
+          "A": 0.00497,
+          "T": 0.373757,
+          "C": 0.621272
+        },
+        "SAS": {
+          "T": 0.419223,
+          "C": 0.580777
+        }
+      }
+    },
+    "rs17145892": {
+      "rsid": "rs17145892",
+      "chr": "11",
+      "pos_grch38": 62432797,
+      "allele_string": "A/T",
+      "consequence": "intergenic_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.969743,
+          "T": 0.030257
+        },
+        "AMR": {
+          "A": 0.838617,
+          "T": 0.161383
+        },
+        "EAS": {
+          "A": 0.758929,
+          "T": 0.241071
+        },
+        "EUR": {
+          "A": 0.82008,
+          "T": 0.17992
+        },
+        "SAS": {
+          "T": 0.399796,
+          "A": 0.600204
+        }
+      }
+    },
+    "rs17300770": {
+      "rsid": "rs17300770",
+      "chr": "6",
+      "pos_grch38": 24462792,
+      "allele_string": "G/C",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.97882,
+          "C": 0.02118
+        },
+        "AMR": {
+          "G": 0.903458,
+          "C": 0.096542
+        },
+        "EAS": {
+          "C": 0.102183,
+          "G": 0.897817
+        },
+        "EUR": {
+          "G": 0.831014,
+          "C": 0.168986
+        },
+        "SAS": {
+          "C": 0.118609,
+          "G": 0.881391
+        }
+      }
+    },
+    "rs17580": {
+      "rsid": "rs17580",
+      "chr": "14",
+      "pos_grch38": 94380925,
+      "allele_string": "T/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.999244,
+          "A": 0.000756
+        },
+        "AMR": {
+          "A": 0.057637,
+          "T": 0.942363
+        },
+        "EAS": {
+          "T": 1.0
+        },
+        "EUR": {
+          "A": 0.05666,
+          "T": 0.94334
+        },
+        "SAS": {
+          "T": 1.0
+        }
+      }
+    },
+    "rs1780329": {
+      "rsid": "rs1780329",
+      "chr": "1",
+      "pos_grch38": 21576457,
+      "allele_string": "C/A/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.629349,
+          "A": 0.370651
+        },
+        "AMR": {
+          "A": 0.318444,
+          "C": 0.681556
+        },
+        "EAS": {
+          "C": 0.532738,
+          "A": 0.467262
+        },
+        "EUR": {
+          "A": 0.178926,
+          "C": 0.821074
+        },
+        "SAS": {
+          "C": 0.740286,
+          "A": 0.259714
+        }
+      }
+    },
+    "rs183821586": {
+      "rsid": "rs183821586",
+      "chr": "6",
+      "pos_grch38": 24473963,
+      "allele_string": "A/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 1.0
+        },
+        "AMR": {
+          "G": 0.001441,
+          "A": 0.998559
+        },
+        "EAS": {
+          "A": 1.0
+        },
+        "EUR": {
+          "A": 1.0
+        },
+        "SAS": {
+          "A": 1.0
+        }
+      }
+    },
+    "rs186021206": {
+      "rsid": "rs186021206",
+      "chr": "17",
+      "pos_grch38": 7166093,
+      "allele_string": "G/A",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "G": 0.997118,
+          "A": 0.002882
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "A": 0.005964,
+          "G": 0.994036
+        },
+        "SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs1862069": {
+      "rsid": "rs1862069",
+      "chr": "2",
+      "pos_grch38": 169077231,
+      "allele_string": "G/A",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.02118,
+          "A": 0.97882
+        },
+        "AMR": {
+          "G": 0.497118,
+          "A": 0.502882
+        },
+        "EAS": {
+          "G": 0.374008,
+          "A": 0.625992
+        },
+        "EUR": {
+          "G": 0.482107,
+          "A": 0.517893
+        },
+        "SAS": {
+          "A": 0.494888,
+          "G": 0.505112
+        }
+      }
+    },
+    "rs1935": {
+      "rsid": "rs1935",
+      "chr": "10",
+      "pos_grch38": 63168063,
+      "allele_string": "C/A/G/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.28593,
+          "C": 0.71407
+        },
+        "AMR": {
+          "G": 0.311239,
+          "C": 0.688761
+        },
+        "EAS": {
+          "G": 0.360119,
+          "C": 0.639881
+        },
+        "EUR": {
+          "C": 0.50994,
+          "G": 0.49006
+        },
+        "SAS": {
+          "G": 0.525562,
+          "C": 0.474438
+        }
+      }
+    },
+    "rs200173452": {
+      "rsid": "rs200173452",
+      "chr": "12",
+      "pos_grch38": 552099,
+      "allele_string": "C/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {}
+    },
+    "rs2183745": {
+      "rsid": "rs2183745",
+      "chr": "9",
+      "pos_grch38": 101456893,
+      "allele_string": "T/A",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.604387,
+          "T": 0.395613
+        },
+        "AMR": {
+          "A": 0.586455,
+          "T": 0.413545
+        },
+        "EAS": {
+          "T": 0.441468,
+          "A": 0.558532
+        },
+        "EUR": {
+          "T": 0.313121,
+          "A": 0.686879
+        },
+        "SAS": {
+          "A": 0.707566,
+          "T": 0.292434
+        }
+      }
+    },
+    "rs2297066": {
+      "rsid": "rs2297066",
+      "chr": "14",
+      "pos_grch38": 103100498,
+      "allele_string": "C/G/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.202723,
+          "C": 0.797277
+        },
+        "AMR": {
+          "C": 0.793948,
+          "G": 0.206052
+        },
+        "EAS": {
+          "C": 0.742063,
+          "G": 0.257937
+        },
+        "EUR": {
+          "C": 0.764414,
+          "G": 0.235586
+        },
+        "SAS": {
+          "C": 0.688139,
+          "G": 0.311861
+        }
+      }
+    },
+    "rs2393791": {
+      "rsid": "rs2393791",
+      "chr": "12",
+      "pos_grch38": 120986153,
+      "allele_string": "C/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.325265,
+          "T": 0.674735
+        },
+        "AMR": {
+          "T": 0.600865,
+          "C": 0.399135
+        },
+        "EAS": {
+          "C": 0.385913,
+          "T": 0.614087
+        },
+        "EUR": {
+          "C": 0.416501,
+          "T": 0.583499
+        },
+        "SAS": {
+          "C": 0.530675,
+          "T": 0.469325
+        }
+      }
+    },
+    "rs2402446": {
+      "rsid": "rs2402446",
+      "chr": "14",
+      "pos_grch38": 94399800,
+      "allele_string": "T/A",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.86233,
+          "T": 0.13767
+        },
+        "AMR": {
+          "T": 0.414986,
+          "A": 0.585014
+        },
+        "EAS": {
+          "A": 0.624008,
+          "T": 0.375992
+        },
+        "EUR": {
+          "A": 0.528827,
+          "T": 0.471173
+        },
+        "SAS": {
+          "A": 0.741309,
+          "T": 0.258691
+        }
+      }
+    },
+    "rs2500430": {
+      "rsid": "rs2500430",
+      "chr": "20",
+      "pos_grch38": 25298327,
+      "allele_string": "A/G/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.450076,
+          "A": 0.549924
+        },
+        "AMR": {
+          "A": 0.621037,
+          "G": 0.378963
+        },
+        "EAS": {
+          "G": 0.977183,
+          "A": 0.022817
+        },
+        "EUR": {
+          "G": 0.481113,
+          "A": 0.518887
+        },
+        "SAS": {
+          "G": 0.53272,
+          "A": 0.46728
+        }
+      }
+    },
+    "rs2608894": {
+      "rsid": "rs2608894",
+      "chr": "19",
+      "pos_grch38": 5847989,
+      "allele_string": "T/C",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.896369,
+          "T": 0.103631
+        },
+        "AMR": {
+          "C": 0.838617,
+          "T": 0.161383
+        },
+        "EAS": {
+          "T": 0.173611,
+          "C": 0.826389
+        },
+        "EUR": {
+          "C": 0.747515,
+          "T": 0.252485
+        },
+        "SAS": {
+          "T": 0.274029,
+          "C": 0.725971
+        }
+      }
+    },
+    "rs28601761": {
+      "rsid": "rs28601761",
+      "chr": "8",
+      "pos_grch38": 125487789,
+      "allele_string": "C/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.691377,
+          "G": 0.308623
+        },
+        "AMR": {
+          "C": 0.644092,
+          "G": 0.355908
+        },
+        "EAS": {
+          "G": 0.140873,
+          "C": 0.859127
+        },
+        "EUR": {
+          "C": 0.592445,
+          "G": 0.407555
+        },
+        "SAS": {
+          "G": 0.299591,
+          "C": 0.700409
+        }
+      }
+    },
+    "rs28929474": {
+      "rsid": "rs28929474",
+      "chr": "14",
+      "pos_grch38": 94378610,
+      "allele_string": "C/G/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 1.0
+        },
+        "AMR": {
+          "T": 0.004323,
+          "C": 0.995677
+        },
+        "EAS": {
+          "C": 1.0
+        },
+        "EUR": {
+          "C": 0.983101,
+          "T": 0.016899
+        },
+        "SAS": {
+          "C": 1.0
+        }
+      }
+    },
+    "rs34262244": {
+      "rsid": "rs34262244",
+      "chr": "19",
+      "pos_grch38": 17795098,
+      "allele_string": "G/A",
+      "consequence": "regulatory_region_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.301815,
+          "G": 0.698185
+        },
+        "AMR": {
+          "G": 0.726225,
+          "A": 0.273775
+        },
+        "EAS": {
+          "G": 0.755952,
+          "A": 0.244048
+        },
+        "EUR": {
+          "G": 0.700795,
+          "A": 0.299205
+        },
+        "SAS": {
+          "G": 0.812883,
+          "A": 0.187117
+        }
+      }
+    },
+    "rs3764246": {
+      "rsid": "rs3764246",
+      "chr": "16",
+      "pos_grch38": 760143,
+      "allele_string": "A/G",
+      "consequence": "non_coding_transcript_exon_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.900908,
+          "A": 0.099092
+        },
+        "AMR": {
+          "G": 0.471182,
+          "A": 0.528818
+        },
+        "EAS": {
+          "G": 0.393849,
+          "A": 0.606151
+        },
+        "EUR": {
+          "G": 0.254473,
+          "A": 0.745527
+        },
+        "SAS": {
+          "G": 0.592025,
+          "A": 0.407975
+        }
+      }
+    },
+    "rs41264915": {
+      "rsid": "rs41264915",
+      "chr": "1",
+      "pos_grch38": 155197995,
+      "allele_string": "A/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.261725,
+          "A": 0.738275
+        },
+        "AMR": {
+          "A": 0.925072,
+          "G": 0.074928
+        },
+        "EAS": {
+          "A": 0.979167,
+          "G": 0.020833
+        },
+        "EUR": {
+          "A": 0.867793,
+          "G": 0.132207
+        },
+        "SAS": {
+          "G": 0.09407,
+          "A": 0.90593
+        }
+      }
+    },
+    "rs41282145": {
+      "rsid": "rs41282145",
+      "chr": "9",
+      "pos_grch38": 101487225,
+      "allele_string": "T/A",
+      "consequence": "TF_binding_site_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.997731,
+          "A": 0.002269
+        },
+        "AMR": {
+          "T": 0.981268,
+          "A": 0.018732
+        },
+        "EAS": {
+          "T": 1.0
+        },
+        "EUR": {
+          "T": 0.971173,
+          "A": 0.028827
+        },
+        "SAS": {
+          "A": 0.001022,
+          "T": 0.998978
+        }
+      }
+    },
+    "rs41302559": {
+      "rsid": "rs41302559",
+      "chr": "20",
+      "pos_grch38": 57565383,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "G": 0.997118,
+          "A": 0.002882
+        },
+        "EAS": {
+          "A": 0.000992,
+          "G": 0.999008
+        },
+        "EUR": {
+          "A": 0.002982,
+          "G": 0.997018
+        },
+        "SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs4242592": {
+      "rsid": "rs4242592",
+      "chr": "8",
+      "pos_grch38": 118956736,
+      "allele_string": "T/A/C/G",
+      "consequence": "intergenic_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.026475,
+          "G": 0.973525
+        },
+        "AMR": {
+          "T": 0.485591,
+          "G": 0.514409
+        },
+        "EAS": {
+          "T": 0.232143,
+          "G": 0.767857
+        },
+        "EUR": {
+          "T": 0.44334,
+          "G": 0.55666
+        },
+        "SAS": {
+          "G": 0.686094,
+          "T": 0.313906
+        }
+      }
+    },
+    "rs4654748": {
+      "rsid": "rs4654748",
+      "chr": "1",
+      "pos_grch38": 21459575,
+      "allele_string": "C/A/G/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.935703,
+          "T": 0.064297
+        },
+        "AMR": {
+          "C": 0.567723,
+          "T": 0.432277
+        },
+        "EAS": {
+          "C": 0.421627,
+          "T": 0.578373
+        },
+        "EUR": {
+          "C": 0.525845,
+          "T": 0.474155
+        },
+        "SAS": {
+          "T": 0.444785,
+          "C": 0.555215
+        }
+      }
+    },
+    "rs5112": {
+      "rsid": "rs5112",
+      "chr": "19",
+      "pos_grch38": 44927023,
+      "allele_string": "C/G",
+      "consequence": "non_coding_transcript_exon_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.56354,
+          "C": 0.43646
+        },
+        "AMR": {
+          "C": 0.462536,
+          "G": 0.537464
+        },
+        "EAS": {
+          "G": 0.675595,
+          "C": 0.324405
+        },
+        "EUR": {
+          "C": 0.442346,
+          "G": 0.557654
+        },
+        "SAS": {
+          "C": 0.456033,
+          "G": 0.543967
+        }
+      }
+    },
+    "rs527478501": {
+      "rsid": "rs527478501",
+      "chr": "11",
+      "pos_grch38": 62072649,
+      "allele_string": "A/G",
+      "consequence": "intergenic_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 1.0
+        },
+        "AMR": {
+          "A": 1.0
+        },
+        "EAS": {
+          "A": 1.0
+        },
+        "EUR": {
+          "G": 0.000994,
+          "A": 0.999006
+        },
+        "SAS": {
+          "A": 1.0
+        }
+      }
+    },
+    "rs55714927": {
+      "rsid": "rs55714927",
+      "chr": "17",
+      "pos_grch38": 7176997,
+      "allele_string": "C/G/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.046899,
+          "C": 0.953101
+        },
+        "AMR": {
+          "C": 0.716138,
+          "T": 0.283862
+        },
+        "EAS": {
+          "T": 0.316468,
+          "C": 0.683532
+        },
+        "EUR": {
+          "T": 0.183897,
+          "C": 0.816103
+        },
+        "SAS": {
+          "T": 0.105317,
+          "C": 0.894683
+        }
+      }
+    },
+    "rs56392308": {
+      "rsid": "rs56392308",
+      "chr": "9",
+      "pos_grch38": 133255670,
+      "allele_string": "GGG/G/GG/GGGG",
+      "consequence": "frameshift_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "GG": 0.065809,
+          "GGG": 0.934191
+        },
+        "AMR": {
+          "GG": 0.043228,
+          "GGG": 0.956772
+        },
+        "EAS": {
+          "GGG": 1.0
+        },
+        "EUR": {
+          "GG": 0.095427,
+          "GGG": 0.904573
+        },
+        "SAS": {
+          "GGG": 0.970348,
+          "GG": 0.029652
+        }
+      }
+    },
+    "rs564968560": {
+      "rsid": "rs564968560",
+      "chr": "1",
+      "pos_grch38": 155614403,
+      "allele_string": "G/A/C",
+      "consequence": "3_prime_UTR_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.001513,
+          "G": 0.998487
+        },
+        "AMR": {
+          "G": 1.0
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "G": 0.988072,
+          "A": 0.011928
+        },
+        "SAS": {
+          "G": 1.0
+        }
+      }
+    },
+    "rs573778305": {
+      "rsid": "rs573778305",
+      "chr": "6",
+      "pos_grch38": 24429113,
+      "allele_string": "TT/T/TTT",
+      "consequence": "frameshift_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "TT": 1.0
+        },
+        "AMR": {
+          "TT": 1.0
+        },
+        "EAS": {
+          "TT": 1.0
+        },
+        "EUR": {
+          "T": 0.002982,
+          "TT": 0.997018
+        },
+        "SAS": {
+          "TT": 1.0
+        }
+      }
+    },
+    "rs5839764": {
+      "rsid": "rs5839764",
+      "chr": "2",
+      "pos_grch38": 241764203,
+      "allele_string": "C/G/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.708775,
+          "C": 0.291225
+        },
+        "AMR": {
+          "C": 0.713256,
+          "G": 0.286744
+        },
+        "EAS": {
+          "C": 0.589286,
+          "G": 0.410714
+        },
+        "EUR": {
+          "G": 0.383698,
+          "C": 0.616302
+        },
+        "SAS": {
+          "G": 0.289366,
+          "C": 0.710634
+        }
+      }
+    },
+    "rs59654817": {
+      "rsid": "rs59654817",
+      "chr": "19",
+      "pos_grch38": 41709489,
+      "allele_string": "A/C/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.706505,
+          "A": 0.293495
+        },
+        "AMR": {
+          "G": 0.635447,
+          "A": 0.364553
+        },
+        "EAS": {
+          "A": 0.539683,
+          "G": 0.460317
+        },
+        "EUR": {
+          "A": 0.280318,
+          "G": 0.719682
+        },
+        "SAS": {
+          "A": 0.515337,
+          "G": 0.484663
+        }
+      }
+    },
+    "rs601338": {
+      "rsid": "rs601338",
+      "chr": "19",
+      "pos_grch38": 48703417,
+      "allele_string": "G/A",
+      "consequence": "stop_gained",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.509077,
+          "A": 0.490923
+        },
+        "AMR": {
+          "G": 0.658501,
+          "A": 0.341499
+        },
+        "EAS": {
+          "G": 0.996032,
+          "A": 0.003968
+        },
+        "EUR": {
+          "G": 0.558648,
+          "A": 0.441352
+        },
+        "SAS": {
+          "A": 0.283231,
+          "G": 0.716769
+        }
+      }
+    },
+    "rs62193080": {
+      "rsid": "rs62193080",
+      "chr": "2",
+      "pos_grch38": 241800675,
+      "allele_string": "C/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.496218,
+          "G": 0.503782
+        },
+        "AMR": {
+          "G": 0.145533,
+          "C": 0.854467
+        },
+        "EAS": {
+          "G": 0.145833,
+          "C": 0.854167
+        },
+        "EUR": {
+          "C": 0.812127,
+          "G": 0.187873
+        },
+        "SAS": {
+          "C": 0.730061,
+          "G": 0.269939
+        }
+      }
+    },
+    "rs62621812": {
+      "rsid": "rs62621812",
+      "chr": "7",
+      "pos_grch38": 127375029,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "G": 0.995677,
+          "A": 0.004323
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "A": 0.019881,
+          "G": 0.980119
+        },
+        "SAS": {
+          "G": 0.997955,
+          "A": 0.002045
+        }
+      }
+    },
+    "rs635634": {
+      "rsid": "rs635634",
+      "chr": "9",
+      "pos_grch38": 133279427,
+      "allele_string": "T/A/C",
+      "consequence": "intergenic_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.913767,
+          "T": 0.086233
+        },
+        "AMR": {
+          "T": 0.119597,
+          "C": 0.880403
+        },
+        "EAS": {
+          "T": 0.186508,
+          "C": 0.813492
+        },
+        "EUR": {
+          "C": 0.815109,
+          "T": 0.184891
+        },
+        "SAS": {
+          "T": 0.131902,
+          "C": 0.868098
+        }
+      }
+    },
+    "rs6984305": {
+      "rsid": "rs6984305",
+      "chr": "8",
+      "pos_grch38": 9320758,
+      "allele_string": "A/C/G/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.789713,
+          "A": 0.210287
+        },
+        "AMR": {
+          "T": 0.78098,
+          "A": 0.21902
+        },
+        "EAS": {
+          "T": 0.988095,
+          "A": 0.011905
+        },
+        "EUR": {
+          "T": 0.909543,
+          "A": 0.090457
+        },
+        "SAS": {
+          "A": 0.08998,
+          "T": 0.91002
+        }
+      }
+    },
+    "rs6993155": {
+      "rsid": "rs6993155",
+      "chr": "8",
+      "pos_grch38": 125496809,
+      "allele_string": "A/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.438729,
+          "A": 0.561271
+        },
+        "AMR": {
+          "A": 0.89049,
+          "G": 0.10951
+        },
+        "EAS": {
+          "A": 0.575397,
+          "G": 0.424603
+        },
+        "EUR": {
+          "G": 0.036779,
+          "A": 0.963221
+        },
+        "SAS": {
+          "G": 0.196319,
+          "A": 0.803681
+        }
+      }
+    },
+    "rs7041150": {
+      "rsid": "rs7041150",
+      "chr": "9",
+      "pos_grch38": 106732343,
+      "allele_string": "C/A/T",
+      "consequence": "intergenic_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.041604,
+          "A": 0.958396
+        },
+        "AMR": {
+          "A": 0.381844,
+          "C": 0.618156
+        },
+        "EAS": {
+          "C": 0.454365,
+          "A": 0.545635
+        },
+        "EUR": {
+          "C": 0.60835,
+          "A": 0.39165
+        },
+        "SAS": {
+          "A": 0.602249,
+          "C": 0.397751
+        }
+      }
+    },
+    "rs708686": {
+      "rsid": "rs708686",
+      "chr": "19",
+      "pos_grch38": 5840608,
+      "allele_string": "C/T",
+      "consequence": "intergenic_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.125567,
+          "T": 0.874433
+        },
+        "AMR": {
+          "T": 0.443804,
+          "C": 0.556196
+        },
+        "EAS": {
+          "C": 0.638889,
+          "T": 0.361111
+        },
+        "EUR": {
+          "C": 0.71173,
+          "T": 0.28827
+        },
+        "SAS": {
+          "C": 0.649284,
+          "T": 0.350716
+        }
+      }
+    },
+    "rs71391445": {
+      "rsid": "rs71391445",
+      "chr": "16",
+      "pos_grch38": 72171123,
+      "allele_string": "AA/A/AAA",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "A": 0.398638,
+          "AA": 0.601362
+        },
+        "AMR": {
+          "A": 0.110951,
+          "AA": 0.889049
+        },
+        "EAS": {
+          "A": 0.003968,
+          "AA": 0.996032
+        },
+        "EUR": {
+          "AA": 0.837972,
+          "A": 0.162028
+        },
+        "SAS": {
+          "A": 0.0409,
+          "AA": 0.9591
+        }
+      }
+    },
+    "rs7247317": {
+      "rsid": "rs7247317",
+      "chr": "19",
+      "pos_grch38": 41712945,
+      "allele_string": "T/A/G",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.372163,
+          "G": 0.627837
+        },
+        "AMR": {
+          "T": 0.485591,
+          "G": 0.514409
+        },
+        "EAS": {
+          "T": 0.705357,
+          "G": 0.294643
+        },
+        "EUR": {
+          "G": 0.515905,
+          "T": 0.484095
+        },
+        "SAS": {
+          "T": 0.571575,
+          "G": 0.428425
+        }
+      }
+    },
+    "rs72704117": {
+      "rsid": "rs72704117",
+      "chr": "1",
+      "pos_grch38": 155205298,
+      "allele_string": "C/A/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.998487,
+          "T": 0.001513
+        },
+        "AMR": {
+          "T": 0.005764,
+          "C": 0.994236
+        },
+        "EAS": {
+          "C": 1.0
+        },
+        "EUR": {
+          "C": 0.981113,
+          "T": 0.018887
+        },
+        "SAS": {
+          "T": 0.003067,
+          "C": 0.996933
+        }
+      }
+    },
+    "rs73005873": {
+      "rsid": "rs73005873",
+      "chr": "19",
+      "pos_grch38": 8896954,
+      "allele_string": "G/A",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.791225,
+          "A": 0.208775
+        },
+        "AMR": {
+          "G": 0.704611,
+          "A": 0.295389
+        },
+        "EAS": {
+          "A": 0.21627,
+          "G": 0.78373
+        },
+        "EUR": {
+          "A": 0.37674,
+          "G": 0.62326
+        },
+        "SAS": {
+          "A": 0.312883,
+          "G": 0.687117
+        }
+      }
+    },
+    "rs757625335": {
+      "rsid": "rs757625335",
+      "chr": "19",
+      "pos_grch38": 48505357,
+      "allele_string": "G/A/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {}
+    },
+    "rs760077": {
+      "rsid": "rs760077",
+      "chr": "1",
+      "pos_grch38": 155208991,
+      "allele_string": "T/A/G",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.168818
+        },
+        "AMR": {
+          "T": 0.076923
+        },
+        "EAS": {
+          "T": 0.064748
+        },
+        "EUR": {
+          "T": 0.201835
+        },
+        "SAS": {
+          "T": 0.221039
+        }
+      }
+    },
+    "rs770162662": {
+      "rsid": "rs770162662",
+      "chr": "19",
+      "pos_grch38": 41755473,
+      "allele_string": "G/A/T",
+      "consequence": "5_prime_UTR_variant",
+      "freqs_1000g": {}
+    },
+    "rs77303550": {
+      "rsid": "rs77303550",
+      "chr": "16",
+      "pos_grch38": 72045758,
+      "allele_string": "C/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.847201,
+          "T": 0.152799
+        },
+        "AMR": {
+          "T": 0.353026,
+          "C": 0.646974
+        },
+        "EAS": {
+          "C": 0.759921,
+          "T": 0.240079
+        },
+        "EUR": {
+          "C": 0.793241,
+          "T": 0.206759
+        },
+        "SAS": {
+          "T": 0.082822,
+          "C": 0.917178
+        }
+      }
+    },
+    "rs773257111": {
+      "rsid": "rs773257111",
+      "chr": "1",
+      "pos_grch38": 21563143,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {}
+    },
+    "rs78689694": {
+      "rsid": "rs78689694",
+      "chr": "11",
+      "pos_grch38": 126364925,
+      "allele_string": "G/A/C",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.039334,
+          "G": 0.960666
+        },
+        "AMR": {
+          "G": 0.878963,
+          "C": 0.121037
+        },
+        "EAS": {
+          "G": 0.66369,
+          "C": 0.33631
+        },
+        "EUR": {
+          "C": 0.129225,
+          "G": 0.870775
+        },
+        "SAS": {
+          "C": 0.140082,
+          "G": 0.859918
+        }
+      }
+    },
+    "rs7955258": {
+      "rsid": "rs7955258",
+      "chr": "12",
+      "pos_grch38": 461781,
+      "allele_string": "A/G/T",
+      "consequence": "3_prime_UTR_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.381997,
+          "A": 0.618003
+        },
+        "AMR": {
+          "G": 0.644092,
+          "A": 0.355908
+        },
+        "EAS": {
+          "A": 0.613095,
+          "G": 0.386905
+        },
+        "EUR": {
+          "G": 0.60338,
+          "A": 0.39662
+        },
+        "SAS": {
+          "A": 0.50818,
+          "G": 0.49182
+        }
+      }
+    },
+    "rs822493": {
+      "rsid": "rs822493",
+      "chr": "1",
+      "pos_grch38": 155855602,
+      "allele_string": "C/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 1.0
+        },
+        "AMR": {
+          "T": 0.030259,
+          "C": 0.969741
+        },
+        "EAS": {
+          "C": 1.0
+        },
+        "EUR": {
+          "T": 0.022863,
+          "C": 0.977137
+        },
+        "SAS": {
+          "C": 0.969325,
+          "T": 0.030675
+        }
+      }
+    },
+    "rs8736": {
+      "rsid": "rs8736",
+      "chr": "19",
+      "pos_grch38": 54173495,
+      "allele_string": "T/C/G",
+      "consequence": "3_prime_UTR_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.313162,
+          "C": 0.686838
+        },
+        "AMR": {
+          "C": 0.658501,
+          "T": 0.341499
+        },
+        "EAS": {
+          "C": 0.781746,
+          "T": 0.218254
+        },
+        "EUR": {
+          "C": 0.56163,
+          "T": 0.43837
+        },
+        "SAS": {
+          "C": 0.45092,
+          "T": 0.54908
+        }
+      }
+    },
+    "rs9467148": {
+      "rsid": "rs9467148",
+      "chr": "6",
+      "pos_grch38": 24435774,
+      "allele_string": "G/A",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 0.729955,
+          "A": 0.270045
+        },
+        "AMR": {
+          "G": 0.785303,
+          "A": 0.214697
+        },
+        "EAS": {
+          "G": 0.980159,
+          "A": 0.019841
+        },
+        "EUR": {
+          "A": 0.244533,
+          "G": 0.755467
+        },
+        "SAS": {
+          "A": 0.184049,
+          "G": 0.815951
+        }
+      }
+    },
+    "rs9533095": {
+      "rsid": "rs9533095",
+      "chr": "13",
+      "pos_grch38": 42394913,
+      "allele_string": "G/T",
+      "consequence": "intron_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "T": 0.228442,
+          "G": 0.771558
+        },
+        "AMR": {
+          "G": 0.557637,
+          "T": 0.442363
+        },
+        "EAS": {
+          "G": 0.914683,
+          "T": 0.085317
+        },
+        "EUR": {
+          "T": 0.480119,
+          "G": 0.519881
+        },
+        "SAS": {
+          "G": 0.742331,
+          "T": 0.257669
+        }
+      }
+    },
+    "rs9621": {
+      "rsid": "rs9621",
+      "chr": "19",
+      "pos_grch38": 41727239,
+      "allele_string": "G/A",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "G": 1.0
+        },
+        "AMR": {
+          "A": 0.012968,
+          "G": 0.987032
+        },
+        "EAS": {
+          "G": 1.0
+        },
+        "EUR": {
+          "G": 0.967197,
+          "A": 0.032803
+        },
+        "SAS": {
+          "G": 0.998978,
+          "A": 0.001022
+        }
+      }
+    },
+    "rs9927389": {
+      "rsid": "rs9927389",
+      "chr": "16",
+      "pos_grch38": 764058,
+      "allele_string": "C/T",
+      "consequence": "missense_variant",
+      "freqs_1000g": {
+        "AFR": {
+          "C": 0.857791,
+          "T": 0.142209
+        },
+        "AMR": {
+          "C": 0.962536,
+          "T": 0.037464
+        },
+        "EAS": {
+          "T": 0.036706,
+          "C": 0.963294
+        },
+        "EUR": {
+          "C": 0.982107,
+          "T": 0.017893
+        },
+        "SAS": {
+          "C": 0.800613,
+          "T": 0.199387
+        }
+      }
+    }
+  }
+}

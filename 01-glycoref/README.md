@@ -1,8 +1,9 @@
-# 01 — GlycoRef (v0.2): Joint Genotype-Adjusted Reference Ranges for CEA & CA 19-9
+# 01 — GlycoRef (v0.3): Joint Genotype-Adjusted Reference Ranges for CEA, CA 19-9 & Multi-Biomarker Panel
 
-> **Research & Educational Software Only:** GlycoRef models constitutional *healthy baseline variation* caused by inherited germline genetics (`FUT2`, `FUT3`, `FUT6`, `ABO`, `ASGR1`, `CEACAM5`, `ST3GAL4`, `B3GALT5`, `B3GNT3`). It is **not** a medical device, does **not** diagnose or exclude cancer, and must never replace endoscopy, imaging, heterophile-antibody checks, or physician-guided workup.
+> **Research & Educational Software Only:** GlycoRef models constitutional *healthy baseline variation* caused by inherited germline genetics (`FUT2`, `FUT3`, `FUT6`, `ABO`, `ASGR1`, `CEACAM5`, `ST3GAL4`, `B3GALT5`, `B3GNT3`, `MUC1`, `MUC16`, `SERPINA1`, `AMY1`). It is **not** a medical device, does **not** diagnose or exclude cancer, and must never replace endoscopy, imaging, heterophile-antibody checks, or physician-guided workup.
 
-**Live Interactive Explorer (100% Client-Side, Zero Uploads):** https://estevecastells.github.io/science/glycoref/
+- **Live Interactive Explorer (100% Client-Side, Zero Uploads):** https://estevecastells.github.io/science/glycoref/
+- **Full Preprint Manuscript Draft:** [`MANUSCRIPT.md`](./MANUSCRIPT.md)
 
 ---
 
@@ -44,8 +45,17 @@ Scanning **3,099 coding variants across 807,162 exomes/genomes** in `FUT2`, `FUT
 
 ![Global ancestry FUT group prevalence and misclassification](./figures/fig1_ancestry_fut_groups.png)
 
-### 4. Visualizing How Germline DNA Moves Healthy Baselines Into the Red Zone
-`FUT2` non-secretor status pushes **both** CEA and CA 19-9 upward together (same-sign pleiotropy), whereas `FUT3/FUT6` (`rs708686-T`) pushes CEA up while lowering CA 19-9 (opposite-sign pleiotropy), and common/low-frequency European `CEACAM5` *cis*-pQTLs (`rs9621-A` `+0.71 SD` at `4.26%` EUR; `rs41309437-A` at `1.02%` EUR) shift CEA dramatically on their own.
+### 4. Empirical Validation Across All 2,504 Real Phased Human Genomes (1000 Genomes Phase 3)
+To verify our model under real linkage disequilibrium (not just simulation), we scored all **2,504 real phased human genomes (5,008 chromosomes)** directly from 1000 Genomes Phase 3 (`scripts/validate_1000g_real_genomes.py`):
+- **Strict cis-linkage proof:** `FUT3 314T` sits in *cis* with `202C` on **559/559 (100.0%)** real chromosomes (`508A` with `59G` on 99.1%; `1067A` with `59G` on 97.7%). A naive unphased SNP-counting script falsely classifies **29.0% of real Europeans** as `FUT3-null`!
+- **Real South Asian *se³⁰²* proof:** `rs200157007-T` had **0/179 cis co-occurrence** with `rs601338-A` and reclassified **63 of 489 real South Asians** into `FUT-high` (`9.4%` → **`22.3%`** — **57.8% missed** by 2-SNP panels!).
+- **Independent African *FUT3* `c.484G>A` (`rs28362463`) haplotype:** Found on **243/243 (100.0%) independent African chromosomes** without `59G`, `508A`, `202C`, or `1067A` (18.4% AF in 1000G AFR), highlighting an urgent need for prospective African CA 19-9 calibration.
+- **Empirical genetic co-elevation under real LD:** Personalized CEA & CA 19-9 genetic shifts correlate at **`r = +0.48` (EUR), `+0.50` (EAS), `+0.58` (AFR), `+0.40` (AMR), `+0.58` (SAS)** among CA 19-9 producers.
+
+![Validation on 2,504 real phased 1000 Genomes humans](./figures/fig6_1000g_real_genomes_validation.png)
+
+### 5. Visualizing How Germline DNA Moves Healthy Baselines Into the Red Zone & Multi-Biomarker Expansion (v0.3)
+`FUT2` non-secretor status pushes **both** CEA and CA 19-9 upward together (same-sign pleiotropy), whereas `FUT3/FUT6` (`rs708686-T`) pushes CEA up while lowering CA 19-9 (opposite-sign pleiotropy), and common/low-frequency European `CEACAM5` *cis*-pQTLs (`rs9621-A` `+0.71 SD` at `4.26%` EUR; `rs41309437-A` at `1.02%` EUR) shift CEA dramatically on their own. In **v0.3**, `glycoref` also extends to the full deCODE 6-biomarker panel (**`AFP`**, **`CA 125`**, **`CA 15-3`**, **`ALP`**) plus an **`AMY1` copy-number constitutional serum amylase** estimator.
 
 ![Joint healthy reference contours](./figures/fig2_joint_bivariate_contours.png)
 
@@ -85,15 +95,20 @@ Scanning **3,099 coding variants across 807,162 exomes/genomes** in `FUT2`, `FUT
 cd 01-glycoref
 uv sync --extra dev
 
-# Run automated replication & verification suite (8 tests)
+# Run automated replication & verification suite (9 tests)
 .venv/bin/pytest -v
 
 # Score a local 30x WGS VCF (checks common haplotypes + 888 rare gnomAD v4.1 coding variants!)
 .venv/bin/glycoref score --vcf my_genome_grch38.vcf.gz --ancestry EUR --cea 5.5 --ca199 65
 
-# Regenerate the v0.2 rare catalog, 500,000-person simulation tables, and all 5 figures
+# v0.3: Score secondary deCODE biomarkers (AFP, CA125, CA15_3, ALP) or AMY1 amylase copy number
+.venv/bin/glycoref panel --marker CA15_3 --snp rs760077=A/A --observed 35
+.venv/bin/glycoref amylase --amy1-cn 12 --observed 125
+
+# Regenerate the v0.2 rare catalog, 500k simulation, 2,504 real-genome validation, and all 6 figures
 .venv/bin/python scripts/build_v02_rare_catalog.py
 .venv/bin/python scripts/run_discovery_analysis.py
+.venv/bin/python scripts/validate_1000g_real_genomes.py
 ```
 
 ---

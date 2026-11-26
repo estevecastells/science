@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CholU Lab — Private N-of-1 Cholinergic Urticaria Trigger &amp; Sweat-Threshold Tracker</title>
+  <meta name="description" content="Free, open-source, 100% browser-local N-of-1 logger for cholinergic urticaria: track heat/exercise/stress triggers, sweat onset vs prickle onset, and test safe non-drug protocols privately." />
+  <link rel="canonical" href="https://estevecastells.github.io/science/cholu/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CholU Lab — Private N-of-1 Cholinergic Urticaria Tracker" />
+  <meta property="og:description" content="100% offline N-of-1 physiology logger & safe behavioral crossover tracker for cholinergic urticaria. Zero cloud uploads." />
+  <meta property="og:url" content="https://estevecastells.github.io/science/cholu/" />
+  <meta property="og:image" content="https://estevecastells.github.io/science/assets/hero-science.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --rose: #e11d48;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 56px; }
+    .topbar { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 14px; }
+    .topbar a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 680px; font-size: 0.95rem; }
+    .badge { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; align-self: start; }
+    .warn { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.86rem; color: #78350f; }
+    .grid { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.81rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; font-family: inherit; }
+    .btn { border: none; border-radius: 9px; padding: 9px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--rose); color: white; width: 100%; }
+    .btn-primary:hover { opacity: 0.93; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-sec { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; }
+    .kpi .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
+    .kpi .val { font-size: 1.32rem; font-weight: 800; margin-top: 3px; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); }
+    .chart-box { border: 1px solid var(--line); border-radius: 11px; background: white; margin-bottom: 14px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.74rem; text-transform: uppercase; color: #64748b; }
+    .del-btn { background: none; border: none; color: #94a3b8; cursor: pointer; font-weight: 700; }
+    .del-btn:hover { color: var(--rose); }
+    .proto-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; color: #134e4a; }
+    footer { margin-top: 26px; text-align: center; font-size: 0.8rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">&larr; Open Science Lab</a>
+      <a href="https://github.com/estevecastells/science/tree/main/02-cholu">Read Target Network Study on GitHub &rarr;</a>
+    </nav>
+
+    <header>
+      <div>
+        <h1>CholU Lab — Private N-of-1 Trigger &amp; Sweat Logger</h1>
+        <p class="subtitle">
+          Structured, privacy-first logger for <strong>Cholinergic Urticaria (CholU)</strong>: map your personal
+          trigger thresholds (heat, exercise, stress, humidity), separate <em>prickle-before-sweat</em> vs.
+          <em>sweat-onset</em> patterns, and run harmless behavioral A/B crossover trials privately.
+        </p>
+      </div>
+      <div class="badge">100% Local Storage — Zero Cloud Uploads</div>
+    </header>
+
+    <div class="warn">
+      <strong>Safety Notice:</strong> This is a non-medical self-observation notebook. Never alter prescribed medications
+      without your doctor. Seek urgent medical care if an episode involves facial/lip swelling, throat tightness,
+      dizziness, or shortness of breath.
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Log an Episode or Safe N-of-1 Session</h2>
+
+        <div class="proto-box">
+          <strong>Safe N-of-1 Crossover Helper:</strong>
+          <span id="coinText">Click below to randomly assign today's harmless behavioral condition (A: Standard routine vs. B: Gradual warm-up / sweat acclimatization).</span>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-sec" id="coinBtn" style="padding:5px 10px;font-size:0.78rem;">Flip Coin for Today's Condition</button>
+          </div>
+        </div>
+
+        <form id="logForm">
+          <div class="row2">
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="field">
+              <label for="trigger">Primary Trigger</label>
+              <select id="trigger">
+                <option value="Exercise">Exercise / Workout</option>
+                <option value="Hot Shower">Hot Shower / Bath</option>
+                <option value="Warm Room">Entering Warm Room</option>
+                <option value="Stress">Stress / Anxiety</option>
+                <option value="Sun / Morning">Morning Sun / Waking</option>
+                <option value="Spicy Food">Spicy / Hot Food</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="intensity">Peak Intensity (0–10)</label>
+              <input type="number" id="intensity" min="0" max="10" step="0.5" value="4" required />
+            </div>
+            <div class="field">
+              <label for="condition">N-of-1 Condition (Safe)</label>
+              <select id="condition">
+                <option value="A_Standard">A — Standard Routine</option>
+                <option value="B_GradualWarmup">B — Gradual Warm-Up / Sweat Acclim.</option>
+                <option value="C_CoolShowerRamp">C — Lukewarm-to-Warm Ramp</option>
+                <option value="None">Observational Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="prickleMin">Prickle Onset (min)</label>
+              <input type="number" id="prickleMin" min="0" max="120" step="1" value="6" />
+            </div>
+            <div class="field">
+              <label for="sweatMin">Visible Sweat Onset (min)</label>
+              <input type="number" id="sweatMin" min="0" max="120" step="1" value="12" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="tempC">Ambient Temp (&deg;C)</label>
+              <input type="number" id="tempC" min="-10" max="45" step="0.5" value="20" />
+            </div>
+            <div class="field">
+              <label for="humidity">Humidity (%)</label>
+              <input type="number" id="humidity" min="5" max="100" step="1" value="45" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="sleep">Prior Sleep Quality (1–5)</label>
+              <select id="sleep">
+                <option value="5">5 — Great</option>
+                <option value="4">4 — Good</option>
+                <option value="3" selected>3 — Fair</option>
+                <option value="2">2 — Poor</option>
+                <option value="1">1 — Very Poor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sweatRelief">Did Sweating Relieve It?</label>
+              <select id="sweatRelief">
+                <option value="Yes">Yes (relief once sweating)</option>
+                <option value="Partial">Partially</option>
+                <option value="No">No (persisted / worsened)</option>
+                <option value="NoSweat">Did not sweat (hypohidrotic)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Optional Notes (stays strictly in your browser)</label>
+            <input type="text" id="notes" placeholder="e.g., upper back prickling faded after 10 min cardio" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Entry Locally</button>
+        </form>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-sec" id="demoBtn">Load Synthetic Demo Data</button>
+          <button type="button" class="btn btn-sec" id="exportCsvBtn">Export CSV</button>
+          <button type="button" class="btn btn-sec" id="clearBtn">Clear All</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Personal Endotype Signals &amp; Crossover Summary</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="lbl">Logged Sessions</div>
+            <div class="val" id="kCount">0</div>
+            <div class="sub" id="kAvg">Avg intensity: --</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Sweat-Gap Signal</div>
+            <div class="val" id="kGap">--</div>
+            <div class="sub" id="kGapSub">Prickle vs. sweat onset</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Condition B vs. A</div>
+            <div class="val" id="kAB">--</div>
+            <div class="sub" id="kABSub">Mean intensity delta</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="trendSvg" viewBox="0 0 680 260" width="100%" height="auto" role="img" aria-label="Intensity trend across logged sessions"></svg>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Trigger</th>
+                <th>Cond.</th>
+                <th>Intensity</th>
+                <th>Prickle/Sweat</th>
+                <th>Relief?</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="logTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Open Science Lab — Investigation 02 (<code>02-cholu</code>) &middot; MIT License &middot; Data stored exclusively in browser <code>localStorage</code>.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cholu_lab_nof1_logs_v1";
+    document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+
+    function loadLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+
+    function render() {
+      const logs = loadLogs().sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById("kCount").textContent = String(logs.length);
+
+      if (!logs.length) {
+        document.getElementById("kAvg").textContent = "Avg intensity: --";
+        document.getElementById("kGap").textContent = "--";
+        document.getElementById("kGapSub").textContent = "Log sessions or click Demo";
+        document.getElementById("kAB").textContent = "--";
+        document.getElementById("kABSub").textContent = "Need both A & B sessions";
+        document.getElementById("logTable").innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:18px;">No local entries yet. Log a session or load synthetic demo data to see how N-of-1 tracking works.</td></tr>';
+        document.getElementById("trendSvg").innerHTML = '<text x="340" y="135" text-anchor="middle" fill="#94a3b8" font-size="13">Session intensity &amp; sweat-gap timeline will appear here</text>';
+        return;
+      }
+
+      const avgInt = logs.reduce((s, x) => s + x.intensity, 0) / logs.length;
+      document.getElementById("kAvg").textContent = `Avg intensity: ${avgInt.toFixed(1)} / 10`;
+
+      const gaps = logs.filter(x => x.sweatMin != null && x.prickleMin != null).map(x => x.sweatMin - x.prickleMin);
+      const meanGap = gaps.length ? gaps.reduce((a, b) => a + b, 0) / gaps.length : 0;
+      const reliefPct = (logs.filter(x => x.sweatRelief === "Yes").length / logs.length) * 100;
+      document.getElementById("kGap").textContent = `${meanGap >= 0 ? "+" : ""}${meanGap.toFixed(1)} min`;
+      document.getElementById("kGapSub").textContent = `${reliefPct.toFixed(0)}% relieved once sweating`;
+
+      const condA = logs.filter(x => x.condition === "A_Standard");
+      const condB = logs.filter(x => x.condition === "B_GradualWarmup");
+      if (condA.length && condB.length) {
+        const mA = condA.reduce((s, x) => s + x.intensity, 0) / condA.length;
+        const mB = condB.reduce((s, x) => s + x.intensity, 0) / condB.length;
+        const diff = mB - mA;
+        document.getElementById("kAB").textContent = `${diff > 0 ? "+" : ""}${diff.toFixed(1)} pts`;
+        document.getElementById("kABSub").textContent = `B (${mB.toFixed(1)}, n=${condB.length}) vs A (${mA.toFixed(1)}, n=${condA.length})`;
+      } else {
+        document.getElementById("kAB").textContent = "--";
+        document.getElementById("kABSub").textContent = "Log both A & B sessions";
+      }
+
+      // Render SVG timeline
+      const W = 680, H = 260, pad = { l: 48, r: 22, t: 22, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const sx = i => pad.l + (logs.length === 1 ? pw / 2 : (i / (logs.length - 1)) * pw);
+      const sy = v => pad.t + ph - (v / 10) * ph;
+      let svg = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#ffffff" />`;
+      for (const yv of [0, 2, 4, 6, 8, 10]) {
+        const py = sy(yv);
+        svg += `<line x1="${pad.l}" y1="${py}" x2="${pad.l + pw}" y2="${py}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pad.l - 8}" y="${py + 4}" text-anchor="end" fill="#64748b" font-size="10.5">${yv}</text>`;
+      }
+      const linePath = logs.map((x, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(x.intensity).toFixed(1)}`).join(" ");
+      svg += `<path d="${linePath}" fill="none" stroke="#94a3b8" stroke-width="2" />`;
+      logs.forEach((x, i) => {
+        const col = x.condition === "B_GradualWarmup" ? "#0d9488" : x.condition === "A_Standard" ? "#e11d48" : "#2563eb";
+        svg += `<circle cx="${sx(i).toFixed(1)}" cy="${sy(x.intensity).toFixed(1)}" r="5.5" fill="${col}" stroke="white" stroke-width="1.5" />`;
+      });
+      svg += `<text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Logged Sessions (Red = A Standard · Teal = B Gradual Warm-Up · Blue = Other)</text>`;
+      svg += `<text transform="rotate(-90)" x="${-(pad.t + ph / 2)}" y="15" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Intensity (0–10)</text>`;
+      document.getElementById("trendSvg").innerHTML = svg;
+
+      // Render table
+      document.getElementById("logTable").innerHTML = [...logs].reverse().map(x => `
+        <tr>
+          <td>${x.date}</td>
+          <td>${x.trigger}</td>
+          <td>${x.condition.replace("_", " ")}</td>
+          <td><strong>${x.intensity}</strong>/10</td>
+          <td>${x.prickleMin}m / ${x.sweatMin}m</td>
+          <td>${x.sweatRelief}</td>
+          <td><button class="del-btn" data-id="${x.id}" title="Delete">&times;</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = loadLogs().filter(item => item.id !== btn.dataset.id);
+          saveLogs(next);
+          render();
+        });
+      });
+    }
+
+    document.getElementById("logForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const logs = loadLogs();
+      logs.push({
+        id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+        date: document.getElementById("date").value,
+        trigger: document.getElementById("trigger").value,
+        intensity: parseFloat(document.getElementById("intensity").value),
+        condition: document.getElementById("condition").value,
+        prickleMin: parseInt(document.getElementById("prickleMin").value, 10) || 0,
+        sweatMin: parseInt(document.getElementById("sweatMin").value, 10) || 0,
+        tempC: parseFloat(document.getElementById("tempC").value) || 20,
+        humidity: parseInt(document.getElementById("humidity").value, 10) || 45,
+        sleep: parseInt(document.getElementById("sleep").value, 10) || 3,
+        sweatRelief: document.getElementById("sweatRelief").value,
+        notes: document.getElementById("notes").value.trim(),
+      });
+      saveLogs(logs);
+      document.getElementById("notes").value = "";
+      render();
+    });
+
+    document.getElementById("coinBtn").addEventListener("click", () => {
+      const pick = Math.random() < 0.5 ? "A_Standard" : "B_GradualWarmup";
+      document.getElementById("condition").value = pick;
+      document.getElementById("coinText").textContent =
+        pick === "A_Standard"
+          ? "Assigned: Condition A (Standard Routine)."
+          : "Assigned: Condition B (Gradual Warm-Up / Sweat Acclimatization).";
+    });
+
+    document.getElementById("demoBtn").addEventListener("click", () => {
+      const demo = [
+        { id: "d1", date: "2026-11-15", trigger: "Exercise", intensity: 6.5, condition: "A_Standard", prickleMin: 5, sweatMin: 13, tempC: 19, humidity: 42, sleep: 3, sweatRelief: "Yes", notes: "Demo synthetic entry" },
+        { id: "d2", date: "2026-11-16", trigger: "Exercise", intensity: 3.5, condition: "B_GradualWarmup", prickleMin: 9, sweatMin: 11, tempC: 20, humidity: 46, sleep: 4, sweatRelief: "Yes", notes: "Demo synthetic entry" },
+        { id: "d3", date: "2026-11-18", trigger: "Hot Shower", intensity: 5.5, condition: "A_Standard", prickleMin: 3, sweatMin: 9, tempC: 18, humidity: 40, sleep: 2, sweatRelief: "Partial", notes: "Demo synthetic entry" },
+        { id: "d4", date: "2026-11-19", trigger: "Exercise", intensity: 3.0, condition: "B_GradualWarmup", prickleMin: 10, sweatMin: 11, tempC: 20, humidity: 48, sleep: 4, sweatRelief: "Yes", notes: "Demo synthetic entry" },
+        { id: "d5", date: "2026-11-21", trigger: "Warm Room", intensity: 5.0, condition: "A_Standard", prickleMin: 4, sweatMin: 12, tempC: 23, humidity: 38, sleep: 3, sweatRelief: "NoSweat", notes: "Demo synthetic entry" },
+        { id: "d6", date: "2026-11-23", trigger: "Exercise", intensity: 2.5, condition: "B_GradualWarmup", prickleMin: 11, sweatMin: 12, tempC: 20, humidity: 47, sleep: 5, sweatRelief: "Yes", notes: "Demo synthetic entry" },
+      ];
+      saveLogs(demo);
+      render();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const logs = loadLogs();
+      if (!logs.length) return;
+      const cols = ["date", "trigger", "condition", "intensity", "prickleMin", "sweatMin", "tempC", "humidity", "sleep", "sweatRelief", "notes"];
+      const csv = [cols.join(","), ...logs.map(r => cols.map(c => JSON.stringify(r[c] ?? "")).join(","))].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "cholu-nof1-log.csv";
+      a.click();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

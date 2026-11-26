@@ -1,0 +1,73 @@
+# GlycoRef v0.3 Multi-Biomarker Tumor & Constitutional Enzyme Reference Panel
+# Sources: Olafsson et al. (CEBP 2020, PMID 31666285; GCST009647-GCST009652),
+#          Ensembl 1000G Phase 3, Usher et al. (Nat Genet 2015), Perry et al. (Nat Genet 2007)
+
+biomarkers:
+  AFP:
+    full_name: "Alpha-fetoprotein"
+    unit: "ng/mL"
+    standard_cutoff: 10.0
+    population_median: 2.8
+    total_sd_log: 0.48
+    accession: "GCST009651"
+    variants:
+      - {rsid: "rs28929474", gene: "SERPINA1", effect_allele: "T", beta_sd: -0.85, eaf_eur: 0.0169, note: "Pi*Z allele (p.Glu366Lys) — strongly lowers baseline AFP"}
+      - {rsid: "rs17580",    gene: "SERPINA1", effect_allele: "A", beta_sd: -0.38, eaf_eur: 0.0567, note: "Pi*S allele (p.Glu288Val)"}
+      - {rsid: "rs2402446",  gene: "SERPINA1", effect_allele: "T", beta_sd:  0.06, eaf_eur: 0.4712, note: "Common SERPINA1/SERPINA11 modifier"}
+
+  CA125:
+    full_name: "Cancer Antigen 125 (MUC16)"
+    unit: "U/mL"
+    standard_cutoff: 35.0
+    population_median: 10.5
+    total_sd_log: 0.52
+    accession: "GCST009647"
+    variants:
+      - {rsid: "rs62193080",  gene: "GAL3ST2", effect_allele: "G", beta_sd: -0.32, eaf_eur: 0.1879, note: "Galactose-3-O-sulfotransferase 2 (shared glycan sulfation locus with CEA!)"}
+      - {rsid: "rs141828605", gene: "GAL3ST2", effect_allele: "T", beta_sd:  0.91, eaf_eur: 0.0010, note: "Rare large-effect GAL3ST2 variant"}
+      - {rsid: "rs139344622", gene: "GAL3ST2", effect_allele: "G", beta_sd:  0.68, eaf_eur: 0.0030, note: "Rare GAL3ST2 variant"}
+      - {rsid: "rs150107870", gene: "GAL3ST2", effect_allele: "C", beta_sd:  0.61, eaf_eur: 0.0089, note: "Low-frequency GAL3ST2 variant"}
+      - {rsid: "rs73005873",  gene: "MUC16",   effect_allele: "A", beta_sd:  0.14, eaf_eur: 0.3767, note: "cis-pQTL in MUC16"}
+      - {rsid: "rs150425699", gene: "MSLN",    effect_allele: "A", beta_sd: -0.74, eaf_eur: 0.0169, note: "Mesothelin (CA 125 binding partner)"}
+      - {rsid: "rs9927389",   gene: "MSLN",    effect_allele: "T", beta_sd: -0.46, eaf_eur: 0.0179, note: "Mesothelin variant"}
+      - {rsid: "rs3764246",   gene: "MSLN",    effect_allele: "G", beta_sd: -0.15, eaf_eur: 0.2545, note: "Common MSLN/CIAO3 modifier"}
+
+  CA15_3:
+    full_name: "Cancer Antigen 15-3 (MUC1)"
+    unit: "U/mL"
+    standard_cutoff: 30.0
+    population_median: 11.0
+    total_sd_log: 0.42
+    accession: "GCST009649"
+    variants:
+      - {rsid: "rs760077",    gene: "MUC1/THBS3", effect_allele: "A", beta_sd:  0.86, eaf_eur: 0.3540, note: "Major MUC1 cis-pQTL (p=1e-300; explains >35% of CA 15-3 variance!)"}
+      - {rsid: "rs41264915",  gene: "THBS3/MUC1", effect_allele: "G", beta_sd:  0.38, eaf_eur: 0.1322, note: "Secondary MUC1 locus"}
+      - {rsid: "rs72704117",  gene: "THBS3/MUC1", effect_allele: "T", beta_sd: -0.38, eaf_eur: 0.0189, note: "Low-frequency MUC1 modifier"}
+      - {rsid: "rs564968560", gene: "MSTO1",      effect_allele: "A", beta_sd: -0.37, eaf_eur: 0.0119, note: "MSTO1/MUC1 locus"}
+      - {rsid: "rs2519093",   gene: "ABO",        effect_allele: "T", beta_sd: -0.33, eaf_eur: 0.1849, note: "Pleiotropic ABO A1 locus (shared with CEA & ALP!)"}
+
+  ALP:
+    full_name: "Alkaline Phosphatase (Serum)"
+    unit: "U/L"
+    standard_cutoff: 120.0
+    population_median: 66.0
+    total_sd_log: 0.26
+    accession: "GCST009652"
+    variants:
+      - {rsid: "rs55714927",  gene: "ASGR1",   effect_allele: "T", beta_sd:  0.07, eaf_eur: 0.1839, note: "Shared hepatic ASGR1 clearance locus with CEA"}
+      - {rsid: "rs200489612", gene: "ASGR1/DLG4", effect_allele: "A", beta_sd: 1.25, eaf_eur: 0.0048, note: "ASGR1 del12 clearance locus — benignly elevates ALP & B12 without liver disease!"}
+      - {rsid: "rs78689694",  gene: "ST3GAL4", effect_allele: "C", beta_sd: -0.05, eaf_eur: 0.1292, note: "Shared ST3GAL4 sialylation locus with CEA"}
+      - {rsid: "rs17300770",  gene: "GPLD1",   effect_allele: "C", beta_sd: -0.09, eaf_eur: 0.1690, note: "GPI-anchor phospholipase D1"}
+      - {rsid: "rs146221974", gene: "GPLD1",   effect_allele: "A", beta_sd: -0.51, eaf_eur: 0.0010, note: "Rare GPLD1 variant"}
+
+# Constitutional Serum Amylase & AMY1 Copy-Number Variation (CNV) Model
+# Total serum amylase = Pancreatic isoform (AMY2A/AMY2B, ~32 U/L median) + Salivary isoform (AMY1, scales linearly with diploid copy number 2..18!)
+# Reference: Perry et al. (Nat Genet 2007), Falchi et al. (Nat Genet 2014), Usher et al. (Nat Genet 2015)
+amy1_amylase:
+  unit: "U/L"
+  standard_cutoff: 100.0
+  pancreatic_baseline_u_l: 32.0
+  salivary_per_amy1_copy_u_l: 5.8
+  population_median_cn: 6
+  within_cn_sd_u_l: 14.0
+  notes: "Normal human diploid AMY1 copy number ranges from 2 to 18+. High AMY1 copy number (e.g., 10-16 copies) produces benign constitutional salivary hyperamylasemia with normal pancreatic lipase."

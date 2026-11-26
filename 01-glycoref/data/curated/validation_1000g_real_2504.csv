@@ -1,0 +1,6 @@
+ancestry,n_real_humans,real_fut3_null_pct,real_fut_high_2snp_pct,real_fut_high_v02_pct,real_sas_or_other_flips_into_fut_high,real_2snp_missed_fut_high_pct,real_naive_cis_false_null_pct,real_eur_min_misclass_pct,real_max_personalized_cea_p99,real_genetic_corr_all,real_genetic_corr_producers
+EUR,503,5.96,19.88,19.88,0,0.0,29.03,12.72,9.27,0.181,0.48
+EAS,504,11.71,17.66,17.66,0,0.0,3.77,58.93,6.54,0.033,0.503
+AFR,661,21.48,20.12,20.12,0,0.0,10.29,45.08,6.54,0.121,0.58
+AMR,347,15.27,12.68,12.68,0,0.0,19.02,40.63,7.62,-0.049,0.402
+SAS,489,14.52,9.41,22.29,63,57.8,16.16,46.42,6.62,0.069,0.577

@@ -12,3 +12,6 @@ dist/
 *.fastq
 *.fastq.gz
 personal_data/
+.agents/
+.agent/
+

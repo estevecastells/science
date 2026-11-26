@@ -1,0 +1,934 @@
+[
+  {
+    "target": "IL5RA",
+    "module": "eosinophil_type2",
+    "drug_name": "BENRALIZUMAB",
+    "drug_id": "CHEMBL1742991",
+    "drug_type": "Antibody",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 0,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "",
+      "asthma",
+      ""
+    ]
+  },
+  {
+    "target": "IL4R",
+    "module": "eosinophil_type2",
+    "drug_name": "DUPILUMAB",
+    "drug_id": "CHEMBL2108675",
+    "drug_type": "Antibody",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 0,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic eczema",
+      "asthma",
+      "",
+      "Nasal polyposis"
+    ]
+  },
+  {
+    "target": "TSLP",
+    "module": "eosinophil_type2",
+    "drug_name": "TEZEPELUMAB",
+    "drug_id": "CHEMBL3707229",
+    "drug_type": "Antibody",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 0,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "asthma",
+      "asthma",
+      "asthma",
+      ""
+    ]
+  },
+  {
+    "target": "IL31RA",
+    "module": "sensory_pruritus",
+    "drug_name": "NEMOLIZUMAB",
+    "drug_id": "CHEMBL4297794",
+    "drug_type": "Antibody",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 0,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic eczema",
+      "Pruritus",
+      "prurigo nodularis",
+      "atopic eczema"
+    ]
+  },
+  {
+    "target": "BTK",
+    "module": "mast_cell_activation",
+    "drug_name": "RITLECITINIB",
+    "drug_id": "CHEMBL4085457",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 1,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "alopecia areata",
+      "vitiligo",
+      "",
+      ""
+    ]
+  },
+  {
+    "target": "BTK",
+    "module": "mast_cell_activation",
+    "drug_name": "RILZABRUTINIB",
+    "drug_id": "CHEMBL3702854",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 1,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "autoimmune thrombocytopenic purpura",
+      "pemphigus foliaceus",
+      "pemphigus vulgaris",
+      "autoimmune thrombocytopenic purpura"
+    ]
+  },
+  {
+    "target": "BTK",
+    "module": "mast_cell_activation",
+    "drug_name": "IBRUTINIB",
+    "drug_id": "CHEMBL1873475",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 1,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "B-cell chronic lymphocytic leukemia",
+      "mantle cell lymphoma",
+      "",
+      "macroglobulinemia"
+    ]
+  },
+  {
+    "target": "BTK",
+    "module": "mast_cell_activation",
+    "drug_name": "TIRABRUTINIB",
+    "drug_id": "CHEMBL4071161",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 1,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "neoplasm",
+      "pemphigus",
+      "primary central nervous system lymphoma",
+      "B-cell non-Hodgkin lymphoma"
+    ]
+  },
+  {
+    "target": "TRPV1",
+    "module": "sensory_pruritus",
+    "drug_name": "ACETAMINOPHEN",
+    "drug_id": "CHEMBL112",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 1,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "Pain",
+      "",
+      ""
+    ]
+  },
+  {
+    "target": "TRPV1",
+    "module": "sensory_pruritus",
+    "drug_name": "CAPSAICIN",
+    "drug_id": "CHEMBL294199",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 1,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "Pain",
+      "",
+      ""
+    ]
+  },
+  {
+    "target": "KIT",
+    "module": "mast_cell_activation",
+    "drug_name": "RIPRETINIB",
+    "drug_id": "CHEMBL4216467",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 10,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "gastrointestinal stromal tumor",
+      "gastrointestinal stromal tumor",
+      "neoplasm",
+      "gastrointestinal stromal tumor"
+    ]
+  },
+  {
+    "target": "KIT",
+    "module": "mast_cell_activation",
+    "drug_name": "AVAPRITINIB",
+    "drug_id": "CHEMBL4204794",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 10,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "gastrointestinal stromal tumor",
+      "",
+      "gastrointestinal stromal tumor",
+      "gastrointestinal stromal tumor"
+    ]
+  },
+  {
+    "target": "KIT",
+    "module": "mast_cell_activation",
+    "drug_name": "MIDOSTAURIN",
+    "drug_id": "CHEMBL608533",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 10,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "mast cell leukemia",
+      "mastocytosis",
+      "acute myeloid leukemia by FAB classification",
+      "systemic mastocytosis"
+    ]
+  },
+  {
+    "target": "KIT",
+    "module": "mast_cell_activation",
+    "drug_name": "IMATINIB MESYLATE",
+    "drug_id": "CHEMBL1642",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 10,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "chronic myeloid leukemia",
+      "chronic myeloid leukemia",
+      "",
+      "acute lymphoblastic leukemia"
+    ]
+  },
+  {
+    "target": "KIT",
+    "module": "mast_cell_activation",
+    "drug_name": "MASITINIB",
+    "drug_id": "CHEMBL1908391",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 10,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "neoplasm",
+      "amyotrophic lateral sclerosis",
+      "gastrointestinal stromal tumor",
+      ""
+    ]
+  },
+  {
+    "target": "TACR1",
+    "module": "sensory_pruritus",
+    "drug_name": "APREPITANT",
+    "drug_id": "CHEMBL1471",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 15,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Nausea",
+      "cancer",
+      "Nausea and vomiting",
+      "Chemotherapy-induced nausea and vomiting"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "CHLORPHENIRAMINE MALEATE",
+    "drug_id": "CHEMBL1659",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Cough",
+      "seasonal allergic rhinitis",
+      "Nasal congestion",
+      "common cold"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DEXCHLORPHENIRAMINE",
+    "drug_id": "CHEMBL1201353",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic disease",
+      ""
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DIMETHINDENE",
+    "drug_id": "CHEMBL22108",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Pruritus",
+      "",
+      "allergic disease",
+      "atopic eczema"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "BROMODIPHENHYDRAMINE",
+    "drug_id": "CHEMBL1201245",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "seasonal allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "TRIPROLIDINE",
+    "drug_id": "CHEMBL855",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "seasonal allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "KETOTIFEN",
+    "drug_id": "CHEMBL534",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic conjunctivitis",
+      "",
+      "atopic conjunctivitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "CYPROHEPTADINE",
+    "drug_id": "CHEMBL516",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "rhinitis",
+      "allergic disease",
+      ""
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "AZELASTINE HYDROCHLORIDE",
+    "drug_id": "CHEMBL1200809",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "seasonal allergic rhinitis",
+      "",
+      "atopic conjunctivitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "EBASTINE",
+    "drug_id": "CHEMBL305660",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic disease",
+      "irritable bowel syndrome",
+      "prostate cancer",
+      "Cough"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "AZATADINE",
+    "drug_id": "CHEMBL946",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "EPINASTINE",
+    "drug_id": "CHEMBL1106",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic conjunctivitis",
+      "allergic disease",
+      "eye allergy",
+      "seasonal allergic rhinitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "MIZOLASTINE",
+    "drug_id": "CHEMBL94454",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "LORATADINE",
+    "drug_id": "CHEMBL998",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "",
+      "seasonal allergic rhinitis",
+      ""
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "LEVOCABASTINE",
+    "drug_id": "CHEMBL1615438",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic conjunctivitis",
+      "Nasal congestion",
+      "eye allergy",
+      "perennial allergic rhinitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "PYRILAMINE",
+    "drug_id": "CHEMBL511",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Pruritus",
+      "Allergy",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "CHLORPHENIRAMINE",
+    "drug_id": "CHEMBL505",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease",
+      "seasonal allergic rhinitis",
+      "Allergy"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "CHLORPHENOXAMINE",
+    "drug_id": "CHEMBL2110774",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Pruritus",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "METHYLPROMAZINE",
+    "drug_id": "CHEMBL829",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "EMEDASTINE DIFUMARATE",
+    "drug_id": "CHEMBL2103739",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "BEPOTASTINE BESYLATE",
+    "drug_id": "CHEMBL1201759",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic conjunctivitis",
+      "",
+      "",
+      "Pruritus"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "PHENINDAMINE",
+    "drug_id": "CHEMBL278398",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "common cold",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DEXCHLORPHENIRAMINE MALEATE",
+    "drug_id": "CHEMBL1200927",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "angioedema",
+      "seasonal allergic rhinitis",
+      "urticaria",
+      "perennial allergic rhinitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "PYRILAMINE MALEATE",
+    "drug_id": "CHEMBL1201006",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "seasonal allergic rhinitis",
+      "Cough",
+      "common cold",
+      "Nasal congestion"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "OLOPATADINE",
+    "drug_id": "CHEMBL1189432",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "atopic conjunctivitis",
+      "",
+      ""
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "BROMPHENIRAMINE MALEATE",
+    "drug_id": "CHEMBL1200961",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Cough",
+      "Nasal congestion",
+      "seasonal allergic rhinitis",
+      "sinusitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "BROMPHENIRAMINE",
+    "drug_id": "CHEMBL811",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DOXYLAMINE",
+    "drug_id": "CHEMBL1004",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "allergic disease",
+      "Nausea",
+      "Vomiting"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DIPHENYLPYRALINE",
+    "drug_id": "CHEMBL1492",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DEXBROMPHENIRAMINE MALEATE",
+    "drug_id": "CHEMBL1200638",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "seasonal allergic rhinitis",
+      "Nasal congestion",
+      "common cold",
+      "Headache"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+    "drug_id": "CHEMBL1201190",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "perennial allergic rhinitis",
+      "seasonal allergic rhinitis",
+      "Pruritus",
+      "atopic eczema"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "TRIPELENNAMINE",
+    "drug_id": "CHEMBL1241",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Pruritus",
+      "hypersensitivity",
+      "allergic disease"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "HYDROXYZINE PAMOATE",
+    "drug_id": "CHEMBL1200467",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "neurotic disorder",
+      "urticaria",
+      "anxiety disorder",
+      "Pruritus"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "PROMETHAZINE",
+    "drug_id": "CHEMBL643",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "Pruritus",
+      "Nausea",
+      "allergic disease",
+      ""
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DOXEPIN",
+    "drug_id": "CHEMBL1628227",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "",
+      "Pruritus",
+      "major depressive disorder"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "OXATOMIDE",
+    "drug_id": "CHEMBL13828",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "seasonal allergic rhinitis",
+      "allergic disease",
+      "Duchenne muscular dystrophy"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "RUPATADINE",
+    "drug_id": "CHEMBL91397",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "allergic disease",
+      "chronic idiopathic urticaria",
+      ""
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "DIPHENHYDRAMINE HYDROCHLORIDE",
+    "drug_id": "CHEMBL1620",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "Cough",
+      "Nasal congestion",
+      "seasonal allergic rhinitis"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "OLOPATADINE HYDROCHLORIDE",
+    "drug_id": "CHEMBL1719",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic conjunctivitis",
+      "",
+      "",
+      "Pruritus"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "MECLIZINE",
+    "drug_id": "CHEMBL1623",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "dizziness",
+      "allergic disease",
+      "Vertigo",
+      "nicotine dependence"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "PROMETHAZINE HYDROCHLORIDE",
+    "drug_id": "CHEMBL1200750",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "Nausea and vomiting",
+      "motion sickness",
+      "Pain"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "AZELASTINE",
+    "drug_id": "CHEMBL639",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "atopic conjunctivitis",
+      "Nasal congestion",
+      "allergic disease",
+      "eye allergy"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "HISTAMINE",
+    "drug_id": "CHEMBL90",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "",
+      "",
+      "osteoarthritis",
+      "urticaria"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "FEXOFENADINE HYDROCHLORIDE",
+    "drug_id": "CHEMBL1200618",
+    "drug_type": "Small molecule",
+    "max_stage": "PHASE_4",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "seasonal allergic rhinitis",
+      "allergic rhinitis",
+      "Nasal congestion",
+      "common cold"
+    ]
+  },
+  {
+    "target": "HRH1",
+    "module": "mast_cell_activation",
+    "drug_name": "ACRIVASTINE",
+    "drug_id": "CHEMBL1224",
+    "drug_type": "Small molecule",
+    "max_stage": "APPROVAL",
+    "safety_flags_target": 34,
+    "tested_in_urticaria_type2_axis": true,
+    "sample_indications": [
+      "allergic rhinitis",
+      "allergic disease"
+    ]
+  }
+]
