@@ -28,9 +28,9 @@ Using live audited data from **14 EMBL-EBI GWAS Catalog studies (>250,000 indivi
 
 ![Dual false-positive enrichment and reduction](./figures/fig3_dual_false_positive_enrichment.png)
 
-### 2. Global Genomic Equity: European-Only Panels Fail Non-European Patients
+### 2. Global Genomic Equity: Minimal European-Tag Panels Fail Non-European Patients
 Because different continents carry completely different loss-of-function mutations in `FUT2` (`rs601338` in EUR/AFR vs. `rs1047781` in EAS) and `FUT3` (`le²` in EUR vs. `le_59_508`/`le_59_1067` in EAS/AFR/AMR/SAS):
-- A naive European-only panel (`rs601338` + `le²`) **misclassifies 59.6% of East Asians** (missing **99.99%** of true East Asian `FUT-high` individuals and **99.2%** of `FUT3-null` non-producers!), **47.1% of Africans** (missing **94.4%** of `FUT3-null` patients!), **42.8% of Admixed Americans**, and **39.5% of South Asians**.
+- A minimal genotyping panel testing only the two primary European tag alleles (`rs601338` + `FUT3 le²`) misclassifies **14.4% of Europeans**, rising sharply to **59.6% of East Asians** (missing **99.99%** of true East Asian `FUT-high` individuals and **99.2%** of `FUT3-null` non-producers!), **47.1% of Africans** (missing **94.4%** of `FUT3-null` patients!), **42.8% of Admixed Americans**, and **39.5% of South Asians**.
 - Nearly **4 in 10 African-ancestry adults (39.0%)** sit in the two extreme CA 19-9 groups (**19.6% `FUT3-null`** who cannot synthesize CA 19-9 + **19.4% `FUT-high`** whose healthy ceiling is `89.2 U/mL`).
 
 ![Global ancestry FUT group prevalence and misclassification](./figures/fig1_ancestry_fut_groups.png)
@@ -66,8 +66,9 @@ Because different continents carry completely different loss-of-function mutatio
 
 ## Quick Start
 
-### 1. Local Interactive Browser Explorer (Zero Installation)
-Open [`web/index.html`](./web/index.html) directly in any browser—toggle DNA flags, test presets, or drop a local 23andMe/Ancestry `.txt` or GRCh38 `.vcf` file privately on your own machine.
+### 1. Interactive Browser Explorer (Live Online or Offline — 100% Client-Side)
+- **Live tool:** https://estevecastells.github.io/science/glycoref/
+- **Offline copy:** Open [`web/index.html`](./web/index.html) directly in any browser—toggle DNA flags, test presets, or drop a local 23andMe/Ancestry `.txt` or GRCh38 `.vcf` file privately on your own machine (zero network uploads).
 
 ### 2. Python CLI & Reproducibility
 ```bash

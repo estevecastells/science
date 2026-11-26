@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Science Lab — Reproducible Computational Biology &amp; Genomics</title>
+  <meta name="description" content="Open, reproducible computational science investigations backed by public biomedical datasets, automated verification tests, and privacy-first browser tools." />
+  <link rel="canonical" href="https://estevecastells.github.io/science/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Science Lab — Reproducible Computational Genomics" />
+  <meta property="og:description" content="Open-source computational biology investigations built in public with real EMBL-EBI GWAS Catalog & 1000 Genomes data." />
+  <meta property="og:url" content="https://estevecastells.github.io/science/" />
+  <meta property="og:image" content="https://estevecastells.github.io/science/assets/hero-science.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Open Science Lab — Reproducible Computational Genomics" />
+  <meta name="twitter:description" content="Open-source computational biology investigations & interactive local-first tools." />
+  <meta name="twitter:image" content="https://estevecastells.github.io/science/assets/hero-science.jpg" />
+  <style>
+    :root {
+      --bg: #090f1e;
+      --panel: #111a2e;
+      --line: #1f2d4a;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 28px;
+      position: relative;
+      background: #0d1527;
+    }
+    .hero img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+    .hero-body { padding: 24px 26px 28px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.025em; }
+    .lead { margin: 0 0 18px; color: var(--muted); max-width: 680px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, var(--rose), #e11d48); color: white; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(255,255,255,0.03); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.32rem; }
+    .card p { margin: 0 0 14px; color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 18px;
+    }
+    @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+    .stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--amber); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+    footer { margin-top: 32px; color: var(--muted); font-size: 0.84rem; text-align: center; }
+    a.link { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="./assets/hero-science.jpg" alt="DNA double helix intertwined with open-source git branches" />
+      <div class="hero-body">
+        <h1>Open Science Lab</h1>
+        <p class="lead">
+          Open, reproducible computational biology and genomics investigations built in public—backed by real
+          EMBL-EBI GWAS Catalog &amp; 1000 Genomes datasets, automated verification tests, and privacy-first local browser tools.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="./glycoref/">Launch 01 — GlycoRef Calculator &rarr;</a>
+          <a class="btn btn-ghost" href="https://github.com/estevecastells/science">View GitHub Repo</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="card">
+      <span class="tag">Investigation 01 &middot; Computational Genomics</span>
+      <h2>GlycoRef — Joint Genotype-Adjusted Reference Ranges for CEA &amp; CA 19-9</h2>
+      <p>
+        Most clinical labs evaluate CEA (&le; 3.0 ng/mL) and CA 19-9 (&le; 36 U/mL) with one-size-fits-all cutoffs.
+        Using live GWAS data across &gt;250,000 individuals and a 500,000-person 5-ancestry simulation, GlycoRef quantifies
+        how shared germline glycosylation &amp; clearance variants (<code>FUT2</code>, <code>FUT3</code>, <code>ABO</code>,
+        <code>CEACAM5</code>, <code>ASGR1</code>) push both markers upward together in healthy adults.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <strong>&gt;9&times; enrichment</strong>
+          <span>Dual false alarms in healthy FUT-high carriers vs. naive independence</span>
+        </div>
+        <div class="stat">
+          <strong>-90% to -96%</strong>
+          <span>Dual false-positive reduction across all 5 world ancestries</span>
+        </div>
+        <div class="stat">
+          <strong>100% Offline</strong>
+          <span>Parses local 23andMe/VCF DNA in browser memory — zero uploads</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./glycoref/">Open Interactive Explorer</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/01-glycoref">Read Study &amp; Figures</a>
+      </div>
+    </article>
+
+    <footer>
+      Research &amp; educational open-source software (MIT License). Never substitutes for medical advice or clinical evaluation.
+      &middot; <a class="link" href="https://github.com/estevecastells/science">github.com/estevecastells/science</a>
+    </footer>
+  </div>
+</body>
+</html>

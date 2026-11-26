@@ -109,7 +109,7 @@ def plot_fig1_ancestry_equity(df: pd.DataFrame) -> None:
     ax2.set_ylabel("Misclassification Rate (%)", fontsize=10)
     ax2.set_ylim(0, 114)
     ax2.grid(axis="y")
-    ax2.set_title("B. Failure of European-Only Panel (rs601338 + le²)\nin Non-European Populations", fontsize=11, fontweight="bold", pad=10)
+    ax2.set_title("B. Failure of Minimal European-Tag Panel (rs601338 + le²)\nin Non-European Populations", fontsize=11, fontweight="bold", pad=10)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False, fontsize=8.5)
 
     plt.tight_layout()
