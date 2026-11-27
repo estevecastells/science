@@ -1,0 +1,379 @@
+{
+  "source": "openFDA FAERS Drug Adverse Event API (https://api.fda.gov/drug/event.json)",
+  "fetched_at": "2026-11-27T23:02:01Z",
+  "background": {
+    "total_faers_reports": 21054156,
+    "total_withdrawal_syndrome": 87839,
+    "total_withdrawal_plus_pruritus": 1285,
+    "total_rebound_effect": 11312
+  },
+  "drugs": [
+    {
+      "drug": "CETIRIZINE",
+      "class_note": "2nd-gen piperazine (FDA May 2025 warning)",
+      "faers_total_reports": 184887,
+      "pruritus_reports": 14154,
+      "urticaria_reports": 9447,
+      "withdrawal_syndrome_reports": 521,
+      "withdrawal_plus_pruritus_reports": 156,
+      "rebound_effect_reports": 133,
+      "withdrawal_or_rebound_with_itch_hives": 212,
+      "pct_reports_pruritus": 7.66,
+      "pct_reports_withdrawal_pruritus": 0.084,
+      "ror_withdrawal_pruritus": 15.65,
+      "ror_ci95_low": 13.24,
+      "ror_ci95_high": 18.5,
+      "top_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 22696
+        },
+        {
+          "term": "FATIGUE",
+          "count": 19899
+        },
+        {
+          "term": "PAIN",
+          "count": 16611
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 15060
+        },
+        {
+          "term": "RASH",
+          "count": 14149
+        },
+        {
+          "term": "HEADACHE",
+          "count": 13513
+        },
+        {
+          "term": "PRURITUS",
+          "count": 13459
+        },
+        {
+          "term": "NAUSEA",
+          "count": 12714
+        }
+      ]
+    },
+    {
+      "drug": "LEVOCETIRIZINE",
+      "class_note": "2nd-gen piperazine (FDA May 2025 warning)",
+      "faers_total_reports": 32637,
+      "pruritus_reports": 1758,
+      "urticaria_reports": 887,
+      "withdrawal_syndrome_reports": 46,
+      "withdrawal_plus_pruritus_reports": 17,
+      "rebound_effect_reports": 30,
+      "withdrawal_or_rebound_with_itch_hives": 26,
+      "pct_reports_pruritus": 5.39,
+      "pct_reports_withdrawal_pruritus": 0.052,
+      "ror_withdrawal_pruritus": 8.89,
+      "ror_ci95_low": 5.55,
+      "ror_ci95_high": 14.25,
+      "top_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 3142
+        },
+        {
+          "term": "SOMNOLENCE",
+          "count": 2163
+        },
+        {
+          "term": "FATIGUE",
+          "count": 1779
+        },
+        {
+          "term": "HEADACHE",
+          "count": 1426
+        },
+        {
+          "term": "PRURITUS",
+          "count": 1359
+        },
+        {
+          "term": "NAUSEA",
+          "count": 1177
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 1152
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 1086
+        }
+      ]
+    },
+    {
+      "drug": "FEXOFENADINE",
+      "class_note": "2nd-gen piperidine (control)",
+      "faers_total_reports": 44394,
+      "pruritus_reports": 1906,
+      "urticaria_reports": 1151,
+      "withdrawal_syndrome_reports": 63,
+      "withdrawal_plus_pruritus_reports": 7,
+      "rebound_effect_reports": 25,
+      "withdrawal_or_rebound_with_itch_hives": 10,
+      "pct_reports_pruritus": 4.29,
+      "pct_reports_withdrawal_pruritus": 0.016,
+      "ror_withdrawal_pruritus": 2.78,
+      "ror_ci95_low": 1.35,
+      "ror_ci95_high": 5.69,
+      "top_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 5277
+        },
+        {
+          "term": "FATIGUE",
+          "count": 2071
+        },
+        {
+          "term": "NAUSEA",
+          "count": 1967
+        },
+        {
+          "term": "HEADACHE",
+          "count": 1951
+        },
+        {
+          "term": "PRURITUS",
+          "count": 1846
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 1710
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 1693
+        },
+        {
+          "term": "DIZZINESS",
+          "count": 1677
+        }
+      ]
+    },
+    {
+      "drug": "LORATADINE",
+      "class_note": "2nd-gen piperidine (control)",
+      "faers_total_reports": 118242,
+      "pruritus_reports": 3623,
+      "urticaria_reports": 2291,
+      "withdrawal_syndrome_reports": 210,
+      "withdrawal_plus_pruritus_reports": 17,
+      "rebound_effect_reports": 46,
+      "withdrawal_or_rebound_with_itch_hives": 24,
+      "pct_reports_pruritus": 3.06,
+      "pct_reports_withdrawal_pruritus": 0.014,
+      "ror_withdrawal_pruritus": 2.44,
+      "ror_ci95_low": 1.52,
+      "ror_ci95_high": 3.92,
+      "top_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 14685
+        },
+        {
+          "term": "FATIGUE",
+          "count": 7013
+        },
+        {
+          "term": "NAUSEA",
+          "count": 6222
+        },
+        {
+          "term": "HEADACHE",
+          "count": 5732
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 5115
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 5077
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 4897
+        },
+        {
+          "term": "DIZZINESS",
+          "count": 4774
+        }
+      ]
+    },
+    {
+      "drug": "DESLORATADINE",
+      "class_note": "2nd-gen piperidine (control)",
+      "faers_total_reports": 13002,
+      "pruritus_reports": 593,
+      "urticaria_reports": 455,
+      "withdrawal_syndrome_reports": 36,
+      "withdrawal_plus_pruritus_reports": 1,
+      "rebound_effect_reports": 8,
+      "withdrawal_or_rebound_with_itch_hives": 1,
+      "pct_reports_pruritus": 4.56,
+      "pct_reports_withdrawal_pruritus": 0.008,
+      "ror_withdrawal_pruritus": 1.89,
+      "ror_ci95_low": 0.38,
+      "ror_ci95_high": 9.37,
+      "top_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 632
+        },
+        {
+          "term": "FATIGUE",
+          "count": 631
+        },
+        {
+          "term": "NAUSEA",
+          "count": 612
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 546
+        },
+        {
+          "term": "HEADACHE",
+          "count": 485
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 472
+        },
+        {
+          "term": "DIZZINESS",
+          "count": 461
+        },
+        {
+          "term": "PRURITUS",
+          "count": 448
+        }
+      ]
+    },
+    {
+      "drug": "BILASTINE",
+      "class_note": "2nd-gen benzimidazole (EU control)",
+      "faers_total_reports": 4049,
+      "pruritus_reports": 749,
+      "urticaria_reports": 1056,
+      "withdrawal_syndrome_reports": 1,
+      "withdrawal_plus_pruritus_reports": 0,
+      "rebound_effect_reports": 7,
+      "withdrawal_or_rebound_with_itch_hives": 3,
+      "pct_reports_pruritus": 18.5,
+      "pct_reports_withdrawal_pruritus": 0.0,
+      "ror_withdrawal_pruritus": 2.02,
+      "ror_ci95_low": 0.13,
+      "ror_ci95_high": 32.35,
+      "top_reactions": []
+    },
+    {
+      "drug": "HYDROXYZINE",
+      "class_note": "1st-gen piperazine parent (control)",
+      "faers_total_reports": 59826,
+      "pruritus_reports": 3952,
+      "urticaria_reports": 1804,
+      "withdrawal_syndrome_reports": 239,
+      "withdrawal_plus_pruritus_reports": 6,
+      "rebound_effect_reports": 49,
+      "withdrawal_or_rebound_with_itch_hives": 16,
+      "pct_reports_pruritus": 6.61,
+      "pct_reports_withdrawal_pruritus": 0.01,
+      "ror_withdrawal_pruritus": 1.78,
+      "ror_ci95_low": 0.82,
+      "ror_ci95_high": 3.85,
+      "top_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 3615
+        },
+        {
+          "term": "PRURITUS",
+          "count": 3501
+        },
+        {
+          "term": "NAUSEA",
+          "count": 3172
+        },
+        {
+          "term": "FATIGUE",
+          "count": 3044
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 2725
+        },
+        {
+          "term": "PAIN",
+          "count": 2580
+        },
+        {
+          "term": "TOXICITY TO VARIOUS AGENTS",
+          "count": 2579
+        },
+        {
+          "term": "COMPLETED SUICIDE",
+          "count": 2545
+        }
+      ]
+    },
+    {
+      "drug": "DIPHENHYDRAMINE",
+      "class_note": "1st-gen ethanolamine (control)",
+      "faers_total_reports": 209270,
+      "pruritus_reports": 11611,
+      "urticaria_reports": 8131,
+      "withdrawal_syndrome_reports": 458,
+      "withdrawal_plus_pruritus_reports": 26,
+      "rebound_effect_reports": 72,
+      "withdrawal_or_rebound_with_itch_hives": 43,
+      "pct_reports_pruritus": 5.55,
+      "pct_reports_withdrawal_pruritus": 0.012,
+      "ror_withdrawal_pruritus": 2.1,
+      "ror_ci95_low": 1.43,
+      "ror_ci95_high": 3.08,
+      "top_reactions": [
+        {
+          "term": "OFF LABEL USE",
+          "count": 19492
+        },
+        {
+          "term": "FATIGUE",
+          "count": 18209
+        },
+        {
+          "term": "NAUSEA",
+          "count": 16753
+        },
+        {
+          "term": "HEADACHE",
+          "count": 15983
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 15263
+        },
+        {
+          "term": "PAIN",
+          "count": 14213
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 12374
+        },
+        {
+          "term": "PRURITUS",
+          "count": 11345
+        }
+      ]
+    }
+  ]
+}

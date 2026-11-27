@@ -1,0 +1,15 @@
+gene,gencode_id,pathway,role,skin_max_tpm,skin_sun_tpm,skin_nosun_tpm,skin_rank_of_54,whole_blood_tpm,brain_cortex_tpm,skin_vs_blood_fold,skin_vs_blood_numeric,top_tissue_overall,top_tissue_tpm
+NR1D1,ENSG00000126368.6,Circadian Clock,REV-ERBα transcriptional repressor (gates mast-cell inflammation),524.54,524.54,496.462,1,4.414,63.288,118.8,118.8,Skin_Sun_Exposed_Lower_leg,524.54
+PER2,ENSG00000132326.12,Circadian Clock,Period 2 core circadian oscillator,26.475,26.475,26.314,1,1.869,5.886,14.2,14.2,Skin_Sun_Exposed_Lower_leg,26.475
+PER1,ENSG00000179094.16,Circadian Clock,Period 1 glucocorticoid-entrained clock gene,291.104,291.104,281.692,2,77.311,34.665,3.8,3.8,Ovary,301.313
+ARNTL,ENSG00000133794.20,Circadian Clock,BMAL1 master circadian clock activator,25.701,25.407,25.701,4,15.765,17.751,1.6,1.6,Ovary,34.656
+CRY1,ENSG00000008405.12,Circadian Clock,Cryptochrome 1 core circadian repressor,15.271,14.651,15.271,26,2.059,7.201,7.4,7.4,Testis,52.722
+CLOCK,ENSG00000134852.15,Circadian Clock,CLOCK circadian transcriptional activator,6.674,6.674,6.633,34,0.781,5.261,8.5,8.5,Brain_Cerebellar_Hemisphere,16.207
+NR3C1,ENSG00000113580.15,Cortisol Signaling,Glucocorticoid (cortisol) nuclear receptor,21.299,21.299,18.446,17,11.068,9.977,1.9,1.9,Cells_EBV-transformed_lymphocytes,51.582
+FCER1A,ENSG00000179639.11,Mast-Cell / Histamine,High-affinity IgE receptor α-chain,15.265,14.819,15.265,1,1.858,0.064,8.2,8.2,Skin_Not_Sun_Exposed_Suprapubic,15.265
+MRGPRX2,ENSG00000183695.3,Mast-Cell / Histamine,Non-IgE skin-selective mast-cell receptor,1.168,1.087,1.168,1,0.0,0.0,inf (0.000 Blood),233.6,Skin_Not_Sun_Exposed_Suprapubic,1.168
+TPSAB1,ENSG00000172236.18,Mast-Cell / Histamine,Mast-cell α/β1 tryptase,68.088,68.088,42.669,5,0.6,0.118,113.5,113.5,Lung,90.208
+HDC,ENSG00000140287.11,Mast-Cell / Histamine,Histidine decarboxylase (histamine synthesis),8.623,8.623,6.356,6,1.055,0.416,8.2,8.2,Stomach,18.973
+HNMT,ENSG00000150540.14,Mast-Cell / Histamine,Histamine N-methyltransferase (histamine clearance),7.57,7.57,6.391,32,2.281,4.514,3.3,3.3,Ovary,43.241
+HRH1,ENSG00000196639.7,Mast-Cell / Histamine,Histamine H1 receptor (antihistamine target),5.756,5.756,5.146,11,0.036,4.333,159.9,159.9,Artery_Aorta,18.916
+HRH4,ENSG00000134489.7,Mast-Cell / Histamine,Histamine H4 chemotaxis/itch receptor,0.101,0.101,0.079,16,0.155,0.023,0.7,0.7,Testis,0.353

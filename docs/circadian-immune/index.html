@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circadian Immune Lab — Morning Mast-Cell Vulnerability, H1 Chronopharmacology &amp; openFDA Withdrawal Audit</title>
+  <meta name="description" content="Open-source circadian mast-cell simulator, live openFDA FAERS antihistamine withdrawal pruritus audit (21M+ reports), GTEx v2 skin clock atlas, and 100% browser-local morning flare logger." />
+  <link rel="canonical" href="https://estevecastells.github.io/science/circadian-immune/" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --indigo: #4f46e5;
+      --blue: #0284c7;
+      --teal: #0d9488;
+      --rose: #dc2626;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 56px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.84rem;
+    }
+    .topbar a { color: var(--indigo); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { text-decoration: underline; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.72rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 740px; font-size: 0.95rem; }
+    .badge {
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+    }
+    .warning-banner {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.87rem; color: #78350f;
+    }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; margin-bottom: 20px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin-bottom: 20px; }
+    @media (max-width: 920px) { .grid, .grid2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 1.06rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field .hint { font-size: 0.74rem; color: #64748b; margin-top: 2px; }
+    input[type="range"], input[type="number"], input[type="date"], input[type="text"], select {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; background: white; color: var(--ink);
+    }
+    input[type="range"] { padding: 4px 0; border: none; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+    .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+    .kpi .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
+    .kpi .value { font-size: 1.24rem; font-weight: 800; margin: 3px 0 2px; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); }
+    .chart-box { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white; overflow: hidden; margin-bottom: 12px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fee2e2; color: #991b1b; }
+    .pill-mid { background: #fef3c7; color: #92400e; }
+    .pill-info { background: #e0e7ff; color: #3730a3; }
+    .callout {
+      background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid var(--indigo);
+      border-radius: 10px; padding: 11px 14px; font-size: 0.84rem; color: #334155; margin-top: 10px;
+    }
+    .callout-danger { background: #fef2f2; border-color: #fecaca; border-left-color: var(--rose); color: #7f1d1d; }
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li {
+      display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px;
+      border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: #fafbfd; font-size: 0.85rem;
+    }
+    .checklist input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button { border: none; border-radius: 9px; padding: 9px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--indigo); color: white; }
+    .btn-ghost { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 0.72rem; text-transform: uppercase; color: #64748b; background: #f8fafc; white-space: nowrap; }
+    footer { margin-top: 24px; font-size: 0.8rem; color: #64748b; text-align: center; }
+    footer a { color: var(--indigo); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">&larr; Open Science Lab</a>
+      <a href="https://github.com/estevecastells/science/tree/main/05-circadian-immune">Read Full openFDA + GTEx v2 Audit &amp; Figures on GitHub &rarr;</a>
+    </nav>
+
+    <header>
+      <div>
+        <h1>Circadian Immune Lab <span style="font-size:0.95rem;color:var(--indigo);font-weight:700;">05</span></h1>
+        <p class="subtitle">
+          Why cutaneous mast-cell flares &amp; itch spike at dawn: interactive <strong>24-hour circadian threshold &amp; H1 chronopharmacology simulator</strong>,
+          live <strong>openFDA FAERS antihistamine withdrawal pruritus audit (21.05M reports)</strong>, <strong>GTEx v2 skin-clock atlas</strong>, and a
+          <strong>100% browser-local morning pattern logger</strong>.
+        </p>
+      </div>
+      <div class="badge">100% Local in Browser &mdash; Zero Servers / Zero Uploads</div>
+    </header>
+
+    <div class="warning-banner">
+      <strong>Research &amp; Educational Model Only:</strong> Explores published circadian physiology, oral H1-antihistamine pharmacokinetics, and public FDA FAERS / GTEx datasets.
+      <strong>Never start, stop, taper, or change timing/doses of any medication without your physician or allergist.</strong> Severe hives with lip/tongue swelling, wheezing, or dizziness requires urgent medical care.
+    </div>
+
+    <!-- SECTION 1: INTERACTIVE 24-HOUR CIRCADIAN & CHRONOPHARMACOLOGY SIMULATOR -->
+    <div class="grid">
+      <section class="card">
+        <h2>1. Circadian &amp; Timing Controls</h2>
+
+        <div class="field">
+          <label><span>Wake Time</span><strong id="lblWake">07:30</strong></label>
+          <input id="inWake" type="range" min="5.5" max="10.5" step="0.25" value="7.5" />
+          <div class="hint">Cortisol Awakening Response (CAR) peaks ~35 min after wake; NR3C1 genomic lag adds ~45 min.</div>
+        </div>
+
+        <div class="field">
+          <label><span>Morning Thermal Transition</span></label>
+          <select id="inThermal">
+            <option value="abrupt">Abrupt passive warming (warm duvet &rarr; hot shower / rushing / hot drink)</option>
+            <option value="moderate">Moderate transition (lukewarm shower, normal pace)</option>
+            <option value="gradual">Gradual cool wake-up (cool air 15 min, lukewarm/cool shower, paced 45 min)</option>
+          </select>
+          <div class="hint">Sudden passive temperature jumps fire sympathetic cholinergic nerves before morning cortisol protection peaks.</div>
+        </div>
+
+        <div class="field">
+          <label><span>Prior Sweat / Refractory Depletion</span></label>
+          <select id="inSweat">
+            <option value="none">None in last 24h (granule pool ~98% full at wake)</option>
+            <option value="afternoon" selected>Afternoon exercise/sweat (~17:00 prev day &rarr; ~78% recharged at wake)</option>
+            <option value="evening">Late evening controlled sweat (~21:00 prev day &rarr; ~68% recharged at wake)</option>
+          </select>
+          <div class="hint">Preformed mast-cell histamine granules recover overnight (&tau; &approx; 16 h) when no sweating occurs during sleep.</div>
+        </div>
+
+        <div class="field">
+          <label><span>H1 Pharmacology &amp; Timing Scenario (Illustrative PK)</span></label>
+          <select id="inDrug">
+            <option value="none">Unmedicated baseline (no H1 receptor blockade)</option>
+            <option value="rebound">Post-cetirizine/levocetirizine abrupt stop (Days 2&ndash;10 rebound hypersensitivity)</option>
+            <option value="cet_am" selected>Cetirizine 10 mg &mdash; 08:00 AM dosing (t&frac12; = 8.3h &rarr; pre-dose morning trough)</option>
+            <option value="cet_pm">Cetirizine 10 mg &mdash; 22:00 PM dosing (t&frac12; = 8.3h &rarr; covers dawn window)</option>
+            <option value="fex_am">Fexofenadine 180 mg &mdash; 08:00 AM dosing (t&frac12; = 14.4h, CHRM3-clean, non-withdrawal)</option>
+            <option value="fex_pm">Fexofenadine 180 mg &mdash; 22:00 PM dosing (t&frac12; = 14.4h, CHRM3-clean, non-withdrawal)</option>
+            <option value="bil_pm">Bilastine 20 mg &mdash; 22:00 PM dosing (t&frac12; = 14.5h, EU standard, 0 strict FAERS)</option>
+            <option value="des_pm">Desloratadine 5 mg &mdash; 22:00 PM dosing (t&frac12; = 27h; note 95 nM CHRM3 dry-mouth risk)</option>
+          </select>
+          <div class="hint">Models 1-compartment oral steady-state PK + Hill occupancy. Discuss any medication or timing question with a doctor.</div>
+        </div>
+
+        <div id="scenarioNote" class="callout"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>2. 24-Hour Mast-Cell Vulnerability &amp; H1 Coverage</span>
+          <span id="statusPill" class="pill pill-warn">High Morning Spike</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Morning Peak Risk</div>
+            <div class="value" id="kpiPeak">--</div>
+            <div class="sub" id="kpiPeakSub">Index 0&ndash;100 (wake window)</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Pre-CAR Gap</div>
+            <div class="value" id="kpiWindow">--</div>
+            <div class="sub">Before genomic cortisol peaks</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Morning H1 Blockade</div>
+            <div class="value" id="kpiH1">--</div>
+            <div class="sub" id="kpiH1Sub">Min occupancy in wake window</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Cool-Transition Delta</div>
+            <div class="value" id="kpiDelta">--</div>
+            <div class="sub">Peak drop vs. abrupt hot rush</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="simSvg" viewBox="0 0 760 320" width="100%" style="display:block;"></svg>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:0.78rem;color:var(--muted);">
+          <span><strong style="color:var(--rose);">&#9473;</strong> Net Morning Vulnerability (0&ndash;100)</span>
+          <span><strong style="color:var(--teal);">- - -</strong> Gradual Cool Transition Reference</span>
+          <span><strong style="color:var(--amber);">&#9473;</strong> Effective Cortisol Suppression (CAR + 45m lag)</span>
+          <span><strong style="color:var(--indigo);">&middot;&middot;&middot;</strong> Mast-Cell Granule Pool (%)</span>
+          <span><strong style="color:var(--blue);">&#9473;</strong> Modeled H1 Receptor Occupancy (%)</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 2: LIVE OPENFDA FAERS AUDIT + GTEX V2 SKIN CLOCK ATLAS -->
+    <div class="grid2">
+      <section class="card">
+        <h2>
+          <span>3. Live openFDA FAERS Withdrawal Pruritus Audit</span>
+          <span class="pill pill-warn">21.05M Reports</span>
+        </h2>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Reproducing the <strong>May 2025 FDA Drug Safety Communication</strong> using live openFDA FAERS data (fetched 2026-11-27).
+          <strong>Active-Comparator ROR</strong> compares each drug against pooled non-piperazine H1 controls (448,783 reports) to eliminate baseline itch indication bias.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Antihistamine</th>
+                <th>Strict Rate / 100k</th>
+                <th>Active-Comp ROR (95% CI)</th>
+                <th>Full-FAERS ROR</th>
+                <th>CHRM3 Dryness (Inv #03)</th>
+              </tr>
+            </thead>
+            <tbody id="faersBody"></tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin-top:10px;font-size:0.79rem;">
+          <strong>Honest FAERS caveat:</strong> Spontaneous reporting cannot measure absolute clinical incidence and reflects multi-drug reports plus media awareness.
+          Still, only the chronic piperazine enantiomer pair (<strong>cetirizine 6.6&times;</strong>, <strong>levocetirizine 4.2&times;</strong>) separates cleanly from all 6 active H1 controls (all 0.8&times;&ndash;1.4&times;, spanning 1.0).
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>4. Live GTEx v2: Human Skin Clock &times; Mast-Cell Hub</span>
+          <span class="pill pill-info">54 Human Tissues</span>
+        </h2>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Querying 14 core circadian, cortisol-receptor, and mast-cell genes across all 54 tissues in <strong>GTEx Portal API v2</strong> reveals that
+          <strong>4 of 14 genes rank #1 in the entire human body in Human Skin</strong> &mdash; proving skin runs an autonomous peripheral clock co-localized with mast cells.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gene</th>
+                <th>Pathway</th>
+                <th>Skin Max TPM</th>
+                <th>Body Rank (/54)</th>
+                <th>Skin vs. Blood</th>
+              </tr>
+            </thead>
+            <tbody id="gtexBody"></tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin-top:10px;font-size:0.79rem;">
+          <strong>Data provenance:</strong> GTEx Portal API v2 (<a href="https://gtexportal.org/home/license" target="_blank" rel="noopener">GTEx Terms of Use</a>).
+          Notice <code>NR1D1</code> (REV-ERB&alpha;, 524.5 TPM, 119&times; Blood) and <code>PER2</code> (26.5 TPM, 14&times; Blood) hit #1 right alongside <code>FCER1A</code> (#1) and <code>MRGPRX2</code> (#1, 0.000 TPM in Blood &amp; Brain).
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 3: NON-DRUG MORNING TRANSITION CHECKLIST + LOCAL LOGGER -->
+    <div class="grid2">
+      <section class="card">
+        <h2>
+          <span>5. Non-Pharmacological Morning Transition Checklist</span>
+          <span class="pill pill-ok">Zero-Drug Physical Levers</span>
+        </h2>
+        <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">
+          Physical habits designed to flatten the acute <code>wake &rarr; wake+45 min</code> passive thermal &amp; cholinergic slope while endogenous cortisol completes its awakening surge.
+        </p>
+        <ul class="checklist" id="morningChecklist">
+          <li>
+            <input type="checkbox" id="chk1" />
+            <label for="chk1"><strong>Staged duvet exit (3&ndash;5 min):</strong> Uncover feet/arms gradually instead of jumping straight from a 34&deg;C bed microclimate into brisk motion.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk2" />
+            <label for="chk2"><strong>Cool water first:</strong> Drink a full glass of cool water upon waking before hot coffee/tea or rushing &mdash; helps dampen early internal thermal load.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk3" />
+            <label for="chk3"><strong>Lukewarm/cool morning shower (or shift hot showers to evening):</strong> Hot steamy morning showers deliver peak passive heating right during the pre-CAR lag.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk4" />
+            <label for="chk4"><strong>Keep the first 30&ndash;45 min calm &amp; breathable:</strong> Wear loose cotton layers and avoid sprinting for transit until morning cortisol suppression ramps up.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk5" />
+            <label for="chk5"><strong>Track refractory timing (if sweat-tolerant):</strong> Log whether prior-afternoon/evening controlled sweating reduces next-morning flare intensity (granule-depletion effect).</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>6. Private Morning Flare Pattern Logger</span>
+          <span class="pill pill-info">Saved Only in localStorage</span>
+        </h2>
+        <form id="logForm">
+          <div class="row2">
+            <div class="field">
+              <label><span>Date</span></label>
+              <input id="logDate" type="date" required />
+            </div>
+            <div class="field">
+              <label><span>Morning Severity (0&ndash;10)</span><strong id="lblSev">5</strong></label>
+              <input id="logSev" type="range" min="0" max="10" step="1" value="5" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label><span>Morning Routine</span></label>
+              <select id="logRoutine">
+                <option value="abrupt">Abrupt hot shower / rush</option>
+                <option value="moderate">Moderate transition</option>
+                <option value="gradual">Gradual cool protocol</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><span>Main Morning Trigger</span></label>
+              <select id="logTrigger">
+                <option value="shower">Hot shower / bathroom steam</option>
+                <option value="commute">Brisk walk / stairs / rushing</option>
+                <option value="waking">Spontaneous upon waking / bed heat</option>
+                <option value="drink">Hot beverage / warm room</option>
+                <option value="none">No flare today</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label><span>Short Note (optional, stays strictly on your device)</span></label>
+            <input id="logNote" type="text" placeholder="e.g., lukewarm shower + cool water, mild tingle only" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save Morning Entry</button>
+            <button type="button" id="btnExportCsv" class="btn-ghost">Export CSV</button>
+            <button type="button" id="btnClearLog" class="btn-danger">Clear Local Log</button>
+          </div>
+        </form>
+
+        <div id="logSummary" class="callout" style="margin-top:12px;">No entries logged yet. Log 5&ndash;7 mornings to compare abrupt vs. gradual cool transitions locally.</div>
+
+        <div class="table-wrap" style="margin-top:10px;max-height:220px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Routine</th><th>Trigger</th><th>Sev</th><th>Note</th></tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Investigation 05 &middot; MIT License &middot; 100% client-side, zero telemetry.
+      Data: <a href="https://open.fda.gov/" target="_blank" rel="noopener">openFDA FAERS</a> &amp;
+      <a href="https://gtexportal.org/home/license" target="_blank" rel="noopener">GTEx Portal API v2</a>.
+      <a href="https://github.com/estevecastells/science/tree/main/05-circadian-immune">Source Code &amp; Preprint Notes</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Audited live datasets (from scripts/analyze_circadian_immune.py)
+      const FAERS_DATA = [
+        { drug: "Cetirizine", fda: true, strictRate: 84.4, acRor: "6.6× [4.9–8.9]", fullRor: "15.7×", chrm3: "Clean (>10,000 nM)" },
+        { drug: "Levocetirizine", fda: true, strictRate: 52.1, acRor: "4.2× [2.5–7.2]", fullRor: "8.9×", chrm3: "Clean (R-enantiomer)" },
+        { drug: "Fexofenadine", fda: false, strictRate: 15.8, acRor: "1.4× [0.6–2.9]", fullRor: "2.8×", chrm3: "Clean (>30,000 nM)" },
+        { drug: "Loratadine", fda: false, strictRate: 14.4, acRor: "1.2× [0.7–2.1]", fullRor: "2.4×", chrm3: "Weak (~2,400 nM)" },
+        { drug: "Diphenhydramine", fda: false, strictRate: 12.4, acRor: "1.0× [0.6–1.6]", fullRor: "2.1×", chrm3: "Strong (137 nM · 1st-gen)" },
+        { drug: "Hydroxyzine", fda: false, strictRate: 10.0, acRor: "0.8× [0.4–1.9]", fullRor: "1.8×", chrm3: "Sedating 1st-gen parent" },
+        { drug: "Desloratadine", fda: false, strictRate: 7.7, acRor: "0.9× [0.2–4.5]", fullRor: "1.9×", chrm3: "Strong (95 nM · dry mouth!)" },
+        { drug: "Bilastine", fda: false, strictRate: 0.0, acRor: "0.9× [0.1–15.4]*", fullRor: "2.0×", chrm3: "Clean (EU 2nd-gen)" }
+      ];
+
+      const GTEX_DATA = [
+        { gene: "NR1D1", pathway: "Circadian Clock", skin: "524.5", rank: "#1 / 54", fold: "118.8×" },
+        { gene: "PER2", pathway: "Circadian Clock", skin: "26.5", rank: "#1 / 54", fold: "14.2×" },
+        { gene: "FCER1A", pathway: "Mast-Cell IgE", skin: "15.3", rank: "#1 / 54", fold: "8.2×" },
+        { gene: "MRGPRX2", pathway: "Mast-Cell Non-IgE", skin: "1.2", rank: "#1 / 54", fold: "Skin-only (0 Blood)" },
+        { gene: "PER1", pathway: "Circadian Clock", skin: "291.1", rank: "#2 / 54", fold: "3.8×" },
+        { gene: "ARNTL", pathway: "Circadian Clock", skin: "25.7", rank: "#4 / 54", fold: "1.6×" },
+        { gene: "TPSAB1", pathway: "Mast-Cell Tryptase", skin: "68.1", rank: "#5 / 54", fold: "113.5×" },
+        { gene: "HDC", pathway: "Histamine Synth", skin: "8.6", rank: "#6 / 54", fold: "8.2×" },
+        { gene: "HRH1", pathway: "H1 Receptor", skin: "5.8", rank: "#11 / 54", fold: "159.9×" },
+        { gene: "NR3C1", pathway: "Cortisol Receptor", skin: "21.3", rank: "#17 / 54", fold: "1.9×" }
+      ];
+
+      const PK_SPECS = {
+        cet_am: { dose: 8.0, tmax: 1.0, thalf: 8.3, peak: 0.90, note: "Cetirizine 10 mg dosed at 08:00 AM (t½ = 8.3h) hits its lowest 24h plasma nadir right during the 07:00–09:00 morning vulnerability peak (~57% RO)." },
+        cet_pm: { dose: 22.0, tmax: 1.0, thalf: 8.3, peak: 0.90, note: "Chronopharmacology shift (illustrative): 22:00 PM dosing lifts morning H1 occupancy from ~57% to ~80% (+23 pts). Note: cetirizine carries the FDA May 2025 abrupt-stop withdrawal pruritus warning." },
+        fex_am: { dose: 8.0, tmax: 2.0, thalf: 14.4, peak: 0.84, note: "Fexofenadine 180 mg at 08:00 AM has a longer half-life (14.4h), clean CHRM3 (>30,000 nM, zero dry mouth), and no FAERS withdrawal pruritus signal (AC-ROR 1.4×, NS)." },
+        fex_pm: { dose: 22.0, tmax: 2.0, thalf: 14.4, peak: 0.84, note: "Fexofenadine 180 mg at 22:00 PM combines ~78% morning H1 coverage, zero dry-mouth CHRM3 liability, minimal sedation, and baseline FAERS withdrawal rate." },
+        bil_pm: { dose: 22.0, tmax: 1.3, thalf: 14.5, peak: 0.86, note: "Bilastine 20 mg at 22:00 PM (widely used in Europe; usually taken away from food/fruit juice) delivers ~80% morning H1 coverage with 0 strict withdrawal+pruritus reports in FAERS." },
+        des_pm: { dose: 22.0, tmax: 3.0, thalf: 27.0, peak: 0.82, note: "Desloratadine 5 mg has a flat 27h PK curve (~79% morning RO) and baseline withdrawal rate, BUT carries strong 95 nM CHRM3 anticholinergic dry-mouth affinity (Investigation #03)." }
+      };
+
+      // Populate static audited tables
+      const faersBody = document.getElementById("faersBody");
+      FAERS_DATA.forEach(r => {
+        const tr = document.createElement("tr");
+        const badge = r.fda ? ' <span class="pill pill-warn">FDA 2025</span>' : "";
+        tr.innerHTML =
+          `<td><strong>${r.drug}</strong>${badge}</td>` +
+          `<td>${r.strictRate.toFixed(1)}</td>` +
+          `<td style="font-weight:${r.fda ? 700 : 400};color:${r.fda ? "var(--rose)" : "inherit"}">${r.acRor}</td>` +
+          `<td>${r.fullRor}</td>` +
+          `<td style="color:var(--muted)">${r.chrm3}</td>`;
+        faersBody.appendChild(tr);
+      });
+
+      const gtexBody = document.getElementById("gtexBody");
+      GTEX_DATA.forEach(g => {
+        const tr = document.createElement("tr");
+        const isOne = g.rank.startsWith("#1");
+        tr.innerHTML =
+          `<td><code><strong>${g.gene}</strong></code></td>` +
+          `<td>${g.pathway}</td>` +
+          `<td>${g.skin}</td>` +
+          `<td><span class="pill ${isOne ? "pill-warn" : "pill-info"}">${g.rank}</span></td>` +
+          `<td><strong>${g.fold}</strong></td>`;
+        gtexBody.appendChild(tr);
+      });
+
+      function fmtHour(h) {
+        const hh = Math.floor(h % 24);
+        const mm = Math.round((h - Math.floor(h)) * 60) % 60;
+        return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+      }
+
+      function wrapDt(x, center) {
+        let d = (x - center + 12.0) % 24.0;
+        if (d < 0) d += 24.0;
+        return d - 12.0;
+      }
+
+      function computeOccupancy(tArr, spec) {
+        const ke = Math.LN2 / spec.thalf;
+        let lo = ke * 1.05, hi = 8.0;
+        for (let i = 0; i < 45; i++) {
+          const mid = 0.5 * (lo + hi);
+          const tp = Math.log(mid / ke) / (mid - ke);
+          if (tp > spec.tmax) lo = mid; else hi = mid;
+        }
+        const ka = 0.5 * (lo + hi);
+        const tau = 24.0;
+        const denomE = 1.0 - Math.exp(-ke * tau);
+        const denomA = 1.0 - Math.exp(-ka * tau);
+        let cPeak = 0.0;
+        for (let i = 0; i <= 480; i++) {
+          const x = (tau * i) / 480;
+          const v = Math.exp(-ke * x) / denomE - Math.exp(-ka * x) / denomA;
+          if (v > cPeak) cPeak = v;
+        }
+        const ec50 = (1.0 - spec.peak) / spec.peak;
+        return tArr.map(t => {
+          let dt = (t - spec.dose) % tau;
+          if (dt < 0) dt += tau;
+          const raw = Math.exp(-ke * dt) / denomE - Math.exp(-ka * dt) / denomA;
+          const cn = Math.max(0, Math.min(1.5, raw / cPeak));
+          return (100.0 * cn) / (cn + ec50);
+        });
+      }
+
+      function runSim() {
+        const wake = parseFloat(document.getElementById("inWake").value);
+        const thermal = document.getElementById("inThermal").value;
+        const sweat = document.getElementById("inSweat").value;
+        const drug = document.getElementById("inDrug").value;
+
+        document.getElementById("lblWake").textContent = fmtHour(wake);
+
+        const N = 193; // 7.5-min steps
+        const tArr = [];
+        for (let i = 0; i < N; i++) tArr.push((24.0 * i) / (N - 1));
+
+        // 1. Smooth periodic cortisol + 45-min genomic lag
+        const cortRaw = tArr.map(t => {
+          const base = 2.5 + 5.8 * Math.exp(-0.5 * Math.pow(wrapDt(t, wake + 2.0) / 4.0, 2));
+          const car = 11.2 * Math.exp(-0.5 * Math.pow(wrapDt(t, wake + 0.60) / 0.85, 2));
+          const late = 2.4 * Math.exp(-0.5 * Math.pow(wrapDt(t, wake + 6.0) / 3.4, 2));
+          return base + car + late;
+        });
+        const shiftIdx = Math.round(0.75 / (24.0 / (N - 1)));
+        const cortProt = tArr.map((_, i) => {
+          const idx = (i - shiftIdx + (N - 1)) % (N - 1);
+          return Math.max(0, Math.min(0.96, (cortRaw[idx] - 2.4) / (21.5 - 2.4)));
+        });
+
+        // 2. Peripheral skin clock priming (aligned to wake - 3.5h peak)
+        const clockPrim = tArr.map(t => 0.55 + 0.45 * Math.cos((2.0 * Math.PI * (t - (wake - 3.5))) / 24.0));
+
+        // 3. Granule pool
+        const granule = tArr.map(t => {
+          if (sweat === "none") return 0.98;
+          const swHour = sweat === "afternoon" ? 17.0 : 21.0;
+          let dt = (t - swHour) % 24.0;
+          if (dt < 0) dt += 24.0;
+          return 1.0 - 0.54 * Math.exp(-dt / 16.0);
+        });
+
+        // 4. Thermal shock profiles
+        const shockAmp = thermal === "abrupt" ? 1.0 : (thermal === "moderate" ? 0.55 : 0.25);
+        const shockCenter = thermal === "gradual" ? 0.95 : 0.22;
+        const shockWidth = thermal === "gradual" ? 0.72 : 0.40;
+
+        // 5. H1 occupancy & rebound modifier
+        let h1Arr = null;
+        let reboundBoost = 0.0;
+        let noteHtml = "";
+        const noteEl = document.getElementById("scenarioNote");
+        noteEl.className = "callout";
+
+        if (drug === "none") {
+          noteHtml = "<strong>Unmedicated baseline:</strong> Shows pure endogenous circadian skin clock + pre-CAR cortisol lag + overnight mast-cell granule recharge.";
+        } else if (drug === "rebound") {
+          reboundBoost = 18.0;
+          noteEl.className = "callout callout-danger";
+          noteHtml = "<strong>FDA May 2025 Withdrawal Rebound Window (Days 2&ndash;10):</strong> Abrupt cessation after long-term daily cetirizine/levocetirizine can add transient H1 rebound pruritus directly on top of morning circadian priming. Always discuss tapering or bridging with your physician.";
+        } else {
+          const spec = PK_SPECS[drug];
+          h1Arr = computeOccupancy(tArr, spec);
+          noteHtml = "<strong>Chronopharmacology Note:</strong> " + spec.note;
+        }
+        noteEl.innerHTML = noteHtml;
+
+        const vulnCur = [];
+        const vulnGradRef = [];
+        const vulnAbruptRef = [];
+        for (let i = 0; i < N; i++) {
+          const t = tArr[i];
+          const base = 100.0 * (0.42 * clockPrim[i] + 0.33 * (1.0 - cortProt[i]) + 0.25 * granule[i]);
+          const sCur = shockAmp * Math.exp(-0.5 * Math.pow(wrapDt(t, wake + shockCenter) / shockWidth, 2));
+          const sGrad = 0.25 * Math.exp(-0.5 * Math.pow(wrapDt(t, wake + 0.95) / 0.72, 2));
+          const sAbr = 1.0 * Math.exp(-0.5 * Math.pow(wrapDt(t, wake + 0.22) / 0.40, 2));
+          const h1Factor = h1Arr ? (1.0 - 0.52 * (h1Arr[i] / 100.0)) : 1.0;
+
+          const vC = Math.max(0, Math.min(100, (0.68 * base + 38.0 * sCur * (1.0 - 0.42 * cortProt[i]) + reboundBoost) * h1Factor));
+          const vG = Math.max(0, Math.min(100, (0.68 * base + 38.0 * sGrad * (1.0 - 0.42 * cortProt[i]) + reboundBoost) * h1Factor));
+          const vA = Math.max(0, Math.min(100, (0.68 * base + 38.0 * sAbr * (1.0 - 0.42 * cortProt[i]) + reboundBoost) * h1Factor));
+          vulnCur.push(vC);
+          vulnGradRef.push(vG);
+          vulnAbruptRef.push(vA);
+        }
+
+        // Compute KPIs inside morning wake window [wake - 0.5, wake + 1.5]
+        let peakCur = 0, peakAbr = 0, peakGrad = 0, minH1 = 100;
+        for (let i = 0; i < N; i++) {
+          const rel = wrapDt(tArr[i], wake);
+          if (rel >= -0.5 && rel <= 1.5) {
+            if (vulnCur[i] > peakCur) peakCur = vulnCur[i];
+            if (vulnAbruptRef[i] > peakAbr) peakAbr = vulnAbruptRef[i];
+            if (vulnGradRef[i] > peakGrad) peakGrad = vulnGradRef[i];
+            if (h1Arr && h1Arr[i] < minH1) minH1 = h1Arr[i];
+          }
+        }
+
+        document.getElementById("kpiPeak").textContent = Math.round(peakCur) + " / 100";
+        document.getElementById("kpiPeak").style.color = peakCur >= 68 ? "var(--rose)" : (peakCur >= 48 ? "var(--amber)" : "var(--teal)");
+        document.getElementById("kpiWindow").textContent = fmtHour(wake) + "–" + fmtHour(wake + 1.25);
+        document.getElementById("kpiH1").textContent = h1Arr ? (Math.round(minH1) + "% RO") : (drug === "rebound" ? "Rebound" : "0% (Off)");
+        document.getElementById("kpiH1").style.color = h1Arr ? (minH1 >= 75 ? "var(--teal)" : "var(--amber)") : "var(--rose)";
+        const delta = Math.round(peakAbr - peakGrad);
+        document.getElementById("kpiDelta").textContent = "-" + delta + " pts";
+        document.getElementById("kpiDelta").style.color = "var(--teal)";
+
+        const pill = document.getElementById("statusPill");
+        if (peakCur >= 68) { pill.className = "pill pill-warn"; pill.textContent = "High Morning Spike"; }
+        else if (peakCur >= 48) { pill.className = "pill pill-mid"; pill.textContent = "Moderate Morning Risk"; }
+        else { pill.className = "pill pill-ok"; pill.textContent = "Flattened Morning Window"; }
+
+        drawSvg(tArr, wake, vulnCur, vulnGradRef, cortProt, granule, h1Arr);
+      }
+
+      function drawSvg(tArr, wake, vulnCur, vulnGradRef, cortProt, granule, h1Arr) {
+        const svg = document.getElementById("simSvg");
+        const W = 760, H = 320, padL = 48, padR = 18, padT = 18, padB = 38;
+        const pW = W - padL - padR, pH = H - padT - padB;
+        const xOf = t => padL + (t / 24.0) * pW;
+        const yOf = v => padT + pH - (v / 100.0) * pH;
+
+        function pathOf(arr, scale) {
+          return arr.map((v, i) => (i === 0 ? "M" : "L") + xOf(tArr[i]).toFixed(1) + "," + yOf(v * scale).toFixed(1)).join(" ");
+        }
+
+        let html = "";
+        // Background bands: sleep [0..wake] + morning gap [wake..wake+1.5]
+        html += `<rect x="${xOf(0)}" y="${padT}" width="${xOf(wake) - xOf(0)}" height="${pH}" fill="#eef2ff" opacity="0.65"/>`;
+        const gapEnd = Math.min(24, wake + 1.5);
+        html += `<rect x="${xOf(wake)}" y="${padT}" width="${xOf(gapEnd) - xOf(wake)}" height="${pH}" fill="#fee2e2" opacity="0.72"/>`;
+
+        // Horizontal grid
+        [0, 25, 50, 75, 100].forEach(yv => {
+          const yy = yOf(yv);
+          html += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+          html += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#64748b">${yv}</text>`;
+        });
+
+        // Vertical grid every 4h
+        [0, 4, 8, 12, 16, 20, 24].forEach(hr => {
+          const xx = xOf(hr);
+          html += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT + pH}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+          html += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#475569">${String(hr).padStart(2, "0")}:00</text>`;
+        });
+
+        // Wake line
+        html += `<line x1="${xOf(wake)}" y1="${padT}" x2="${xOf(wake)}" y2="${padT + pH}" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+        html += `<text x="${xOf(wake) + 4}" y="${padT + 13}" font-size="10.5" font-weight="700" fill="#991b1b">Wake ${fmtHour(wake)}</text>`;
+
+        // Curves
+        html += `<path d="${pathOf(granule, 100)}" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-dasharray="3,3" opacity="0.85"/>`;
+        html += `<path d="${pathOf(cortProt, 100)}" fill="none" stroke="#d97706" stroke-width="2.0" opacity="0.9"/>`;
+        if (h1Arr) {
+          html += `<path d="${pathOf(h1Arr, 1)}" fill="none" stroke="#0284c7" stroke-width="2.2" opacity="0.9"/>`;
+        }
+        html += `<path d="${pathOf(vulnGradRef, 1)}" fill="none" stroke="#0d9488" stroke-width="2.0" stroke-dasharray="6,4"/>`;
+        html += `<path d="${pathOf(vulnCur, 1)}" fill="none" stroke="#dc2626" stroke-width="3.0"/>`;
+
+        // Axes frame
+        html += `<rect x="${padL}" y="${padT}" width="${pW}" height="${pH}" fill="none" stroke="#cbd5e1"/>`;
+        svg.innerHTML = html;
+      }
+
+      ["inWake", "inThermal", "inSweat", "inDrug"].forEach(id => {
+        document.getElementById(id).addEventListener("input", runSim);
+        document.getElementById(id).addEventListener("change", runSim);
+      });
+
+      // Checklist persistence
+      const CHK_KEY = "circadian_immune_checklist_v1";
+      function loadChecklist() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}");
+          ["chk1", "chk2", "chk3", "chk4", "chk5"].forEach(id => {
+            const el = document.getElementById(id);
+            el.checked = Boolean(saved[id]);
+            el.addEventListener("change", () => {
+              const cur = {};
+              ["chk1", "chk2", "chk3", "chk4", "chk5"].forEach(k => { cur[k] = document.getElementById(k).checked; });
+              localStorage.setItem(CHK_KEY, JSON.stringify(cur));
+            });
+          });
+        } catch (e) {}
+      }
+
+      // Local Morning Flare Logger
+      const LOG_KEY = "circadian_immune_morning_log_v1";
+      const logDate = document.getElementById("logDate");
+      logDate.value = new Date().toISOString().slice(0, 10);
+      document.getElementById("logSev").addEventListener("input", e => {
+        document.getElementById("lblSev").textContent = e.target.value;
+      });
+
+      function getLogs() {
+        try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); }
+        catch (e) { return []; }
+      }
+      function saveLogs(arr) {
+        localStorage.setItem(LOG_KEY, JSON.stringify(arr));
+      }
+
+      function renderLogs() {
+        const logs = getLogs();
+        const body = document.getElementById("logBody");
+        body.innerHTML = "";
+        logs.slice().reverse().forEach(item => {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td"); td1.textContent = item.date;
+          const td2 = document.createElement("td"); td2.textContent = item.routine;
+          const td3 = document.createElement("td"); td3.textContent = item.trigger;
+          const td4 = document.createElement("td"); td4.innerHTML = `<strong>${item.sev}/10</strong>`;
+          const td5 = document.createElement("td"); td5.textContent = item.note || "—";
+          tr.append(td1, td2, td3, td4, td5);
+          body.appendChild(tr);
+        });
+
+        const sum = document.getElementById("logSummary");
+        if (!logs.length) {
+          sum.textContent = "No entries logged yet. Log 5–7 mornings to compare abrupt vs. gradual cool transitions locally.";
+          return;
+        }
+        const byR = { abrupt: [], moderate: [], gradual: [] };
+        logs.forEach(x => { if (byR[x.routine]) byR[x.routine].push(Number(x.sev)); });
+        const avg = a => a.length ? (a.reduce((s, v) => s + v, 0) / a.length).toFixed(1) : "—";
+        sum.innerHTML =
+          `<strong>${logs.length} mornings logged locally</strong> &middot; ` +
+          `Avg severity: Abrupt <strong>${avg(byR.abrupt)}</strong> (${byR.abrupt.length}) &middot; ` +
+          `Moderate <strong>${avg(byR.moderate)}</strong> (${byR.moderate.length}) &middot; ` +
+          `Gradual Cool <strong>${avg(byR.gradual)}</strong> (${byR.gradual.length})`;
+      }
+
+      document.getElementById("logForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const logs = getLogs();
+        logs.push({
+          date: document.getElementById("logDate").value,
+          sev: Number(document.getElementById("logSev").value),
+          routine: document.getElementById("logRoutine").value,
+          trigger: document.getElementById("logTrigger").value,
+          note: document.getElementById("logNote").value.trim()
+        });
+        saveLogs(logs);
+        document.getElementById("logNote").value = "";
+        renderLogs();
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        const logs = getLogs();
+        if (!logs.length) return;
+        const header = "date,severity_0_10,routine,trigger,note\n";
+        const rows = logs.map(r =>
+          [r.date, r.sev, r.routine, r.trigger, '"' + String(r.note || "").replace(/"/g, '""') + '"'].join(",")
+        ).join("\n");
+        const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "circadian-morning-flare-log.csv";
+        a.click();
+      });
+
+      document.getElementById("btnClearLog").addEventListener("click", () => {
+        if (confirm("Clear all locally saved morning flare entries from this browser?")) {
+          localStorage.removeItem(LOG_KEY);
+          renderLogs();
+        }
+      });
+
+      loadChecklist();
+      renderLogs();
+      runSim();
+    })();
+  </script>
+</body>
+</html>

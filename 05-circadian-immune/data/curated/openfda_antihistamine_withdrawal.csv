@@ -1,0 +1,9 @@
+drug,class_note,fda_2025_warning,faers_total_reports,pruritus_reports,urticaria_reports,withdrawal_syndrome_reports,withdrawal_plus_pruritus_reports,rebound_effect_reports,withdrawal_or_rebound_with_itch_hives,rate_wd_pruritus_per_100k,rate_wd_rebound_itch_per_100k,faers_full_ror,faers_full_ci95_low,faers_full_ci95_high,active_comp_ror_wd_prur,active_comp_ci95_low,active_comp_ci95_high,active_comp_ror_broad,active_comp_broad_ci95_low,active_comp_broad_ci95_high
+CETIRIZINE,2nd-gen piperazine (FDA May 2025 warning),True,184887,14154,9447,521,156,133,212,84.4,114.7,15.65,13.24,18.5,6.61,4.89,8.94,5.3,4.17,6.73
+LEVOCETIRIZINE,2nd-gen piperazine (FDA May 2025 warning),True,32637,1758,887,46,17,30,26,52.1,79.7,8.89,5.55,14.25,4.19,2.45,7.15,3.74,2.43,5.75
+FEXOFENADINE,2nd-gen piperidine (control),False,44394,1906,1151,63,7,25,10,15.8,22.5,2.78,1.35,5.69,1.35,0.63,2.91,1.09,0.58,2.07
+LORATADINE,2nd-gen piperidine (control),False,118242,3623,2291,210,17,46,24,14.4,20.3,2.44,1.52,3.92,1.21,0.69,2.12,0.93,0.59,1.47
+DESLORATADINE,2nd-gen piperidine (control),False,13002,593,455,36,1,8,1,7.7,7.7,1.89,0.38,9.37,0.89,0.18,4.5,0.52,0.1,2.61
+BILASTINE,2nd-gen benzimidazole (EU control),False,4049,749,1056,1,0,7,3,0.0,74.1,2.02,0.13,32.35,0.95,0.06,15.45,4.07,1.4,11.83
+HYDROXYZINE,1st-gen piperazine parent (control),False,59826,3952,1804,239,6,49,16,10.0,26.7,1.78,0.82,3.85,0.82,0.36,1.86,1.32,0.78,2.23
+DIPHENHYDRAMINE,1st-gen ethanolamine (control),False,209270,11611,8131,458,26,72,43,12.4,20.5,2.1,1.43,3.08,0.96,0.57,1.61,0.91,0.61,1.36

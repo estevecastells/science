@@ -18,7 +18,7 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
 
 ## P0 — Up Next
 
-### 1. `05-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
+### 1. `06-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
 - **Core question:** Which routine blood tests routinely trigger false clinical alarms because population cutoffs ignore germline genetics, ancestry, muscle mass, or sampling time?
 - **Initial modules (GWAS Catalog + gnomAD v4.1 + NHANES):**
   - **Duffy-null (`ACKR1`) benign ethnic neutropenia** (low baseline neutrophils without increased infection risk).
@@ -27,10 +27,7 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
   - **Red-cell lifespan variants (`G6PD`, hemoglobinopathies)** shifting `HbA1c` independently of true glycemia.
   - **Circadian sampling bias** in morning vs. afternoon cortisol, testosterone, TSH, and serum iron.
 
-### 2. `06-circadian-immune` — Why Allergy, Urticaria & Pruritus Flare at Night
-- **Core question:** Quantify how peripheral circadian clock genes (`BMAL1`, `CLOCK`, `PER2`) in mast cells, evening cortisol nadir, and nocturnal skin-temperature / transepidermal water-loss (TEWL) rhythms synchronize nighttime flares—and review chronopharmacology timing data.
-
-### 3. `07-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
+### 2. `07-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
 - **Core question:** Separate rigorous biochemistry from internet folklore by modeling `DAO` (`AOC1`) and `HNMT` enzyme kinetics, population allele frequencies in gnomAD v4.1 across 5 world ancestries, and published clinical challenge thresholds.
 
 ---
@@ -68,4 +65,5 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
 | 01 | [`01-glycoref`](./01-glycoref) | **v0.4:** 14 GWAS studies → 807k gnomAD rare variants + South Asian `FUT2` blind spot → **2,504 real phased 1000G genomes** + preprint draft → **7 biomarkers** (`CEA`, `CA 19-9`, `AFP`, `CA 125`, `CA 15-3`, `ALP`, `AMY1` amylase) + 100% browser-local 23andMe/Ancestry/VCF drag-and-drop parser + `SHA256SUMS.txt`. |
 | 02 | [`02-cholu`](./02-cholu) | **v0.2:** Live Open Targets v4 + ChEMBL 18-target network (3-vs-36 CholU evidence gap & 0–1 safety-flag sweet spot) + live N-of-1 trigger/sweat logger + **v0.2 ChEMBL chemical-space peripheral-restriction audit** (`BTK` 82%, `MRGPRX2` 71% vs. `HRH4` 11%, `HRH1` 29%) & **GTEx v2 tissue selectivity** (`MRGPRX2 = 0.000 TPM` in Brain Cortex!). |
 | 03 | [`03-nocturnal-dryness`](./03-nocturnal-dryness) | **v0.1:** Psychrometric **nocturnal evaporation vs. 90% saliva-shutdown simulator** + live **ChEMBL `CHRM3` dry-mouth drug audit** across 29 evening drugs (exposing 2nd-gen `desloratadine 95 nM` & `ebastine 137 nM` vs. clean `cetirizine`/`fexofenadine`) + **GTEx v2 salivary bridge** (`FUT2` #1 tissue in body = Minor Salivary Gland `75.5 TPM`) + live local N-of-1 debugger. |
-| 04 | [`04-meibomian-lipid-film`](./04-meibomian-lipid-film) | **v0.2:** **TFOS-2023 offline INCI Cream/Makeup/Drop Scanner** + **Why IPL Fails & EU/US RCT Evidence Guide** (incl. GOBI/MOJAVE `perfluorohexyloctane`) + **1D Pennes Bioheat eyelid PDE** (`38.6°C` washcloth vs. `40.7°C` sustained mask) + **Open Targets v4 / ChEMBL v3 / GTEx v2 18-gene audit** + live **6-tab app with OSDI-6, Blink Coach & printable doctor prep sheet**. |
+| 04 | [`04-meibomian-lipid-film`](./04-meibomian-lipid-film) | **v0.3:** **BYOK Gemini 2.5 Flash Camera/Photo OCR + Open Beauty Facts + TFOS-2023 INCI Scanner** with auto-logged scan history & 1-tap share/export + **Why IPL Fails & EU/US RCT Evidence Guide** + **1D Pennes Bioheat eyelid PDE** + **Open Targets v4 / ChEMBL v3 / GTEx v2 18-gene audit** + live **6-tab app with OSDI-6, Blink Coach & printable doctor prep sheet**. |
+| 05 | [`05-circadian-immune`](./05-circadian-immune) | **v0.1:** Live **openFDA FAERS** active-comparator audit across **21.05M reports** reproducing the FDA May 2025 cetirizine (`6.6×` H1-class / `15.7×` full-FAERS) & levocetirizine (`4.2×` / `8.9×`) withdrawal pruritus signal vs. 6 baseline controls + live **GTEx v2 54-tissue skin-clock atlas** (`NR1D1`, `PER2`, `FCER1A`, `MRGPRX2` all rank **#1 in Human Skin**) + coupled **24h circadian dawn-vulnerability & H1 chronopharmacology simulator** + local morning pattern logger. |
