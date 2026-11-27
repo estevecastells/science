@@ -121,13 +121,13 @@
     </section>
 
     <article class="card">
-      <span class="tag">Investigation 01 &middot; Computational Genomics (v0.3 + Preprint Draft)</span>
-      <h2>GlycoRef — Joint Genotype-Adjusted Reference Ranges for CEA &amp; CA 19-9</h2>
+      <span class="tag">Investigation 01 &middot; Computational Genomics (v0.4 + Preprint Draft)</span>
+      <h2>GlycoRef — Genotype-Adjusted Reference Ranges Across 7 Blood Biomarkers</h2>
       <p>
-        Most clinical labs evaluate CEA (&le; 3.0 ng/mL) and CA 19-9 (&le; 36 U/mL) with one-size-fits-all cutoffs.
+        Most clinical labs evaluate CEA (&le; 3.0 ng/mL), CA 19-9 (&le; 36 U/mL), CA 15-3, CA 125, AFP, ALP, and serum amylase with one-size-fits-all cutoffs.
         Validated across <strong>14 GWAS studies (&gt;250k people)</strong>, <strong>807,162 gnomAD v4.1 exomes/genomes</strong>,
         a <strong>500,000-person simulation</strong>, and all <strong>2,504 real phased human genomes</strong> of 1000 Genomes Phase 3,
-        GlycoRef quantifies dual-marker pleiotropy and exposes major continental blind spots (including 57.8% of real South Asian FUT-high adults missed by 2-SNP panels).
+        GlycoRef v0.4 adds 100% browser-local 23andMe/Ancestry/VCF drag-and-drop parsing, the 6-marker deCODE panel, and an <code>AMY1</code> copy-number amylase baseline.
       </p>
       <div class="stats">
         <div class="stat">
@@ -139,26 +139,24 @@
           <span>Real South Asian FUT-high humans missed without FUT2 se&sup3;&deg;&sup2;</span>
         </div>
         <div class="stat">
-          <strong>2,504 genomes</strong>
-          <span>Empirically validated on real phased 1000G human DNA + 888 rare WGS variants</span>
+          <strong>7 biomarkers</strong>
+          <span>CEA, CA 19-9, AFP, CA 125, CA 15-3, ALP + AMY1 amylase (offline DNA import)</span>
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./glycoref/">Open GlycoRef Explorer</a>
+        <a class="btn btn-primary" href="./glycoref/">Open GlycoRef v0.4 Explorer</a>
         <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/01-glycoref/MANUSCRIPT.md">Read Preprint Draft</a>
         <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/01-glycoref">Code &amp; 6 Figures</a>
       </div>
     </article>
 
     <article class="card">
-      <span class="tag">Investigation 02 &middot; Translational Immunology &amp; Pharmacology</span>
-      <h2>CholU Lab — Cholinergic Urticaria Target Network &amp; Private N-of-1 Logger</h2>
+      <span class="tag">Investigation 02 &middot; Translational Immunology &amp; Pharmacology (v0.2)</span>
+      <h2>CholU Lab — Cholinergic Urticaria Target Network, Chemical Space &amp; N-of-1 Logger</h2>
       <p>
-        Auditing live <strong>Open Targets Platform v4</strong> and <strong>ChEMBL</strong> across an 18-gene sweat-gland,
-        IgE-independent mast-cell, eosinophil, and sensory-pruritus network reveals why cholinergic urticaria has only
-        <strong>3 indexed clinical drugs</strong>—and why selective targets (<code>TSLP</code>, <code>HRH4</code>,
-        <code>SIGLEC8</code>, <code>BTK</code>, <code>MRGPRX2</code>) sit in a 0–1 safety-liability sweet spot compared to
-        systemic cholinergic drugs (33–40 safety liabilities).
+        Auditing live <strong>Open Targets Platform v4</strong>, <strong>ChEMBL</strong>, and <strong>GTEx v2</strong> reveals why cholinergic urticaria has only
+        <strong>3 indexed clinical drugs</strong>—and why <code>MRGPRX2</code> has <strong>0.000 TPM in human Brain Cortex</strong> (skin-selective!) with
+        <strong>70.6%</strong> peripherally restricted scaffolds (and <code>BTK</code> <strong>81.9%</strong>), versus <strong>70.6%</strong> CNS-penetrant scaffolds in classical <code>HRH1</code> and <strong>88.8%</strong> in <code>HRH4</code>.
       </p>
       <div class="stats">
         <div class="stat">
@@ -166,17 +164,45 @@
           <span>Clinical drugs indexed for cholinergic urticaria vs. 36 in general urticaria</span>
         </div>
         <div class="stat">
-          <strong>32 vs. 15,863</strong>
-          <span>Potent ChEMBL ligands for MRGPRX2 vs. BTK (massive chemical gap)</span>
+          <strong>0.000 TPM Brain</strong>
+          <span>GTEx Brain Cortex expression for skin-selective MRGPRX2 (vs. 4.33 TPM HRH1)</span>
         </div>
         <div class="stat">
-          <strong>100% Local</strong>
-          <span>Private N-of-1 trigger &amp; sweat-threshold logger in browser localStorage</span>
+          <strong>71% vs 11%</strong>
+          <span>Peripherally restricted ChEMBL ligands for MRGPRX2 vs. HRH4 scaffolds</span>
         </div>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="./cholu/">Open CholU N-of-1 Logger</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/02-cholu">Read Target Audit &amp; Figures</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/02-cholu">Read v0.2 Audit &amp; 3 Figures</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag">Investigation 03 &middot; Everyday Physiology, Psychrometrics &amp; Pharmacology</span>
+      <h2>Nocturnal Dryness Lab — Why Hydrated People Wake Up Parched at Night</h2>
+      <p>
+        Combines a psychrometric <strong>nighttime evaporation vs. 90% circadian saliva-shutdown simulator</strong>, a live <strong>ChEMBL human <code>CHRM3</code></strong>
+        receptor audit across 29 evening medications, and a <strong>GTEx v2</strong> 54-tissue bridge proving that <code>FUT2</code> (Investigation #01) and
+        <code>AQP5</code>/<code>CHRM3</code> (Investigation #02) converge directly in human <strong>Minor Salivary Gland</strong>.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <strong>95 &amp; 137 nM</strong>
+          <span>2nd-gen desloratadine &amp; ebastine match Benadryl (137 nM) on salivary CHRM3</span>
+        </div>
+        <div class="stat">
+          <strong>22–43 min</strong>
+          <span>Oral mucosal film depletion in dry (30% RH) mouth-breathing sleep (euhydrated!)</span>
+        </div>
+        <div class="stat">
+          <strong>#1 in Body</strong>
+          <span>Minor Salivary Gland is #1 GTEx tissue for FUT2 (75.5 TPM), MUC7 &amp; MUC5B</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./nocturnal-dryness/">Open Nocturnal Dryness Simulator</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/03-nocturnal-dryness">Read ChEMBL + GTEx Audit</a>
       </div>
     </article>
 

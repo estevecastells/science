@@ -3,31 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GlycoRef — Genotype-Adjusted CEA &amp; CA 19-9 Reference Range Explorer (FUT2, FUT3, ABO, CEACAM5)</title>
-  <meta name="description" content="Free, open-source, 100% client-side calculator exploring how inherited FUT2, FUT3, ABO, and CEACAM5 genetics shift healthy baseline CEA and CA 19-9 reference ranges jointly across 5 world ancestries." />
+  <title>GlycoRef v0.4 — Genotype-Adjusted Reference Ranges (CEA, CA 19-9, AFP, CA 125, CA 15-3, ALP &amp; AMY1)</title>
+  <meta name="description" content="Free, open-source, 100% client-side genomics explorer modeling genotype-adjusted healthy baselines for CEA, CA 19-9, AFP, CA 125, CA 15-3, ALP, and AMY1 serum amylase—with offline 23andMe/VCF parsing." />
   <link rel="canonical" href="https://estevecastells.github.io/science/glycoref/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GlycoRef — Joint Genotype-Adjusted CEA & CA 19-9 Explorer" />
-  <meta property="og:description" content="Explore how shared germline variants (FUT2, FUT3, ABO, CEACAM5) move healthy baseline CEA and CA 19-9 together. 100% private & offline in your browser." />
+  <meta property="og:title" content="GlycoRef v0.4 — Genotype-Adjusted Biomarker Reference Explorer" />
+  <meta property="og:description" content="Explore how inherited genetics (FUT2, FUT3, ABO, CEACAM5, MUC1, SERPINA1, AMY1) shift healthy baselines across 7 blood biomarkers. 100% private & offline in your browser." />
   <meta property="og:url" content="https://estevecastells.github.io/science/glycoref/" />
   <meta property="og:image" content="https://estevecastells.github.io/science/assets/fig2_joint_bivariate_contours.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GlycoRef — Joint Genotype-Adjusted CEA & CA 19-9 Explorer" />
-  <meta name="twitter:description" content="Interactive 100% offline genomics tool modeling joint healthy CEA & CA 19-9 baselines across 5 ancestries." />
+  <meta name="twitter:title" content="GlycoRef v0.4 — Genotype-Adjusted Biomarker Explorer" />
+  <meta name="twitter:description" content="100% client-side genomics explorer for 7 blood biomarkers + offline 23andMe/VCF parsing." />
   <meta name="twitter:image" content="https://estevecastells.github.io/science/assets/fig2_joint_bivariate_contours.png" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "GlycoRef — Joint Genotype-Adjusted CEA & CA 19-9 Explorer",
-    "url": "https://estevecastells.github.io/science/glycoref/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Any",
-    "isAccessibleForFree": true,
-    "license": "https://opensource.org/licenses/MIT",
-    "description": "Open-source client-side research calculator modeling joint genotype-adjusted reference ranges for serum CEA and CA 19-9 based on FUT2, FUT3, ABO, and CEACAM5 genetics."
-  }
-  </script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -49,216 +36,106 @@
       color: var(--ink);
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 20px 56px;
-    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 56px; }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.84rem;
     }
     .topbar a { color: var(--blue); text-decoration: none; font-weight: 600; }
     .topbar a:hover { text-decoration: underline; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 16px; margin-bottom: 16px;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.75rem;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 0.96rem;
-    }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 700px; font-size: 0.95rem; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap;
     }
     .warning-banner {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 4px solid var(--amber);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
-      color: #78350f;
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.87rem; color: #78350f;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 20px;
-      align-items: start;
+    .dna-bar {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
     }
-    @media (max-width: 920px) {
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) { .dna-bar { grid-template-columns: 1fr; } }
+    .dropzone {
+      display: block; border: 1.5px dashed #94a3b8; border-radius: 10px;
+      padding: 12px 16px; text-align: left; font-size: 0.84rem; color: var(--muted);
+      background: #f8fafc; cursor: pointer; transition: all 0.15s ease;
     }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--blue); background: #eff6ff; color: var(--ink); }
+    .dropzone input { display: none; }
+    .file-status { font-size: 0.8rem; color: #065f46; font-weight: 700; margin-top: 4px; }
+    .demo-btn {
+      border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .demo-btn:hover { background: #dbeafe; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      border: 1px solid var(--line); background: white; color: var(--muted);
+      padding: 9px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      margin: 0 0 12px; font-size: 1.04rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .preset-btn {
-      border: 1px solid var(--line);
-      background: #f1f5f9;
-      color: var(--ink);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1px solid var(--line); background: #f1f5f9; color: var(--ink);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
-    .preset-btn:hover { background: #e2e8f0; border-color: #cbd5e1; }
+    .preset-btn:hover { background: #e2e8f0; }
     .preset-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 4px;
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field .hint { font-size: 0.75rem; color: var(--slate); margin-top: 2px; }
+    select, input[type="number"], input[type="range"] {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.9rem; background: white; color: var(--ink);
     }
-    .field .hint {
-      font-size: 0.75rem;
-      color: var(--slate);
-      margin-top: 2px;
-    }
-    select, input[type="number"] {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: white;
-      color: var(--ink);
-    }
-    .row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .dropzone {
-      display: block;
-      border: 1.5px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: #f8fafc;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-    .dropzone:hover { border-color: var(--blue); background: #eff6ff; }
-    .dropzone input { display: none; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
-    .kpi {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .kpi .label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--slate);
-      font-weight: 700;
-    }
-    .kpi .value {
-      font-size: 1.38rem;
-      font-weight: 800;
-      margin: 4px 0 2px;
-    }
-    .kpi .sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
+    input[type="range"] { padding: 4px 0; border: none; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .kpi .label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate); font-weight: 700; }
+    .kpi .value { font-size: 1.36rem; font-weight: 800; margin: 4px 0 2px; }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-warn { background: #fee2e2; color: #991b1b; }
     .pill-null { background: #e2e8f0; color: #334155; }
-    .chart-box {
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #ffffff;
-      margin-bottom: 14px;
-    }
-    .explain-box {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-    }
+    .chart-box { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-bottom: 14px; }
+    .explain-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 0.9rem; }
     .explain-box h3 { margin: 0 0 6px; font-size: 0.95rem; }
     .explain-box p { margin: 6px 0; color: #334155; }
-    .file-status {
-      font-size: 0.78rem;
-      color: #065f46;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-    footer {
-      margin-top: 26px;
-      font-size: 0.8rem;
-      color: var(--slate);
-      text-align: center;
-    }
+    .marker-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .marker-summary-grid { grid-template-columns: 1fr; } }
+    .mini-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
+    .mini-card h4 { margin: 0 0 4px; font-size: 0.9rem; display: flex; justify-content: space-between; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; position: relative; margin: 8px 0; overflow: visible; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .bar-std { position: absolute; top: -4px; width: 2px; height: 18px; background: #0f172a; }
+    footer { margin-top: 26px; font-size: 0.8rem; color: var(--slate); text-align: center; }
     footer a { color: var(--blue); text-decoration: none; }
   </style>
 </head>
@@ -266,16 +143,19 @@
   <div class="wrap">
     <nav class="topbar">
       <a href="../">&larr; Open Science Lab</a>
-      <a href="https://github.com/estevecastells/science/tree/main/01-glycoref">Source Code &amp; 500k Study on GitHub &rarr;</a>
+      <div>
+        <a href="https://github.com/estevecastells/science/blob/main/01-glycoref/MANUSCRIPT.md">Preprint Draft</a> &middot;
+        <a href="https://github.com/estevecastells/science/tree/main/01-glycoref">Source Code &amp; 2,504-Genome Validation &rarr;</a>
+      </div>
     </nav>
 
     <header>
       <div>
-        <h1>GlycoRef</h1>
+        <h1>GlycoRef <span style="font-size:0.95rem;color:var(--blue);font-weight:700;">v0.4</span></h1>
         <p class="subtitle">
-          Interactive, open-source explorer for <strong>joint genotype-adjusted healthy baselines</strong> of
-          <strong>CEA</strong> and <strong>CA 19-9</strong>—showing how shared DNA "feature flags"
-          (<code>FUT2</code>, <code>FUT3</code>, <code>ABO</code>, <code>CEACAM5</code>) move both tumor markers together.
+          Interactive, open-source explorer for <strong>genotype-adjusted healthy reference ranges</strong> across
+          <strong>7 blood biomarkers</strong> (CEA, CA 19-9, AFP, CA 125, CA 15-3, ALP, and AMY1 serum amylase)—backed
+          by 14 GWAS studies, 807k gnomAD exomes, and 2,504 real phased 1000 Genomes humans.
         </p>
       </div>
       <div class="badge">100% Client-Side &amp; Private — Zero Data Leaves Your Browser</div>
@@ -284,141 +164,276 @@
     <div class="warning-banner">
       <strong>Research &amp; Educational Tool Only:</strong> Personalized reference ceilings model expected
       <em>healthy baseline variation</em> from germline DNA. They <strong>never</strong> diagnose or rule out cancer
-      and must never replace colonoscopy, imaging, heterophile-antibody checks, or follow-up recommended by a physician.
+      or pancreatic disease and must never replace clinical workup, imaging, endoscopy, or physician follow-up.
     </div>
 
-    <div class="grid">
-      <section class="card">
-        <h2>1. DNA Config &amp; Lab Values</h2>
+    <section class="dna-bar">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="dnaFile" accept=".txt,.vcf,.tsv,.csv" />
+        <strong>Drag &amp; drop a 23andMe / AncestryDNA <code>.txt</code> or GRCh38 <code>.vcf</code> file here (or click to browse)</strong><br />
+        <span>Auto-populates CEA, CA 19-9, and the 4-marker deCODE panel 100% locally in JS memory—including South Asian <code>FUT2 se&sup3;&deg;&sup2;</code> &amp; African <code>FUT3 c.484G&gt;A</code>.</span>
+        <div class="file-status" id="fileStatus"></div>
+      </label>
+      <button class="demo-btn" id="loadDemoDna" type="button">Test Parser with Synthetic Sample DNA</button>
+    </section>
 
-        <label class="dropzone" id="dropzone">
-          <input type="file" id="dnaFile" accept=".txt,.vcf,.tsv,.csv" />
-          <strong>Drop a local 23andMe / Ancestry .txt or small GRCh38 .vcf</strong><br />
-          <span>Parsed locally in JS memory. For multi-GB WGS VCFs, use the Python CLI.</span>
-          <div class="file-status" id="fileStatus"></div>
-        </label>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="joint" type="button">1. CEA + CA 19-9 Joint Map</button>
+      <button class="tab-btn" data-tab="panel" type="button">2. deCODE 4-Marker Panel (AFP, CA 125, CA 15-3, ALP)</button>
+      <button class="tab-btn" data-tab="amylase" type="button">3. Serum Amylase (AMY1 Copy-Number Baseline)</button>
+    </div>
 
-        <div class="presets">
-          <button class="preset-btn active" data-preset="typical">Typical Baseline</button>
-          <button class="preset-btn" data-preset="fut_high">FUT-high (~18% pop)</button>
-          <button class="preset-btn" data-preset="fut_high_ceacam">FUT-high + CEACAM5</button>
-          <button class="preset-btn" data-preset="fut3_null">FUT3-null (Non-producer)</button>
-        </div>
+    <!-- TAB 1: JOINT CEA + CA 19-9 -->
+    <div class="tab-panel active" id="tab-joint">
+      <div class="grid">
+        <section class="card">
+          <h2>DNA Config &amp; Lab Values</h2>
+          <div class="presets">
+            <button class="preset-btn active" data-preset="typical">Typical Baseline</button>
+            <button class="preset-btn" data-preset="fut_high">FUT-high (~18% pop)</button>
+            <button class="preset-btn" data-preset="fut_high_ceacam">FUT-high + CEACAM5</button>
+            <button class="preset-btn" data-preset="fut3_null">FUT3-null (Non-producer)</button>
+          </div>
 
-        <div class="row2">
+          <div class="row2">
+            <div class="field">
+              <label for="ancestry">Ancestry Reference</label>
+              <select id="ancestry">
+                <option value="EUR">European (EUR)</option>
+                <option value="EAS">East Asian (EAS)</option>
+                <option value="AFR">African (AFR)</option>
+                <option value="AMR">Admixed American (AMR)</option>
+                <option value="SAS">South Asian (SAS)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="smoker">Smoking Status</label>
+              <select id="smoker">
+                <option value="0">Non-smoker (std &le; 3.0)</option>
+                <option value="1">Smoker (std &le; 5.0)</option>
+              </select>
+            </div>
+          </div>
+
           <div class="field">
-            <label for="ancestry">Ancestry Reference</label>
-            <select id="ancestry">
-              <option value="EUR">European (EUR)</option>
-              <option value="EAS">East Asian (EAS)</option>
-              <option value="AFR">African (AFR)</option>
-              <option value="AMR">Admixed American (AMR)</option>
-              <option value="SAS">South Asian (SAS)</option>
+            <label for="fut2">FUT2 Secretor Flag (se&#8308;&sup2;&#8312; / se&sup3;&#8312;&#8309; / South Asian se&sup3;&deg;&sup2;)</label>
+            <select id="fut2">
+              <option value="0">Se/Se — Active Secretor (0 non-secretor alleles)</option>
+              <option value="1">Se/se — Carrier Secretor (1 non-secretor allele)</option>
+              <option value="2">se/se — Non-Secretor (raises BOTH CEA &amp; CA 19-9)</option>
+            </select>
+            <div class="hint">Validated on 2,504 real 1000G genomes: adding South Asian se&sup3;&deg;&sup2; doubles detected SAS FUT-high carriers.</div>
+          </div>
+
+          <div class="field">
+            <label for="fut3">FUT3 Lewis Enzyme Flag (cis-LD-aware + African c.484G&gt;A)</label>
+            <select id="fut3">
+              <option value="2">Le/Le — 2 functional copies (full CA 19-9 synthesis)</option>
+              <option value="1">Le/le — 1 functional copy (reduced synthesis)</option>
+              <option value="0">le/le — FUT3-null (Lewis-negative; cannot make CA 19-9)</option>
+            </select>
+            <div class="hint">Naive SNP counting falsely flags 29% of real Europeans due to 100% cis linkage of 202C+314T.</div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="rs9621">CEACAM5 (rs9621-A)</label>
+              <select id="rs9621">
+                <option value="0">G/G (0 copies)</option>
+                <option value="1">G/A (+0.71 SD CEA)</option>
+                <option value="2">A/A (+1.42 SD CEA)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="abo">ABO Blood Group</label>
+              <select id="abo">
+                <option value="O">O / A2 (neutral)</option>
+                <option value="A1">A1 (lowers CEA)</option>
+                <option value="B">B (raises CEA)</option>
+                <option value="AB">A1B (mixed)</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
+
+          <div class="row2">
+            <div class="field">
+              <label for="obsCea">Observed CEA (ng/mL)</label>
+              <input type="number" id="obsCea" min="0.1" max="100" step="0.1" value="5.5" />
+            </div>
+            <div class="field">
+              <label for="obsCa">Observed CA 19-9 (U/mL)</label>
+              <input type="number" id="obsCa" min="0.1" max="500" step="0.5" value="65" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>
+            <span>Personalized Healthy Baseline &amp; Joint Map</span>
+            <span id="futGroupPill" class="pill pill-ok">FUT-intermediate</span>
+          </h2>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="label">Personalized CEA Ceiling (99th)</div>
+              <div class="value" id="kpiCea">--</div>
+              <div class="sub" id="kpiCeaSub">Standard: &le; 3.0 ng/mL</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Personalized CA 19-9 Ceiling (99th)</div>
+              <div class="value" id="kpiCa">--</div>
+              <div class="sub" id="kpiCaSub">Standard: &le; 36.0 U/mL</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Pleiotropy Reality Factor</div>
+              <div class="value" id="kpiRatio">--</div>
+              <div class="sub" id="kpiRatioSub">vs. naive independent math</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <svg id="chart" viewBox="0 0 700 410" width="100%" height="auto" role="img" aria-label="Joint CEA and CA 19-9 healthy reference contour chart"></svg>
+          </div>
+
+          <div class="explain-box">
+            <h3>Plain-English Interpretation</h3>
+            <p id="explainText"></p>
+            <p id="explainNote" style="font-size:0.82rem;color:#64748b;"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: MULTI-MARKER PANEL -->
+    <div class="tab-panel" id="tab-panel">
+      <div class="grid">
+        <section class="card">
+          <h2>deCODE Multi-Biomarker Genetics</h2>
+          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+            Calibrated to &Oacute;lafsson et al. (<em>CEBP</em> 2020; GCST009647–GCST009652). Auto-populated if you dropped a DNA file above, or tweak major loci manually:
+          </p>
+          <div class="field">
+            <label for="p_muc1">CA 15-3 · MUC1 cis-pQTL (<code>rs760077-A</code>, +0.86 SD/allele!)</label>
+            <select id="p_muc1">
+              <option value="0">T/T (0 copies — lower baseline CA 15-3)</option>
+              <option value="1" selected>T/A (1 copy — population typical)</option>
+              <option value="2">A/A (2 copies — markedly higher healthy CA 15-3)</option>
             </select>
           </div>
           <div class="field">
-            <label for="smoker">Smoking Status</label>
-            <select id="smoker">
-              <option value="0">Non-smoker (std &le; 3.0)</option>
-              <option value="1">Smoker (std &le; 5.0)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="fut2">FUT2 Secretor Flag (rs601338 / rs1047781)</label>
-          <select id="fut2">
-            <option value="0">Se/Se — Active Secretor (0 non-secretor alleles)</option>
-            <option value="1">Se/se — Carrier Secretor (1 non-secretor allele)</option>
-            <option value="2">se/se — Non-Secretor (raises BOTH CEA &amp; CA 19-9)</option>
-          </select>
-          <div class="hint">~20% of Europeans, East Asians &amp; Africans are non-secretors (se/se).</div>
-        </div>
-
-        <div class="field">
-          <label for="fut3">FUT3 Lewis Enzyme Flag (le&sup1; / le&sup2; / le&sup3; haplotypes)</label>
-          <select id="fut3">
-            <option value="2">Le/Le — 2 functional copies (full CA 19-9 synthesis)</option>
-            <option value="1">Le/le — 1 functional copy (reduced synthesis)</option>
-            <option value="0">le/le — FUT3-null (Lewis-negative; cannot make CA 19-9)</option>
-          </select>
-          <div class="hint">~8% of Europeans, ~10% of East Asians &amp; ~20% of Africans are FUT3-null.</div>
-        </div>
-
-        <div class="row2">
-          <div class="field">
-            <label for="rs9621">CEACAM5 (rs9621-A)</label>
-            <select id="rs9621">
-              <option value="0">G/G (0 copies)</option>
-              <option value="1">G/A (+0.71 SD CEA)</option>
-              <option value="2">A/A (+1.42 SD CEA)</option>
+            <label for="p_abo_a1">Shared ABO A1 (<code>rs2519093-T</code>, shifts CA 15-3 &amp; CEA)</label>
+            <select id="p_abo_a1">
+              <option value="0" selected>C/C (0 A1 copies)</option>
+              <option value="1">C/T (1 A1 copy)</option>
+              <option value="2">T/T (2 A1 copies)</option>
             </select>
           </div>
           <div class="field">
-            <label for="abo">ABO Blood Group</label>
-            <select id="abo">
-              <option value="O">O / A2 (neutral)</option>
-              <option value="A1">A1 (lowers CEA)</option>
-              <option value="B">B (raises CEA)</option>
-              <option value="AB">A1B (mixed)</option>
+            <label for="p_serpina1">AFP · SERPINA1 Pi*Z / Pi*S (<code>rs28929474-T</code> / <code>rs17580-A</code>)</label>
+            <select id="p_serpina1">
+              <option value="0" selected>Reference (0 Pi*Z / Pi*S alleles)</option>
+              <option value="1">Pi*S carrier (rs17580-A, -0.38 SD AFP)</option>
+              <option value="2">Pi*Z carrier (rs28929474-T, -0.85 SD AFP)</option>
             </select>
           </div>
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
-
-        <div class="row2">
           <div class="field">
-            <label for="obsCea">Observed CEA (ng/mL)</label>
-            <input type="number" id="obsCea" min="0.1" max="100" step="0.1" value="5.5" />
+            <label for="p_gal3st2">CA 125 · GAL3ST2 / MUC16 (<code>rs62193080-G</code> &amp; <code>rs73005873-A</code>)</label>
+            <select id="p_gal3st2">
+              <option value="0" selected>Reference</option>
+              <option value="1">MUC16 rs73005873-A/A (+0.28 SD CA 125)</option>
+              <option value="-1">GAL3ST2 rs62193080-G/G (-0.64 SD CA 125)</option>
+            </select>
           </div>
           <div class="field">
-            <label for="obsCa">Observed CA 19-9 (U/mL)</label>
-            <input type="number" id="obsCa" min="0.1" max="500" step="0.5" value="65" />
+            <label for="p_asgr1">ALP · ASGR1 Hepatic Clearance (<code>rs55714927-T</code> / del12 proxy <code>rs200489612-A</code>)</label>
+            <select id="p_asgr1">
+              <option value="0" selected>Reference (standard ALP clearance)</option>
+              <option value="1">Common ASGR1 rs55714927-T/T (+0.14 SD ALP)</option>
+              <option value="2">Rare ASGR1 del12 carrier (+1.25 SD ALP — benign elevation!)</option>
+            </select>
           </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>
-          <span>2. Personalized Healthy Baseline &amp; Joint Map</span>
-          <span id="futGroupPill" class="pill pill-ok">FUT-intermediate</span>
-        </h2>
-
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="label">Personalized CEA Ceiling (99th)</div>
-            <div class="value" id="kpiCea">--</div>
-            <div class="sub" id="kpiCeaSub">Standard: &le; 3.0 ng/mL</div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
+          <div class="row2">
+            <div class="field"><label for="obsCa153">Obs CA 15-3 (U/mL)</label><input type="number" id="obsCa153" value="28" step="0.5" min="0.5" /></div>
+            <div class="field"><label for="obsCa125">Obs CA 125 (U/mL)</label><input type="number" id="obsCa125" value="18" step="0.5" min="0.5" /></div>
           </div>
-          <div class="kpi">
-            <div class="label">Personalized CA 19-9 Ceiling (99th)</div>
-            <div class="value" id="kpiCa">--</div>
-            <div class="sub" id="kpiCaSub">Standard: &le; 36.0 U/mL</div>
+          <div class="row2">
+            <div class="field"><label for="obsAfp">Obs AFP (ng/mL)</label><input type="number" id="obsAfp" value="4.0" step="0.1" min="0.1" /></div>
+            <div class="field"><label for="obsAlp">Obs ALP (U/L)</label><input type="number" id="obsAlp" value="110" step="1" min="10" /></div>
           </div>
-          <div class="kpi">
-            <div class="label">Pleiotropy Reality Factor</div>
-            <div class="value" id="kpiRatio">--</div>
-            <div class="sub" id="kpiRatioSub">vs. naive independent math</div>
+        </section>
+
+        <section class="card">
+          <h2>Personalized Ceilings vs. Standard Lab Cutoffs</h2>
+          <div class="marker-summary-grid" id="panelGrid"></div>
+          <div class="explain-box">
+            <h3>Why These 4 Markers Matter</h3>
+            <p>
+              <strong>MUC1 (<code>rs760077</code>)</strong> alone explains over <strong>35% of healthy CA 15-3 variance</strong> (GWAS <em>p</em> &lt; 10<sup>&minus;300</sup>): healthy <code>A/A</code> homozygotes routinely approach or cross the standard 30 U/mL cutoff with zero pathology.
+              Meanwhile, <strong>ASGR1</strong> and <strong>GAL3ST2</strong> are shared glycan-clearance / sulfation loci also active in CEA—illustrating how a single genetic clearance pathway shifts multiple routine blood tests simultaneously.
+            </p>
           </div>
-        </div>
+        </section>
+      </div>
+    </div>
 
-        <div class="chart-box">
-          <svg id="chart" viewBox="0 0 700 410" width="100%" height="auto" role="img" aria-label="Joint CEA and CA 19-9 healthy reference contour chart"></svg>
-        </div>
+    <!-- TAB 3: AMY1 AMYLASE -->
+    <div class="tab-panel" id="tab-amylase">
+      <div class="grid">
+        <section class="card">
+          <h2>AMY1 Diploid Copy-Number Config</h2>
+          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+            Total serum amylase = <strong>pancreatic amylase</strong> (~32 U/L median, stable) + <strong>salivary amylase</strong>,
+            which scales linearly with how many copies of the <code>AMY1</code> gene you inherited (healthy human range: <strong>2 to 18+ copies</strong>; Perry et al. <em>Nat Genet</em> 2007; Usher et al. <em>Nat Genet</em> 2015).
+          </p>
+          <div class="field">
+            <label for="amy1Cn">Diploid AMY1 Copy Number: <strong id="amy1CnVal" style="color:var(--blue);">10 copies</strong></label>
+            <input type="range" id="amy1Cn" min="2" max="18" step="1" value="10" />
+            <div class="hint">Human median is 6 copies. High-starch ancestral diets often carry 10–16 copies.</div>
+          </div>
+          <div class="field">
+            <label for="obsAmy">Observed Total Serum Amylase (U/L)</label>
+            <input type="number" id="obsAmy" min="10" max="400" step="1" value="112" />
+            <div class="hint">Standard lab upper limit is typically ~100 U/L.</div>
+          </div>
+        </section>
 
-        <div class="explain-box" id="explainBox">
-          <h3>Plain-English Interpretation</h3>
-          <p id="explainText"></p>
-          <p id="explainNote" style="font-size:0.82rem;color:#64748b;"></p>
-        </div>
-      </section>
+        <section class="card">
+          <h2>Constitutional Serum Amylase Breakdown</h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="label">Expected Median Total</div>
+              <div class="value" id="amyMed">--</div>
+              <div class="sub" id="amySplit">--</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Personalized 95th / 99th</div>
+              <div class="value" id="amyCeil">--</div>
+              <div class="sub">Standard lab cutoff: &le; 100 U/L</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Your Observed Percentile</div>
+              <div class="value" id="amyPct">--</div>
+              <div class="sub" id="amyStatus">--</div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="amyChart" viewBox="0 0 700 220" width="100%" height="auto" role="img" aria-label="AMY1 copy number amylase baseline breakdown"></svg>
+          </div>
+          <div class="explain-box">
+            <h3>Clinical Safety Boundary</h3>
+            <p id="amyExplain"></p>
+          </div>
+        </section>
+      </div>
     </div>
 
     <footer>
-      GlycoRef v0.2.0 &middot; Calibrated to Dbouk, Abe, Goggins et al. (<em>Clin Cancer Res</em> 2023),
-      &Oacute;lafsson et al. (<em>CEBP</em> 2020; GCST009650/GCST009648), UKB-PPP (GCST90468696/GCST90860080),
-      gnomAD v4.1 (807,162 exomes/genomes), and 1000 Genomes Phase 3. Open-source MIT License &middot;
+      GlycoRef v0.4.0 &middot; Calibrated to Dbouk, Abe, Goggins et al. (<em>Clin Cancer Res</em> 2023),
+      &Oacute;lafsson et al. (<em>CEBP</em> 2020; GCST009647–GCST009652), UKB-PPP, gnomAD v4.1 (807,162 exomes/genomes),
+      and 2,504 real phased 1000 Genomes Phase 3 humans. MIT License &middot;
       <a href="https://github.com/estevecastells/science/tree/main/01-glycoref">Audit code &amp; data on GitHub</a>.
     </footer>
   </div>
@@ -463,6 +478,17 @@
       return Math.max(total, 1e-15);
     }
 
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // TAB 1: CEA + CA 19-9
     function computeModel() {
       const anc = document.getElementById("ancestry").value;
       const smoker = document.getElementById("smoker").value === "1";
@@ -650,6 +676,136 @@
       renderChart(m);
     }
 
+    // TAB 2: deCODE 4-Marker Panel (exact 1:1 math with glycoref/panel.py)
+    function scorePanelMarker(cfg, shifts, r2Raw, obsVal) {
+      const r2 = Math.min(0.55, r2Raw);
+      const sdRes = cfg.sd * Math.sqrt(Math.max(0.45, 1.0 - r2));
+      const mu = Math.log(cfg.med) + shifts * cfg.sd;
+      const med = Math.exp(mu);
+      const p95 = Math.exp(mu + Z95 * sdRes);
+      const p99 = Math.exp(mu + Z99 * sdRes);
+      const pct = normCdf((Math.log(Math.max(0.05, obsVal)) - mu) / sdRes) * 100;
+      return { ...cfg, med, p95, p99, obsVal, pct, shiftSd: shifts };
+    }
+
+    function updatePanel() {
+      const muc1 = parseInt(document.getElementById("p_muc1").value, 10);
+      const aboA1 = parseInt(document.getElementById("p_abo_a1").value, 10);
+      const serp = parseInt(document.getElementById("p_serpina1").value, 10);
+      const gal = parseInt(document.getElementById("p_gal3st2").value, 10);
+      const asgr = parseInt(document.getElementById("p_asgr1").value, 10);
+
+      const obsCa153 = parseFloat(document.getElementById("obsCa153").value) || 28;
+      const obsCa125 = parseFloat(document.getElementById("obsCa125").value) || 18;
+      const obsAfp = parseFloat(document.getElementById("obsAfp").value) || 4.0;
+      const obsAlp = parseFloat(document.getElementById("obsAlp").value) || 110;
+
+      // Exact EAF & beta_sd from multimarker_panel_v03.yaml
+      const ca153Shift = (muc1 - 2 * 0.3540) * 0.86 + (aboA1 - 2 * 0.1849) * (-0.33);
+      const ca153R2 = 2 * 0.354 * 0.646 * (0.86 ** 2) + 2 * 0.1849 * 0.8151 * (0.33 ** 2);
+
+      const ca125Shift = gal === 1 ? (2 - 2 * 0.3767) * 0.14 : gal === -1 ? (2 - 2 * 0.1879) * (-0.32) : 0;
+      const ca125R2 = gal === 1 ? 2 * 0.3767 * 0.6233 * (0.14 ** 2) : gal === -1 ? 2 * 0.1879 * 0.8121 * (0.32 ** 2) : 0;
+
+      const afpShift = serp === 2 ? (1 - 2 * 0.0169) * (-0.85) : serp === 1 ? (1 - 2 * 0.0567) * (-0.38) : 0;
+      const afpR2 = serp === 2 ? 2 * 0.0169 * 0.9831 * (0.85 ** 2) : serp === 1 ? 2 * 0.0567 * 0.9433 * (0.38 ** 2) : 0;
+
+      const alpShift = asgr === 2 ? (1 - 2 * 0.0048) * 1.25 : asgr === 1 ? (2 - 2 * 0.1839) * 0.07 : 0;
+      const alpR2 = asgr === 2 ? 2 * 0.0048 * 0.9952 * (1.25 ** 2) : asgr === 1 ? 2 * 0.1839 * 0.8161 * (0.07 ** 2) : 0;
+
+      const items = [
+        scorePanelMarker({ name: "CA 15-3 (MUC1)", unit: "U/mL", std: 30.0, med: 11.0, sd: 0.42 }, ca153Shift, ca153R2, obsCa153),
+        scorePanelMarker({ name: "CA 125 (MUC16)", unit: "U/mL", std: 35.0, med: 10.5, sd: 0.52 }, ca125Shift, ca125R2, obsCa125),
+        scorePanelMarker({ name: "AFP", unit: "ng/mL", std: 10.0, med: 2.8, sd: 0.48 }, afpShift, afpR2, obsAfp),
+        scorePanelMarker({ name: "Alkaline Phosphatase (ALP)", unit: "U/L", std: 120.0, med: 66.0, sd: 0.26 }, alpShift, alpR2, obsAlp),
+      ];
+
+      const grid = document.getElementById("panelGrid");
+      grid.innerHTML = items.map(it => {
+        const maxScale = Math.max(it.std, it.p99, it.obsVal) * 1.15;
+        const fillPct = Math.min(100, (it.p99 / maxScale) * 100);
+        const stdPct = Math.min(98, (it.std / maxScale) * 100);
+        const inside = it.obsVal <= it.p99;
+        return `
+          <div class="mini-card">
+            <h4>
+              <span>${it.name}</span>
+              <span class="pill ${inside ? "pill-ok" : "pill-warn"}">${inside ? "Inside 99th" : "Above 99th"}</span>
+            </h4>
+            <div style="font-size:1.18rem;font-weight:800;margin:2px 0;">
+              ${it.p99.toFixed(1)} ${it.unit} <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">(std &le; ${it.std})</span>
+            </div>
+            <div class="bar-track" title="Blue bar: personalized 99th ceiling; black tick: standard lab cutoff">
+              <div class="bar-fill" style="width:${fillPct.toFixed(1)}%;background:${it.p99 > it.std ? "#e11d48" : "#2563eb"};"></div>
+              <div class="bar-std" style="left:${stdPct.toFixed(1)}%;"></div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);">
+              Median ${it.med.toFixed(1)} &middot; 95th ${it.p95.toFixed(1)} &middot; Obs ${it.obsVal} (${it.pct.toFixed(1)}th pct)
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // TAB 3: AMY1 Serum Amylase (exact 1:1 math with glycoref/panel.py)
+    function updateAmylase() {
+      const cn = parseInt(document.getElementById("amy1Cn").value, 10);
+      const obs = Math.max(5, parseFloat(document.getElementById("obsAmy").value) || 95);
+      document.getElementById("amy1CnVal").textContent = `${cn} copies`;
+
+      const panc = 32.0;
+      const saliv = 5.8 * cn;
+      const expected = panc + saliv;
+      const sd = 14.0 * (1.0 + 0.03 * Math.max(0, cn - 6));
+      const p95 = expected + Z95 * sd;
+      const p99 = expected + Z99 * sd;
+      const pct = normCdf((obs - expected) / sd) * 100;
+
+      document.getElementById("amyMed").textContent = `${expected.toFixed(0)} U/L`;
+      document.getElementById("amySplit").textContent = `~${panc.toFixed(0)} pancreatic + ~${saliv.toFixed(0)} salivary`;
+      document.getElementById("amyCeil").textContent = `${p95.toFixed(0)} / ${p99.toFixed(0)} U/L`;
+      document.getElementById("amyPct").textContent = `${pct.toFixed(1)}th pct`;
+      document.getElementById("amyStatus").textContent = obs <= p99 ? "Within AMY1-adjusted 99th ceiling" : "Above AMY1-adjusted 99th ceiling";
+
+      const svg = document.getElementById("amyChart");
+      const maxX = Math.max(180, p99 + 20, obs + 20);
+      const x0 = 60, w = 600;
+      const sx = v => x0 + (Math.min(maxX, Math.max(0, v)) / maxX) * w;
+      let html = `<rect x="0" y="0" width="700" height="220" fill="#fff" />`;
+      // Stacked bar for expected median
+      html += `<text x="${x0}" y="38" font-size="12" font-weight="700" fill="#1e293b">Expected Total Amylase Composition (CN = ${cn})</text>`;
+      html += `<rect x="${x0}" y="52" width="${sx(panc) - x0}" height="34" rx="4" fill="#0d9488" />`;
+      html += `<rect x="${sx(panc)}" y="52" width="${sx(expected) - sx(panc)}" height="34" rx="4" fill="#2563eb" />`;
+      html += `<rect x="${sx(expected)}" y="52" width="${sx(p99) - sx(expected)}" height="34" rx="4" fill="#bfdbfe" opacity="0.65" />`;
+      html += `<text x="${(x0 + sx(panc))/2}" y="73" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">Panc</text>`;
+      if (sx(expected) - sx(panc) > 45) {
+        html += `<text x="${(sx(panc) + sx(expected))/2}" y="73" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">Salivary AMY1 (${saliv.toFixed(0)})</text>`;
+      }
+      // Standard 100 U/L line
+      const x100 = sx(100);
+      html += `<line x1="${x100}" y1="44" x2="${x100}" y2="155" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4" />`;
+      html += `<text x="${x100}" y="172" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Std 100 U/L</text>`;
+      // Personalized p99 line
+      const xp99 = sx(p99);
+      html += `<line x1="${xp99}" y1="44" x2="${xp99}" y2="138" stroke="#e11d48" stroke-width="2" />`;
+      html += `<text x="${xp99}" y="152" text-anchor="middle" fill="#e11d48" font-size="11" font-weight="700">AMY1 p99 (${p99.toFixed(0)})</text>`;
+      // Observed dot
+      const xObs = sx(obs);
+      html += `<circle cx="${xObs}" cy="112" r="8" fill="#0f172a" stroke="white" stroke-width="2" />`;
+      html += `<text x="${xObs}" y="132" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">Obs ${obs} U/L</text>`;
+      // Axis ticks
+      html += `<line x1="${x0}" y1="186" x2="${x0 + w}" y2="186" stroke="#94a3b8" />`;
+      for (const t of [0, 50, 100, 150, 200]) {
+        if (t <= maxX) {
+          html += `<text x="${sx(t)}" y="204" text-anchor="middle" fill="#475569" font-size="11">${t} U/L</text>`;
+        }
+      }
+      svg.innerHTML = html;
+
+      document.getElementById("amyExplain").textContent =
+        `With ${cn} diploid copies of AMY1, healthy salivary amylase alone averages ~${saliv.toFixed(0)} U/L on top of ~32 U/L pancreatic amylase, pushing the personalized 99th-percentile ceiling to ~${p99.toFixed(0)} U/L (vs. a fixed 100 U/L cutoff). Always confirm normal pancreatic lipase and rule out macroamylasemia (PEG precipitation / urine amylase) with a physician before attributing elevated amylase to AMY1 copy number.`;
+    }
+
+    // Presets
     const PRESETS = {
       typical:         { fut2: "0", fut3: "2", rs9621: "0", abo: "O", obsCea: 1.5, obsCa: 12 },
       fut_high:        { fut2: "2", fut3: "2", rs9621: "0", abo: "O", obsCea: 4.2, obsCa: 68 },
@@ -671,16 +827,27 @@
       document.getElementById(id).addEventListener("input", updateUI);
       document.getElementById(id).addEventListener("change", updateUI);
     });
+    ["p_muc1", "p_abo_a1", "p_serpina1", "p_gal3st2", "p_asgr1", "obsCa153", "obsCa125", "obsAfp", "obsAlp"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updatePanel);
+      document.getElementById(id).addEventListener("change", updatePanel);
+    });
+    ["amy1Cn", "obsAmy"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateAmylase);
+      document.getElementById(id).addEventListener("change", updateAmylase);
+    });
 
-    const TARGETS = new Set(["rs601338", "rs1047781", "rs200157007", "rs1799761", "rs144566043", "rs1800030", "rs1800028", "rs492602", "rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459", "rs28362463", "rs9621", "rs2519093", "rs10901252", "rs8176719", "rs8176746"]);
-    document.getElementById("dnaFile").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+    // Offline client-side DNA parser (23andMe / AncestryDNA / VCF) covering BOTH Joint + 4-Marker Panel + African FUT3 c.484G>A
+    const TARGETS = new Set([
+      "rs601338", "rs1047781", "rs200157007", "rs1799761", "rs144566043", "rs1800030", "rs1800028", "rs492602",
+      "rs812936", "rs778986", "rs3745635", "rs3894326", "rs28362459", "rs28362463",
+      "rs9621", "rs2519093", "rs10901252", "rs8176719", "rs8176746",
+      "rs760077", "rs28929474", "rs17580", "rs62193080", "rs73005873", "rs55714927", "rs200489612"
+    ]);
+
+    function parseDnaText(text, filename) {
       const status = document.getElementById("fileStatus");
-      status.textContent = `Parsing ${file.name} locally...`;
-      const text = await file.text();
       const found = {};
-      const isVcf = file.name.toLowerCase().endsWith(".vcf");
+      const isVcf = filename.toLowerCase().endsWith(".vcf");
       for (const line of text.split(/\r?\n/)) {
         if (!line || line.startsWith("#")) continue;
         const parts = line.trim().split(/\s+/);
@@ -702,6 +869,8 @@
         }
       }
       const countAllele = (rs, a) => (found[rs] ? found[rs].filter(x => x === a).length : 0);
+
+      // FUT2 (includes EUR se428, EAS se385, SAS se302 rs200157007, and rare truncating LoF)
       let nonSec = 0;
       if (found.rs601338) nonSec += countAllele("rs601338", "A");
       else if (found.rs492602) nonSec += countAllele("rs492602", "G");
@@ -713,23 +882,69 @@
       if (found.rs1800028) nonSec += countAllele("rs1800028", "T");
       document.getElementById("fut2").value = String(Math.min(2, nonSec));
 
+      // FUT3 cis-LD-aware + independent African c.484G>A (rs28362463-T on minus strand / A coding)
       const le2 = Math.max(countAllele("rs812936", "G"), countAllele("rs778986", "A"));
       const hasDown59 = Boolean(found.rs3745635 || found.rs3894326);
       const le59 = hasDown59
         ? countAllele("rs3745635", "T") + countAllele("rs3894326", "T")
         : countAllele("rs28362459", "C");
-      document.getElementById("fut3").value = String(Math.max(0, 2 - Math.min(2, le2 + le59)));
+      const le484 = countAllele("rs28362463", "T");
+      document.getElementById("fut3").value = String(Math.max(0, 2 - Math.min(2, le2 + le59 + le484)));
 
       if (found.rs9621) document.getElementById("rs9621").value = String(countAllele("rs9621", "A"));
-      const a1 = countAllele("rs2519093", "T") > 0;
+      const a1Count = countAllele("rs2519093", "T");
+      const a1 = a1Count > 0;
       const b = countAllele("rs10901252", "C") > 0 || countAllele("rs8176746", "T") > 0;
       document.getElementById("abo").value = (a1 && b) ? "AB" : a1 ? "A1" : b ? "B" : "O";
 
-      status.textContent = `Loaded ${Object.keys(found).length} GlycoRef markers from ${file.name} (locally in browser).`;
+      // Multi-marker panel auto-population
+      if (found.rs760077) document.getElementById("p_muc1").value = String(countAllele("rs760077", "A"));
+      if (found.rs2519093) document.getElementById("p_abo_a1").value = String(a1Count);
+      if (found.rs28929474 && countAllele("rs28929474", "T") > 0) document.getElementById("p_serpina1").value = "2";
+      else if (found.rs17580 && countAllele("rs17580", "A") > 0) document.getElementById("p_serpina1").value = "1";
+      if (found.rs73005873 && countAllele("rs73005873", "A") === 2) document.getElementById("p_gal3st2").value = "1";
+      else if (found.rs62193080 && countAllele("rs62193080", "G") === 2) document.getElementById("p_gal3st2").value = "-1";
+      if (found.rs200489612 && countAllele("rs200489612", "A") > 0) document.getElementById("p_asgr1").value = "2";
+      else if (found.rs55714927 && countAllele("rs55714927", "T") === 2) document.getElementById("p_asgr1").value = "1";
+
+      status.textContent = `Parsed ${Object.keys(found).length} GlycoRef & deCODE markers from "${filename}" (100% locally in browser — zero bytes uploaded).`;
       updateUI();
+      updatePanel();
+    }
+
+    const dropzone = document.getElementById("dropzone");
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", async e => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      if (file) parseDnaText(await file.text(), file.name);
+    });
+    document.getElementById("dnaFile").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (file) parseDnaText(await file.text(), file.name);
     });
 
-    // Optional URL parameter preset support (e.g. ?preset=fut_high_ceacam)
+    document.getElementById("loadDemoDna").addEventListener("click", () => {
+      const synthetic23andMe = [
+        "# Synthetic 23andMe-format demo file (not a real person)",
+        "rs601338\t19\t48703417\tAA",
+        "rs812936\t19\t5844637\tAA",
+        "rs778986\t19\t5844525\tGG",
+        "rs3745635\t19\t5844331\tCC",
+        "rs3894326\t19\t5843772\tAA",
+        "rs28362463\t19\t5844355\tCC",
+        "rs9621\t19\t41730992\tGA",
+        "rs2519093\t9\t133263862\tCC",
+        "rs8176746\t9\t133255935\tGT",
+        "rs760077\t1\t155178782\tAA",
+        "rs73005873\t19\t8919168\tAA",
+        "rs55714927\t17\t7173938\tTT"
+      ].join("\n");
+      parseDnaText(synthetic23andMe, "synthetic_fut_high_muc1_demo.txt");
+    });
+
     const params = new URLSearchParams(window.location.search);
     const presetParam = params.get("preset");
     if (presetParam && PRESETS[presetParam]) {
@@ -738,6 +953,8 @@
     } else {
       updateUI();
     }
+    updatePanel();
+    updateAmylase();
   </script>
 </body>
 </html>

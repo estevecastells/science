@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Dry bedroom (30% RH) + 75% mouth breathing (baseline)",
+    "rh": 30,
+    "oral_pct": 75,
+    "q_sal": 0.03,
+    "evap_ml_min": 0.0463,
+    "time_to_dry_min": 43.0
+  },
+  {
+    "name": "Dry bedroom (30% RH) + 75% mouth breathing + CHRM3 drug (-50% saliva)",
+    "rh": 30,
+    "oral_pct": 75,
+    "q_sal": 0.015,
+    "evap_ml_min": 0.0463,
+    "time_to_dry_min": 22.4
+  },
+  {
+    "name": "Typical bedroom (45% RH) + 50% mouth breathing",
+    "rh": 45,
+    "oral_pct": 50,
+    "q_sal": 0.03,
+    "evap_ml_min": 0.0298,
+    "time_to_dry_min": null
+  },
+  {
+    "name": "Humidified (55% RH) + 20% mouth breathing (nasal dominant)",
+    "rh": 55,
+    "oral_pct": 20,
+    "q_sal": 0.03,
+    "evap_ml_min": 0.0137,
+    "time_to_dry_min": null
+  },
+  {
+    "name": "Awake daytime baseline (45% RH, 50% mouth, 0.35 mL/min saliva)",
+    "rh": 45,
+    "oral_pct": 50,
+    "q_sal": 0.35,
+    "evap_ml_min": 0.0298,
+    "time_to_dry_min": null
+  }
+]

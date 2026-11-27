@@ -1,0 +1,5 @@
+GTEx Portal API & Data License Notification
+Timestamp: 2026-11-27T20:26:00+01:00
+User notified to review GTEx Portal Terms of Use and API documentation at:
+- https://gtexportal.org/home/license
+- https://gtexportal.org/home/documentationPage#gtexApi

@@ -33,6 +33,22 @@ We queried live **Open Targets Platform v4** and **ChEMBL** across an 18-gene Ch
 
 ![18-gene CholU safety vs translational priority landscape](./figures/fig1_cholu_target_landscape.png)
 
+### 3. v0.2 Deep Chemical-Space & GTEx v2 Tissue-Selectivity Audit (`MRGPRX2` vs. `BTK` vs. `HRH4` vs. `HRH1`)
+Pulling physicochemical descriptors (`MW`, `TPSA`, `ALogP`, `QED`) for potent ChEMBL ligands (`pChEMBL >= 6`) alongside live **GTEx v2** human Skin vs. Brain Cortex expression reveals why next-generation non-sedating drugs diverge sharply by target:
+
+| Target | Potent ChEMBL Bioactivities | Sampled Unique Ligands | Median MW (Da) | Median TPSA (Å²) | Median QED | Peripherally Restricted (%) | Brain Cortex GTEx (TPM) | Human Skin GTEx (TPM) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`MRGPRX2`** | **32** | **17** | 491.9 | 84.1 | 0.500 | **70.6%** | **0.000 (ZERO!)** | **1.17** *(top tissue in body!)* |
+| **`BTK`** | 15,863 | 160 | 534.7 | 105.6 | 0.280 | **81.9%** | 0.66 | 2.90 |
+| **`HRH4`** | 1,945 | 160 | 295.4 | 52.2 | 0.740 | **11.2%** *(88.8% CNS!)* | 0.02 | 0.10 |
+| **`HRH1`** | 1,817 | 160 | 335.9 | 36.1 | 0.745 | **29.4%** *(70.6% CNS!)* | **4.33** | 5.76 |
+
+- **Two major takeaways:**
+  1. **`MRGPRX2` has `0.000 TPM` in human Brain Cortex** (and its #1 tissue across all 54 GTEx tissues is **Skin**), while **70.6%** of its sparse potent ChEMBL series—and **81.9%** of potent `BTK` ligands—already sit in the peripherally restricted chemical zone (`TPSA >= 90 Å²` or `MW >= 450 & TPSA >= 75`).
+  2. By contrast, **88.8%** of current potent **`HRH4`** scaffolds in ChEMBL are small, low-TPSA (`median 52.2 Å²`) brain-penetrant molecules—a clear medicinal-chemistry warning that non-sedating `HRH4` candidates for urticaria must be deliberately engineered for peripheral restriction.
+
+![MRGPRX2 BTK HRH4 HRH1 chemical space and GTEx tissue selectivity](./figures/fig3_mrgprx2_chemical_space_gtex.png)
+
 ---
 
 ## Reproducible 18-Gene Target Prioritization Table
@@ -68,6 +84,10 @@ Because CholU endotypes (hypohidrotic/sweat-retention vs. sweat-hypersensitivity
 # Re-fetch live Open Targets Platform v4 & ChEMBL data
 python3 02-cholu/scripts/fetch_cholu_open_targets.py
 
-# Regenerate curated target matrix, candidate JSON, and both figures
+# Regenerate curated target matrix, candidate JSON, and Figures 1 & 2
 01-glycoref/.venv/bin/python 02-cholu/scripts/analyze_cholu_network.py
+
+# v0.2: Fetch live ChEMBL chemical space + GTEx tissue selectivity and regenerate Figure 3
+01-glycoref/.venv/bin/python 02-cholu/scripts/fetch_cholu_chemical_space.py
+01-glycoref/.venv/bin/python 02-cholu/scripts/analyze_cholu_v02_chemical_space.py
 ```

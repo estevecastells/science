@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturnal Dryness Lab — Euhydrated Dry-Mouth Physics Simulator &amp; Private N-of-1 Debugger</title>
+  <meta name="description" content="Open-source biophysical simulator explaining why hydrated people wake up parched at night (90% circadian saliva drop + oral airflow evaporation + CHRM3 drug tax) with a 100% browser-local N-of-1 sleep-environment debugger." />
+  <link rel="canonical" href="https://estevecastells.github.io/science/nocturnal-dryness/" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --blue: #0284c7;
+      --teal: #0d9488;
+      --rose: #e11d48;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 56px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.84rem;
+    }
+    .topbar a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { text-decoration: underline; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.72rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 720px; font-size: 0.95rem; }
+    .badge {
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+    }
+    .warning-banner {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.87rem; color: #78350f;
+    }
+    .grid { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; margin-bottom: 20px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field .hint { font-size: 0.74rem; color: #64748b; margin-top: 2px; }
+    input[type="range"], input[type="number"], input[type="date"], input[type="text"], select {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.89rem; background: white; color: var(--ink);
+    }
+    input[type="range"] { padding: 4px 0; border: none; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .kpi .label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
+    .kpi .value { font-size: 1.32rem; font-weight: 800; margin: 4px 0 2px; }
+    .kpi .sub { font-size: 0.77rem; color: var(--muted); }
+    .chart-box { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white; overflow: hidden; margin-bottom: 14px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fee2e2; color: #991b1b; }
+    .pill-mid { background: #fef3c7; color: #92400e; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      border: none; border-radius: 9px; padding: 9px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-ghost { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 0.74rem; text-transform: uppercase; color: #64748b; background: #f8fafc; }
+    footer { margin-top: 24px; font-size: 0.8rem; color: #64748b; text-align: center; }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">&larr; Open Science Lab</a>
+      <a href="https://github.com/estevecastells/science/tree/main/03-nocturnal-dryness">Read Full ChEMBL + GTEx Audit &amp; Figures on GitHub &rarr;</a>
+    </nav>
+
+    <header>
+      <div>
+        <h1>Nocturnal Dryness Lab <span style="font-size:0.95rem;color:var(--blue);font-weight:700;">03</span></h1>
+        <p class="subtitle">
+          Why fully hydrated people wake up parched at night: interactive <strong>evaporation vs. circadian saliva-shutdown physics simulator</strong>,
+          live <strong>ChEMBL salivary <code>CHRM3</code> drug-tax table</strong>, and a <strong>100% browser-local N-of-1 nightly debugger</strong>.
+        </p>
+      </div>
+      <div class="badge">100% Local in Browser — Zero Servers / Zero Uploads</div>
+    </header>
+
+    <div class="warning-banner">
+      <strong>Research &amp; Educational Tool Only:</strong> Models local oral-mucosa evaporation physics and non-clinical sleep-environment variables.
+      Never stop or change prescribed medications without your physician. Persistent waking dry mouth with loud snoring, gasping, or daytime sleepiness should be evaluated clinically for sleep-disordered breathing.
+    </div>
+
+    <!-- SECTION 1: BIOPHYSICAL EVAPORATION SIMULATOR -->
+    <div class="grid">
+      <section class="card">
+        <h2>1. Bedroom &amp; Physiology Controls</h2>
+
+        <div class="field">
+          <label for="rh"><span>Bedroom Relative Humidity</span><strong id="rhVal">35% RH</strong></label>
+          <input type="range" id="rh" min="20" max="70" step="1" value="35" />
+          <div class="hint">Heated winter bedrooms often drop to 25–35% RH; optimal comfort is ~45–55% RH.</div>
+        </div>
+
+        <div class="field">
+          <label for="temp"><span>Bedroom Temperature</span><strong id="tempVal">21°C</strong></label>
+          <input type="range" id="temp" min="16" max="27" step="0.5" value="21" />
+        </div>
+
+        <div class="field">
+          <label for="oral"><span>Nocturnal Mouth-Breathing Share</span><strong id="oralVal">65%</strong></label>
+          <input type="range" id="oral" min="0" max="100" step="5" value="65" />
+          <div class="hint">0% = pure nasal breathing (air pre-humidified); 100% = full open-mouth breathing.</div>
+        </div>
+
+        <div class="field">
+          <label for="drugTax"><span>Evening Salivary <code>CHRM3</code> Burden (ChEMBL)</span></label>
+          <select id="drugTax">
+            <option value="1.00">None / CHRM3-clean (e.g., none, melatonin, cetirizine, fexofenadine — 0% cut)</option>
+            <option value="0.65">Moderate CHRM3 blocker (e.g., desloratadine 95 nM, ebastine 137 nM, diphenhydramine — ~35% cut)</option>
+            <option value="0.40">Strong CHRM3 blocker (e.g., paroxetine 38 nM, doxepin 15 nM, amitriptyline 5 nM — ~60% cut)</option>
+            <option value="11.6">Compare: Awake daytime saliva (~0.35 mL/min — 11.6&times; higher than sleep!)</option>
+          </select>
+          <div class="hint">Circadian sleep alone already drops basal saliva ~90% (0.35 &rarr; 0.030 mL/min).</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-ghost" type="button" id="presetWinter">Winter Dry + Congestion</button>
+          <button class="btn-ghost" type="button" id="presetHumid">50% RH + Nasal Breathing</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>2. Live Oral Moisture Balance (Euhydrated Body)</span>
+          <span id="statusPill" class="pill pill-warn">Parches Fast</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Oral Evaporative Loss</div>
+            <div class="value" id="kpiEvap">--</div>
+            <div class="sub">vs. salivary replenishment below</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nocturnal Saliva Supply</div>
+            <div class="value" id="kpiSal">--</div>
+            <div class="sub">Circadian baseline = 0.030 mL/min</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Time to Parched Mucosa</div>
+            <div class="value" id="kpiTime">--</div>
+            <div class="sub">To deplete ~0.70 mL mucin film</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="simChart" viewBox="0 0 700 250" width="100%" height="auto" role="img" aria-label="Oral mucosal film thickness over 120 minutes of sleep"></svg>
+        </div>
+
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:0.86rem;color:#334155;" id="simExplain"></div>
+      </section>
+    </div>
+
+    <!-- SECTION 2: LIVE CHEMBL CHRM3 TABLE -->
+    <section class="card">
+      <h2>3. Hidden "Dry-Mouth Tax" Reference Table (Live EMBL-EBI ChEMBL Human <code>CHRM3</code>)</h2>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+        Lower <code>Ki/IC50 (nM)</code> = tighter binding to the salivary muscarinic M3 receptor (<code>CHRM3</code>) that drives resting saliva secretion.
+        Notice the 2nd-generation antihistamine split: <strong>desloratadine (95 nM)</strong> and <strong>ebastine (137 nM)</strong> match 1st-gen <strong>diphenhydramine (137 nM)</strong>,
+        whereas <strong>cetirizine (&gt;10,000 nM)</strong>, <strong>fexofenadine (&gt;30,000 nM)</strong>, and <strong>azelastine (&gt;30,000 nM)</strong> test clean.
+      </p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Molecule</th><th>Class</th><th>Human CHRM3 Affinity</th><th>Risk Tier</th></tr>
+          </thead>
+          <tbody id="drugTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 100% LOCAL N-OF-1 DEBUGGER -->
+    <div class="grid">
+      <section class="card">
+        <h2>4. Private N-of-1 Nightly Debugger (<code>localStorage</code>)</h2>
+        <div class="row2">
+          <div class="field"><label for="logDate">Date</label><input type="date" id="logDate" /></div>
+          <div class="field"><label for="logRh">Bedroom RH (%)</label><input type="number" id="logRh" value="48" min="15" max="85" /></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="logLever">Primary Lever Tested</label>
+            <select id="logLever">
+              <option value="Baseline (no change)">Baseline (no change)</option>
+              <option value="Humidifier (45-55% RH)">Humidifier (45–55% RH)</option>
+              <option value="Side-sleeping posture">Side-sleeping posture</option>
+              <option value="Nasal saline / strip">Nasal saline / dilator strip</option>
+              <option value="Earlier dinner / low evening salt">Earlier dinner / low evening salt</option>
+              <option value="Evening med timing review">Evening med timing review</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="logDry">Waking Dryness (0–10)</label>
+            <input type="number" id="logDry" value="4" min="0" max="10" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="logWake">Water Wake-ups (#)</label><input type="number" id="logWake" value="1" min="0" max="10" /></div>
+          <div class="field"><label for="logNote">Short Note</label><input type="text" id="logNote" placeholder="e.g. nasal congestion, heated room" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" type="button" id="addLog">Save Night Locally</button>
+          <button class="btn-ghost" type="button" id="seedLogs">Load Demo 10 Nights</button>
+          <button class="btn-ghost" type="button" id="exportCsv">Export CSV</button>
+          <button class="btn-danger" type="button" id="clearLogs">Clear</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Lever Comparison Summary (Your Browser Only)</h2>
+        <div id="leverStats" style="font-size:0.86rem;color:#334155;margin-bottom:12px;">No nights logged yet. Save a night or click "Load Demo 10 Nights" to see how levers compare.</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Date</th><th>Lever</th><th>RH%</th><th>Dryness</th><th>Wake-ups</th><th>Note</th></tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Investigation 03 &middot; Open Science Lab (MIT License) &middot; Backed by EMBL-EBI ChEMBL v3 &amp; GTEx Portal v2.
+      <a href="https://github.com/estevecastells/science/tree/main/03-nocturnal-dryness">Audit code &amp; raw API snapshots on GitHub</a>.
+    </footer>
+  </div>
+
+  <script>
+    function satVaporMgL(tempC) {
+      const esKpa = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
+      return (esKpa * 1000 * 18.015) / (8.31446 * (tempC + 273.15));
+    }
+
+    function updateSim() {
+      const rh = parseFloat(document.getElementById("rh").value);
+      const temp = parseFloat(document.getElementById("temp").value);
+      const oralPct = parseFloat(document.getElementById("oral").value);
+      const salMult = parseFloat(document.getElementById("drugTax").value);
+
+      document.getElementById("rhVal").textContent = `${rh}% RH`;
+      document.getElementById("tempVal").textContent = `${temp}°C`;
+      document.getElementById("oralVal").textContent = `${oralPct}%`;
+
+      const rhoOral = satVaporMgL(34.0);
+      const rhoRoom = satVaporMgL(temp) * (rh / 100.0);
+      const deficit = Math.max(0, rhoOral - rhoRoom);
+      const evap = (5.5 * (oralPct / 100.0) * deficit * 0.32) / 1000.0 + 0.004;
+      const sal = 0.030 * salMult;
+      const netLoss = evap - sal;
+      const film0 = 0.70; // mL residual oral salivary film
+      const tDry = netLoss > 1e-6 ? film0 / netLoss : Infinity;
+
+      document.getElementById("kpiEvap").textContent = `${evap.toFixed(3)} mL/min`;
+      document.getElementById("kpiSal").textContent = `${sal.toFixed(3)} mL/min`;
+      document.getElementById("kpiTime").textContent = Number.isFinite(tDry) ? `${tDry.toFixed(0)} min` : "Stable Moist";
+
+      const pill = document.getElementById("statusPill");
+      if (!Number.isFinite(tDry)) {
+        pill.textContent = "Stable All Night";
+        pill.className = "pill pill-ok";
+      } else if (tDry < 35) {
+        pill.textContent = "Rapid Desiccation";
+        pill.className = "pill pill-warn";
+      } else {
+        pill.textContent = "Gradual Drying";
+        pill.className = "pill pill-mid";
+      }
+
+      // Render 120-min oral film curve
+      const svg = document.getElementById("simChart");
+      const W = 700, H = 250, pad = { l: 58, r: 22, t: 20, b: 38 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const sx = t => pad.l + (t / 120) * pw;
+      const sy = v => pad.t + ph - (Math.max(0, Math.min(0.8, v)) / 0.8) * ph;
+
+      let html = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fff" />`;
+      html += `<rect x="${pad.l}" y="${sy(0.15)}" width="${pw}" height="${sy(0) - sy(0.15)}" fill="#fee2e2" opacity="0.65" />`;
+      html += `<text x="${pad.l + pw - 8}" y="${sy(0.06)}" text-anchor="end" fill="#991b1b" font-size="10.5" font-weight="700">MUCOSAL DRYNESS ALARM ZONE (triggers false thirst signal in SFO/OVLT)</text>`;
+
+      for (const xt of [0, 30, 60, 90, 120]) {
+        html += `<line x1="${sx(xt)}" y1="${pad.t}" x2="${sx(xt)}" y2="${pad.t + ph}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+        html += `<text x="${sx(xt)}" y="${pad.t + ph + 18}" text-anchor="middle" fill="#475569" font-size="11">${xt} min</text>`;
+      }
+      for (const yt of [0, 0.2, 0.4, 0.7]) {
+        html += `<line x1="${pad.l}" y1="${sy(yt)}" x2="${pad.l + pw}" y2="${sy(yt)}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+        html += `<text x="${pad.l - 8}" y="${sy(yt) + 4}" text-anchor="end" fill="#475569" font-size="11">${yt.toFixed(1)} mL</text>`;
+      }
+
+      const pts = [];
+      for (let t = 0; t <= 120; t += 2) {
+        const vol = Math.max(0, Math.min(film0, film0 - netLoss * t));
+        pts.push(`${t === 0 ? "M" : "L"}${sx(t).toFixed(1)},${sy(vol).toFixed(1)}`);
+      }
+      const lineCol = !Number.isFinite(tDry) ? "#0d9488" : tDry < 35 ? "#e11d48" : "#d97706";
+      html += `<path d="${pts.join(" ")}" fill="none" stroke="${lineCol}" stroke-width="3" />`;
+      if (Number.isFinite(tDry) && tDry <= 120) {
+        html += `<circle cx="${sx(tDry)}" cy="${sy(0)}" r="6" fill="#e11d48" stroke="white" stroke-width="2" />`;
+      }
+      html += `<line x1="${pad.l}" y1="${pad.t + ph}" x2="${pad.l + pw}" y2="${pad.t + ph}" stroke="#94a3b8" />`;
+      html += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#94a3b8" />`;
+      html += `<text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">Minutes of Continuous Sleep Exposure</text>`;
+      svg.innerHTML = html;
+
+      document.getElementById("simExplain").textContent = !Number.isFinite(tDry)
+        ? `Saliva replenishment (${sal.toFixed(3)} mL/min) matches or exceeds oral evaporative loss (${evap.toFixed(3)} mL/min), so the protective MUC5B/MUC7 mucosal film stays intact all night.`
+        : `Even with 100% normal blood hydration, oral evaporative loss (${evap.toFixed(3)} mL/min) outruns sleeping saliva flow (${sal.toFixed(3)} mL/min), depleting the ~0.70 mL protective oral film in ~${tDry.toFixed(0)} minutes. Oral dryness sensors then fire a feedforward thirst alarm to the brain even though your body does not need systemic water.`;
+    }
+
+    // Live ChEMBL curated snapshot table
+    const CHEMBL_DRUGS = [
+      ["Oxybutynin", "Bladder antimuscarinic (positive control)", "Ki = 1.3 nM (pChEMBL 8.89)", "High", "pill-warn"],
+      ["Promethazine", "1st-gen H1 antihistamine", "Ki = 4.2 nM (pChEMBL 8.38)", "High", "pill-warn"],
+      ["Amitriptyline", "Tricyclic (sleep / pain / migraine)", "Ki = 5.4 nM (pChEMBL 8.26)", "High", "pill-warn"],
+      ["Doxepin", "Tricyclic (sleep / urticaria)", "Ki = 15.0 nM (pChEMBL 7.82)", "High", "pill-warn"],
+      ["Paroxetine", "SSRI antidepressant", "Ki = 38.0 nM (pChEMBL 7.42)", "High", "pill-warn"],
+      ["Desloratadine", "2nd-gen H1 antihistamine (surprise!)", "Ki = 95.0 nM (pChEMBL 7.02)", "Moderate-High", "pill-warn"],
+      ["Diphenhydramine", "1st-gen H1 (OTC sleep / allergy)", "Ki = 137.0 nM (pChEMBL 6.86)", "Moderate-High", "pill-warn"],
+      ["Ebastine", "2nd-gen H1 antihistamine (surprise!)", "Ki = 137.2 nM (pChEMBL 6.86)", "Moderate-High", "pill-warn"],
+      ["Fluoxetine", "SSRI antidepressant", "Ki = 762 nM (pChEMBL 6.12)", "Low-Moderate", "pill-mid"],
+      ["Ketotifen", "Mast-cell / H1 antihistamine", "Ki = 996 nM (pChEMBL 6.00)", "Low-Moderate", "pill-mid"],
+      ["Sertraline", "SSRI antidepressant", "AC50 = 11,000 nM (pChEMBL 4.96)", "Clean", "pill-ok"],
+      ["Loratadine (parent)", "2nd-gen H1 (note: metabolite is desloratadine!)", "AC50 = 19,000 nM (pChEMBL 4.72)", "Parent clean*", "pill-mid"],
+      ["Cetirizine", "2nd-gen H1 antihistamine", "AC50 > 10,000 nM (clean)", "Clean", "pill-ok"],
+      ["Trazodone", "Atypical sleep / mood", "AC50 > 10,000 nM (clean)", "Clean", "pill-ok"],
+      ["Famotidine", "Reflux H2 blocker", "AC50 > 10,000 nM (clean)", "Clean", "pill-ok"],
+      ["Azelastine", "Intranasal H1 spray", "AC50 > 30,000 nM (clean)", "Clean", "pill-ok"],
+      ["Fexofenadine", "2nd-gen H1 antihistamine", "AC50 > 30,000 nM (clean)", "Clean", "pill-ok"],
+      ["Melatonin", "Circadian hormone", "AC50 > 30,000 nM (clean)", "Clean", "pill-ok"],
+    ];
+
+    document.getElementById("drugTableBody").innerHTML = CHEMBL_DRUGS.map(
+      ([n, cls, aff, tier, pcls]) =>
+        `<tr><td><strong>${n}</strong></td><td>${cls}</td><td><code>${aff}</code></td><td><span class="pill ${pcls}">${tier}</span></td></tr>`
+    ).join("");
+
+    ["rh", "temp", "oral", "drugTax"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateSim);
+      document.getElementById(id).addEventListener("change", updateSim);
+    });
+    document.getElementById("presetWinter").addEventListener("click", () => {
+      document.getElementById("rh").value = 30;
+      document.getElementById("temp").value = 21.5;
+      document.getElementById("oral").value = 75;
+      document.getElementById("drugTax").value = "0.65";
+      updateSim();
+    });
+    document.getElementById("presetHumid").addEventListener("click", () => {
+      document.getElementById("rh").value = 52;
+      document.getElementById("temp").value = 20;
+      document.getElementById("oral").value = 20;
+      document.getElementById("drugTax").value = "1.00";
+      updateSim();
+    });
+
+    // Local N-of-1 Logger
+    const KEY = "science_nocturnal_dryness_logs_v1";
+    const loadLogs = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+    const saveLogs = rows => localStorage.setItem(KEY, JSON.stringify(rows));
+
+    function renderLogs() {
+      const rows = loadLogs().sort((a, b) => b.date.localeCompare(a.date));
+      const tbody = document.getElementById("logBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:#64748b;text-align:center;">No nights logged locally yet.</td></tr>`;
+        document.getElementById("leverStats").textContent = "Log baseline nights vs. single-lever nights (e.g., humidifier 50% RH or nasal strip) to compare waking dryness objectively.";
+        return;
+      }
+      tbody.innerHTML = rows.map(r =>
+        `<tr><td>${r.date}</td><td><strong>${r.lever}</strong></td><td>${r.rh}%</td><td>${r.dry}/10</td><td>${r.wake}</td><td>${r.note || ""}</td></tr>`
+      ).join("");
+
+      const byLever = {};
+      for (const r of rows) {
+        if (!byLever[r.lever]) byLever[r.lever] = { n: 0, dry: 0, wake: 0 };
+        byLever[r.lever].n += 1;
+        byLever[r.lever].dry += Number(r.dry);
+        byLever[r.lever].wake += Number(r.wake);
+      }
+      document.getElementById("leverStats").innerHTML = Object.entries(byLever)
+        .map(([lv, s]) => `<div style="margin-bottom:4px;"><strong>${lv}</strong> (n=${s.n}): avg dryness <strong>${(s.dry / s.n).toFixed(1)}/10</strong>, avg wake-ups <strong>${(s.wake / s.n).toFixed(1)}</strong></div>`)
+        .join("");
+    }
+
+    document.getElementById("logDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("addLog").addEventListener("click", () => {
+      const rows = loadLogs();
+      rows.push({
+        date: document.getElementById("logDate").value || new Date().toISOString().slice(0, 10),
+        rh: Number(document.getElementById("logRh").value),
+        lever: document.getElementById("logLever").value,
+        dry: Number(document.getElementById("logDry").value),
+        wake: Number(document.getElementById("logWake").value),
+        note: document.getElementById("logNote").value.trim(),
+      });
+      saveLogs(rows);
+      renderLogs();
+    });
+
+    document.getElementById("seedLogs").addEventListener("click", () => {
+      const demo = [
+        { date: "2026-11-18", rh: 32, lever: "Baseline (no change)", dry: 8, wake: 2, note: "Heated bedroom, woke parched" },
+        { date: "2026-11-19", rh: 31, lever: "Baseline (no change)", dry: 7, wake: 2, note: "Dry throat 3 AM" },
+        { date: "2026-11-20", rh: 33, lever: "Baseline (no change)", dry: 8, wake: 3, note: "Supine sleep" },
+        { date: "2026-11-21", rh: 51, lever: "Humidifier (45-55% RH)", dry: 4, wake: 1, note: "Much less throat scratchiness" },
+        { date: "2026-11-22", rh: 53, lever: "Humidifier (45-55% RH)", dry: 3, wake: 0, note: "Slept through" },
+        { date: "2026-11-23", rh: 50, lever: "Humidifier (45-55% RH)", dry: 4, wake: 1, note: "Mild dryness only" },
+        { date: "2026-11-24", rh: 52, lever: "Nasal saline / strip", dry: 2, wake: 0, note: "Nasal breathing felt effortless" },
+        { date: "2026-11-25", rh: 51, lever: "Nasal saline / strip", dry: 2, wake: 0, note: "Zero water wake-ups" },
+      ];
+      saveLogs(demo);
+      renderLogs();
+    });
+
+    document.getElementById("exportCsv").addEventListener("click", () => {
+      const rows = loadLogs();
+      const csv = ["date,rh_pct,lever,dryness_0_10,water_wakeups,note", ...rows.map(r =>
+        `${r.date},${r.rh},"${r.lever.replace(/"/g, '""')}",${r.dry},${r.wake},"${(r.note || "").replace(/"/g, '""')}"`
+      )].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "nocturnal_dryness_n_of_1.csv";
+      a.click();
+    });
+
+    document.getElementById("clearLogs").addEventListener("click", () => {
+      localStorage.removeItem(KEY);
+      renderLogs();
+    });
+
+    updateSim();
+    renderLogs();
+  </script>
+</body>
+</html>

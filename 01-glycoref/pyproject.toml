@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glycoref"
-version = "0.3.0"
+version = "0.4.0"
 description = "Joint genotype-adjusted reference ranges for serum CEA and CA 19-9 across ancestries"
 readme = "README.md"
 requires-python = ">=3.11"

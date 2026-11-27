@@ -1,0 +1,826 @@
+{
+  "source": "GTEx Portal API v2 (via gtex_cli.py wrapper)",
+  "fetched_at": "2026-11-27T19:30:20Z",
+  "genes": {
+    "CHRM3": {
+      "symbol": "CHRM3",
+      "gencode_id": "ENSG00000133019.12",
+      "top5_tissues": [
+        {
+          "tissue": "Esophagus_Muscularis",
+          "median_tpm": 10.332
+        },
+        {
+          "tissue": "Esophagus_Gastroesophageal_Junction",
+          "median_tpm": 9.204
+        },
+        {
+          "tissue": "Bladder",
+          "median_tpm": 8.652
+        },
+        {
+          "tissue": "Colon_Sigmoid",
+          "median_tpm": 7.661
+        },
+        {
+          "tissue": "Brain_Frontal_Cortex_BA9",
+          "median_tpm": 6.861
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.208,
+        "Adipose_Visceral_Omentum": 0.13,
+        "Adrenal_Gland": 0.157,
+        "Artery_Aorta": 0.207,
+        "Artery_Coronary": 0.836,
+        "Artery_Tibial": 0.342,
+        "Bladder": 8.652,
+        "Brain_Amygdala": 0.978,
+        "Brain_Anterior_cingulate_cortex_BA24": 3.632,
+        "Brain_Caudate_basal_ganglia": 0.746,
+        "Brain_Cerebellar_Hemisphere": 0.026,
+        "Brain_Cerebellum": 0.028,
+        "Brain_Cortex": 5.132,
+        "Brain_Frontal_Cortex_BA9": 6.861,
+        "Brain_Hippocampus": 0.933,
+        "Brain_Hypothalamus": 0.887,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.497,
+        "Brain_Putamen_basal_ganglia": 0.826,
+        "Brain_Spinal_cord_cervical_c-1": 0.056,
+        "Brain_Substantia_nigra": 0.129,
+        "Breast_Mammary_Tissue": 0.332,
+        "Cells_Cultured_fibroblasts": 0.008,
+        "Cells_EBV-transformed_lymphocytes": 0.004,
+        "Cervix_Ectocervix": 0.155,
+        "Cervix_Endocervix": 0.234,
+        "Colon_Sigmoid": 7.661,
+        "Colon_Transverse": 2.773,
+        "Esophagus_Gastroesophageal_Junction": 9.204,
+        "Esophagus_Mucosa": 0.836,
+        "Esophagus_Muscularis": 10.332,
+        "Fallopian_Tube": 0.401,
+        "Heart_Atrial_Appendage": 0.174,
+        "Heart_Left_Ventricle": 0.02,
+        "Kidney_Cortex": 0.497,
+        "Kidney_Medulla": 0.451,
+        "Liver": 0.094,
+        "Lung": 0.615,
+        "Minor_Salivary_Gland": 4.397,
+        "Muscle_Skeletal": 0.014,
+        "Nerve_Tibial": 0.173,
+        "Ovary": 2.056,
+        "Pancreas": 3.114,
+        "Pituitary": 0.388,
+        "Prostate": 0.625,
+        "Skin_Not_Sun_Exposed_Suprapubic": 0.624,
+        "Skin_Sun_Exposed_Lower_leg": 0.968,
+        "Small_Intestine_Terminal_Ileum": 0.947,
+        "Spleen": 0.348,
+        "Stomach": 4.277,
+        "Testis": 0.693,
+        "Thyroid": 1.474,
+        "Uterus": 1.181,
+        "Vagina": 0.171,
+        "Whole_Blood": 0.009
+      }
+    },
+    "AQP5": {
+      "symbol": "AQP5",
+      "gencode_id": "ENSG00000161798.7",
+      "top5_tissues": [
+        {
+          "tissue": "Testis",
+          "median_tpm": 549.974
+        },
+        {
+          "tissue": "Minor_Salivary_Gland",
+          "median_tpm": 268.773
+        },
+        {
+          "tissue": "Skin_Sun_Exposed_Lower_leg",
+          "median_tpm": 166.51
+        },
+        {
+          "tissue": "Skin_Not_Sun_Exposed_Suprapubic",
+          "median_tpm": 85.681
+        },
+        {
+          "tissue": "Lung",
+          "median_tpm": 9.22
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.201,
+        "Adipose_Visceral_Omentum": 0.441,
+        "Adrenal_Gland": 0.743,
+        "Artery_Aorta": 0.377,
+        "Artery_Coronary": 1.073,
+        "Artery_Tibial": 0.209,
+        "Bladder": 0.295,
+        "Brain_Amygdala": 2.652,
+        "Brain_Anterior_cingulate_cortex_BA24": 2.278,
+        "Brain_Caudate_basal_ganglia": 4.416,
+        "Brain_Cerebellar_Hemisphere": 2.85,
+        "Brain_Cerebellum": 3.271,
+        "Brain_Cortex": 1.734,
+        "Brain_Frontal_Cortex_BA9": 1.715,
+        "Brain_Hippocampus": 2.087,
+        "Brain_Hypothalamus": 2.973,
+        "Brain_Nucleus_accumbens_basal_ganglia": 4.065,
+        "Brain_Putamen_basal_ganglia": 4.738,
+        "Brain_Spinal_cord_cervical_c-1": 1.634,
+        "Brain_Substantia_nigra": 3.804,
+        "Breast_Mammary_Tissue": 1.781,
+        "Cells_Cultured_fibroblasts": 0.058,
+        "Cells_EBV-transformed_lymphocytes": 0.031,
+        "Cervix_Ectocervix": 0.517,
+        "Cervix_Endocervix": 2.032,
+        "Colon_Sigmoid": 0.253,
+        "Colon_Transverse": 0.165,
+        "Esophagus_Gastroesophageal_Junction": 0.243,
+        "Esophagus_Mucosa": 8.485,
+        "Esophagus_Muscularis": 0.203,
+        "Fallopian_Tube": 2.346,
+        "Heart_Atrial_Appendage": 2.643,
+        "Heart_Left_Ventricle": 0.263,
+        "Kidney_Cortex": 1.778,
+        "Kidney_Medulla": 2.818,
+        "Liver": 0.089,
+        "Lung": 9.22,
+        "Minor_Salivary_Gland": 268.773,
+        "Muscle_Skeletal": 0.056,
+        "Nerve_Tibial": 0.565,
+        "Ovary": 0.274,
+        "Pancreas": 0.78,
+        "Pituitary": 1.789,
+        "Prostate": 1.91,
+        "Skin_Not_Sun_Exposed_Suprapubic": 85.681,
+        "Skin_Sun_Exposed_Lower_leg": 166.51,
+        "Small_Intestine_Terminal_Ileum": 0.197,
+        "Spleen": 0.17,
+        "Stomach": 9.118,
+        "Testis": 549.974,
+        "Thyroid": 3.36,
+        "Uterus": 0.68,
+        "Vagina": 0.528,
+        "Whole_Blood": 0.043
+      }
+    },
+    "MUC5B": {
+      "symbol": "MUC5B",
+      "gencode_id": "ENSG00000117983.17",
+      "top5_tissues": [
+        {
+          "tissue": "Minor_Salivary_Gland",
+          "median_tpm": 667.771
+        },
+        {
+          "tissue": "Colon_Transverse",
+          "median_tpm": 17.894
+        },
+        {
+          "tissue": "Cervix_Endocervix",
+          "median_tpm": 1.746
+        },
+        {
+          "tissue": "Stomach",
+          "median_tpm": 1.039
+        },
+        {
+          "tissue": "Lung",
+          "median_tpm": 0.608
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.03,
+        "Adipose_Visceral_Omentum": 0.025,
+        "Adrenal_Gland": 0.023,
+        "Artery_Aorta": 0.039,
+        "Artery_Coronary": 0.033,
+        "Artery_Tibial": 0.037,
+        "Bladder": 0.03,
+        "Brain_Amygdala": 0.017,
+        "Brain_Anterior_cingulate_cortex_BA24": 0.032,
+        "Brain_Caudate_basal_ganglia": 0.018,
+        "Brain_Cerebellar_Hemisphere": 0.045,
+        "Brain_Cerebellum": 0.065,
+        "Brain_Cortex": 0.06,
+        "Brain_Frontal_Cortex_BA9": 0.044,
+        "Brain_Hippocampus": 0.017,
+        "Brain_Hypothalamus": 0.018,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.022,
+        "Brain_Putamen_basal_ganglia": 0.02,
+        "Brain_Spinal_cord_cervical_c-1": 0.015,
+        "Brain_Substantia_nigra": 0.01,
+        "Breast_Mammary_Tissue": 0.239,
+        "Cells_Cultured_fibroblasts": 0.014,
+        "Cells_EBV-transformed_lymphocytes": 0.017,
+        "Cervix_Ectocervix": 0.111,
+        "Cervix_Endocervix": 1.746,
+        "Colon_Sigmoid": 0.1,
+        "Colon_Transverse": 17.894,
+        "Esophagus_Gastroesophageal_Junction": 0.037,
+        "Esophagus_Mucosa": 0.401,
+        "Esophagus_Muscularis": 0.033,
+        "Fallopian_Tube": 0.433,
+        "Heart_Atrial_Appendage": 0.013,
+        "Heart_Left_Ventricle": 0.012,
+        "Kidney_Cortex": 0.029,
+        "Kidney_Medulla": 0.012,
+        "Liver": 0.217,
+        "Lung": 0.608,
+        "Minor_Salivary_Gland": 667.771,
+        "Muscle_Skeletal": 0.026,
+        "Nerve_Tibial": 0.143,
+        "Ovary": 0.069,
+        "Pancreas": 0.514,
+        "Pituitary": 0.212,
+        "Prostate": 0.132,
+        "Skin_Not_Sun_Exposed_Suprapubic": 0.178,
+        "Skin_Sun_Exposed_Lower_leg": 0.229,
+        "Small_Intestine_Terminal_Ileum": 0.179,
+        "Spleen": 0.041,
+        "Stomach": 1.039,
+        "Testis": 0.278,
+        "Thyroid": 0.046,
+        "Uterus": 0.063,
+        "Vagina": 0.074,
+        "Whole_Blood": 0.029
+      }
+    },
+    "MUC7": {
+      "symbol": "MUC7",
+      "gencode_id": "ENSG00000171195.11",
+      "top5_tissues": [
+        {
+          "tissue": "Minor_Salivary_Gland",
+          "median_tpm": 31781.0
+        },
+        {
+          "tissue": "Skin_Sun_Exposed_Lower_leg",
+          "median_tpm": 3.532
+        },
+        {
+          "tissue": "Skin_Not_Sun_Exposed_Suprapubic",
+          "median_tpm": 2.094
+        },
+        {
+          "tissue": "Brain_Cerebellum",
+          "median_tpm": 0.638
+        },
+        {
+          "tissue": "Testis",
+          "median_tpm": 0.48
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.0,
+        "Adipose_Visceral_Omentum": 0.024,
+        "Adrenal_Gland": 0.065,
+        "Artery_Aorta": 0.0,
+        "Artery_Coronary": 0.0,
+        "Artery_Tibial": 0.0,
+        "Bladder": 0.0,
+        "Brain_Amygdala": 0.0,
+        "Brain_Anterior_cingulate_cortex_BA24": 0.0,
+        "Brain_Caudate_basal_ganglia": 0.0,
+        "Brain_Cerebellar_Hemisphere": 0.118,
+        "Brain_Cerebellum": 0.638,
+        "Brain_Cortex": 0.0,
+        "Brain_Frontal_Cortex_BA9": 0.0,
+        "Brain_Hippocampus": 0.0,
+        "Brain_Hypothalamus": 0.0,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.0,
+        "Brain_Putamen_basal_ganglia": 0.0,
+        "Brain_Spinal_cord_cervical_c-1": 0.141,
+        "Brain_Substantia_nigra": 0.019,
+        "Breast_Mammary_Tissue": 0.087,
+        "Cells_Cultured_fibroblasts": 0.0,
+        "Cells_EBV-transformed_lymphocytes": 0.0,
+        "Cervix_Ectocervix": 0.0,
+        "Cervix_Endocervix": 0.0,
+        "Colon_Sigmoid": 0.054,
+        "Colon_Transverse": 0.053,
+        "Esophagus_Gastroesophageal_Junction": 0.065,
+        "Esophagus_Mucosa": 0.465,
+        "Esophagus_Muscularis": 0.033,
+        "Fallopian_Tube": 0.0,
+        "Heart_Atrial_Appendage": 0.014,
+        "Heart_Left_Ventricle": 0.0,
+        "Kidney_Cortex": 0.005,
+        "Kidney_Medulla": 0.0,
+        "Liver": 0.232,
+        "Lung": 0.041,
+        "Minor_Salivary_Gland": 31781.0,
+        "Muscle_Skeletal": 0.0,
+        "Nerve_Tibial": 0.011,
+        "Ovary": 0.247,
+        "Pancreas": 0.071,
+        "Pituitary": 0.411,
+        "Prostate": 0.096,
+        "Skin_Not_Sun_Exposed_Suprapubic": 2.094,
+        "Skin_Sun_Exposed_Lower_leg": 3.532,
+        "Small_Intestine_Terminal_Ileum": 0.456,
+        "Spleen": 0.288,
+        "Stomach": 0.124,
+        "Testis": 0.48,
+        "Thyroid": 0.151,
+        "Uterus": 0.06,
+        "Vagina": 0.047,
+        "Whole_Blood": 0.0
+      }
+    },
+    "FUT2": {
+      "symbol": "FUT2",
+      "gencode_id": "ENSG00000176920.13",
+      "top5_tissues": [
+        {
+          "tissue": "Minor_Salivary_Gland",
+          "median_tpm": 75.529
+        },
+        {
+          "tissue": "Esophagus_Mucosa",
+          "median_tpm": 24.699
+        },
+        {
+          "tissue": "Small_Intestine_Terminal_Ileum",
+          "median_tpm": 12.878
+        },
+        {
+          "tissue": "Colon_Transverse",
+          "median_tpm": 10.786
+        },
+        {
+          "tissue": "Stomach",
+          "median_tpm": 10.114
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.216,
+        "Adipose_Visceral_Omentum": 0.303,
+        "Adrenal_Gland": 0.499,
+        "Artery_Aorta": 0.446,
+        "Artery_Coronary": 0.437,
+        "Artery_Tibial": 0.292,
+        "Bladder": 1.581,
+        "Brain_Amygdala": 0.652,
+        "Brain_Anterior_cingulate_cortex_BA24": 0.696,
+        "Brain_Caudate_basal_ganglia": 0.751,
+        "Brain_Cerebellar_Hemisphere": 5.045,
+        "Brain_Cerebellum": 4.641,
+        "Brain_Cortex": 0.827,
+        "Brain_Frontal_Cortex_BA9": 0.868,
+        "Brain_Hippocampus": 0.647,
+        "Brain_Hypothalamus": 0.692,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.732,
+        "Brain_Putamen_basal_ganglia": 0.667,
+        "Brain_Spinal_cord_cervical_c-1": 0.627,
+        "Brain_Substantia_nigra": 0.578,
+        "Breast_Mammary_Tissue": 0.853,
+        "Cells_Cultured_fibroblasts": 0.518,
+        "Cells_EBV-transformed_lymphocytes": 0.219,
+        "Cervix_Ectocervix": 6.266,
+        "Cervix_Endocervix": 1.509,
+        "Colon_Sigmoid": 0.814,
+        "Colon_Transverse": 10.786,
+        "Esophagus_Gastroesophageal_Junction": 0.581,
+        "Esophagus_Mucosa": 24.699,
+        "Esophagus_Muscularis": 0.583,
+        "Fallopian_Tube": 1.636,
+        "Heart_Atrial_Appendage": 0.321,
+        "Heart_Left_Ventricle": 0.213,
+        "Kidney_Cortex": 0.377,
+        "Kidney_Medulla": 1.321,
+        "Liver": 0.154,
+        "Lung": 0.782,
+        "Minor_Salivary_Gland": 75.529,
+        "Muscle_Skeletal": 0.072,
+        "Nerve_Tibial": 0.811,
+        "Ovary": 1.72,
+        "Pancreas": 2.564,
+        "Pituitary": 2.755,
+        "Prostate": 1.717,
+        "Skin_Not_Sun_Exposed_Suprapubic": 4.565,
+        "Skin_Sun_Exposed_Lower_leg": 5.456,
+        "Small_Intestine_Terminal_Ileum": 12.878,
+        "Spleen": 0.768,
+        "Stomach": 10.114,
+        "Testis": 1.33,
+        "Thyroid": 1.089,
+        "Uterus": 1.19,
+        "Vagina": 10.032,
+        "Whole_Blood": 0.096
+      }
+    },
+    "TRPM8": {
+      "symbol": "TRPM8",
+      "gencode_id": "ENSG00000144481.17",
+      "top5_tissues": [
+        {
+          "tissue": "Prostate",
+          "median_tpm": 14.454
+        },
+        {
+          "tissue": "Liver",
+          "median_tpm": 7.748
+        },
+        {
+          "tissue": "Testis",
+          "median_tpm": 0.715
+        },
+        {
+          "tissue": "Pituitary",
+          "median_tpm": 0.246
+        },
+        {
+          "tissue": "Brain_Hypothalamus",
+          "median_tpm": 0.106
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.012,
+        "Adipose_Visceral_Omentum": 0.0,
+        "Adrenal_Gland": 0.006,
+        "Artery_Aorta": 0.0,
+        "Artery_Coronary": 0.0,
+        "Artery_Tibial": 0.0,
+        "Bladder": 0.009,
+        "Brain_Amygdala": 0.016,
+        "Brain_Anterior_cingulate_cortex_BA24": 0.029,
+        "Brain_Caudate_basal_ganglia": 0.075,
+        "Brain_Cerebellar_Hemisphere": 0.047,
+        "Brain_Cerebellum": 0.058,
+        "Brain_Cortex": 0.02,
+        "Brain_Frontal_Cortex_BA9": 0.03,
+        "Brain_Hippocampus": 0.013,
+        "Brain_Hypothalamus": 0.106,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.037,
+        "Brain_Putamen_basal_ganglia": 0.067,
+        "Brain_Spinal_cord_cervical_c-1": 0.029,
+        "Brain_Substantia_nigra": 0.042,
+        "Breast_Mammary_Tissue": 0.014,
+        "Cells_Cultured_fibroblasts": 0.01,
+        "Cells_EBV-transformed_lymphocytes": 0.014,
+        "Cervix_Ectocervix": 0.022,
+        "Cervix_Endocervix": 0.009,
+        "Colon_Sigmoid": 0.0,
+        "Colon_Transverse": 0.01,
+        "Esophagus_Gastroesophageal_Junction": 0.0,
+        "Esophagus_Mucosa": 0.0,
+        "Esophagus_Muscularis": 0.0,
+        "Fallopian_Tube": 0.0,
+        "Heart_Atrial_Appendage": 0.0,
+        "Heart_Left_Ventricle": 0.0,
+        "Kidney_Cortex": 0.034,
+        "Kidney_Medulla": 0.008,
+        "Liver": 7.748,
+        "Lung": 0.012,
+        "Minor_Salivary_Gland": 0.027,
+        "Muscle_Skeletal": 0.006,
+        "Nerve_Tibial": 0.0,
+        "Ovary": 0.0,
+        "Pancreas": 0.028,
+        "Pituitary": 0.246,
+        "Prostate": 14.454,
+        "Skin_Not_Sun_Exposed_Suprapubic": 0.014,
+        "Skin_Sun_Exposed_Lower_leg": 0.031,
+        "Small_Intestine_Terminal_Ileum": 0.013,
+        "Spleen": 0.038,
+        "Stomach": 0.005,
+        "Testis": 0.715,
+        "Thyroid": 0.0,
+        "Uterus": 0.0,
+        "Vagina": 0.025,
+        "Whole_Blood": 0.01
+      }
+    },
+    "TRPV1": {
+      "symbol": "TRPV1",
+      "gencode_id": "ENSG00000196689.13",
+      "top5_tissues": [
+        {
+          "tissue": "Nerve_Tibial",
+          "median_tpm": 28.367
+        },
+        {
+          "tissue": "Brain_Cerebellum",
+          "median_tpm": 22.743
+        },
+        {
+          "tissue": "Brain_Cerebellar_Hemisphere",
+          "median_tpm": 21.771
+        },
+        {
+          "tissue": "Ovary",
+          "median_tpm": 20.803
+        },
+        {
+          "tissue": "Cervix_Endocervix",
+          "median_tpm": 17.03
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 10.025,
+        "Adipose_Visceral_Omentum": 7.246,
+        "Adrenal_Gland": 5.766,
+        "Artery_Aorta": 4.725,
+        "Artery_Coronary": 7.136,
+        "Artery_Tibial": 11.244,
+        "Bladder": 8.839,
+        "Brain_Amygdala": 5.227,
+        "Brain_Anterior_cingulate_cortex_BA24": 4.55,
+        "Brain_Caudate_basal_ganglia": 5.619,
+        "Brain_Cerebellar_Hemisphere": 21.771,
+        "Brain_Cerebellum": 22.743,
+        "Brain_Cortex": 6.482,
+        "Brain_Frontal_Cortex_BA9": 5.407,
+        "Brain_Hippocampus": 5.555,
+        "Brain_Hypothalamus": 6.532,
+        "Brain_Nucleus_accumbens_basal_ganglia": 4.978,
+        "Brain_Putamen_basal_ganglia": 4.688,
+        "Brain_Spinal_cord_cervical_c-1": 7.904,
+        "Brain_Substantia_nigra": 6.577,
+        "Breast_Mammary_Tissue": 10.317,
+        "Cells_Cultured_fibroblasts": 3.814,
+        "Cells_EBV-transformed_lymphocytes": 4.135,
+        "Cervix_Ectocervix": 13.916,
+        "Cervix_Endocervix": 17.03,
+        "Colon_Sigmoid": 7.146,
+        "Colon_Transverse": 7.948,
+        "Esophagus_Gastroesophageal_Junction": 6.365,
+        "Esophagus_Mucosa": 4.088,
+        "Esophagus_Muscularis": 5.703,
+        "Fallopian_Tube": 14.393,
+        "Heart_Atrial_Appendage": 5.204,
+        "Heart_Left_Ventricle": 3.823,
+        "Kidney_Cortex": 7.559,
+        "Kidney_Medulla": 10.851,
+        "Liver": 13.625,
+        "Lung": 6.089,
+        "Minor_Salivary_Gland": 6.396,
+        "Muscle_Skeletal": 4.259,
+        "Nerve_Tibial": 28.367,
+        "Ovary": 20.803,
+        "Pancreas": 4.442,
+        "Pituitary": 10.435,
+        "Prostate": 10.841,
+        "Skin_Not_Sun_Exposed_Suprapubic": 8.025,
+        "Skin_Sun_Exposed_Lower_leg": 8.845,
+        "Small_Intestine_Terminal_Ileum": 12.446,
+        "Spleen": 7.054,
+        "Stomach": 6.61,
+        "Testis": 10.781,
+        "Thyroid": 9.909,
+        "Uterus": 11.023,
+        "Vagina": 12.615,
+        "Whole_Blood": 0.957
+      }
+    },
+    "HRH1": {
+      "symbol": "HRH1",
+      "gencode_id": "ENSG00000196639.7",
+      "top5_tissues": [
+        {
+          "tissue": "Artery_Aorta",
+          "median_tpm": 18.916
+        },
+        {
+          "tissue": "Nerve_Tibial",
+          "median_tpm": 13.798
+        },
+        {
+          "tissue": "Cells_Cultured_fibroblasts",
+          "median_tpm": 12.739
+        },
+        {
+          "tissue": "Artery_Tibial",
+          "median_tpm": 10.784
+        },
+        {
+          "tissue": "Artery_Coronary",
+          "median_tpm": 8.295
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 7.738,
+        "Adipose_Visceral_Omentum": 5.635,
+        "Adrenal_Gland": 0.618,
+        "Artery_Aorta": 18.916,
+        "Artery_Coronary": 8.295,
+        "Artery_Tibial": 10.784,
+        "Bladder": 5.495,
+        "Brain_Amygdala": 2.427,
+        "Brain_Anterior_cingulate_cortex_BA24": 4.727,
+        "Brain_Caudate_basal_ganglia": 0.99,
+        "Brain_Cerebellar_Hemisphere": 0.087,
+        "Brain_Cerebellum": 0.099,
+        "Brain_Cortex": 4.333,
+        "Brain_Frontal_Cortex_BA9": 5.19,
+        "Brain_Hippocampus": 1.306,
+        "Brain_Hypothalamus": 1.774,
+        "Brain_Nucleus_accumbens_basal_ganglia": 1.413,
+        "Brain_Putamen_basal_ganglia": 0.734,
+        "Brain_Spinal_cord_cervical_c-1": 0.767,
+        "Brain_Substantia_nigra": 0.561,
+        "Breast_Mammary_Tissue": 4.74,
+        "Cells_Cultured_fibroblasts": 12.739,
+        "Cells_EBV-transformed_lymphocytes": 0.014,
+        "Cervix_Ectocervix": 5.997,
+        "Cervix_Endocervix": 6.503,
+        "Colon_Sigmoid": 5.314,
+        "Colon_Transverse": 4.15,
+        "Esophagus_Gastroesophageal_Junction": 3.686,
+        "Esophagus_Mucosa": 2.789,
+        "Esophagus_Muscularis": 4.123,
+        "Fallopian_Tube": 7.088,
+        "Heart_Atrial_Appendage": 0.646,
+        "Heart_Left_Ventricle": 0.387,
+        "Kidney_Cortex": 0.955,
+        "Kidney_Medulla": 1.27,
+        "Liver": 0.063,
+        "Lung": 5.575,
+        "Minor_Salivary_Gland": 2.009,
+        "Muscle_Skeletal": 0.461,
+        "Nerve_Tibial": 13.798,
+        "Ovary": 4.731,
+        "Pancreas": 0.147,
+        "Pituitary": 0.576,
+        "Prostate": 2.335,
+        "Skin_Not_Sun_Exposed_Suprapubic": 5.146,
+        "Skin_Sun_Exposed_Lower_leg": 5.756,
+        "Small_Intestine_Terminal_Ileum": 3.025,
+        "Spleen": 0.89,
+        "Stomach": 0.733,
+        "Testis": 0.955,
+        "Thyroid": 2.137,
+        "Uterus": 4.761,
+        "Vagina": 7.972,
+        "Whole_Blood": 0.036
+      }
+    },
+    "CFTR": {
+      "symbol": "CFTR",
+      "gencode_id": "ENSG00000001626.17",
+      "top5_tissues": [
+        {
+          "tissue": "Pancreas",
+          "median_tpm": 49.338
+        },
+        {
+          "tissue": "Colon_Transverse",
+          "median_tpm": 12.64
+        },
+        {
+          "tissue": "Minor_Salivary_Gland",
+          "median_tpm": 8.061
+        },
+        {
+          "tissue": "Small_Intestine_Terminal_Ileum",
+          "median_tpm": 3.827
+        },
+        {
+          "tissue": "Lung",
+          "median_tpm": 1.786
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 0.034,
+        "Adipose_Visceral_Omentum": 0.201,
+        "Adrenal_Gland": 0.012,
+        "Artery_Aorta": 0.03,
+        "Artery_Coronary": 0.033,
+        "Artery_Tibial": 0.048,
+        "Bladder": 0.057,
+        "Brain_Amygdala": 0.111,
+        "Brain_Anterior_cingulate_cortex_BA24": 0.06,
+        "Brain_Caudate_basal_ganglia": 0.3,
+        "Brain_Cerebellar_Hemisphere": 0.058,
+        "Brain_Cerebellum": 0.078,
+        "Brain_Cortex": 0.111,
+        "Brain_Frontal_Cortex_BA9": 0.086,
+        "Brain_Hippocampus": 0.205,
+        "Brain_Hypothalamus": 0.13,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.301,
+        "Brain_Putamen_basal_ganglia": 0.258,
+        "Brain_Spinal_cord_cervical_c-1": 0.784,
+        "Brain_Substantia_nigra": 0.307,
+        "Breast_Mammary_Tissue": 0.071,
+        "Cells_Cultured_fibroblasts": 0.007,
+        "Cells_EBV-transformed_lymphocytes": 0.02,
+        "Cervix_Ectocervix": 0.068,
+        "Cervix_Endocervix": 0.125,
+        "Colon_Sigmoid": 0.053,
+        "Colon_Transverse": 12.64,
+        "Esophagus_Gastroesophageal_Junction": 0.032,
+        "Esophagus_Mucosa": 0.239,
+        "Esophagus_Muscularis": 0.031,
+        "Fallopian_Tube": 0.395,
+        "Heart_Atrial_Appendage": 0.014,
+        "Heart_Left_Ventricle": 0.024,
+        "Kidney_Cortex": 0.617,
+        "Kidney_Medulla": 0.081,
+        "Liver": 0.433,
+        "Lung": 1.786,
+        "Minor_Salivary_Gland": 8.061,
+        "Muscle_Skeletal": 0.006,
+        "Nerve_Tibial": 0.057,
+        "Ovary": 0.049,
+        "Pancreas": 49.338,
+        "Pituitary": 0.143,
+        "Prostate": 1.147,
+        "Skin_Not_Sun_Exposed_Suprapubic": 0.979,
+        "Skin_Sun_Exposed_Lower_leg": 1.394,
+        "Small_Intestine_Terminal_Ileum": 3.827,
+        "Spleen": 0.033,
+        "Stomach": 0.126,
+        "Testis": 1.477,
+        "Thyroid": 0.056,
+        "Uterus": 0.145,
+        "Vagina": 0.081,
+        "Whole_Blood": 0.0
+      }
+    },
+    "SCNN1A": {
+      "symbol": "SCNN1A",
+      "gencode_id": "ENSG00000111319.13",
+      "top5_tissues": [
+        {
+          "tissue": "Minor_Salivary_Gland",
+          "median_tpm": 163.873
+        },
+        {
+          "tissue": "Kidney_Medulla",
+          "median_tpm": 129.8
+        },
+        {
+          "tissue": "Esophagus_Mucosa",
+          "median_tpm": 128.969
+        },
+        {
+          "tissue": "Thyroid",
+          "median_tpm": 128.643
+        },
+        {
+          "tissue": "Lung",
+          "median_tpm": 79.689
+        }
+      ],
+      "all_tissues_tpm": {
+        "Adipose_Subcutaneous": 2.306,
+        "Adipose_Visceral_Omentum": 2.625,
+        "Adrenal_Gland": 10.048,
+        "Artery_Aorta": 0.569,
+        "Artery_Coronary": 1.254,
+        "Artery_Tibial": 0.729,
+        "Bladder": 14.458,
+        "Brain_Amygdala": 0.062,
+        "Brain_Anterior_cingulate_cortex_BA24": 0.055,
+        "Brain_Caudate_basal_ganglia": 0.07,
+        "Brain_Cerebellar_Hemisphere": 0.136,
+        "Brain_Cerebellum": 0.224,
+        "Brain_Cortex": 0.124,
+        "Brain_Frontal_Cortex_BA9": 0.066,
+        "Brain_Hippocampus": 0.092,
+        "Brain_Hypothalamus": 0.088,
+        "Brain_Nucleus_accumbens_basal_ganglia": 0.063,
+        "Brain_Putamen_basal_ganglia": 0.064,
+        "Brain_Spinal_cord_cervical_c-1": 0.152,
+        "Brain_Substantia_nigra": 0.094,
+        "Breast_Mammary_Tissue": 18.048,
+        "Cells_Cultured_fibroblasts": 1.045,
+        "Cells_EBV-transformed_lymphocytes": 0.092,
+        "Cervix_Ectocervix": 69.9,
+        "Cervix_Endocervix": 4.385,
+        "Colon_Sigmoid": 1.776,
+        "Colon_Transverse": 42.277,
+        "Esophagus_Gastroesophageal_Junction": 0.757,
+        "Esophagus_Mucosa": 128.969,
+        "Esophagus_Muscularis": 0.955,
+        "Fallopian_Tube": 16.884,
+        "Heart_Atrial_Appendage": 0.193,
+        "Heart_Left_Ventricle": 0.125,
+        "Kidney_Cortex": 74.434,
+        "Kidney_Medulla": 129.8,
+        "Liver": 3.441,
+        "Lung": 79.689,
+        "Minor_Salivary_Gland": 163.873,
+        "Muscle_Skeletal": 0.192,
+        "Nerve_Tibial": 9.948,
+        "Ovary": 3.644,
+        "Pancreas": 17.25,
+        "Pituitary": 22.381,
+        "Prostate": 47.898,
+        "Skin_Not_Sun_Exposed_Suprapubic": 55.753,
+        "Skin_Sun_Exposed_Lower_leg": 61.52,
+        "Small_Intestine_Terminal_Ileum": 17.429,
+        "Spleen": 0.921,
+        "Stomach": 52.705,
+        "Testis": 7.249,
+        "Thyroid": 128.643,
+        "Uterus": 2.984,
+        "Vagina": 69.934,
+        "Whole_Blood": 0.553
+      }
+    }
+  }
+}

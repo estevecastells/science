@@ -1,0 +1,50 @@
+[
+  {
+    "target": "MRGPRX2",
+    "total_potent_bioactivities": 32,
+    "n_unique_sampled": 17,
+    "median_mw": 491.9,
+    "median_tpsa": 84.1,
+    "median_alogp": 4.02,
+    "median_qed": 0.5,
+    "peripherally_restricted_pct": 70.6,
+    "cns_penetrant_risk_pct": 29.4,
+    "lipinski_ro5_zero_violations_pct": 47.1
+  },
+  {
+    "target": "BTK",
+    "total_potent_bioactivities": 15863,
+    "n_unique_sampled": 160,
+    "median_mw": 534.7,
+    "median_tpsa": 105.6,
+    "median_alogp": 5.14,
+    "median_qed": 0.28,
+    "peripherally_restricted_pct": 81.9,
+    "cns_penetrant_risk_pct": 18.1,
+    "lipinski_ro5_zero_violations_pct": 25.6
+  },
+  {
+    "target": "HRH4",
+    "total_potent_bioactivities": 1945,
+    "n_unique_sampled": 160,
+    "median_mw": 295.4,
+    "median_tpsa": 52.2,
+    "median_alogp": 2.25,
+    "median_qed": 0.74,
+    "peripherally_restricted_pct": 11.2,
+    "cns_penetrant_risk_pct": 88.8,
+    "lipinski_ro5_zero_violations_pct": 97.5
+  },
+  {
+    "target": "HRH1",
+    "total_potent_bioactivities": 1817,
+    "n_unique_sampled": 160,
+    "median_mw": 335.9,
+    "median_tpsa": 36.1,
+    "median_alogp": 4.15,
+    "median_qed": 0.745,
+    "peripherally_restricted_pct": 29.4,
+    "cns_penetrant_risk_pct": 70.6,
+    "lipinski_ro5_zero_violations_pct": 61.9
+  }
+]

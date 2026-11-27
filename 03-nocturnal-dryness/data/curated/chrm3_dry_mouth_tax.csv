@@ -1,0 +1,30 @@
+drug,chembl_id,drug_class,chrm3_status,chrm3_median_nm,chrm3_gt_nm,chrm3_pchembl,hrh1_median_nm,hrh1_pchembl,tpsa,mw
+Diphenhydramine,CHEMBL657,1st-gen H1 Antihistamine (Sleep/Allergy),measured_active,137.0,,6.86,20.0,7.7,12.47,255.36
+Doxylamine,CHEMBL1004,1st-gen H1 Antihistamine (Sleep/Allergy),untested_in_chembl,,,,,,25.36,270.38
+Promethazine,CHEMBL643,1st-gen H1 Antihistamine (Sleep/Allergy),measured_active,4.15,,8.38,0.33,9.48,6.48,284.43
+Hydroxyzine,CHEMBL896,1st-gen H1 Antihistamine (Sleep/Allergy),confirmed_clean_inactive,,10000.0,5.0,2.0,8.7,35.94,374.91
+Chlorpheniramine,CHEMBL505,1st-gen H1 Antihistamine (Sleep/Allergy),confirmed_clean_inactive,,10000.0,5.0,4.47,8.35,16.13,274.8
+Cyproheptadine,CHEMBL516,1st-gen H1 Antihistamine (Sleep/Allergy),measured_active,9.65,,8.02,5400.0,5.27,3.24,287.41
+Ketotifen,CHEMBL534,1st-gen H1 Antihistamine (Sleep/Allergy),measured_active,995.75,,6.0,0.16,9.8,20.31,309.43
+Cetirizine,CHEMBL1000,2nd-gen H1 Antihistamine (Modern Allergy),confirmed_clean_inactive,,10000.0,5.0,31.62,7.5,53.01,388.9
+Levocetirizine,CHEMBL1201191,2nd-gen H1 Antihistamine (Modern Allergy),untested_in_chembl,,,,7.94,8.1,53.01,388.9
+Desloratadine,CHEMBL1172,2nd-gen H1 Antihistamine (Modern Allergy),measured_active,95.0,,7.02,1.58,8.8,24.92,310.83
+Loratadine,CHEMBL998,2nd-gen H1 Antihistamine (Modern Allergy),measured_weak,18999.8,,4.72,190.0,6.72,42.43,382.89
+Fexofenadine,CHEMBL914,2nd-gen H1 Antihistamine (Modern Allergy),confirmed_clean_inactive,,30000.0,4.52,93.11,7.03,81.0,501.67
+Bilastine,CHEMBL1742423,2nd-gen H1 Antihistamine (Modern Allergy),untested_in_chembl,,,,,,67.59,463.62
+Ebastine,CHEMBL305660,2nd-gen H1 Antihistamine (Modern Allergy),measured_active,137.2,,6.86,3.29,8.48,29.54,469.67
+Rupatadine,CHEMBL91397,2nd-gen H1 Antihistamine (Modern Allergy),untested_in_chembl,,,,3.98,8.4,29.02,415.97
+Azelastine,CHEMBL639,2nd-gen H1 Antihistamine (Modern Allergy),confirmed_clean_inactive,,30000.0,4.52,1.09,8.96,38.13,381.91
+Amitriptyline,CHEMBL629,Tricyclic / Evening Sleep-Mood,measured_active,5.44,,8.26,1.12,8.95,3.24,277.41
+Doxepin,CHEMBL1628227,Tricyclic / Evening Sleep-Mood,measured_active,15.0,,7.82,0.18,9.75,12.47,279.38
+Quetiapine,CHEMBL716,Atypical Antipsychotic / Evening,measured_weak,8600.0,1000.0,5.07,10.0,8.0,48.3,383.52
+Paroxetine,CHEMBL490,SSRI Antidepressant,measured_active,38.0,,7.42,,,39.72,329.37
+Fluoxetine,CHEMBL41,SSRI Antidepressant,measured_active,762.0,,6.12,,,21.26,309.33
+Sertraline,CHEMBL809,SSRI Antidepressant,measured_weak,10999.9,,4.96,,,12.03,306.24
+Trazodone,CHEMBL621,Atypical Sleep/Mood,confirmed_clean_inactive,,10000.0,5.0,42.0,7.38,45.78,371.87
+Oxybutynin,CHEMBL1231,Urinary Antimuscarinic (Positive Control),measured_active,1.3,,8.89,,,49.77,357.49
+Tolterodine,CHEMBL1382,Urinary Antimuscarinic (Positive Control),measured_active,3.6,,8.44,127.37,6.89,23.47,325.5
+Solifenacin,CHEMBL1734,Urinary Antimuscarinic (Positive Control),measured_active,13.18,,7.88,,,32.78,362.47
+Omeprazole,CHEMBL1503,Reflux / PPI (Control),untested_in_chembl,,,,,,83.09,345.42
+Famotidine,CHEMBL902,Reflux / H2 Blocker (Control),confirmed_clean_inactive,,10000.0,5.0,,,175.83,337.46
+Melatonin,CHEMBL45,Circadian Hormone (Control),confirmed_clean_inactive,,30000.0,4.52,,,54.12,232.28

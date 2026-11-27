@@ -1,0 +1,1030 @@
+{
+  "source": "EMBL-EBI ChEMBL REST API v3",
+  "fetched_at": "2026-11-27T19:27:26Z",
+  "targets": {
+    "CHRM3": "CHEMBL245",
+    "HRH1": "CHEMBL231"
+  },
+  "drugs": [
+    {
+      "pref_name": "DIPHENHYDRAMINE",
+      "chembl_id": "CHEMBL657",
+      "max_phase": "4.0",
+      "mw": 255.36,
+      "alogp": 3.35,
+      "psa": 12.47,
+      "hbd": 0,
+      "hba": 2,
+      "qed": 0.78,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 137.0,
+        "median_pchembl": 6.86,
+        "max_pchembl": 6.86,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 5,
+        "n_exact": 5,
+        "n_ki_kb_kd": 2,
+        "n_censored_inactive": 0,
+        "median_nm": 20.0,
+        "median_pchembl": 7.7,
+        "max_pchembl": 7.83,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "DOXYLAMINE",
+      "chembl_id": "CHEMBL1004",
+      "max_phase": "4.0",
+      "mw": 270.38,
+      "alogp": 2.92,
+      "psa": 25.36,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.81,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": []
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "PROMETHAZINE",
+      "chembl_id": "CHEMBL643",
+      "max_phase": "4.0",
+      "mw": 284.43,
+      "alogp": 4.24,
+      "psa": 6.48,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.83,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 4.15,
+        "median_pchembl": 8.38,
+        "max_pchembl": 8.38,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 3,
+        "n_exact": 3,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 0.33,
+        "median_pchembl": 9.48,
+        "max_pchembl": 9.48,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "HYDROXYZINE",
+      "chembl_id": "CHEMBL896",
+      "max_phase": "4.0",
+      "mw": 374.91,
+      "alogp": 3.06,
+      "psa": 35.94,
+      "hbd": 1,
+      "hba": 4,
+      "qed": 0.72,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "AC50>10000.0nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 1,
+        "n_exact": 1,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 2.0,
+        "median_pchembl": 8.7,
+        "max_pchembl": 8.7,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "CHLORPHENIRAMINE",
+      "chembl_id": "CHEMBL505",
+      "max_phase": "4.0",
+      "mw": 274.8,
+      "alogp": 3.82,
+      "psa": 16.13,
+      "hbd": 0,
+      "hba": 2,
+      "qed": 0.82,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "AC50>10000.0nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 4,
+        "n_exact": 4,
+        "n_ki_kb_kd": 3,
+        "n_censored_inactive": 0,
+        "median_nm": 4.47,
+        "median_pchembl": 8.35,
+        "max_pchembl": 9.04,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "CYPROHEPTADINE",
+      "chembl_id": "CHEMBL516",
+      "max_phase": "4.0",
+      "mw": 287.41,
+      "alogp": 4.7,
+      "psa": 3.24,
+      "hbd": 0,
+      "hba": 1,
+      "qed": 0.58,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 9.65,
+        "median_pchembl": 8.02,
+        "max_pchembl": 8.02,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 3,
+        "n_exact": 3,
+        "n_ki_kb_kd": 2,
+        "n_censored_inactive": 0,
+        "median_nm": 5400.0,
+        "median_pchembl": 5.27,
+        "max_pchembl": 9.37,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "KETOTIFEN",
+      "chembl_id": "CHEMBL534",
+      "max_phase": "4.0",
+      "mw": 309.43,
+      "alogp": 4.01,
+      "psa": 20.31,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.73,
+      "drug_class": "1st-gen H1 Antihistamine (Sleep/Allergy)",
+      "CHRM3": {
+        "n_records": 3,
+        "n_exact": 3,
+        "n_ki_kb_kd": 2,
+        "n_censored_inactive": 0,
+        "median_nm": 995.75,
+        "median_pchembl": 6.0,
+        "max_pchembl": 6.33,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 8,
+        "n_exact": 8,
+        "n_ki_kb_kd": 3,
+        "n_censored_inactive": 0,
+        "median_nm": 0.16,
+        "median_pchembl": 9.8,
+        "max_pchembl": 9.86,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "CETIRIZINE",
+      "chembl_id": "CHEMBL1000",
+      "max_phase": "4.0",
+      "mw": 388.9,
+      "alogp": 3.15,
+      "psa": 53.01,
+      "hbd": 1,
+      "hba": 4,
+      "qed": 0.7,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "AC50>10000.0nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 11,
+        "n_exact": 11,
+        "n_ki_kb_kd": 11,
+        "n_censored_inactive": 0,
+        "median_nm": 31.62,
+        "median_pchembl": 7.5,
+        "max_pchembl": 8.23,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "LEVOCETIRIZINE",
+      "chembl_id": "CHEMBL1201191",
+      "max_phase": "4.0",
+      "mw": 388.9,
+      "alogp": 3.15,
+      "psa": 53.01,
+      "hbd": 1,
+      "hba": 4,
+      "qed": 0.7,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": []
+      },
+      "HRH1": {
+        "n_records": 3,
+        "n_exact": 3,
+        "n_ki_kb_kd": 3,
+        "n_censored_inactive": 0,
+        "median_nm": 7.94,
+        "median_pchembl": 8.1,
+        "max_pchembl": 8.1,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "DESLORATADINE",
+      "chembl_id": "CHEMBL1172",
+      "max_phase": "4.0",
+      "mw": 310.83,
+      "alogp": 4.02,
+      "psa": 24.92,
+      "hbd": 1,
+      "hba": 2,
+      "qed": 0.79,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 3,
+        "n_exact": 3,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 95.0,
+        "median_pchembl": 7.02,
+        "max_pchembl": 7.02,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 10,
+        "n_exact": 10,
+        "n_ki_kb_kd": 4,
+        "n_censored_inactive": 0,
+        "median_nm": 1.58,
+        "median_pchembl": 8.8,
+        "max_pchembl": 9.19,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "LORATADINE",
+      "chembl_id": "CHEMBL998",
+      "max_phase": "4.0",
+      "mw": 382.89,
+      "alogp": 4.89,
+      "psa": 42.43,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.7,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "AC50=18999.8nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 9,
+        "n_exact": 9,
+        "n_ki_kb_kd": 5,
+        "n_censored_inactive": 0,
+        "median_nm": 190.0,
+        "median_pchembl": 6.72,
+        "max_pchembl": 7.7,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "FEXOFENADINE",
+      "chembl_id": "CHEMBL914",
+      "max_phase": "4.0",
+      "mw": 501.67,
+      "alogp": 5.51,
+      "psa": 81.0,
+      "hbd": 3,
+      "hba": 4,
+      "qed": 0.34,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "AC50>30000.0nM",
+          "Inhibition=-20.16%"
+        ]
+      },
+      "HRH1": {
+        "n_records": 6,
+        "n_exact": 6,
+        "n_ki_kb_kd": 2,
+        "n_censored_inactive": 0,
+        "median_nm": 93.11,
+        "median_pchembl": 7.03,
+        "max_pchembl": 7.82,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "BILASTINE",
+      "chembl_id": "CHEMBL1742423",
+      "max_phase": "4.0",
+      "mw": 463.62,
+      "alogp": 4.86,
+      "psa": 67.59,
+      "hbd": 1,
+      "hba": 5,
+      "qed": 0.44,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": []
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "EBASTINE",
+      "chembl_id": "CHEMBL305660",
+      "max_phase": "4.0",
+      "mw": 469.67,
+      "alogp": 7.22,
+      "psa": 29.54,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.31,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 137.2,
+        "median_pchembl": 6.86,
+        "max_pchembl": 6.86,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 3.29,
+        "median_pchembl": 8.48,
+        "max_pchembl": 8.48,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "RUPATADINE",
+      "chembl_id": "CHEMBL91397",
+      "max_phase": "4.0",
+      "mw": 415.97,
+      "alogp": 5.63,
+      "psa": 29.02,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.54,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": []
+      },
+      "HRH1": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 3.98,
+        "median_pchembl": 8.4,
+        "max_pchembl": 8.41,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "AZELASTINE",
+      "chembl_id": "CHEMBL639",
+      "max_phase": "4.0",
+      "mw": 381.91,
+      "alogp": 4.3,
+      "psa": 38.13,
+      "hbd": 0,
+      "hba": 4,
+      "qed": 0.68,
+      "drug_class": "2nd-gen H1 Antihistamine (Modern Allergy)",
+      "CHRM3": {
+        "n_records": 1,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 1,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": 10000.0,
+        "all_activity_summary": [
+          "AC50>30000.0nM",
+          "Ki>10000.0nM",
+          "Inhibition=57.33%"
+        ]
+      },
+      "HRH1": {
+        "n_records": 10,
+        "n_exact": 10,
+        "n_ki_kb_kd": 10,
+        "n_censored_inactive": 0,
+        "median_nm": 1.09,
+        "median_pchembl": 8.96,
+        "max_pchembl": 9.7,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": 6309.57,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "AMITRIPTYLINE",
+      "chembl_id": "CHEMBL629",
+      "max_phase": "4.0",
+      "mw": 277.41,
+      "alogp": 4.17,
+      "psa": 3.24,
+      "hbd": 0,
+      "hba": 1,
+      "qed": 0.81,
+      "drug_class": "Tricyclic / Evening Sleep-Mood",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 5.44,
+        "median_pchembl": 8.26,
+        "max_pchembl": 8.27,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 3,
+        "n_exact": 3,
+        "n_ki_kb_kd": 2,
+        "n_censored_inactive": 0,
+        "median_nm": 1.12,
+        "median_pchembl": 8.95,
+        "max_pchembl": 9.26,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "DOXEPIN",
+      "chembl_id": "CHEMBL1628227",
+      "max_phase": "4.0",
+      "mw": 279.38,
+      "alogp": 3.96,
+      "psa": 12.47,
+      "hbd": 0,
+      "hba": 2,
+      "qed": 0.84,
+      "drug_class": "Tricyclic / Evening Sleep-Mood",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 15.0,
+        "median_pchembl": 7.82,
+        "max_pchembl": 7.82,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 4,
+        "n_exact": 4,
+        "n_ki_kb_kd": 3,
+        "n_censored_inactive": 0,
+        "median_nm": 0.18,
+        "median_pchembl": 9.75,
+        "max_pchembl": 10.18,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "QUETIAPINE",
+      "chembl_id": "CHEMBL716",
+      "max_phase": "4.0",
+      "mw": 383.52,
+      "alogp": 2.86,
+      "psa": 48.3,
+      "hbd": 1,
+      "hba": 6,
+      "qed": 0.8,
+      "drug_class": "Atypical Antipsychotic / Evening",
+      "CHRM3": {
+        "n_records": 1,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 1,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": 1000.0,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "Ki>1000.0nM",
+          "AC50=8600.0nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 8,
+        "n_exact": 8,
+        "n_ki_kb_kd": 7,
+        "n_censored_inactive": 0,
+        "median_nm": 10.0,
+        "median_pchembl": 8.0,
+        "max_pchembl": 8.34,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": 629.8,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "PAROXETINE",
+      "chembl_id": "CHEMBL490",
+      "max_phase": "4.0",
+      "mw": 329.37,
+      "alogp": 3.33,
+      "psa": 39.72,
+      "hbd": 1,
+      "hba": 4,
+      "qed": 0.93,
+      "drug_class": "SSRI Antidepressant",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 38.0,
+        "median_pchembl": 7.42,
+        "max_pchembl": 7.42,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "FLUOXETINE",
+      "chembl_id": "CHEMBL41",
+      "max_phase": "4.0",
+      "mw": 309.33,
+      "alogp": 4.44,
+      "psa": 21.26,
+      "hbd": 1,
+      "hba": 2,
+      "qed": 0.85,
+      "drug_class": "SSRI Antidepressant",
+      "CHRM3": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 762.0,
+        "median_pchembl": 6.12,
+        "max_pchembl": 6.12,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "SERTRALINE",
+      "chembl_id": "CHEMBL809",
+      "max_phase": "4.0",
+      "mw": 306.24,
+      "alogp": 5.18,
+      "psa": 12.03,
+      "hbd": 1,
+      "hba": 1,
+      "qed": 0.81,
+      "drug_class": "SSRI Antidepressant",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "AC50=10999.9nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": 1288.2,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "TRAZODONE",
+      "chembl_id": "CHEMBL621",
+      "max_phase": "4.0",
+      "mw": 371.87,
+      "alogp": 2.36,
+      "psa": 45.78,
+      "hbd": 0,
+      "hba": 6,
+      "qed": 0.69,
+      "drug_class": "Atypical Sleep/Mood",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "AC50>10000.0nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 2,
+        "n_exact": 2,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 42.0,
+        "median_pchembl": 7.38,
+        "max_pchembl": 7.38,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "OXYBUTYNIN",
+      "chembl_id": "CHEMBL1231",
+      "max_phase": "4.0",
+      "mw": 357.49,
+      "alogp": 3.34,
+      "psa": 49.77,
+      "hbd": 1,
+      "hba": 4,
+      "qed": 0.6,
+      "drug_class": "Urinary Antimuscarinic (Positive Control)",
+      "CHRM3": {
+        "n_records": 5,
+        "n_exact": 5,
+        "n_ki_kb_kd": 4,
+        "n_censored_inactive": 0,
+        "median_nm": 1.3,
+        "median_pchembl": 8.89,
+        "max_pchembl": 9.24,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "TOLTERODINE",
+      "chembl_id": "CHEMBL1382",
+      "max_phase": "4.0",
+      "mw": 325.5,
+      "alogp": 5.34,
+      "psa": 23.47,
+      "hbd": 1,
+      "hba": 2,
+      "qed": 0.74,
+      "drug_class": "Urinary Antimuscarinic (Positive Control)",
+      "CHRM3": {
+        "n_records": 5,
+        "n_exact": 5,
+        "n_ki_kb_kd": 5,
+        "n_censored_inactive": 0,
+        "median_nm": 3.6,
+        "median_pchembl": 8.44,
+        "max_pchembl": 8.49,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 1,
+        "n_exact": 1,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 127.37,
+        "median_pchembl": 6.89,
+        "max_pchembl": 6.89,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "SOLIFENACIN",
+      "chembl_id": "CHEMBL1734",
+      "max_phase": "4.0",
+      "mw": 362.47,
+      "alogp": 3.86,
+      "psa": 32.78,
+      "hbd": 0,
+      "hba": 3,
+      "qed": 0.81,
+      "drug_class": "Urinary Antimuscarinic (Positive Control)",
+      "CHRM3": {
+        "n_records": 4,
+        "n_exact": 4,
+        "n_ki_kb_kd": 1,
+        "n_censored_inactive": 0,
+        "median_nm": 13.18,
+        "median_pchembl": 7.88,
+        "max_pchembl": 7.88,
+        "max_censored_gt_nm": null
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      }
+    },
+    {
+      "pref_name": "OMEPRAZOLE",
+      "chembl_id": "CHEMBL1503",
+      "max_phase": "4.0",
+      "mw": 345.42,
+      "alogp": 2.9,
+      "psa": 83.09,
+      "hbd": 1,
+      "hba": 5,
+      "qed": 0.72,
+      "drug_class": "Reflux / PPI (Control)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone"
+        ]
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "FAMOTIDINE",
+      "chembl_id": "CHEMBL902",
+      "max_phase": "4.0",
+      "mw": 337.46,
+      "alogp": -0.77,
+      "psa": 175.83,
+      "hbd": 4,
+      "hba": 6,
+      "qed": 0.29,
+      "drug_class": "Reflux / H2 Blocker (Control)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "AC50>10000.0nM"
+        ]
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    },
+    {
+      "pref_name": "MELATONIN",
+      "chembl_id": "CHEMBL45",
+      "max_phase": "4.0",
+      "mw": 232.28,
+      "alogp": 1.86,
+      "psa": 54.12,
+      "hbd": 2,
+      "hba": 2,
+      "qed": 0.84,
+      "drug_class": "Circadian Hormone (Control)",
+      "CHRM3": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null,
+        "all_activity_summary": [
+          "IC50NoneNone",
+          "KiNoneNone",
+          "AC50>30000.0nM",
+          "Inhibition=-11.7%"
+        ]
+      },
+      "HRH1": {
+        "n_records": 0,
+        "n_exact": 0,
+        "n_ki_kb_kd": 0,
+        "n_censored_inactive": 0,
+        "median_nm": null,
+        "median_pchembl": null,
+        "max_pchembl": null,
+        "max_censored_gt_nm": null
+      },
+      "CHRM1_median_nm": null,
+      "CHRM1_gt_nm": null
+    }
+  ]
+}
