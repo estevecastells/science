@@ -306,11 +306,18 @@
             </p>
           </div>
           <div id="shelfBox" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:0.9rem;">My Local Bathroom Shelf Audit (<code>localStorage</code>)</strong>
-              <button class="btn-danger" type="button" id="clearShelfBtn" style="padding:4px 9px;font-size:0.75rem;">Clear Shelf</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:0.9rem;">Auto-Saved Scan Log &amp; Bathroom Shelf (<span id="shelfCount">0</span> · <code>localStorage</code>)</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="btn-primary" type="button" id="copyLogBtn" style="padding:4px 9px;font-size:0.75rem;">Copy Report (WhatsApp/Chat)</button>
+                <button class="btn-teal" type="button" id="shareLogBtn" style="display:none;padding:4px 9px;font-size:0.75rem;">Share</button>
+                <button class="btn-ghost" type="button" id="exportLogJsonBtn" style="padding:4px 9px;font-size:0.75rem;">JSON</button>
+                <button class="btn-ghost" type="button" id="exportLogCsvBtn" style="padding:4px 9px;font-size:0.75rem;">CSV</button>
+                <button class="btn-danger" type="button" id="clearShelfBtn" style="padding:4px 9px;font-size:0.75rem;">Clear</button>
+              </div>
             </div>
-            <div id="shelfList" style="font-size:0.83rem;color:var(--muted);">No products saved yet. Scan your eye creams, cleansers, and drops and click "Save to My Shelf" to build a complete red/yellow/green audit.</div>
+            <div id="shelfExportMsg" style="font-size:0.78rem;font-weight:700;color:#065f46;margin-bottom:6px;"></div>
+            <div id="shelfList" style="font-size:0.83rem;color:var(--muted);">Every photo, product lookup, or pasted INCI you scan is logged automatically here (locally only—zero API keys or cloud uploads). Tap <strong>Copy Report</strong> anytime to share your full list.</div>
           </div>
         </section>
       </div>
@@ -799,7 +806,11 @@
     document.getElementById("scanBtn").addEventListener("click", () => {
       const t = document.getElementById("inciInput").value.trim();
       document.getElementById("aiSummaryBox").innerHTML = "";
-      if (t) scanInci(t, "Manual INCI");
+      if (t) {
+        const res = scanInci(t, "Manual INCI");
+        const nm = document.getElementById("prodName").value.trim() || "Manual Pasted Product";
+        autoLogScan(nm, t, res, "", "");
+      }
     });
     document.getElementById("clearScanBtn").addEventListener("click", () => {
       document.getElementById("prodName").value = "";
@@ -1085,12 +1096,14 @@ Rules:
 
         document.getElementById("inciInput").value = finalInci;
         const scanRes = scanInci(finalInci, srcTag);
+        const logId = autoLogScan(fullName, finalInci, scanRes, extraAdvice, parsed.product_type || "");
         status.style.color = "#065f46";
-        status.textContent = `Done! Scanned "${fullName}" (${srcTag}). Click "Save to My Shelf" to keep it in your audit.`;
+        status.textContent = `Done! Scanned & auto-logged "${fullName}" (${srcTag}).`;
 
         const aiText = extraAdvice || await geminiPracticalSummary(fullName, parsed.product_type, scanRes, key);
         if (aiText) {
           document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${fullName}):</strong> ${aiText}</div>`;
+          updateLogNote(logId, aiText);
         }
       } catch (err) {
         status.style.color = "#991b1b";
@@ -1129,7 +1142,8 @@ Rules:
             document.getElementById("prodName").value = chosen.name;
             document.getElementById("inciInput").value = chosen.inci;
             document.getElementById("aiSummaryBox").innerHTML = "";
-            scanInci(chosen.inci, "Open Beauty Facts DB");
+            const res = scanInci(chosen.inci, "Open Beauty Facts DB");
+            autoLogScan(chosen.name, chosen.inci, res, "", "");
           });
         });
       } else if (key) {
@@ -1141,9 +1155,13 @@ Rules:
             document.getElementById("prodName").value = nm;
             document.getElementById("inciInput").value = g.inci_text;
             const res = scanInci(g.inci_text, `Live Web INCI (${g.confidence || "verify label"})`);
-            box.innerHTML = `<div style="font-size:0.8rem;color:#065f46;font-weight:700;">Found INCI for "${nm}" via live web lookup!</div>`;
+            const logId = autoLogScan(nm, g.inci_text, res, g.plain_advice || "", g.product_type || "");
+            box.innerHTML = `<div style="font-size:0.8rem;color:#065f46;font-weight:700;">Found &amp; auto-logged INCI for "${nm}" via live web lookup!</div>`;
             const note = g.plain_advice || await geminiPracticalSummary(nm, g.product_type, res, key);
-            if (note) document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${nm}):</strong> ${note}</div>`;
+            if (note) {
+              document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${nm}):</strong> ${note}</div>`;
+              updateLogNote(logId, note);
+            }
           } else {
             box.innerHTML = `<div style="font-size:0.8rem;color:#9a3412;">Could not confirm exact INCI online — snap a photo of the back label or paste the INCI below.</div>`;
           }
@@ -1181,24 +1199,100 @@ Rules:
       scanInci(document.getElementById("inciInput").value, "Example Demo");
     });
 
-    // Local Shelf Storage
+    // Local Auto-Saved Scan Log & Bathroom Shelf Storage (stores full INCI + flags, NEVER stores API keys)
     const SHELF_KEY = "science_mgd_shelf_v1";
     const loadShelf = () => { try { return JSON.parse(localStorage.getItem(SHELF_KEY) || "[]"); } catch { return []; } };
     const saveShelf = arr => localStorage.setItem(SHELF_KEY, JSON.stringify(arr));
+
+    function autoLogScan(name, fullInci, scanRes, aiNote, productType) {
+      if (!scanRes) return null;
+      const arr = loadShelf();
+      const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const badList = scanRes.hits.filter(h => h.tier !== "EYE_FRIENDLY").map(h => `${h.tier}: ${h.matched.join(", ")}`);
+      const badFlat = scanRes.hits.filter(h => h.tier !== "EYE_FRIENDLY").flatMap(h => h.matched).join(", ");
+      const friendlyFlat = scanRes.hits.filter(h => h.tier === "EYE_FRIENDLY").flatMap(h => h.matched).join(", ");
+      const entry = {
+        id,
+        scanned_at: new Date().toISOString(),
+        name: name || "Unnamed Product",
+        product_type: productType || "",
+        source: scanRes.source || lastSourceLabel,
+        verdict: scanRes.verdict,
+        badgeText: scanRes.badgeText,
+        badgeCls: scanRes.badgeCls,
+        flags: badFlat,
+        flags_by_tier: badList,
+        friendly: friendlyFlat,
+        full_inci: (fullInci || "").trim(),
+        ai_note: aiNote || "",
+      };
+      // Deduplicate if top entry has identical product name + INCI
+      if (arr.length && arr[0].name === entry.name && arr[0].full_inci === entry.full_inci) {
+        arr[0] = { ...arr[0], ...entry, id: arr[0].id };
+        saveShelf(arr);
+        renderShelf();
+        return arr[0].id;
+      }
+      arr.unshift(entry);
+      saveShelf(arr);
+      renderShelf();
+      return id;
+    }
+
+    function updateLogNote(logId, aiNote) {
+      if (!logId || !aiNote) return;
+      const arr = loadShelf();
+      const idx = arr.findIndex(x => x.id === logId);
+      if (idx >= 0) { arr[idx].ai_note = aiNote; saveShelf(arr); }
+    }
+
+    function buildShareableMarkdownLog() {
+      const arr = loadShelf();
+      const osdi = (typeof loadOsdi === "function") ? loadOsdi() : [];
+      const lines = [
+        `# MGD Product Scan Log (${new Date().toISOString().slice(0, 10)})`,
+        `Total scanned products: ${arr.length}`,
+      ];
+      if (osdi.length) {
+        lines.push(`OSDI-6 history: ${osdi.map(x => `${x.date}: ${x.score}/100`).join(" -> ")}`);
+      }
+      lines.push("");
+      arr.forEach((it, idx) => {
+        const dt = (it.scanned_at || "").slice(0, 16).replace("T", " ");
+        lines.push(`## ${idx + 1}. ${it.name} — [${it.verdict || it.badgeText}]`);
+        lines.push(`- Scanned: ${dt || "local"} | Source: ${it.source || "manual"}`);
+        lines.push(`- Flagged: ${it.flags || "None detected"}`);
+        if (it.friendly) lines.push(`- MGD-friendly: ${it.friendly}`);
+        if (it.full_inci) lines.push(`- Full INCI: ${it.full_inci}`);
+        if (it.ai_note) lines.push(`- Note: ${it.ai_note}`);
+        lines.push("");
+      });
+      return lines.join("\n");
+    }
+
     function renderShelf() {
       const arr = loadShelf();
       const box = document.getElementById("shelfList");
+      document.getElementById("shelfCount").textContent = String(arr.length);
+      if (navigator.share) document.getElementById("shareLogBtn").style.display = "inline-block";
       if (!arr.length) {
-        box.textContent = "No products saved yet. Scan your eye creams, cleansers, and drops and click 'Save to My Shelf' to build a complete red/yellow/green audit.";
+        box.innerHTML = "Every photo, product lookup, or pasted INCI you scan is logged automatically here (locally only—zero API keys or cloud uploads). Tap <strong>Copy Report</strong> anytime to share your full list.";
         return;
       }
       box.innerHTML = arr.map((item, i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9;gap:8px;">
-          <div><strong>${item.name}</strong> <span style="color:#64748b;font-size:0.76rem;">(${item.flags || "clean"}${item.source ? " · " + item.source : ""})</span></div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="pill ${item.badgeCls}">${item.badgeText}</span>
-            <button type="button" data-del-shelf="${i}" style="background:none;color:#94a3b8;padding:2px 6px;font-size:0.85rem;" title="Remove">&times;</button>
+        <div style="padding:8px 0;border-bottom:1px solid #f1f5f9;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <strong>${item.name}</strong>
+              <span style="color:#64748b;font-size:0.75rem;"> · ${(item.scanned_at || "").slice(0, 10)}${item.source ? " · " + item.source : ""}</span>
+              <div style="color:#475569;font-size:0.77rem;">${item.flags ? "Flagged: " + item.flags : "No TFOS-2023 red flags"}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <span class="pill ${item.badgeCls}">${item.badgeText}</span>
+              <button type="button" data-del-shelf="${i}" style="background:none;color:#94a3b8;padding:2px 6px;font-size:0.88rem;" title="Remove">&times;</button>
+            </div>
           </div>
+          ${item.full_inci ? `<details style="margin-top:4px;font-size:0.74rem;color:#64748b;"><summary style="cursor:pointer;">View full INCI</summary><div style="margin-top:3px;word-break:break-word;">${item.full_inci}</div></details>` : ""}
         </div>`).join("");
       box.querySelectorAll("button[data-del-shelf]").forEach(b => {
         b.addEventListener("click", () => {
@@ -1206,18 +1300,74 @@ Rules:
         });
       });
     }
+
     document.getElementById("saveProdBtn").addEventListener("click", () => {
       const txt = document.getElementById("inciInput").value.trim();
       if (!txt) return;
-      scanInci(txt);
+      const res = scanInci(txt);
       const name = document.getElementById("prodName").value.trim() || "Unnamed Product";
-      const bad = lastScanResult.hits.filter(h => h.tier !== "EYE_FRIENDLY").flatMap(h => h.matched).slice(0, 5).join(", ");
+      autoLogScan(name, txt, res, "", "");
+      document.getElementById("shelfExportMsg").textContent = `Saved "${name}" to your local scan log.`;
+    });
+
+    document.getElementById("copyLogBtn").addEventListener("click", async () => {
       const arr = loadShelf();
-      arr.unshift({ name, badgeText: lastScanResult.badgeText, badgeCls: lastScanResult.badgeCls, flags: bad, source: lastScanResult.source });
-      saveShelf(arr);
+      const msg = document.getElementById("shelfExportMsg");
+      if (!arr.length) { msg.textContent = "Scan at least one product first!"; return; }
+      const report = buildShareableMarkdownLog();
+      try {
+        await navigator.clipboard.writeText(report);
+        msg.textContent = `Copied full report (${arr.length} products + complete INCI lists) — ready to paste into WhatsApp or chat!`;
+      } catch {
+        // Fallback for older mobile Safari
+        const ta = document.createElement("textarea");
+        ta.value = report; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        msg.textContent = `Copied full report (${arr.length} products) to clipboard!`;
+      }
+    });
+
+    document.getElementById("shareLogBtn").addEventListener("click", async () => {
+      const arr = loadShelf();
+      if (!arr.length || !navigator.share) return;
+      try {
+        await navigator.share({ title: "MGD Product Scan Log", text: buildShareableMarkdownLog() });
+      } catch {}
+    });
+
+    document.getElementById("exportLogJsonBtn").addEventListener("click", () => {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        note: "Exported locally from Meibomian Lab. Contains zero API keys.",
+        scanned_products: loadShelf(),
+        osdi_history: (typeof loadOsdi === "function") ? loadOsdi() : [],
+        daily_comfort_log: (typeof loadM === "function") ? loadM() : [],
+      };
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      a.download = `mgd_scan_log_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      document.getElementById("shelfExportMsg").textContent = "Downloaded JSON log (zero API keys included).";
+    });
+
+    document.getElementById("exportLogCsvBtn").addEventListener("click", () => {
+      const arr = loadShelf();
+      const esc = s => `"${String(s || "").replace(/"/g, '""')}"`;
+      const csv = [
+        "scanned_at,product_name,verdict,source,flagged_ingredients,mgd_friendly,full_inci",
+        ...arr.map(x => [x.scanned_at, x.name, x.verdict || x.badgeText, x.source, x.flags, x.friendly, x.full_inci].map(esc).join(","))
+      ].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = `mgd_scan_log_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      document.getElementById("shelfExportMsg").textContent = "Downloaded CSV table for your eye doctor.";
+    });
+
+    document.getElementById("clearShelfBtn").addEventListener("click", () => {
+      localStorage.removeItem(SHELF_KEY);
+      document.getElementById("shelfExportMsg").textContent = "";
       renderShelf();
     });
-    document.getElementById("clearShelfBtn").addEventListener("click", () => { localStorage.removeItem(SHELF_KEY); renderShelf(); });
 
     // TAB 3: Live 1D Pennes Bioheat PDE (Backward Euler Thomas algorithm)
     function solveTridiag(a, b, c, d) {
