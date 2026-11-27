@@ -1,0 +1,19 @@
+symbol,module,role,ot_clinical_drugs,ocular_drugs,safety_liabilities,sm_tractable,chembl_potent_ge6,chembl_mechanisms,gtex_top_tissue,gtex_top_tpm,example_drugs
+PPARG,meibogenesis_lipid,Master nuclear receptor driving meibocyte lipid production,40,1,19,True,4286,31,Adipose_Subcutaneous,61.812,"MK-0767, DB959, MK-0533, LERIGLITAZONE"
+SOAT1,meibogenesis_lipid,Cholesteryl ester synthase; inhibition lowers meibum melting point,3,0,0,True,194,3,Adrenal_Gland,130.16,"PACTIMIBE, NEVANIMIBE, BENFLUOREX"
+SCD,meibogenesis_lipid,Stearoyl-CoA desaturase; inserts cis-double bonds to drop lipid melting point,0,0,3,True,720,0,Brain_Spinal_cord_cervical_c-1,1429.79,
+ELOVL4,meibogenesis_lipid,Very-long-chain (>=C26) fatty acid elongase essential for tear lipid layer,0,0,0,False,0,0,Skin_Sun_Exposed_Lower_leg,69.283,
+AWAT2,meibogenesis_lipid,Wax ester synthase; knockout abolishes wax esters & causes severe MGD,0,0,0,False,0,0,Skin_Not_Sun_Exposed_Suprapubic,3.656,
+CYP4F22,meibogenesis_lipid,Omega-hydroxylase supporting polar lipid barrier / OAHFA family,0,0,0,True,0,0,Skin_Sun_Exposed_Lower_leg,98.128,
+AR,hormonal_exocrine,Androgen receptor; master trophic maintainer of meibomian gland lipid output,40,1,39,True,4178,42,Cervix_Endocervix,47.587,"OXANDROLONE, CR 1447, GSK2849466, NANDROLONE DECANOATE"
+ESR1,hormonal_exocrine,Estrogen receptor alpha; opposes androgenic lipogenesis in meibocytes,51,1,38,True,6386,25,Cervix_Endocervix,101.479,"MESTRANOL, ARZOXIFENE, SYNTHETIC CONJUGATED ESTROGENS, B, GTX-758"
+CHRM3,hormonal_exocrine,Muscarinic M3 receptor; cholinergic tear/gland tone (antihistamine off-target!),72,2,35,True,2979,45,N/A,,"GLYCOPYRRONIUM TOSYLATE, ISOPROPAMIDE IODIDE, BETHANECHOL CHLORIDE, CARBACHOL"
+AQP5,hormonal_exocrine,Aquaporin-5 water channel in lacrimal gland & corneal/conjunctival epithelium,0,0,0,True,0,0,N/A,,
+KRT1,keratinization,Epithelial keratin upregulated in hyperkeratinized meibomian duct plugs,0,0,0,False,0,0,Skin_Not_Sun_Exposed_Suprapubic,16003.2,
+TGM1,keratinization,Transglutaminase-1 cross-linking tough cornified keratin envelopes,0,0,0,True,5,0,Esophagus_Mucosa,690.591,
+RARA,keratinization,Retinoic acid receptor alpha; mediates isotretinoin-induced MGD gland atrophy,11,0,3,True,347,2,Whole_Blood,94.479,"TRETINOIN, ALITRETINOIN, NRX195183, TAMIBAROTENE"
+TRPM8,reflex_inflammation,Corneal cold-sensing channel stimulating basal tear film (acoltremon target),3,1,0,True,654,3,N/A,,"ELISMETREP, D-3263, MENTHOL"
+CHRNA4,reflex_inflammation,Trigeminal nicotinic AChR triggering nasolacrimal tear reflex (varenicline),16,2,15,True,82,0,N/A,,"SIMPINICLINE, ABT-560, POZANICLINE, DEXMECAMYLAMINE"
+ITGAL,reflex_inflammation,LFA-1 integrin mediating ocular surface T-cell inflammation (lifitegrast),4,1,0,True,96,1,Whole_Blood,75.519,"EFALIZUMAB, LIFITEGRAST, ODULIMOMAB, ROVELIZUMAB"
+PPIA,reflex_inflammation,Cyclophilin A / calcineurin pathway (cyclosporine ophthalmic target),3,1,0,True,450,3,Cells_EBV-transformed_lymphocytes,561.274,"SCY 635, CYCLOSPORINE, ALISPORIVIR"
+MMP9,reflex_inflammation,Matrix metalloproteinase-9 elevated by tear hyperosmolarity & breakup,5,0,2,True,2434,5,Whole_Blood,597.803,"REBIMASTAT, AZD-1236, ANDECALIXIMAB, CTS-1027"

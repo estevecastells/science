@@ -1,0 +1,61 @@
+{
+  "bioheat_modalities": {
+    "washcloth_once": {
+      "peak_gland_temp_c": 38.59,
+      "minutes_above_40c": 0.0,
+      "estimated_mgd_melt_pct": 3.5
+    },
+    "washcloth_redip": {
+      "peak_gland_temp_c": 38.97,
+      "minutes_above_40c": 0.0,
+      "estimated_mgd_melt_pct": 6.5
+    },
+    "sustained_mask": {
+      "peak_gland_temp_c": 40.67,
+      "minutes_above_40c": 9.58,
+      "estimated_mgd_melt_pct": 54.9
+    },
+    "inner_pulsation": {
+      "peak_gland_temp_c": 41.94,
+      "minutes_above_40c": 11.67,
+      "estimated_mgd_melt_pct": 84.5
+    }
+  },
+  "evaporation_benchmarks": {
+    "severe_mgd_dry_screen": {
+      "evap_ul_min": 0.517,
+      "tbut_sec": 4.18,
+      "inter_blink_sec": 10.0,
+      "protection_margin_sec": -5.82,
+      "ocular_surface_protected": false
+    },
+    "mgd_humidifier_blinks": {
+      "evap_ul_min": 0.393,
+      "tbut_sec": 5.49,
+      "inter_blink_sec": 5.0,
+      "protection_margin_sec": 0.49,
+      "ocular_surface_protected": true
+    },
+    "post_heat_expressed_oil": {
+      "evap_ul_min": 0.181,
+      "tbut_sec": 11.93,
+      "inter_blink_sec": 5.0,
+      "protection_margin_sec": 6.93,
+      "ocular_surface_protected": true
+    },
+    "anti_evaporation_shield": {
+      "evap_ul_min": 0.117,
+      "tbut_sec": 18.52,
+      "inter_blink_sec": 5.0,
+      "protection_margin_sec": 13.52,
+      "ocular_surface_protected": true
+    },
+    "healthy_baseline": {
+      "evap_ul_min": 0.163,
+      "tbut_sec": 13.28,
+      "inter_blink_sec": 3.75,
+      "protection_margin_sec": 9.53,
+      "ocular_surface_protected": true
+    }
+  }
+}

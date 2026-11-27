@@ -1,0 +1,114 @@
+{
+  "source": "EMBL-EBI ChEMBL REST API v3",
+  "fetched_at": "2026-11-27T19:44:44Z",
+  "targets": {
+    "PPARG": {
+      "symbol": "PPARG",
+      "target_chembl_id": "CHEMBL235",
+      "potent_bioactivities_pchembl_ge_6": 4286,
+      "approved_mechanisms_count": 31
+    },
+    "SOAT1": {
+      "symbol": "SOAT1",
+      "target_chembl_id": "CHEMBL2782",
+      "potent_bioactivities_pchembl_ge_6": 194,
+      "approved_mechanisms_count": 3
+    },
+    "SCD": {
+      "symbol": "SCD",
+      "target_chembl_id": "CHEMBL5555",
+      "potent_bioactivities_pchembl_ge_6": 720,
+      "approved_mechanisms_count": 0
+    },
+    "ELOVL4": {
+      "symbol": "ELOVL4",
+      "target_chembl_id": "CHEMBL5169195",
+      "potent_bioactivities_pchembl_ge_6": 0,
+      "approved_mechanisms_count": 0
+    },
+    "AWAT2": {
+      "symbol": "AWAT2",
+      "target_chembl_id": "CHEMBL2375204",
+      "potent_bioactivities_pchembl_ge_6": 0,
+      "approved_mechanisms_count": 0
+    },
+    "CYP4F22": {
+      "symbol": "CYP4F22",
+      "target_chembl_id": null,
+      "potent_bioactivities_pchembl_ge_6": 0,
+      "approved_mechanisms_count": 0
+    },
+    "AR": {
+      "symbol": "AR",
+      "target_chembl_id": "CHEMBL1871",
+      "potent_bioactivities_pchembl_ge_6": 4178,
+      "approved_mechanisms_count": 42
+    },
+    "ESR1": {
+      "symbol": "ESR1",
+      "target_chembl_id": "CHEMBL206",
+      "potent_bioactivities_pchembl_ge_6": 6386,
+      "approved_mechanisms_count": 25
+    },
+    "CHRM3": {
+      "symbol": "CHRM3",
+      "target_chembl_id": "CHEMBL245",
+      "potent_bioactivities_pchembl_ge_6": 2979,
+      "approved_mechanisms_count": 45
+    },
+    "AQP5": {
+      "symbol": "AQP5",
+      "target_chembl_id": "CHEMBL4523244",
+      "potent_bioactivities_pchembl_ge_6": 0,
+      "approved_mechanisms_count": 0
+    },
+    "KRT1": {
+      "symbol": "KRT1",
+      "target_chembl_id": null,
+      "potent_bioactivities_pchembl_ge_6": 0,
+      "approved_mechanisms_count": 0
+    },
+    "TGM1": {
+      "symbol": "TGM1",
+      "target_chembl_id": "CHEMBL2810",
+      "potent_bioactivities_pchembl_ge_6": 5,
+      "approved_mechanisms_count": 0
+    },
+    "RARA": {
+      "symbol": "RARA",
+      "target_chembl_id": "CHEMBL2055",
+      "potent_bioactivities_pchembl_ge_6": 347,
+      "approved_mechanisms_count": 2
+    },
+    "TRPM8": {
+      "symbol": "TRPM8",
+      "target_chembl_id": "CHEMBL1075319",
+      "potent_bioactivities_pchembl_ge_6": 654,
+      "approved_mechanisms_count": 3
+    },
+    "CHRNA4": {
+      "symbol": "CHRNA4",
+      "target_chembl_id": "CHEMBL1882",
+      "potent_bioactivities_pchembl_ge_6": 82,
+      "approved_mechanisms_count": 0
+    },
+    "ITGAL": {
+      "symbol": "ITGAL",
+      "target_chembl_id": "CHEMBL1803",
+      "potent_bioactivities_pchembl_ge_6": 96,
+      "approved_mechanisms_count": 1
+    },
+    "PPIA": {
+      "symbol": "PPIA",
+      "target_chembl_id": "CHEMBL1949",
+      "potent_bioactivities_pchembl_ge_6": 450,
+      "approved_mechanisms_count": 3
+    },
+    "MMP9": {
+      "symbol": "MMP9",
+      "target_chembl_id": "CHEMBL321",
+      "potent_bioactivities_pchembl_ge_6": 2434,
+      "approved_mechanisms_count": 5
+    }
+  }
+}

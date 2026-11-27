@@ -18,14 +18,7 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
 
 ## P0 — Up Next
 
-### 1. `04-meibomian-lipid-film` — Evaporative Dry Eye & Meibomian Gland Dysfunction (MGD) *(New Investigation)*
-- **Core question:** Why do eyelid oil glands clog so that tears evaporate 3×–10× faster, what heat-transfer & lipid-melting physics explain why quick warm washcloths underperform sustained `40–42°C` heat, and which emerging pharmacology targets (`SOAT1`, `PPARG`, `ELOVL4`, `AWAT2`, keratolysis, `perfluorohexyloctane`) address the root mechanical bottleneck instead of merely wetting the surface?
-- **Quantitative / Open-Science Plan:**
-  1. **Eyelid heat-transfer & lipid phase-transition model:** Model 1D thermal conduction through eyelid tissue against Borchman/Blackie meibum melting curves (`~32–34°C` healthy vs. `40–42°C+` obstructed MGD meibum) to compare washcloth cooling decay vs. sustained thermal masks / clinical pulsation, coupled to a tear-evaporation simulator (ambient RH × airflow × screen blink-rate drop × lipid-layer thickness).
-  2. **Open Targets v4 + ChEMBL meibogenesis & MGD drug audit:** Map clinical candidates and druggability across the 4 MGD failure modes: lipid biosynthesis/fluidity (`PPARG`, `SOAT1`, `ELOVL4`, `AWAT2`, `AR`), ductal hyperkeratinization (e.g., selenium-sulfide keratolysis `AZR-MD-001`), external anti-evaporation shields (`perfluorohexyloctane`), and *Demodex* lid-margin inflammation (`lotilaner`), plus systemic drugs that suppress tear/meibum output.
-  3. **Browser-local Tear-Evaporation Simulator & N-of-1 Comfort Tracker:** Let users test safe, non-pharmacological environmental/routine variables (room humidity, screen blink breaks, sustained warm-compress timing, lid hygiene) strictly in browser `localStorage` and export structured logs for their ophthalmologist/optometrist.
-
-### 2. `05-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
+### 1. `05-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
 - **Core question:** Which routine blood tests routinely trigger false clinical alarms because population cutoffs ignore germline genetics, ancestry, muscle mass, or sampling time?
 - **Initial modules (GWAS Catalog + gnomAD v4.1 + NHANES):**
   - **Duffy-null (`ACKR1`) benign ethnic neutropenia** (low baseline neutrophils without increased infection risk).
@@ -34,10 +27,10 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
   - **Red-cell lifespan variants (`G6PD`, hemoglobinopathies)** shifting `HbA1c` independently of true glycemia.
   - **Circadian sampling bias** in morning vs. afternoon cortisol, testosterone, TSH, and serum iron.
 
-### 3. `06-circadian-immune` — Why Allergy, Urticaria & Pruritus Flare at Night
+### 2. `06-circadian-immune` — Why Allergy, Urticaria & Pruritus Flare at Night
 - **Core question:** Quantify how peripheral circadian clock genes (`BMAL1`, `CLOCK`, `PER2`) in mast cells, evening cortisol nadir, and nocturnal skin-temperature / transepidermal water-loss (TEWL) rhythms synchronize nighttime flares—and review chronopharmacology timing data.
 
-### 4. `07-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
+### 3. `07-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
 - **Core question:** Separate rigorous biochemistry from internet folklore by modeling `DAO` (`AOC1`) and `HNMT` enzyme kinetics, population allele frequencies in gnomAD v4.1 across 5 world ancestries, and published clinical challenge thresholds.
 
 ---
@@ -75,3 +68,4 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
 | 01 | [`01-glycoref`](./01-glycoref) | **v0.4:** 14 GWAS studies → 807k gnomAD rare variants + South Asian `FUT2` blind spot → **2,504 real phased 1000G genomes** + preprint draft → **7 biomarkers** (`CEA`, `CA 19-9`, `AFP`, `CA 125`, `CA 15-3`, `ALP`, `AMY1` amylase) + 100% browser-local 23andMe/Ancestry/VCF drag-and-drop parser + `SHA256SUMS.txt`. |
 | 02 | [`02-cholu`](./02-cholu) | **v0.2:** Live Open Targets v4 + ChEMBL 18-target network (3-vs-36 CholU evidence gap & 0–1 safety-flag sweet spot) + live N-of-1 trigger/sweat logger + **v0.2 ChEMBL chemical-space peripheral-restriction audit** (`BTK` 82%, `MRGPRX2` 71% vs. `HRH4` 11%, `HRH1` 29%) & **GTEx v2 tissue selectivity** (`MRGPRX2 = 0.000 TPM` in Brain Cortex!). |
 | 03 | [`03-nocturnal-dryness`](./03-nocturnal-dryness) | **v0.1:** Psychrometric **nocturnal evaporation vs. 90% saliva-shutdown simulator** + live **ChEMBL `CHRM3` dry-mouth drug audit** across 29 evening drugs (exposing 2nd-gen `desloratadine 95 nM` & `ebastine 137 nM` vs. clean `cetirizine`/`fexofenadine`) + **GTEx v2 salivary bridge** (`FUT2` #1 tissue in body = Minor Salivary Gland `75.5 TPM`) + live local N-of-1 debugger. |
+| 04 | [`04-meibomian-lipid-film`](./04-meibomian-lipid-film) | **v0.1:** **1D Pennes Bioheat eyelid PDE** (`38.6°C` hot washcloth vs. `40.7°C` sustained 45°C mask vs. `41.9°C` inner-lid pulsation) + **screen-work tear-evaporation model** + live **Open Targets v4 / ChEMBL v3 / GTEx v2 18-gene MGD audit** (0 ChEMBL ligands across `ELOVL4`/`AWAT2`/`CYP4F22` vs. 0-safety-flag `SOAT1` & `TRPM8`) + live **4-tab browser-local simulator, guided 10-min timer & N-of-1 tracker**. |

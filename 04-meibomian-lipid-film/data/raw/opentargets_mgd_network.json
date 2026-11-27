@@ -1,0 +1,551 @@
+{
+  "source": "Open Targets Platform GraphQL API v4",
+  "fetched_at": "2026-11-27T19:44:44Z",
+  "diseases": [
+    {
+      "key": "meibomian_gland_dysfunction",
+      "query": "meibomian",
+      "id": "MONDO_0005844",
+      "name": "chalazion",
+      "associated_targets_count": 31,
+      "clinical_drug_rows_count": 6,
+      "unique_clinical_drugs_sample": 6,
+      "example_drugs": [
+        "DEXAMETHASONE",
+        "FLUOROURACIL",
+        "OMEGA-3 FATTY ACIDS",
+        "TETRACYCLINE",
+        "TOBRAMYCIN",
+        "TRIAMCINOLONE ACETONIDE"
+      ]
+    },
+    {
+      "key": "blepharitis",
+      "query": "blepharitis",
+      "id": "MONDO_0004785",
+      "name": "blepharitis",
+      "associated_targets_count": 315,
+      "clinical_drug_rows_count": 23,
+      "unique_clinical_drugs_sample": 23,
+      "example_drugs": [
+        "ANAKINRA",
+        "AZITHROMYCIN",
+        "DEXAMETHASONE",
+        "DOXYCYCLINE",
+        "FLUTICASONE PROPIONATE",
+        "GATIFLOXACIN",
+        "GENTAMICIN SULFATE",
+        "HYPOCHLOROUS ACID",
+        "IVERMECTIN",
+        "LEVOFLOXACIN"
+      ]
+    },
+    {
+      "key": "dry_eye_syndrome",
+      "query": "dry eye syndrome",
+      "id": "MONDO_0006733",
+      "name": "dry eye syndrome",
+      "associated_targets_count": 852,
+      "clinical_drug_rows_count": 91,
+      "unique_clinical_drugs_sample": 91,
+      "example_drugs": [
+        "(+)-MENTHOL",
+        "ACETYLCYSTEINE",
+        "ACOLTREMON",
+        "AMBROXOL",
+        "AMLISIMOD",
+        "ARSENIC",
+        "ATORVASTATIN",
+        "BETAMETHASONE SODIUM PHOSPHATE",
+        "BOTULINUM TOXIN TYPE A",
+        "BRM-421"
+      ]
+    },
+    {
+      "key": "keratoconjunctivitis_sicca",
+      "query": "keratoconjunctivitis sicca",
+      "id": "MONDO_0006733",
+      "name": "dry eye syndrome",
+      "associated_targets_count": 852,
+      "clinical_drug_rows_count": 91,
+      "unique_clinical_drugs_sample": 91,
+      "example_drugs": [
+        "(+)-MENTHOL",
+        "ACETYLCYSTEINE",
+        "ACOLTREMON",
+        "AMBROXOL",
+        "AMLISIMOD",
+        "ARSENIC",
+        "ATORVASTATIN",
+        "BETAMETHASONE SODIUM PHOSPHATE",
+        "BOTULINUM TOXIN TYPE A",
+        "BRM-421"
+      ]
+    },
+    {
+      "key": "allergic_conjunctivitis",
+      "query": "allergic conjunctivitis",
+      "id": "MONDO_0005642",
+      "name": "atopic conjunctivitis",
+      "associated_targets_count": 326,
+      "clinical_drug_rows_count": 47,
+      "unique_clinical_drugs_sample": 47,
+      "example_drugs": [
+        "ALCAFTADINE",
+        "AZELASTINE",
+        "AZELASTINE HYDROCHLORIDE",
+        "BEPOTASTINE",
+        "BEPOTASTINE BESYLATE",
+        "BILASTINE",
+        "BRIMONIDINE TARTRATE",
+        "BROMFENAC",
+        "CARBINOXAMINE MALEATE",
+        "CETIRIZINE"
+      ]
+    },
+    {
+      "key": "glaucoma",
+      "query": "open-angle glaucoma",
+      "id": "MONDO_0005338",
+      "name": "open-angle glaucoma",
+      "associated_targets_count": 3950,
+      "clinical_drug_rows_count": 67,
+      "unique_clinical_drugs_sample": 67,
+      "example_drugs": [
+        "ACETAMINOPHEN",
+        "AL-12182",
+        "AMA0076",
+        "ANECORTAVE ACETATE",
+        "ATENOLOL",
+        "BAMOSIRAN",
+        "BEPOTASTINE BESYLATE",
+        "BETAMETHASONE",
+        "BETAXOLOL",
+        "BETAXOLOL HYDROCHLORIDE"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "symbol": "PPARG",
+      "ensembl_id": "ENSG00000132170",
+      "module": "meibogenesis_lipid",
+      "role": "Master nuclear receptor driving meibocyte lipid production",
+      "approved_name": "peroxisome proliferator activated receptor gamma",
+      "ot_clinical_drugs_count": 40,
+      "unique_clinical_drugs": 40,
+      "example_drugs": [
+        "MK-0767",
+        "DB959",
+        "MK-0533",
+        "LERIGLITAZONE",
+        "INDEGLITAZAR",
+        "ETALOCIB",
+        "ATX08-001",
+        "LANIFIBRANOR"
+      ],
+      "ocular_clinical_drugs": [
+        "RIVOGLITAZONE"
+      ],
+      "safety_liabilities_count": 19,
+      "safety_events_sample": [
+        "Increased, Liver Steatosis",
+        "N/A, Liver Steatosis",
+        "aspirin hypersensitivity",
+        "decreased blood glucose",
+        "decreased inflammation",
+        "decreased platelet aggregation",
+        "decreased urinary sodium excretion",
+        "decreased urine excretion"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": false
+    },
+    {
+      "symbol": "SOAT1",
+      "ensembl_id": "ENSG00000057252",
+      "module": "meibogenesis_lipid",
+      "role": "Cholesteryl ester synthase; inhibition lowers meibum melting point",
+      "approved_name": "sterol O-acyltransferase 1",
+      "ot_clinical_drugs_count": 3,
+      "unique_clinical_drugs": 3,
+      "example_drugs": [
+        "PACTIMIBE",
+        "NEVANIMIBE",
+        "BENFLUOREX"
+      ],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "SCD",
+      "ensembl_id": "ENSG00000099194",
+      "module": "meibogenesis_lipid",
+      "role": "Stearoyl-CoA desaturase; inserts cis-double bonds to drop lipid melting point",
+      "approved_name": "stearoyl-CoA desaturase",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 3,
+      "safety_events_sample": [
+        "Accumulation, Liver lipid",
+        "Increased, Liver Steatosis",
+        "N/A, Liver Steatosis"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "ELOVL4",
+      "ensembl_id": "ENSG00000118402",
+      "module": "meibogenesis_lipid",
+      "role": "Very-long-chain (>=C26) fatty acid elongase essential for tear lipid layer",
+      "approved_name": "ELOVL fatty acid elongase 4",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": false,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "AWAT2",
+      "ensembl_id": "ENSG00000147160",
+      "module": "meibogenesis_lipid",
+      "role": "Wax ester synthase; knockout abolishes wax esters & causes severe MGD",
+      "approved_name": "acyl-CoA wax alcohol acyltransferase 2",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": false,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "CYP4F22",
+      "ensembl_id": "ENSG00000171954",
+      "module": "meibogenesis_lipid",
+      "role": "Omega-hydroxylase supporting polar lipid barrier / OAHFA family",
+      "approved_name": "cytochrome P450 family 4 subfamily F member 22",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "AR",
+      "ensembl_id": "ENSG00000169083",
+      "module": "hormonal_exocrine",
+      "role": "Androgen receptor; master trophic maintainer of meibomian gland lipid output",
+      "approved_name": "androgen receptor",
+      "ot_clinical_drugs_count": 40,
+      "unique_clinical_drugs": 40,
+      "example_drugs": [
+        "OXANDROLONE",
+        "CR 1447",
+        "GSK2849466",
+        "NANDROLONE DECANOATE",
+        "TESTOSTERONE UNDECANOATE",
+        "GLPG0492",
+        "HE3235",
+        "VK5211"
+      ],
+      "ocular_clinical_drugs": [
+        "TESTOSTERONE"
+      ],
+      "safety_liabilities_count": 39,
+      "safety_events_sample": [
+        "Decrease, Population growth rate",
+        "Impaired recruitment , Population trajectory",
+        "Increase, Leydig cell tumors",
+        "Increase, hepatocellular adenomas and carcinomas",
+        "N/A, Impairment of reproductive capacity",
+        "androgenicity females",
+        "anemia",
+        "bone metastasis"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "ESR1",
+      "ensembl_id": "ENSG00000091831",
+      "module": "hormonal_exocrine",
+      "role": "Estrogen receptor alpha; opposes androgenic lipogenesis in meibocytes",
+      "approved_name": "estrogen receptor 1",
+      "ot_clinical_drugs_count": 51,
+      "unique_clinical_drugs": 51,
+      "example_drugs": [
+        "MESTRANOL",
+        "ARZOXIFENE",
+        "SYNTHETIC CONJUGATED ESTROGENS, B",
+        "GTX-758",
+        "ESTRIOL",
+        "ESTRADIOL ACETATE",
+        "CLOMIPHENE",
+        "TOREMIFENE"
+      ],
+      "ocular_clinical_drugs": [
+        "TAMOXIFEN CITRATE"
+      ],
+      "safety_liabilities_count": 38,
+      "safety_events_sample": [
+        "Altered, Larval development",
+        "Altered, Reproductive behaviour",
+        "Decrease, Population growth rate",
+        "Decreased sperm quantity / quality in the adult, Decreased fertility",
+        "Hot flashes",
+        "Impaired development of, Reproductive organs",
+        "Increase, Endometrial adenocarcinomas",
+        "Increased risk of thrombosis"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "CHRM3",
+      "ensembl_id": "ENSG00000133019",
+      "module": "hormonal_exocrine",
+      "role": "Muscarinic M3 receptor; cholinergic tear/gland tone (antihistamine off-target!)",
+      "approved_name": "cholinergic receptor muscarinic 3",
+      "ot_clinical_drugs_count": 72,
+      "unique_clinical_drugs": 72,
+      "example_drugs": [
+        "GLYCOPYRRONIUM TOSYLATE",
+        "ISOPROPAMIDE IODIDE",
+        "BETHANECHOL CHLORIDE",
+        "CARBACHOL",
+        "DAROTROPIUM BROMIDE",
+        "PROPANTHELINE",
+        "TALSACLIDINE",
+        "HEXOCYCLIUM"
+      ],
+      "ocular_clinical_drugs": [
+        "PILOCARPINE",
+        "TROPICAMIDE"
+      ],
+      "safety_liabilities_count": 35,
+      "safety_events_sample": [
+        "abdominal cramps",
+        "acidosis",
+        "blurred vision",
+        "bronchoconstriction",
+        "bronchorrhea",
+        "bronchospasm",
+        "centrilobular liver congestion",
+        "constipation"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "AQP5",
+      "ensembl_id": "ENSG00000161798",
+      "module": "hormonal_exocrine",
+      "role": "Aquaporin-5 water channel in lacrimal gland & corneal/conjunctival epithelium",
+      "approved_name": "aquaporin 5",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "KRT1",
+      "ensembl_id": "ENSG00000167768",
+      "module": "keratinization",
+      "role": "Epithelial keratin upregulated in hyperkeratinized meibomian duct plugs",
+      "approved_name": "keratin 1",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": false,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "TGM1",
+      "ensembl_id": "ENSG00000092295",
+      "module": "keratinization",
+      "role": "Transglutaminase-1 cross-linking tough cornified keratin envelopes",
+      "approved_name": "transglutaminase 1",
+      "ot_clinical_drugs_count": 0,
+      "unique_clinical_drugs": 0,
+      "example_drugs": [],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "RARA",
+      "ensembl_id": "ENSG00000131759",
+      "module": "keratinization",
+      "role": "Retinoic acid receptor alpha; mediates isotretinoin-induced MGD gland atrophy",
+      "approved_name": "retinoic acid receptor alpha",
+      "ot_clinical_drugs_count": 11,
+      "unique_clinical_drugs": 11,
+      "example_drugs": [
+        "TRETINOIN",
+        "ALITRETINOIN",
+        "NRX195183",
+        "TAMIBAROTENE",
+        "ETRETINATE",
+        "ISOTRETINOIN",
+        "ADAPALENE",
+        "ACITRETIN"
+      ],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 3,
+      "safety_events_sample": [
+        "Negative effects on testicular histology and spermatogenesis",
+        "receptor binding",
+        "regulation of transcription factor activity"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "TRPM8",
+      "ensembl_id": "ENSG00000144481",
+      "module": "reflex_inflammation",
+      "role": "Corneal cold-sensing channel stimulating basal tear film (acoltremon target)",
+      "approved_name": "transient receptor potential cation channel subfamily M member 8",
+      "ot_clinical_drugs_count": 3,
+      "unique_clinical_drugs": 3,
+      "example_drugs": [
+        "ELISMETREP",
+        "D-3263",
+        "MENTHOL"
+      ],
+      "ocular_clinical_drugs": [
+        "MENTHOL"
+      ],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "CHRNA4",
+      "ensembl_id": "ENSG00000101204",
+      "module": "reflex_inflammation",
+      "role": "Trigeminal nicotinic AChR triggering nasolacrimal tear reflex (varenicline)",
+      "approved_name": "cholinergic receptor nicotinic alpha 4 subunit",
+      "ot_clinical_drugs_count": 16,
+      "unique_clinical_drugs": 16,
+      "example_drugs": [
+        "SIMPINICLINE",
+        "ABT-560",
+        "POZANICLINE",
+        "DEXMECAMYLAMINE",
+        "NICOTINE",
+        "NICOTINE POLACRILEX",
+        "VARENICLINE TARTRATE",
+        "DIANICLINE"
+      ],
+      "ocular_clinical_drugs": [
+        "SIMPINICLINE",
+        "VARENICLINE"
+      ],
+      "safety_liabilities_count": 15,
+      "safety_events_sample": [
+        "abuse potential",
+        "alcoholism",
+        "analgesia",
+        "apnoea",
+        "constipation",
+        "decreased blood pressure",
+        "decreased heart rate",
+        "increased heart rate"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "ITGAL",
+      "ensembl_id": "ENSG00000005844",
+      "module": "reflex_inflammation",
+      "role": "LFA-1 integrin mediating ocular surface T-cell inflammation (lifitegrast)",
+      "approved_name": "integrin subunit alpha L",
+      "ot_clinical_drugs_count": 4,
+      "unique_clinical_drugs": 4,
+      "example_drugs": [
+        "EFALIZUMAB",
+        "LIFITEGRAST",
+        "ODULIMOMAB",
+        "ROVELIZUMAB"
+      ],
+      "ocular_clinical_drugs": [
+        "LIFITEGRAST"
+      ],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "PPIA",
+      "ensembl_id": "ENSG00000196262",
+      "module": "reflex_inflammation",
+      "role": "Cyclophilin A / calcineurin pathway (cyclosporine ophthalmic target)",
+      "approved_name": "peptidylprolyl isomerase A",
+      "ot_clinical_drugs_count": 3,
+      "unique_clinical_drugs": 3,
+      "example_drugs": [
+        "SCY 635",
+        "CYCLOSPORINE",
+        "ALISPORIVIR"
+      ],
+      "ocular_clinical_drugs": [
+        "CYCLOSPORINE"
+      ],
+      "safety_liabilities_count": 0,
+      "safety_events_sample": [],
+      "sm_tractable": true,
+      "ab_tractable": true
+    },
+    {
+      "symbol": "MMP9",
+      "ensembl_id": "ENSG00000100985",
+      "module": "reflex_inflammation",
+      "role": "Matrix metalloproteinase-9 elevated by tear hyperosmolarity & breakup",
+      "approved_name": "matrix metallopeptidase 9",
+      "ot_clinical_drugs_count": 5,
+      "unique_clinical_drugs": 5,
+      "example_drugs": [
+        "REBIMASTAT",
+        "AZD-1236",
+        "ANDECALIXIMAB",
+        "CTS-1027",
+        "MARIMASTAT"
+      ],
+      "ocular_clinical_drugs": [],
+      "safety_liabilities_count": 2,
+      "safety_events_sample": [
+        "regulation of catalytic activity",
+        "regulation of gene expression"
+      ],
+      "sm_tractable": true,
+      "ab_tractable": true
+    }
+  ]
+}
