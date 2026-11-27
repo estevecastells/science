@@ -14,4 +14,8 @@ dist/
 personal_data/
 .agents/
 .agent/
+.secrets/
+.env
+.env.*
+
 

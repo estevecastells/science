@@ -127,6 +127,37 @@
       border-radius: 12px; padding: 14px; text-align: center; font-weight: 800; font-size: 0.95rem;
       background: #eff6ff; border: 1.5px solid #93c5fd; color: #1d4ed8; margin-top: 10px;
     }
+    .byok-bar {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 0.83rem;
+    }
+    .byok-bar.connected { background: #f0fdf4; border-color: #86efac; }
+    .byok-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .byok-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .byok-form input { flex: 1; min-width: 220px; }
+    .photo-box {
+      border: 1.5px dashed #38bdf8; border-radius: 12px; padding: 14px;
+      background: #f0f9ff; text-align: center; margin-bottom: 14px; transition: all 0.15s ease;
+    }
+    .photo-box.dragover { background: #e0f2fe; border-color: var(--blue); }
+    .photo-preview {
+      max-width: 100%; max-height: 170px; border-radius: 8px; margin: 10px auto 6px;
+      display: none; border: 1px solid #cbd5e1; object-fit: contain;
+    }
+    .scan-status { font-size: 0.82rem; font-weight: 700; color: #0369a1; margin-top: 8px; min-height: 18px; }
+    .obf-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .obf-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; font-size: 0.8rem;
+    }
+    .ai-note {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid var(--blue);
+      border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 0.85rem; color: #0c4a6e;
+    }
+    .source-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: #e0f2fe; color: #0369a1; margin-left: 6px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { font-size: 0.72rem; text-transform: uppercase; color: #64748b; background: #f8fafc; }
@@ -154,14 +185,14 @@
 
     <header>
       <div>
-        <h1>Meibomian Lab <span style="font-size:0.95rem;color:var(--blue);font-weight:700;">v0.2</span></h1>
+        <h1>Meibomian Lab <span style="font-size:0.95rem;color:var(--blue);font-weight:700;">v0.3</span></h1>
         <p class="subtitle">
           Practical, open-science toolkit for <strong>Meibomian Gland Dysfunction (MGD) &amp; Evaporative Dry Eye</strong>:
-          <strong>TFOS-2023 cream/makeup/drop ingredient scanner</strong>, <strong>why IPL sometimes fails + EU/US clinical evidence guide</strong>,
-          1D eyelid oil-melting physics, guided 10-min warm-mask timer &amp; screen blink coach, and clinical <strong>OSDI-6</strong> tracker.
+          <strong>Camera Photo + Open Beauty Facts + TFOS-2023 INCI Scanner (BYOK Gemini Vision)</strong>,
+          <strong>why IPL sometimes fails + EU/US clinical evidence guide</strong>, 1D eyelid bioheat physics, guided 10-min warm-mask timer &amp; <strong>OSDI-6</strong> tracker.
         </p>
       </div>
-      <div class="badge">100% Local in Browser — Zero Servers / Zero Uploads</div>
+      <div class="badge">100% Local &amp; Private — Zero Servers / Zero Shared Keys</div>
     </header>
 
     <div class="warning-banner">
@@ -170,7 +201,7 @@
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="scanner" type="button">1. Cream &amp; Drop Scanner (TFOS 2023)</button>
+      <button class="tab-btn active" data-tab="scanner" type="button">1. Photo, DB &amp; INCI Scanner</button>
       <button class="tab-btn" data-tab="evidence" type="button">2. Why IPL Fails &amp; Evidence Guide</button>
       <button class="tab-btn" data-tab="heat" type="button">3. Eyelid Oil-Melting Physics</button>
       <button class="tab-btn" data-tab="evap" type="button">4. Tear Evaporation &amp; Screens</button>
@@ -178,35 +209,84 @@
       <button class="tab-btn" data-tab="tracker" type="button">6. Clinical OSDI-6 &amp; N-of-1 Log</button>
     </div>
 
-    <!-- TAB 1: TFOS-2023 COSMETIC, SKINCARE & EYE-DROP INGREDIENT SCANNER -->
+    <!-- TAB 1: PHOTO + OPEN BEAUTY FACTS + TFOS-2023 INGREDIENT SCANNER -->
     <div class="tab-panel active" id="tab-scanner">
+      <!-- BYOK Gemini Bar -->
+      <div class="byok-bar" id="byokBar">
+        <div class="byok-row">
+          <div>
+            <strong id="byokStatusTitle">Optional AI Photo Mode (Bring Your Own Gemini API Key)</strong>
+            <div style="font-size:0.77rem;color:var(--muted);" id="byokStatusSub">
+              Paste INCI or search Open Beauty Facts below with <strong>zero key</strong>, or add your own Gemini API key to <strong>snap photos of bottles &amp; labels</strong> (stored strictly in this browser's <code>localStorage</code>; sent only to Google Gemini over HTTPS).
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn-ghost" type="button" id="toggleByokBtn" style="padding:6px 11px;font-size:0.78rem;">Configure Key</button>
+            <button class="btn-ghost" type="button" id="copySetupLinkBtn" style="display:none;padding:6px 11px;font-size:0.78rem;">Copy Private Device Link</button>
+          </div>
+        </div>
+        <div class="byok-form" id="byokForm" style="display:none;">
+          <input type="password" id="geminiKeyInput" placeholder="Paste your Gemini API key (stored only in this browser)..." autocomplete="off" />
+          <button class="btn-primary" type="button" id="saveKeyBtn">Save Locally</button>
+          <button class="btn-teal" type="button" id="testKeyBtn">Test Key</button>
+          <button class="btn-danger" type="button" id="clearKeyBtn">Remove</button>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--blue);font-weight:600;">Get free key &rarr;</a>
+        </div>
+        <div id="byokMsg" style="font-size:0.79rem;font-weight:700;margin-top:6px;"></div>
+      </div>
+
       <div class="grid">
         <section class="card">
-          <h2>Paste Any INCI Ingredient List</h2>
-          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
-            <em>TFOS Lifestyle 2023</em> found that anything applied near the eyes—or transferred from cheeks/pillowcases—migrates into the tear film.
-            Paste ingredients from any eye cream, face serum, sunscreen, lash booster, micellar water, mascara, or eye drop:
-          </p>
+          <h2>1. Snap Photo, Search DB, or Paste INCI</h2>
+
+          <!-- PHOTO UPLOAD / CAMERA CAPTURE -->
+          <div class="photo-box" id="photoDrop">
+            <div style="font-weight:800;font-size:0.9rem;color:#0c4a6e;margin-bottom:4px;">Snap or Drop a Product Photo (Front OR Ingredients Back)</div>
+            <div style="font-size:0.77rem;color:#475569;margin-bottom:10px;">
+              Back-label photo = exact Gemini Vision OCR. Front-of-bottle photo = automatic Open Beauty Facts + Live Web INCI lookup!
+            </div>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+            <input type="file" id="galleryInput" accept="image/*" style="display:none;" />
+            <div class="btn-row" style="justify-content:center;margin-top:0;">
+              <button class="btn-primary" type="button" id="cameraBtn">Take Photo (Camera)</button>
+              <button class="btn-ghost" type="button" id="galleryBtn">Upload Photo</button>
+            </div>
+            <img id="photoPreview" class="photo-preview" alt="Uploaded product preview" />
+            <div class="scan-status" id="photoStatus"></div>
+          </div>
+
+          <!-- PRODUCT NAME DATABASE SEARCH -->
           <div class="field">
-            <label for="prodName">Product Name (optional — saved locally only)</label>
+            <label for="obfQuery">Or Search Product Name (Open Beauty Facts DB + Live Lookup)</label>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="obfQuery" placeholder="e.g. ISDIN K-Ox Eyes, Toleriane Dermallergo, CeraVe Eye..." />
+              <button class="btn-teal" type="button" id="obfSearchBtn" style="white-space:nowrap;">Lookup</button>
+            </div>
+            <div class="obf-list" id="obfResults"></div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--line);margin:12px 0;" />
+
+          <!-- MANUAL INCI PASTE -->
+          <div class="field">
+            <label for="prodName">Product Name (saved locally in your shelf)</label>
             <input type="text" id="prodName" placeholder="e.g. Night Eye Cream, Micellar Water, Mascara..." />
           </div>
           <div class="field">
-            <label for="inciInput">Ingredients (INCI list — copy/paste from brand website)</label>
+            <label for="inciInput">Ingredients (INCI list — auto-filled by Photo/DB or paste manually)</label>
             <textarea id="inciInput" placeholder="Aqua, Glycerin, Caprylic/Capric Triglyceride, Retinol, Phenoxyethanol, Methylparaben..."></textarea>
           </div>
           <div class="btn-row">
-            <button class="btn-primary" type="button" id="scanBtn">Scan Ingredients</button>
+            <button class="btn-primary" type="button" id="scanBtn">Scan INCI</button>
             <button class="btn-teal" type="button" id="saveProdBtn">Save to My Shelf</button>
             <button class="btn-ghost" type="button" id="clearScanBtn">Clear</button>
           </div>
-          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
-          <div style="font-size:0.78rem;font-weight:700;color:#64748b;margin-bottom:6px;">TEST WITH REALISTIC EXAMPLES:</div>
+          <div style="font-size:0.75rem;font-weight:700;color:#64748b;margin:12px 0 6px;">TEST WITH REALISTIC EXAMPLES:</div>
           <div class="btn-row" style="margin-top:0;">
-            <button class="btn-ghost" type="button" id="exCream">Typical Eye Cream</button>
+            <button class="btn-ghost" type="button" id="exCream">Eye Cream</button>
             <button class="btn-ghost" type="button" id="exLash">Lash Serum</button>
             <button class="btn-ghost" type="button" id="exDrop">Preserved Drops</button>
-            <button class="btn-ghost" type="button" id="exClean">Clean MGD Barrier</button>
+            <button class="btn-ghost" type="button" id="exClean">Clean Shield</button>
           </div>
         </section>
 
@@ -215,12 +295,13 @@
             <span>TFOS-2023 Meibomian Gland Safety Audit</span>
             <span id="scanBadge" class="pill pill-mid">Ready to scan</span>
           </h2>
+          <div id="aiSummaryBox"></div>
           <div id="scanResults">
             <p style="color:var(--muted);font-size:0.88rem;">
-              Paste an ingredient list on the left (or click one of the 4 examples) to check immediately for
-              <strong>retinoids</strong> (<code>RARA</code> gland atrophy), <strong>prostaglandin lash analogues</strong>,
-              <strong>BAK</strong>, <strong>formaldehyde releasers</strong>, <strong>phenoxyethanol</strong>,
-              <strong>parabens</strong>, <strong>chlorphenesin</strong>, <strong>waterproof pore pluggers</strong>,
+              Take a photo of any cream, serum, mascara, cleanser, or eye drop (or search by product name / paste INCI) for a
+              <strong>deterministic TFOS-2023 clinical audit</strong>—checking for <strong>retinoids</strong> (<code>RARA</code> gland atrophy),
+              <strong>prostaglandin lash analogues</strong>, <strong>BAK</strong>, <strong>formaldehyde donors</strong>,
+              <strong>phenoxyethanol</strong>, <strong>parabens</strong>, <strong>chlorphenesin</strong>, <strong>waterproof pore pluggers</strong>,
               <strong>chemical UV filters</strong>, and <strong>MGD-friendly barrier ingredients</strong>.
             </p>
           </div>
@@ -571,7 +652,7 @@
     </div>
 
     <footer>
-      Investigation 04 (v0.2) &middot; Open Science Lab (MIT License) &middot; TFOS Lifestyle 2023, GOBI/MOJAVE Phase 3 Trials, Borchman/Blackie Bioheat Physics, Open Targets v4, ChEMBL v3 &amp; GTEx v2.
+      Investigation 04 (v0.3) &middot; Open Science Lab (MIT License) &middot; TFOS Lifestyle 2023, Open Beauty Facts, GOBI/MOJAVE Phase 3 Trials, Borchman/Blackie Bioheat Physics, Open Targets v4, ChEMBL v3 &amp; GTEx v2.
       <a href="https://github.com/estevecastells/science/tree/main/04-meibomian-lipid-film">Audit code &amp; raw data on GitHub</a>.
     </footer>
   </div>
@@ -662,7 +743,9 @@
     ];
 
     let lastScanResult = null;
-    function scanInci(rawText) {
+    let lastSourceLabel = "Manual INCI";
+    function scanInci(rawText, sourceLabel) {
+      if (sourceLabel) lastSourceLabel = sourceLabel;
       const lower = " " + rawText.toLowerCase().replace(/[(),;:\n\r]+/g, " , ") + " ";
       const hits = [];
       for (const r of TFOS_RULES) {
@@ -678,7 +761,7 @@
       const hasHigh = hits.some(h => h.tier === "HIGH_CONCERN");
       const hasMod  = hits.some(h => h.tier === "MODERATE_CAUTION");
       let verdict = "CLEAN", vClass = "v-ok", badgeText = "No TFOS Red Flags", badgeCls = "pill-ok";
-      let summary = "No TFOS-2023 high-risk meibomian gland saboteurs detected in this pasted text. (Always double-check full packaging INCI and avoid direct waterline application.)";
+      let summary = "No TFOS-2023 high-risk meibomian gland saboteurs detected in this ingredient list. (Always double-check full packaging INCI and avoid direct waterline application.)";
       if (hasCrit) {
         verdict = "CRITICAL AVOID NEAR EYES"; vClass = "v-crit"; badgeText = "Critical Avoid"; badgeCls = "pill-warn";
         summary = "Contains one or more Tier-1 TFOS-2023 ingredients directly linked to meibomian gland atrophy, apoptosis, or tear lipid destruction. Avoid applying near the eyes or orbital rim.";
@@ -689,13 +772,13 @@
         verdict = "USE CAUTION NEAR EYES"; vClass = "v-mod"; badgeText = "Caution"; badgeCls = "pill-mid";
         summary = "No Tier-1/2 meibocyte toxins detected, but contains stinging UV filters, acids, fragrance, or secondary preservatives that can irritate eyelids or trigger reflex tearing.";
       }
-      lastScanResult = { verdict, badgeText, badgeCls, hits };
+      lastScanResult = { verdict, badgeText, badgeCls, hits, source: lastSourceLabel };
 
       const badge = document.getElementById("scanBadge");
       badge.textContent = badgeText;
       badge.className = "pill " + badgeCls;
 
-      let html = `<div class="verdict ${vClass}"><strong>${verdict}:</strong> ${summary}</div>`;
+      let html = `<div class="verdict ${vClass}"><strong>${verdict}</strong> <span class="source-tag">${lastSourceLabel}</span><div style="margin-top:4px;">${summary}</div></div>`;
       const tierCls = { CRITICAL_AVOID: "hit-crit", HIGH_CONCERN: "hit-high", MODERATE_CAUTION: "hit-mod", EYE_FRIENDLY: "hit-ok" };
       const tierPill = { CRITICAL_AVOID: ["pill-warn","Critical Avoid"], HIGH_CONCERN: ["pill-high","High Concern"], MODERATE_CAUTION: ["pill-mid","Caution"], EYE_FRIENDLY: ["pill-ok","MGD-Friendly"] };
       for (const h of hits) {
@@ -710,41 +793,392 @@
         </div>`;
       }
       document.getElementById("scanResults").innerHTML = html;
+      return lastScanResult;
     }
 
     document.getElementById("scanBtn").addEventListener("click", () => {
       const t = document.getElementById("inciInput").value.trim();
-      if (t) scanInci(t);
+      document.getElementById("aiSummaryBox").innerHTML = "";
+      if (t) scanInci(t, "Manual INCI");
     });
     document.getElementById("clearScanBtn").addEventListener("click", () => {
       document.getElementById("prodName").value = "";
       document.getElementById("inciInput").value = "";
+      document.getElementById("aiSummaryBox").innerHTML = "";
+      document.getElementById("photoStatus").textContent = "";
+      document.getElementById("photoPreview").style.display = "none";
+      document.getElementById("obfResults").innerHTML = "";
       document.getElementById("scanBadge").textContent = "Ready to scan";
       document.getElementById("scanBadge").className = "pill pill-mid";
-      document.getElementById("scanResults").innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">Paste an ingredient list on the left to run a TFOS-2023 MGD safety check.</p>`;
+      document.getElementById("scanResults").innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">Snap a product photo, search by product name, or paste an ingredient list to run a TFOS-2023 MGD safety check.</p>`;
       lastScanResult = null;
+    });
+
+    // --- BYOK GEMINI API KEY MANAGEMENT (100% LOCAL IN BROWSER STORAGE, NEVER SENT TO GITHUB) ---
+    const GKEY_STORAGE = "science_mgd_gemini_key_v1";
+    const GEMINI_URL = key => `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+    const getGeminiKey = () => (localStorage.getItem(GKEY_STORAGE) || "").trim();
+
+    function refreshByokUI(flashMsg) {
+      const hasKey = Boolean(getGeminiKey());
+      const bar = document.getElementById("byokBar");
+      bar.className = "byok-bar" + (hasKey ? " connected" : "");
+      document.getElementById("byokStatusTitle").textContent = hasKey
+        ? "Gemini 2.5 Flash Vision Connected (Local Browser Key)"
+        : "Optional AI Photo Mode (Bring Your Own Gemini API Key)";
+      document.getElementById("byokStatusSub").innerHTML = hasKey
+        ? "Ready to snap front-of-bottle or back-label photos! Your key lives strictly in this browser's <code>localStorage</code> and goes only to Google Gemini over HTTPS."
+        : "Paste INCI or search Open Beauty Facts with <strong>zero key</strong>, or add your own Gemini API key to <strong>snap photos of bottles &amp; labels</strong> (stored strictly in this browser's <code>localStorage</code>).";
+      document.getElementById("copySetupLinkBtn").style.display = hasKey ? "inline-block" : "none";
+      document.getElementById("toggleByokBtn").textContent = hasKey ? "Manage Key" : "Add Gemini Key";
+      if (flashMsg) {
+        const msg = document.getElementById("byokMsg");
+        msg.style.color = "#065f46";
+        msg.textContent = flashMsg;
+      }
+    }
+
+    // One-tap private setup via URL hash fragment (#gemini_key=...) — fragments are NEVER sent to servers and are wiped immediately!
+    (function checkHashSetup() {
+      const h = window.location.hash || "";
+      const m = h.match(/gemini_key=([^&]+)/);
+      if (m && m[1]) {
+        const decoded = decodeURIComponent(m[1]).trim();
+        if (decoded.length > 15) {
+          localStorage.setItem(GKEY_STORAGE, decoded);
+          try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch {}
+          refreshByokUI("Private Gemini key saved locally in this browser and cleared from the URL bar — ready to scan photos!");
+          return;
+        }
+      }
+      refreshByokUI();
+    })();
+
+    document.getElementById("toggleByokBtn").addEventListener("click", () => {
+      const f = document.getElementById("byokForm");
+      f.style.display = f.style.display === "none" ? "flex" : "none";
+    });
+    document.getElementById("saveKeyBtn").addEventListener("click", () => {
+      const k = document.getElementById("geminiKeyInput").value.trim();
+      if (!k) return;
+      localStorage.setItem(GKEY_STORAGE, k);
+      document.getElementById("geminiKeyInput").value = "";
+      document.getElementById("byokForm").style.display = "none";
+      refreshByokUI("Gemini API key saved privately in this browser's localStorage.");
+    });
+    document.getElementById("clearKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(GKEY_STORAGE);
+      document.getElementById("geminiKeyInput").value = "";
+      refreshByokUI("Gemini API key removed from this browser.");
+    });
+    document.getElementById("copySetupLinkBtn").addEventListener("click", async () => {
+      const k = getGeminiKey();
+      if (!k) return;
+      const link = `${window.location.origin}${window.location.pathname}#gemini_key=${encodeURIComponent(k)}`;
+      try {
+        await navigator.clipboard.writeText(link);
+        const msg = document.getElementById("byokMsg");
+        msg.style.color = "#0369a1";
+        msg.textContent = "Private device setup link copied! Share ONLY privately with trusted family/devices (never post publicly).";
+      } catch {
+        alert("Could not copy automatically.");
+      }
+    });
+    document.getElementById("testKeyBtn").addEventListener("click", async () => {
+      const k = document.getElementById("geminiKeyInput").value.trim() || getGeminiKey();
+      const msg = document.getElementById("byokMsg");
+      if (!k) { msg.style.color = "#991b1b"; msg.textContent = "Enter or save a Gemini API key first."; return; }
+      msg.style.color = "#0369a1"; msg.textContent = "Testing connection to Google Gemini 2.5 Flash...";
+      try {
+        const r = await fetch(GEMINI_URL(k), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply OK" }] }] }),
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        localStorage.setItem(GKEY_STORAGE, k);
+        document.getElementById("geminiKeyInput").value = "";
+        document.getElementById("byokForm").style.display = "none";
+        refreshByokUI("Connection verified! Gemini 2.5 Flash Vision is active in this browser.");
+      } catch (err) {
+        msg.style.color = "#991b1b";
+        msg.textContent = `Key test failed (${err.message}). Check API key restrictions or Generative Language API access.`;
+      }
+    });
+
+    // --- HELPER: COMPRESS IMAGE LOCALLY TO <=1280px JPEG ---
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Unsupported image format"));
+          img.onload = () => {
+            const maxDim = 1280;
+            let w = img.width, h = img.height;
+            if (Math.max(w, h) > maxDim) {
+              const scale = maxDim / Math.max(w, h);
+              w = Math.round(w * scale); h = Math.round(h * scale);
+            }
+            const cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            cv.getContext("2d").drawImage(img, 0, 0, w, h);
+            const dataUrl = cv.toDataURL("image/jpeg", 0.82);
+            resolve({ dataUrl, base64: dataUrl.split(",")[1] });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function parseLooseJson(text) {
+      const cleaned = text.replace(/```json\s*/gi, "").replace(/```/g, "").trim();
+      const s = cleaned.indexOf("{"), e = cleaned.lastIndexOf("}");
+      if (s >= 0 && e > s) return JSON.parse(cleaned.slice(s, e + 1));
+      return JSON.parse(cleaned);
+    }
+
+    // --- OPEN BEAUTY FACTS LIVE LOOKUP (FREE, CORS *, ZERO KEY NEEDED) ---
+    async function lookupOpenBeautyFacts(query, barcode) {
+      try {
+        if (barcode && /^\d{8,14}$/.test(barcode.trim())) {
+          const rb = await fetch(`https://world.openbeautyfacts.org/api/v2/product/${barcode.trim()}.json`);
+          if (rb.ok) {
+            const db = await rb.json();
+            if (db.status === 1 && db.product && db.product.ingredients_text) {
+              return [{
+                name: [db.product.brands, db.product.product_name].filter(Boolean).join(" — "),
+                inci: db.product.ingredients_text,
+                code: barcode.trim(),
+              }];
+            }
+          }
+        }
+        const url = `https://world.openbeautyfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=6`;
+        const r = await fetch(url);
+        if (!r.ok) return [];
+        const d = await r.json();
+        return (d.products || []).map(p => ({
+          name: [p.brands, p.product_name].filter(Boolean).join(" — ") || "Unnamed OBF Product",
+          inci: (p.ingredients_text || p.ingredients_text_en || p.ingredients_text_es || p.ingredients_text_fr || "").trim(),
+          code: p.code || "",
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    // --- GEMINI GROUNDED WEB INCI LOOKUP (WHEN FRONT BOTTLE / NAME NOT IN OBF) ---
+    async function geminiGroundedInciLookup(productQuery, key) {
+      const prompt = `Find the official INCI ingredients list for the cosmetic or eye product: "${productQuery}".
+Return ONLY raw JSON (no markdown fences) with keys:
+{"product_name": "...", "brand": "...", "product_type": "...", "inci_text": "comma-separated exact INCI ingredients or empty string if uncertain", "confidence": "high|medium|low", "plain_advice": "2 concise practical sentences about MGD/dry-eye safety (e.g., whether to keep off eyelids/orbital rim, or safe swaps; educational only, not medical advice)"}`;
+      const r = await fetch(GEMINI_URL(key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }],
+        }),
+      });
+      if (!r.ok) throw new Error(`Gemini web lookup HTTP ${r.status}`);
+      const d = await r.json();
+      const cand = d.candidates && d.candidates[0];
+      const txt = (cand?.content?.parts || []).map(p => p.text || "").join("");
+      const parsed = parseLooseJson(txt);
+      const chunks = cand?.groundingMetadata?.groundingChunks || [];
+      parsed.sources = chunks.map(c => c.web?.title).filter(Boolean).slice(0, 3);
+      return parsed;
+    }
+
+    async function geminiPracticalSummary(productName, productType, scanRes, key) {
+      const flagged = scanRes.hits.filter(h => h.tier !== "EYE_FRIENDLY").map(h => `${h.category} (${h.matched.join(", ")})`).join("; ") || "None";
+      const friendly = scanRes.hits.filter(h => h.tier === "EYE_FRIENDLY").flatMap(h => h.matched).join(", ") || "None";
+      const prompt = `Product: "${productName}" (${productType || "skincare/eye product"}).
+Deterministic TFOS-2023 MGD verdict: ${scanRes.verdict}.
+Flagged ingredients: ${flagged}.
+MGD-friendly ingredients: ${friendly}.
+Write a warm, clear, practical 3-sentence summary for someone with Meibomian Gland Dysfunction (MGD): (1) what this means practically (e.g., safe around eyes vs. keep strictly below cheekbones/avoid near orbital bone), (2) if risky, what clean product category or active to look for instead, (3) brief reminder that this is educational, not medical advice. Keep under 65 words, plain English.`;
+      try {
+        const r = await fetch(GEMINI_URL(key), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2 } }),
+        });
+        if (!r.ok) return "";
+        const d = await r.json();
+        return (d.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+      } catch {
+        return "";
+      }
+    }
+
+    // --- HANDLE PHOTO UPLOAD / CAMERA CAPTURE ---
+    async function handlePhotoFile(file) {
+      const status = document.getElementById("photoStatus");
+      const preview = document.getElementById("photoPreview");
+      const key = getGeminiKey();
+      if (!key) {
+        status.style.color = "#991b1b";
+        status.textContent = "Add your Gemini API key in the bar above to scan product photos (or search by name / paste INCI below for free).";
+        document.getElementById("byokForm").style.display = "flex";
+        return;
+      }
+      try {
+        status.style.color = "#0369a1";
+        status.textContent = "1/3 Compressing photo locally in your browser...";
+        const { dataUrl, base64 } = await compressImageToBase64(file);
+        preview.src = dataUrl;
+        preview.style.display = "block";
+        document.getElementById("aiSummaryBox").innerHTML = "";
+
+        status.textContent = "2/3 Reading bottle & ingredients with Gemini 2.5 Flash Vision...";
+        const visionPrompt = `You are a cosmetic and ophthalmic label reader. Inspect this product photo carefully.
+Return ONLY raw JSON with keys:
+{"brand": str, "product_name": str, "product_type": str, "barcode": str, "has_ingredients_in_photo": bool, "inci_text": str}
+Rules:
+- If an ingredients / INCI list is visible in the photo, transcribe EVERY ingredient verbatim into inci_text and set has_ingredients_in_photo=true.
+- If only the front of the bottle/box is visible (no ingredients list), set has_ingredients_in_photo=false, leave inci_text="", and extract the exact brand and full product_name.`;
+
+        const vr = await fetch(GEMINI_URL(key), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: visionPrompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
+            generationConfig: { temperature: 0.1, responseMimeType: "application/json" },
+          }),
+        });
+        if (!vr.ok) throw new Error(`Gemini Vision HTTP ${vr.status}`);
+        const vd = await vr.json();
+        const vtxt = (vd.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+        const parsed = parseLooseJson(vtxt);
+
+        const fullName = [parsed.brand, parsed.product_name].filter(Boolean).join(" ").trim() || "Scanned Product";
+        document.getElementById("prodName").value = fullName;
+
+        let finalInci = (parsed.inci_text || "").trim();
+        let srcTag = "Exact Photo OCR";
+        let extraAdvice = "";
+
+        if (!parsed.has_ingredients_in_photo || finalInci.length < 18) {
+          status.textContent = `3/3 Front label detected ("${fullName}") — checking Open Beauty Facts & Live Web INCI...`;
+          const obfHits = await lookupOpenBeautyFacts(fullName, parsed.barcode);
+          const obfWithInci = obfHits.find(x => x.inci && x.inci.length > 18);
+          if (obfWithInci) {
+            finalInci = obfWithInci.inci;
+            srcTag = "Front Photo -> Open Beauty Facts DB";
+          } else {
+            const grounded = await geminiGroundedInciLookup(fullName, key);
+            if (grounded.inci_text && grounded.inci_text.length > 15) {
+              finalInci = grounded.inci_text;
+              srcTag = `Front Photo -> Live Web INCI (${grounded.confidence || "verify back label"})`;
+              extraAdvice = grounded.plain_advice || "";
+            } else {
+              status.style.color = "#9a3412";
+              status.textContent = `Identified "${fullName}", but official INCI wasn't verified online — snap a quick photo of the BACK ingredients label for a 100% exact audit!`;
+              return;
+            }
+          }
+        }
+
+        document.getElementById("inciInput").value = finalInci;
+        const scanRes = scanInci(finalInci, srcTag);
+        status.style.color = "#065f46";
+        status.textContent = `Done! Scanned "${fullName}" (${srcTag}). Click "Save to My Shelf" to keep it in your audit.`;
+
+        const aiText = extraAdvice || await geminiPracticalSummary(fullName, parsed.product_type, scanRes, key);
+        if (aiText) {
+          document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${fullName}):</strong> ${aiText}</div>`;
+        }
+      } catch (err) {
+        status.style.color = "#991b1b";
+        status.textContent = `Photo scan error: ${err.message}. Check your Gemini API key or try a clearer photo of the ingredients label.`;
+      }
+    }
+
+    document.getElementById("cameraBtn").addEventListener("click", () => document.getElementById("cameraInput").click());
+    document.getElementById("galleryBtn").addEventListener("click", () => document.getElementById("galleryInput").click());
+    document.getElementById("cameraInput").addEventListener("change", e => { if (e.target.files[0]) handlePhotoFile(e.target.files[0]); e.target.value = ""; });
+    document.getElementById("galleryInput").addEventListener("change", e => { if (e.target.files[0]) handlePhotoFile(e.target.files[0]); e.target.value = ""; });
+    const pDrop = document.getElementById("photoDrop");
+    pDrop.addEventListener("dragover", e => { e.preventDefault(); pDrop.classList.add("dragover"); });
+    pDrop.addEventListener("dragleave", () => pDrop.classList.remove("dragover"));
+    pDrop.addEventListener("drop", e => { e.preventDefault(); pDrop.classList.remove("dragover"); if (e.dataTransfer.files[0]) handlePhotoFile(e.dataTransfer.files[0]); });
+
+    // --- PRODUCT NAME LOOKUP (OPEN BEAUTY FACTS + OPTIONAL GEMINI GROUNDING) ---
+    document.getElementById("obfSearchBtn").addEventListener("click", async () => {
+      const q = document.getElementById("obfQuery").value.trim();
+      const box = document.getElementById("obfResults");
+      if (!q) return;
+      box.innerHTML = `<div style="font-size:0.8rem;color:#0369a1;font-weight:600;">Searching Open Beauty Facts cosmetic database...</div>`;
+      const items = await lookupOpenBeautyFacts(q, "");
+      const withInci = items.filter(x => x.inci && x.inci.length > 15);
+      const key = getGeminiKey();
+
+      if (withInci.length) {
+        box.innerHTML = withInci.slice(0, 4).map((it, idx) => `
+          <div class="obf-item">
+            <span><strong>${it.name}</strong> <span style="color:#64748b;">(Open Beauty Facts)</span></span>
+            <button class="btn-primary" type="button" data-obf-idx="${idx}" style="padding:4px 9px;font-size:0.75rem;">Audit</button>
+          </div>`).join("");
+        box.querySelectorAll("button[data-obf-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosen = withInci[Number(btn.dataset.obfIdx)];
+            document.getElementById("prodName").value = chosen.name;
+            document.getElementById("inciInput").value = chosen.inci;
+            document.getElementById("aiSummaryBox").innerHTML = "";
+            scanInci(chosen.inci, "Open Beauty Facts DB");
+          });
+        });
+      } else if (key) {
+        box.innerHTML = `<div style="font-size:0.8rem;color:#0369a1;font-weight:600;">No INCI in Open Beauty Facts — running Gemini Live Web INCI Lookup...</div>`;
+        try {
+          const g = await geminiGroundedInciLookup(q, key);
+          if (g.inci_text && g.inci_text.length > 15) {
+            const nm = [g.brand, g.product_name].filter(Boolean).join(" ") || q;
+            document.getElementById("prodName").value = nm;
+            document.getElementById("inciInput").value = g.inci_text;
+            const res = scanInci(g.inci_text, `Live Web INCI (${g.confidence || "verify label"})`);
+            box.innerHTML = `<div style="font-size:0.8rem;color:#065f46;font-weight:700;">Found INCI for "${nm}" via live web lookup!</div>`;
+            const note = g.plain_advice || await geminiPracticalSummary(nm, g.product_type, res, key);
+            if (note) document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${nm}):</strong> ${note}</div>`;
+          } else {
+            box.innerHTML = `<div style="font-size:0.8rem;color:#9a3412;">Could not confirm exact INCI online — snap a photo of the back label or paste the INCI below.</div>`;
+          }
+        } catch (err) {
+          box.innerHTML = `<div style="font-size:0.8rem;color:#991b1b;">Lookup error: ${err.message}</div>`;
+        }
+      } else {
+        box.innerHTML = `<div style="font-size:0.8rem;color:#64748b;">No full INCI record in Open Beauty Facts for "${q}". Paste the INCI list below or connect a Gemini API key above for live web lookup &amp; photo scanning.</div>`;
+      }
     });
 
     // Example buttons
     document.getElementById("exCream").addEventListener("click", () => {
       document.getElementById("prodName").value = "Example Anti-Aging Eye Cream";
       document.getElementById("inciInput").value = "Aqua, Glycerin, Dimethicone, Retinyl Palmitate, Retinol, Phenoxyethanol, Methylparaben, Chlorphenesin, Disodium EDTA, Parfum, Limonene";
-      scanInci(document.getElementById("inciInput").value);
+      document.getElementById("aiSummaryBox").innerHTML = "";
+      scanInci(document.getElementById("inciInput").value, "Example Demo");
     });
     document.getElementById("exLash").addEventListener("click", () => {
       document.getElementById("prodName").value = "Example Lash Growth Serum";
       document.getElementById("inciInput").value = "Aqua, Glycerin, Panthenol, Isopropyl Cloprostenate, Phenoxyethanol, DMDM Hydantoin, Chlorphenesin";
-      scanInci(document.getElementById("inciInput").value);
+      document.getElementById("aiSummaryBox").innerHTML = "";
+      scanInci(document.getElementById("inciInput").value, "Example Demo");
     });
     document.getElementById("exDrop").addEventListener("click", () => {
       document.getElementById("prodName").value = "Example Preserved Drops / Waterproof Liner";
       document.getElementById("inciInput").value = "Purified Water, Hypromellose, Benzalkonium Chloride, Disodium EDTA, Isododecane, Trimethylsiloxysilicate, CI 77266";
-      scanInci(document.getElementById("inciInput").value);
+      document.getElementById("aiSummaryBox").innerHTML = "";
+      scanInci(document.getElementById("inciInput").value, "Example Demo");
     });
     document.getElementById("exClean").addEventListener("click", () => {
       document.getElementById("prodName").value = "Example Clean MGD Shield & Barrier";
       document.getElementById("inciInput").value = "Perfluorohexyloctane, Squalane, Ceramide NP, Glycerin, Sodium Hyaluronate, Trehalose, Ectoin, Panthenol";
-      scanInci(document.getElementById("inciInput").value);
+      document.getElementById("aiSummaryBox").innerHTML = "";
+      scanInci(document.getElementById("inciInput").value, "Example Demo");
     });
 
     // Local Shelf Storage
@@ -760,9 +1194,17 @@
       }
       box.innerHTML = arr.map((item, i) => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9;gap:8px;">
-          <div><strong>${item.name}</strong> <span style="color:#64748b;font-size:0.78rem;">(${item.flags || "clean"})</span></div>
-          <span class="pill ${item.badgeCls}">${item.badgeText}</span>
+          <div><strong>${item.name}</strong> <span style="color:#64748b;font-size:0.76rem;">(${item.flags || "clean"}${item.source ? " · " + item.source : ""})</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pill ${item.badgeCls}">${item.badgeText}</span>
+            <button type="button" data-del-shelf="${i}" style="background:none;color:#94a3b8;padding:2px 6px;font-size:0.85rem;" title="Remove">&times;</button>
+          </div>
         </div>`).join("");
+      box.querySelectorAll("button[data-del-shelf]").forEach(b => {
+        b.addEventListener("click", () => {
+          const cur = loadShelf(); cur.splice(Number(b.dataset.delShelf), 1); saveShelf(cur); renderShelf();
+        });
+      });
     }
     document.getElementById("saveProdBtn").addEventListener("click", () => {
       const txt = document.getElementById("inciInput").value.trim();
@@ -771,7 +1213,7 @@
       const name = document.getElementById("prodName").value.trim() || "Unnamed Product";
       const bad = lastScanResult.hits.filter(h => h.tier !== "EYE_FRIENDLY").flatMap(h => h.matched).slice(0, 5).join(", ");
       const arr = loadShelf();
-      arr.unshift({ name, badgeText: lastScanResult.badgeText, badgeCls: lastScanResult.badgeCls, flags: bad });
+      arr.unshift({ name, badgeText: lastScanResult.badgeText, badgeCls: lastScanResult.badgeCls, flags: bad, source: lastScanResult.source });
       saveShelf(arr);
       renderShelf();
     });

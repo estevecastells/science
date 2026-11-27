@@ -80,6 +80,6 @@ Peer-reviewed reviews (**TFOS Lifestyle Cosmetics Report**, Sullivan et al. *The
 
 - Raw API snapshots: [`data/raw/opentargets_mgd_network.json`](./data/raw/opentargets_mgd_network.json), [`data/raw/chembl_mgd_targets.json`](./data/raw/chembl_mgd_targets.json), [`data/raw/gtex_mgd_lipid_expression.json`](./data/raw/gtex_mgd_lipid_expression.json)
 - Curated outputs: [`data/curated/mgd_biophysics_benchmarks.json`](./data/curated/mgd_biophysics_benchmarks.json), [`data/curated/mgd_target_matrix.csv`](./data/curated/mgd_target_matrix.csv), [`data/curated/tfos_2023_mgd_ingredients.yaml`](./data/curated/tfos_2023_mgd_ingredients.yaml)
-- Offline 6-tab web app (TFOS-2023 INCI Scanner + IPL Non-Responder & EU/US Evidence Guide + Bioheat PDE + Evaporation Sim + 10-Min Timer / Blink Coach + OSDI-6 & Printable Doctor Prep Sheet): [`web/index.html`](./web/index.html) (live at https://estevecastells.github.io/science/mgd/)
+- Offline 6-tab web app (BYOK Gemini 2.5 Flash Camera/Photo OCR + Open Beauty Facts DB Lookup + TFOS-2023 INCI Scanner + IPL Non-Responder & EU/US Evidence Guide + Bioheat PDE + Evaporation Sim + 10-Min Timer / Blink Coach + OSDI-6 & Printable Doctor Prep Sheet): [`web/index.html`](./web/index.html) (live at https://estevecastells.github.io/science/mgd/) — *zero API keys are stored in this repository; optional AI photo mode uses strictly browser-local Bring Your Own Key (`localStorage`)*.
 
 *Data provenance: Open Targets Platform v4, EMBL-EBI ChEMBL v3, and GTEx Portal API v2 (see GTEx terms at https://gtexportal.org/home/license).*
