@@ -1,0 +1,242 @@
+# Curated Periocular Cosmetic, Skincare & Ophthalmic Drop Ingredient Safety Catalog for MGD
+# Primary Sources:
+#   - Sullivan DA et al. TFOS Lifestyle: Impact of cosmetics on the ocular surface. The Ocular Surface (2023).
+#   - Ding J, Kam WR, Dieckow J, Sullivan DA. The influence of 13-cis retinoic acid on human meibomian gland epithelial cells. IOVS (2013).
+#   - Wang MTM, Craig JP. Investigating the effect of eye cosmetics on the tear film. Cont Lens Anterior Eye (2018).
+#   - Periman LM et al. Prostaglandin-associated periorbitopathy & ocular surface toxicity reviews.
+
+rules:
+  # --- TIER 1: CRITICAL AVOID NEAR EYES (Direct HMGEC toxicity / gland atrophy / severe barrier destruction) ---
+  - id: retinoids
+    tier: CRITICAL_AVOID
+    category: "Retinoids / Vitamin A Derivatives"
+    common_sources: "Anti-aging eye creams, night serums, face moisturizers, primers"
+    patterns:
+      - "retinol"
+      - "retinal"
+      - "retinaldehyde"
+      - "retinyl palmitate"
+      - "retinyl acetate"
+      - "retinyl propionate"
+      - "retinyl linoleate"
+      - "retinoic acid"
+      - "tretinoin"
+      - "adapalene"
+      - "tazarotene"
+      - "isotretinoin"
+      - "hydroxypinacolone retinoate"
+      - "granactive retinoid"
+    mechanism: "Activates RARA in eyelid meibocytes; suppresses lipid synthesis, induces cell death (apoptosis), promotes ductal hyperkeratinization, and causes meibomian gland atrophy—even when applied to nearby cheek/forehead skin due to skin migration and pillowcase transfer."
+    citation: "Ding et al. IOVS 2013; TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: prostaglandins
+    tier: CRITICAL_AVOID
+    category: "Prostaglandin Analogues (Lash Growth Serums)"
+    common_sources: "Over-the-counter lash & brow growth serums"
+    patterns:
+      - "isopropyl cloprostenate"
+      - "ethyl tafluprostamide"
+      - "dechloro dihydroxy difluoro ethylcloprostenolamide"
+      - "methylamido dihydro noralfaprostal"
+      - "bimatoprost"
+      - "latanoprost"
+      - "travoprost"
+      - "tafluprost"
+      - "cyclopentane"
+      - "cloprostenate"
+      - "prostamide"
+    mechanism: "Triggers prostaglandin-associated periorbitopathy: lid-margin inflammation, periorbital fat loss, severe meibomian gland dropout/dysfunction, and worsening tear evaporation."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: bak
+    tier: CRITICAL_AVOID
+    category: "Benzalkonium Chloride (BAK) & Harsh Quats"
+    common_sources: "Multi-dose preserved eye drops, makeup removers, liquid eyeliners"
+    patterns:
+      - "benzalkonium chloride"
+      - "benzalkonium"
+      - "bak"
+      - "cetalkonium"
+      - "benzethonium chloride"
+      - "cetrimonium bromide"
+    mechanism: "Cationic detergent that dissolves the tear lipid layer on contact, destroys conjunctival goblet cells, and causes corneal & meibomian epithelial cell apoptosis."
+    citation: "TFOS DEWS II 2017; TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: formaldehyde_donors
+    tier: CRITICAL_AVOID
+    category: "Formaldehyde & Formaldehyde-Releasing Preservatives"
+    common_sources: "Lash adhesives, mascaras, serums, cleansers, moisturizers"
+    patterns:
+      - "formaldehyde"
+      - "dmdm hydantoin"
+      - "imidazolidinyl urea"
+      - "diazolidinyl urea"
+      - "quaternium-15"
+      - "bronopol"
+      - "2-bromo-2-nitropropane-1,3-diol"
+      - "sodium hydroxymethylglycinate"
+      - "tosylamide/formaldehyde resin"
+    mechanism: "Severe in-vitro toxicity to human corneal, conjunctival, and meibomian gland epithelial cells even at 100x–1,000x below standard cosmetic regulatory limits."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  # --- TIER 2: HIGH CONCERN FOR MGD (Documented HMGEC cytotoxicity or physical orifice plugging) ---
+  - id: phenoxyethanol
+    tier: HIGH_CONCERN
+    category: "Phenoxyethanol (Ubiquitous 'Gentle' Preservative)"
+    common_sources: "Eye creams, moisturizers, micellar waters, mascaras, cleansers"
+    patterns:
+      - "phenoxyethanol"
+    mechanism: "Widely marketed in 'sensitive' skincare, yet TFOS 2023 highlights in-vitro studies showing phenoxyethanol reduces human meibomian gland & ocular surface epithelial cell survival even at fractions of the 1% consumer limit."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: parabens
+    tier: HIGH_CONCERN
+    category: "Parabens"
+    common_sources: "Eye creams, moisturizers, foundations, mascaras, eyeshadows"
+    patterns:
+      - "methylparaben"
+      - "ethylparaben"
+      - "propylparaben"
+      - "butylparaben"
+      - "isobutylparaben"
+      - "isopropylparaben"
+      - "paraben"
+    mechanism: "Directly toxic to human corneal, conjunctival, and meibomian gland epithelial cells in vitro; endocrine-disrupting activity may also interfere with androgen-dependent meibogenesis."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: chlorphenesin
+    tier: HIGH_CONCERN
+    category: "Chlorphenesin"
+    common_sources: "Water-based eye creams, serums, Asian/EU gel moisturizers, mascaras"
+    patterns:
+      - "chlorphenesin"
+    mechanism: "Explicitly flagged by TFOS 2023 as an ocular surface irritant, contact allergen, and epithelial disruptor."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: isothiazolinones
+    tier: HIGH_CONCERN
+    category: "Isothiazolinones & Chlorhexidine"
+    common_sources: "Rinse-off cleansers, micellar wipes, hair/face washes"
+    patterns:
+      - "methylisothiazolinone"
+      - "methylchloroisothiazolinone"
+      - "chlorhexidine"
+      - "polyaminopropyl biguanide"
+      - "phmb"
+    mechanism: "Potent eyelid contact allergens and tear-film surfactants capable of triggering chronic allergic/irritant blepharitis around gland openings."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: waterproof_pluggers
+    tier: HIGH_CONCERN
+    category: "Waterproof Film-Formers & Carbon-Black Orifice Pluggers"
+    common_sources: "Waterproof mascara, long-wear liquid liners, waterline kohl pencils"
+    patterns:
+      - "isododecane"
+      - "trimethylsiloxysilicate"
+      - "ci 77266"
+      - "carbon black"
+      - "d&c black no. 2"
+      - "polyethylene"
+      - "acrylates/octylacrylamide copolymer"
+      - "vp/eicosene copolymer"
+    mechanism: "Migrates across the lid margin into the tear film, physically blocks meibomian gland orifices, destabilizes the lipid layer, and requires harsh oil/detergent scrubbing to remove."
+    citation: "Wang & Craig 2018; TFOS Lifestyle Cosmetics Report 2023"
+
+  # --- TIER 3: MODERATE CAUTION (Stinging, pH disruption, barrier irritation, or concentration-dependent risk) ---
+  - id: chemical_uv
+    tier: MODERATE_CAUTION
+    category: "Chemical UV Filters (Ocular Stinging / Tear Migration)"
+    common_sources: "Daily SPF moisturizers, facial sunscreens, BB/CC creams"
+    patterns:
+      - "butyl methoxydibenzoylmethane"
+      - "avobenzone"
+      - "benzophenone-3"
+      - "oxybenzone"
+      - "octocrylene"
+      - "homosalate"
+      - "ethylhexyl methoxycinnamate"
+      - "octinoxate"
+      - "ethylhexyl salicylate"
+      - "octisalate"
+    mechanism: "Migrates easily with sweat/sebum into the eye, causing chemical stinging, reflex tearing that washes away native lipids, and lid irritation. Swap to mineral zinc oxide / titanium dioxide sticks near eyes."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: exfoliating_acids
+    tier: MODERATE_CAUTION
+    category: "Exfoliating Acids (AHA / BHA) Near Eyelids"
+    common_sources: "Resurfacing serums, toners, anti-blemish/anti-aging creams"
+    patterns:
+      - "glycolic acid"
+      - "salicylic acid"
+      - "lactic acid"
+      - "mandelic acid"
+      - "azelaic acid"
+      - "gluconolactone"
+    mechanism: "Low-pH keratolytic acids disrupt delicate periorbital barrier skin and trigger eyelid-margin irritation if applied close to the orbital rim."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: fragrance_essential_oils
+    tier: MODERATE_CAUTION
+    category: "Fragrance, Menthol & Essential Oils (incl. Raw Tea Tree Oil)"
+    common_sources: "Scented face/eye creams, botanical oils, cleansing balms"
+    patterns:
+      - "parfum"
+      - "fragrance"
+      - "limonene"
+      - "linalool"
+      - "geraniol"
+      - "citronellol"
+      - "eugenol"
+      - "menthol"
+      - "eucalyptol"
+      - "melaleuca alternifolia"
+      - "tea tree"
+      - "essential oil"
+      - "lavandula angustifolia"
+      - "citrus limon"
+      - "peppermint"
+    mechanism: "Leading cause of allergic/irritant eyelid dermatitis. Note on Tea Tree Oil (melaleuca): high concentrations are toxic to meibocytes; only clinician-directed low-dose terpinen-4-ol products should be used if Demodex is confirmed."
+    citation: "TFOS Lifestyle Cosmetics Report 2023"
+
+  - id: drop_preservatives_edta
+    tier: MODERATE_CAUTION
+    category: "Secondary Eye-Drop Preservatives & Chelators"
+    common_sources: "Multi-dose eye drops, contact lens solutions, micellar waters"
+    patterns:
+      - "polyquaternium-1"
+      - "polyquad"
+      - "sodium chlorite"
+      - "purite"
+      - "sodium perborate"
+      - "disodium edta"
+      - "tetrasodium edta"
+      - "edta"
+      - "sodium lauryl sulfate"
+      - "sodium laureth sulfate"
+      - "poloxamer 184"
+    mechanism: "Milder than BAK, yet chronic daily exposure in evaporative dry eye can still destabilize tight junctions or irritate a hyperosmolar ocular surface. Prefer truly preservative-free single-dose or one-way-valve bottles."
+    citation: "TFOS DEWS II 2017; TFOS Lifestyle 2023"
+
+  # --- TIER 4: MGD-FRIENDLY / CLEAN BARRIER SUPPORT ---
+  - id: mgd_friendly
+    tier: EYE_FRIENDLY
+    category: "MGD-Friendly / Ocular-Surface Supportive Ingredients"
+    common_sources: "Preservative-free dry-eye drops, gentle lid cleansers, clean barrier moisturizers"
+    patterns:
+      - "perfluorohexyloctane"
+      - "trehalose"
+      - "sodium hyaluronate"
+      - "hyaluronic acid"
+      - "ectoin"
+      - "hypochlorous acid"
+      - "squalane"
+      - "ceramide"
+      - "panthenol"
+      - "glycerin"
+      - "zinc oxide"
+      - "titanium dioxide"
+      - "castor oil"
+      - "phospholipids"
+      - "medium-chain triglycerides"
+    mechanism: "Support tear-film stability, anti-evaporation shielding (perfluorohexyloctane), osmoprotection (trehalose/ectoin), gentle lid hygiene (hypochlorous acid 0.01%), or non-migrating barrier hydration without documented meibocyte toxicity."
+    citation: "GOBI & MOJAVE Phase 3 Trials (2023); TFOS DEWS II"

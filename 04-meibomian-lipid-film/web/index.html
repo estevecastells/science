@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meibomian Lab — Eyelid Lipid Melting Physics, Tear-Evaporation Simulator, Guided 10-Min Timer &amp; N-of-1 Tracker</title>
-  <meta name="description" content="Open-source 100% browser-local biophysics simulator for Meibomian Gland Dysfunction (MGD) & evaporative dry eye: 1D eyelid bioheat melting PDE, tear-evaporation & screen-blink simulator, guided 10-min warm-mask timer, and private N-of-1 comfort tracker." />
+  <title>Meibomian Lab v0.2 — TFOS-2023 Cream &amp; Drop Scanner, IPL Non-Responder Guide, Eyelid Bioheat PDE &amp; OSDI Tracker</title>
+  <meta name="description" content="Free 100% browser-local MGD & evaporative dry eye toolkit: TFOS-2023 cosmetic/skincare/eye-drop INCI ingredient scanner, EU/US RCT evidence comparator & why IPL sometimes fails, 1D eyelid oil-melting physics, guided 10-min timer, OSDI-6 score & printable eye-doctor prep sheet." />
   <link rel="canonical" href="https://estevecastells.github.io/science/mgd/" />
   <style>
     :root {
@@ -15,8 +15,10 @@
       --line: #e2e8f0;
       --blue: #0284c7;
       --teal: #0d9488;
-      --rose: #e11d48;
+      --rose: #dc2626;
+      --orange: #ea580c;
       --amber: #d97706;
+      --green: #16a34a;
     }
     * { box-sizing: border-box; }
     body {
@@ -38,108 +40,294 @@
       align-items: flex-start; gap: 16px; margin-bottom: 16px;
     }
     h1 { margin: 0 0 6px; font-size: 1.72rem; letter-spacing: -0.02em; }
-    .subtitle { margin: 0; color: var(--muted); max-width: 740px; font-size: 0.95rem; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 750px; font-size: 0.94rem; }
     .badge {
       background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
       padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
     }
     .warning-banner {
       background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber);
-      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.87rem; color: #78350f;
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.86rem; color: #78350f;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
     .tab-btn {
       border: 1px solid var(--line); background: white; color: var(--muted);
-      padding: 9px 15px; border-radius: 10px; font-size: 0.87rem; font-weight: 700; cursor: pointer;
+      padding: 8px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
+    .grid-even { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .grid, .grid-even { grid-template-columns: 1fr; } }
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: 14px;
       padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); margin-bottom: 18px;
     }
     .card h2 {
-      margin: 0 0 12px; font-size: 1.05rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 0 0 12px; font-size: 1.04rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .field { margin-bottom: 12px; }
     .field label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
     .field .hint { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
-    input[type="range"], input[type="number"], input[type="date"], input[type="text"], select {
-      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.89rem; background: white; color: var(--ink);
+    input[type="range"], input[type="number"], input[type="date"], input[type="text"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.88rem; background: white; color: var(--ink); font-family: inherit;
     }
+    textarea { min-height: 125px; resize: vertical; line-height: 1.45; }
     input[type="range"] { padding: 4px 0; border: none; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-    .kpi .label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
+    .kpi .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
     .kpi .value { font-size: 1.32rem; font-weight: 800; margin: 4px 0 2px; }
     .kpi .sub { font-size: 0.77rem; color: var(--muted); }
     .chart-box { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white; overflow: hidden; margin-bottom: 14px; }
-    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-warn { background: #fee2e2; color: #991b1b; }
+    .pill-high { background: #ffedd5; color: #9a3412; }
     .pill-mid { background: #fef3c7; color: #92400e; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    button { border: none; border-radius: 9px; padding: 9px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    button { border: none; border-radius: 9px; padding: 8px 13px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
     .btn-primary { background: var(--blue); color: white; }
     .btn-teal { background: var(--teal); color: white; }
     .btn-ghost { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
     .btn-danger { background: #fee2e2; color: #991b1b; }
+    .verdict {
+      border-radius: 12px; padding: 13px 16px; margin-bottom: 14px; border: 1.5px solid;
+      font-size: 0.9rem;
+    }
+    .v-crit { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+    .v-high { background: #fff7ed; border-color: #fdba74; color: #7c2d12; }
+    .v-mod  { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+    .v-ok   { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+    .hit-card {
+      border: 1px solid var(--line); border-left: 4px solid #cbd5e1;
+      border-radius: 10px; padding: 10px 13px; margin-bottom: 10px; background: #fff; font-size: 0.85rem;
+    }
+    .hit-crit { border-left-color: var(--rose); background: #fffafa; }
+    .hit-high { border-left-color: var(--orange); background: #fffbf7; }
+    .hit-mod  { border-left-color: var(--amber); background: #fffdf5; }
+    .hit-ok   { border-left-color: var(--green); background: #f8fff9; }
+    .ipl-card {
+      border: 1px solid var(--line); border-left: 4px solid var(--blue);
+      border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; background: #f8fafc; font-size: 0.85rem;
+    }
+    .ipl-card h4 { margin: 0 0 4px; font-size: 0.91rem; }
     .timer-display {
-      font-size: 3.1rem; font-weight: 900; letter-spacing: 0.03em; color: var(--ink);
+      font-size: 3.0rem; font-weight: 900; letter-spacing: 0.03em; color: var(--ink);
       text-align: center; margin: 10px 0 6px; font-variant-numeric: tabular-nums;
     }
     .progress-track { height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 12px 0; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #0d9488); width: 0%; transition: width 0.4s ease; }
-    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (max-width: 720px) { .checklist { grid-template-columns: 1fr; } }
-    .check-item { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 0.85rem; }
-    .check-item h4 { margin: 0 0 4px; font-size: 0.92rem; color: var(--ink); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
-    th { font-size: 0.74rem; text-transform: uppercase; color: #64748b; background: #f8fafc; }
+    .coach-pulse {
+      border-radius: 12px; padding: 14px; text-align: center; font-weight: 800; font-size: 0.95rem;
+      background: #eff6ff; border: 1.5px solid #93c5fd; color: #1d4ed8; margin-top: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-size: 0.72rem; text-transform: uppercase; color: #64748b; background: #f8fafc; }
     footer { margin-top: 24px; font-size: 0.8rem; color: #64748b; text-align: center; }
     footer a { color: var(--blue); text-decoration: none; }
+
+    /* Clean 1-page printable Eye-Doctor Prep Sheet */
+    #printSheet { display: none; }
+    @media print {
+      body { background: white; }
+      .topbar, header, .warning-banner, .tabs, .tab-panel, footer { display: none !important; }
+      #printSheet { display: block !important; font-size: 10.5pt; color: #000; }
+      #printSheet h2 { margin: 0 0 8px; border-bottom: 2px solid #000; padding-bottom: 4px; }
+      #printSheet h3 { margin: 12px 0 4px; font-size: 11pt; }
+      #printSheet ul { margin: 4px 0 8px 18px; padding: 0; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="topbar">
       <a href="../">&larr; Open Science Lab</a>
-      <a href="https://github.com/estevecastells/science/tree/main/04-meibomian-lipid-film">Read Full Bioheat PDE + Open Targets / ChEMBL Audit on GitHub &rarr;</a>
+      <a href="https://github.com/estevecastells/science/tree/main/04-meibomian-lipid-film">Read Bioheat PDE + TFOS-2023 + Open Targets Audit on GitHub &rarr;</a>
     </nav>
 
     <header>
       <div>
-        <h1>Meibomian Lab <span style="font-size:0.95rem;color:var(--blue);font-weight:700;">04</span></h1>
+        <h1>Meibomian Lab <span style="font-size:0.95rem;color:var(--blue);font-weight:700;">v0.2</span></h1>
         <p class="subtitle">
-          Open-source biophysics explorer for <strong>Meibomian Gland Dysfunction (MGD) &amp; Evaporative Dry Eye</strong>:
-          live 1D eyelid bioheat melting physics, tear-evaporation &amp; screen-blink simulator, guided 10-minute warm-mask timer,
-          and a 100% private N-of-1 comfort tracker.
+          Practical, open-science toolkit for <strong>Meibomian Gland Dysfunction (MGD) &amp; Evaporative Dry Eye</strong>:
+          <strong>TFOS-2023 cream/makeup/drop ingredient scanner</strong>, <strong>why IPL sometimes fails + EU/US clinical evidence guide</strong>,
+          1D eyelid oil-melting physics, guided 10-min warm-mask timer &amp; screen blink coach, and clinical <strong>OSDI-6</strong> tracker.
         </p>
       </div>
       <div class="badge">100% Local in Browser — Zero Servers / Zero Uploads</div>
     </header>
 
     <div class="warning-banner">
-      <strong>Research &amp; Educational Tool Only:</strong> Models eyelid heat conduction and tear-film evaporation physics.
-      Never press aggressively on the eyeball, avoid scalding temperatures (&gt;45°C skin contact), and always consult an ophthalmologist or optometrist (ideally with <em>meibography</em> gland imaging) before starting prescription drops or in-office procedures.
+      <strong>Research &amp; Educational Tool Only:</strong> Backed by TFOS Lifestyle 2023, GOBI/MOJAVE Phase 3 trials, Borchman/Blackie bioheat physics, and Open Targets/ChEMBL/GTEx.
+      Never press hard on the eyeball, avoid &gt;45°C skin heat, and always consult an ocular-surface ophthalmologist or optometrist (ideally with <em>infrared meibography</em>) for diagnosis and treatment.
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="heat" type="button">1. Eyelid Oil-Melting Physics</button>
-      <button class="tab-btn" data-tab="evap" type="button">2. Tear Evaporation &amp; Screen Blinking</button>
-      <button class="tab-btn" data-tab="timer" type="button">3. Guided 10-Min Warm Mask &amp; Doctor Guide</button>
-      <button class="tab-btn" data-tab="tracker" type="button">4. Private N-of-1 Comfort Tracker</button>
+      <button class="tab-btn active" data-tab="scanner" type="button">1. Cream &amp; Drop Scanner (TFOS 2023)</button>
+      <button class="tab-btn" data-tab="evidence" type="button">2. Why IPL Fails &amp; Evidence Guide</button>
+      <button class="tab-btn" data-tab="heat" type="button">3. Eyelid Oil-Melting Physics</button>
+      <button class="tab-btn" data-tab="evap" type="button">4. Tear Evaporation &amp; Screens</button>
+      <button class="tab-btn" data-tab="timer" type="button">5. 10-Min Mask Timer &amp; Blink Coach</button>
+      <button class="tab-btn" data-tab="tracker" type="button">6. Clinical OSDI-6 &amp; N-of-1 Log</button>
     </div>
 
-    <!-- TAB 1: LIVE 1D PENNES BIOHEAT PDE -->
-    <div class="tab-panel active" id="tab-heat">
+    <!-- TAB 1: TFOS-2023 COSMETIC, SKINCARE & EYE-DROP INGREDIENT SCANNER -->
+    <div class="tab-panel active" id="tab-scanner">
+      <div class="grid">
+        <section class="card">
+          <h2>Paste Any INCI Ingredient List</h2>
+          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+            <em>TFOS Lifestyle 2023</em> found that anything applied near the eyes—or transferred from cheeks/pillowcases—migrates into the tear film.
+            Paste ingredients from any eye cream, face serum, sunscreen, lash booster, micellar water, mascara, or eye drop:
+          </p>
+          <div class="field">
+            <label for="prodName">Product Name (optional — saved locally only)</label>
+            <input type="text" id="prodName" placeholder="e.g. Night Eye Cream, Micellar Water, Mascara..." />
+          </div>
+          <div class="field">
+            <label for="inciInput">Ingredients (INCI list — copy/paste from brand website)</label>
+            <textarea id="inciInput" placeholder="Aqua, Glycerin, Caprylic/Capric Triglyceride, Retinol, Phenoxyethanol, Methylparaben..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" type="button" id="scanBtn">Scan Ingredients</button>
+            <button class="btn-teal" type="button" id="saveProdBtn">Save to My Shelf</button>
+            <button class="btn-ghost" type="button" id="clearScanBtn">Clear</button>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
+          <div style="font-size:0.78rem;font-weight:700;color:#64748b;margin-bottom:6px;">TEST WITH REALISTIC EXAMPLES:</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn-ghost" type="button" id="exCream">Typical Eye Cream</button>
+            <button class="btn-ghost" type="button" id="exLash">Lash Serum</button>
+            <button class="btn-ghost" type="button" id="exDrop">Preserved Drops</button>
+            <button class="btn-ghost" type="button" id="exClean">Clean MGD Barrier</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>
+            <span>TFOS-2023 Meibomian Gland Safety Audit</span>
+            <span id="scanBadge" class="pill pill-mid">Ready to scan</span>
+          </h2>
+          <div id="scanResults">
+            <p style="color:var(--muted);font-size:0.88rem;">
+              Paste an ingredient list on the left (or click one of the 4 examples) to check immediately for
+              <strong>retinoids</strong> (<code>RARA</code> gland atrophy), <strong>prostaglandin lash analogues</strong>,
+              <strong>BAK</strong>, <strong>formaldehyde releasers</strong>, <strong>phenoxyethanol</strong>,
+              <strong>parabens</strong>, <strong>chlorphenesin</strong>, <strong>waterproof pore pluggers</strong>,
+              <strong>chemical UV filters</strong>, and <strong>MGD-friendly barrier ingredients</strong>.
+            </p>
+          </div>
+          <div id="shelfBox" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.9rem;">My Local Bathroom Shelf Audit (<code>localStorage</code>)</strong>
+              <button class="btn-danger" type="button" id="clearShelfBtn" style="padding:4px 9px;font-size:0.75rem;">Clear Shelf</button>
+            </div>
+            <div id="shelfList" style="font-size:0.83rem;color:var(--muted);">No products saved yet. Scan your eye creams, cleansers, and drops and click "Save to My Shelf" to build a complete red/yellow/green audit.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: WHY IPL FAILS + EU/US EVIDENCE MATRIX + PRINTABLE DOCTOR PREP SHEET -->
+    <div class="tab-panel" id="tab-evidence">
+      <div class="grid-even">
+        <section class="card">
+          <h2>Why IPL Sometimes Fails — 5 Peer-Reviewed Reasons</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Intense Pulsed Light (IPL) works well for rosacea/vascular MGD, yet a sizable subset of real patients are <strong>IPL non-responders</strong>. Peer-reviewed ophthalmology studies point to 5 specific bottlenecks:
+          </p>
+          <div class="ipl-card" style="border-left-color:var(--rose);">
+            <h4>1. Daily Cosmetic / Cream Re-Insult ("Mopping While the Tap Runs")</h4>
+            Retinoids (even on cheeks/forehead via migration &amp; pillowcases), phenoxyethanol, parabens, formaldehyde donors, and prostaglandin lash serums continuously kill/suppress meibocytes faster than IPL can calm vessels. <strong>Fix first:</strong> audit every periocular product in Tab 1!
+          </div>
+          <div class="ipl-card" style="border-left-color:var(--orange);">
+            <h4>2. Hard Keratin Plugs or IPL Done Without Gland Expression (MGX)</h4>
+            IPL targets abnormal blood vessels, not solid keratin caps sealing the orifices. If glands are capped or IPL was done without immediate mechanical expression, light alone rarely opens the ducts. <strong>Ask about:</strong> lid-margin micro-exfoliation (<em>BlephEx</em>), inner-lid thermal pulsation (<em>LipiFlow / TearCare</em>), or upcoming keratolytic <em>AZR-MD-001</em>.
+          </div>
+          <div class="ipl-card" style="border-left-color:var(--blue);">
+            <h4>3. Gland Shortening / Low Output on Meibography</h4>
+            Light and heat need viable oil-producing tissue left to stimulate. When output stays low, <strong>water-free perfluorohexyloctane</strong> (<em>EvoTears</em> OTC in Europe / <em>Miebo</em> Rx in US — proven in &gt;1,200-patient Phase 3 <strong>GOBI &amp; MOJAVE</strong> trials at <em>p</em> &lt; 0.0001) spreads an inert anti-evaporation shield directly across tears, <em>bypassing gland output</em>.
+          </div>
+          <div class="ipl-card" style="border-left-color:#9333ea;">
+            <h4>4. High Surface Inflammation (MMP-9) or Occult <em>Demodex</em> Mites</h4>
+            Severe baseline corneal staining and elevated tear MMP-9 predict poor IPL response until inflammation is quieted (e.g., preservative-free cyclosporine/lifitegrast) and lash-root <em>Demodex</em> collarettes are checked and treated (e.g., lotilaner).
+          </div>
+          <div class="ipl-card" style="border-left-color:var(--teal);">
+            <h4>5. Non-MGD Overlaps (Nocturnal Eyelid Gap / Aqueous Deficiency)</h4>
+            Sleeping with eyelids cracked 1 mm open (<em>nocturnal lagophthalmos</em>), incomplete screen blinks, or co-existing low aqueous tear volume won't resolve with IPL alone—requires Schirmer/TMH check, night ointment or moisture-chamber mask, and full-blink retraining.
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" type="button" id="printPrepBtn">Print 1-Page Eye-Doctor Visit Prep Sheet</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Evidence-Ranked MGD Options (EU / Spain vs. US)</h2>
+          <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+            Honest summary of peer-reviewed clinical trial evidence—no marketing fluff:
+          </p>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Modality / Active</th><th>EU / US Availability</th><th>Evidence &amp; Realistic Role</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Perfluorohexyloctane 100%</strong><br />(water-free semi-fluorinated alkane)</td>
+                  <td><strong>EU:</strong> <em>EvoTears</em> / <em>EvoTears Omega</em> (OTC pharmacy)<br /><strong>US:</strong> <em>Miebo</em> (Rx)</td>
+                  <td><span class="pill pill-ok">Strong Phase 3 RCT</span><br />GOBI &amp; MOJAVE (N&gt;1,200, <em>p</em>&lt;0.0001). Directly seals evaporation even when glands underproduce. Zero preservatives.</td>
+                </tr>
+                <tr>
+                  <td><strong>Preservative-Free Lipid / Trehalose Drops</strong></td>
+                  <td><em>Cationorm</em>, <em>Thealoz Duo</em>, <em>Systane Complete PF</em> (OTC)</td>
+                  <td><span class="pill pill-ok">Strong Clinical Use</span><br />Cationic nanoemulsions &amp; trehalose replenish lipid + protect cells from hyperosmolarity (far better for MGD than plain watery drops).</td>
+                </tr>
+                <tr>
+                  <td><strong>Sustained 42–45°C Thermal Mask + Full Blinks</strong></td>
+                  <td><em>Posiforlid</em>, <em>Bruder</em>, regulated USB dry-eye masks (OTC)</td>
+                  <td><span class="pill pill-ok">Strong Biophysics</span><br />Must hold &ge;40°C at inner gland for 8–10 min (see Tab 3 PDE), followed immediately by gentle full blinks &amp; lid wipe.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hypochlorous Acid 0.01% Lid Spray / Foam</strong></td>
+                  <td>Preservative-free ophthalmic HOCl sprays (OTC)</td>
+                  <td><span class="pill pill-ok">Safe Daily Hygiene</span><br />Reduces lid-margin bacterial lipase load (which degrades meibum into irritating free fatty acids) without BAK/phenoxyethanol toxicity.</td>
+                </tr>
+                <tr>
+                  <td><strong>In-Office LipiFlow / TearCare / BlephEx</strong></td>
+                  <td>Dry-eye ophthalmology clinics</td>
+                  <td><span class="pill pill-ok">RCT-Supported</span><br />Directly heats inner lid to 42.5°C + evacuates clogged ducts; BlephEx strips keratinized biofilm capping gland openings.</td>
+                </tr>
+                <tr>
+                  <td><strong>Lotilaner 0.25%</strong> (if <em>Demodex</em> confirmed)</td>
+                  <td><strong>US:</strong> <em>Xdemvy</em> (Rx); <strong>EU:</strong> specialist-guided lid protocols</td>
+                  <td><span class="pill pill-ok">Phase 3 RCT</span><br />Eliminates eyelash-follicle <em>Demodex</em> mites driving refractory blepharitis &amp; gland plugging.</td>
+                </tr>
+                <tr>
+                  <td><strong>Omega-3 (rTG high-EPA/DHA)</strong></td>
+                  <td>OTC supplements</td>
+                  <td><span class="pill pill-mid">Mixed RCT Nuance</span><br />Several smaller MGD trials show modest TBUT/meibum gains with re-esterified rTG forms, while the large NIH <em>DREAM</em> trial showed no superiority over olive oil placebo—adjunct at best, never a solo fix.</td>
+                </tr>
+                <tr>
+                  <td><strong>Emerging Pipeline: AZR-MD-001 &amp; TRPM8</strong></td>
+                  <td>Phase 2/3 &amp; early rollout</td>
+                  <td><span class="pill pill-mid">Watch Closely</span><br />Selenium sulfide ointment (<em>AZR-MD-001</em>) dissolves keratin plugs blocking exits; <em>TRPM8</em> (<em>acoltremon</em>) triggers natural basal tearing.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 3: LIVE 1D PENNES BIOHEAT PDE -->
+    <div class="tab-panel" id="tab-heat">
       <div class="grid">
         <section class="card">
           <h2>Warming Modality Controls</h2>
@@ -174,21 +362,9 @@
             <span id="heatPill" class="pill pill-ok">Melts Oil</span>
           </h2>
           <div class="kpi-grid">
-            <div class="kpi">
-              <div class="label">Peak Inner Gland Temp</div>
-              <div class="value" id="kpiPeakT">--</div>
-              <div class="sub">Needs &ge; 40.0°C for obstructed MGD</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Time Above 40°C</div>
-              <div class="value" id="kpiMin40">--</div>
-              <div class="sub">Sustained melt soak window</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Est. MGD Oil Liquefied</div>
-              <div class="value" id="kpiMelt">--</div>
-              <div class="sub">Before gentle full-blink expression</div>
-            </div>
+            <div class="kpi"><div class="label">Peak Inner Gland Temp</div><div class="value" id="kpiPeakT">--</div><div class="sub">Needs &ge; 40.0°C for obstructed MGD</div></div>
+            <div class="kpi"><div class="label">Time Above 40°C</div><div class="value" id="kpiMin40">--</div><div class="sub">Sustained melt soak window</div></div>
+            <div class="kpi"><div class="label">Est. MGD Oil Liquefied</div><div class="value" id="kpiMelt">--</div><div class="sub">Before gentle full-blink expression</div></div>
           </div>
           <div class="chart-box">
             <svg id="heatChart" viewBox="0 0 700 280" width="100%" height="auto" role="img" aria-label="Inner meibomian gland temperature vs time"></svg>
@@ -198,7 +374,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: TEAR EVAPORATION & SCREEN BLINK SIMULATOR -->
+    <!-- TAB 4: TEAR EVAPORATION & SCREEN BLINK SIMULATOR -->
     <div class="tab-panel" id="tab-evap">
       <div class="grid">
         <section class="card">
@@ -210,7 +386,7 @@
               <option value="0.45">Moderate MGD (~25 nm thin oil layer)</option>
               <option value="0.75">Post-Heat / Restored Oil Flow (~50 nm oil layer)</option>
               <option value="1.00">Healthy Intact Meibum Shield (~75 nm oil layer)</option>
-              <option value="1.15">Water-Free Anti-Evaporation Shield (e.g., perfluorohexyloctane monolayer)</option>
+              <option value="1.15">Water-Free Anti-Evaporation Shield (perfluorohexyloctane monolayer)</option>
             </select>
           </div>
           <div class="field">
@@ -238,21 +414,9 @@
             <span id="evapPill" class="pill pill-warn">Drying Every Blink</span>
           </h2>
           <div class="kpi-grid">
-            <div class="kpi">
-              <div class="label">Tear Breakup Time (TBUT)</div>
-              <div class="value" id="kpiTbut">--</div>
-              <div class="sub">Seconds tears stay intact</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Seconds Between Blinks</div>
-              <div class="value" id="kpiIbi">--</div>
-              <div class="sub">Must be shorter than TBUT!</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Protection Margin</div>
-              <div class="value" id="kpiMargin">--</div>
-              <div class="sub" id="kpiEvapRate">--</div>
-            </div>
+            <div class="kpi"><div class="label">Tear Breakup Time (TBUT)</div><div class="value" id="kpiTbut">--</div><div class="sub">Seconds tears stay intact</div></div>
+            <div class="kpi"><div class="label">Seconds Between Blinks</div><div class="value" id="kpiIbi">--</div><div class="sub">Must be shorter than TBUT!</div></div>
+            <div class="kpi"><div class="label">Protection Margin</div><div class="value" id="kpiMargin">--</div><div class="sub" id="kpiEvapRate">--</div></div>
           </div>
           <div class="chart-box">
             <svg id="evapChart" viewBox="0 0 700 220" width="100%" height="auto" role="img" aria-label="Tear breakup time vs inter-blink interval"></svg>
@@ -262,11 +426,11 @@
       </div>
     </div>
 
-    <!-- TAB 3: GUIDED 10-MINUTE WARM MASK TIMER + DOCTOR CONVERSATION GUIDE -->
+    <!-- TAB 5: GUIDED 10-MINUTE WARM MASK TIMER + SCREEN BLINK COACH -->
     <div class="tab-panel" id="tab-timer">
-      <div class="grid">
+      <div class="grid-even">
         <section class="card">
-          <h2>Guided 10-Min Warm Mask &amp; Blink Routine</h2>
+          <h2>Guided 10-Min Warm Mask &amp; 10&times; Full-Blink Timer</h2>
           <div class="timer-display" id="timerDisplay">10:00</div>
           <div class="progress-track"><div class="progress-fill" id="timerFill"></div></div>
           <div id="timerPhase" style="text-align:center;font-weight:700;font-size:0.9rem;color:var(--blue);min-height:44px;">
@@ -277,98 +441,143 @@
             <button class="btn-teal" type="button" id="blinkGuideBtn">Start 10&times; Full-Blink Cadence</button>
             <button class="btn-ghost" type="button" id="timerReset">Reset</button>
           </div>
-          <p style="font-size:0.78rem;color:#64748b;margin-top:12px;">
-            <strong>Why 10 minutes + full blinks?</strong> Minutes 0–3 conduct heat through eyelid skin and blood-perfused muscle.
-            Minutes 3–10 keep inner glands above 40°C so thickened oil liquefies. Right after removing the mask, slow deliberate full blinks use your eyelid muscle (Riolan's muscle) to gently pump melted oil onto the tear surface—no hard eyeball pressing needed.
+          <p style="font-size:0.79rem;color:#64748b;margin-top:12px;">
+            <strong>Right after the mask:</strong> do the 10 slow full blinks (your eyelid muscle gently pumps melted oil out without pressing on the eyeball), then gently wipe lashes with preservative-free hypochlorous lid cleanser to clear expressed waxy debris.
           </p>
         </section>
 
         <section class="card">
-          <h2>Modern MGD Evidence Checklist (Topics to Ask an Eye Specialist)</h2>
-          <div class="checklist">
-            <div class="check-item">
-              <h4>1. Meibography Gland Imaging</h4>
-              Ask for infrared meibography photos of upper &amp; lower eyelids—it shows directly whether glands are clogged (reversible!) vs. shortened, guiding the whole plan.
+          <h2>Screen-Work Gentle Blink Coach</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            While reading or working on a laptop, leave this tab open to receive a calm, non-intrusive reminder for <strong>5 slow, complete blinks</strong> (preventing the 6-blinks/min evaporative trap).
+          </p>
+          <div class="row2">
+            <div class="field">
+              <label for="coachInterval">Reminder Interval</label>
+              <select id="coachInterval">
+                <option value="300" selected>Every 5 minutes</option>
+                <option value="600">Every 10 minutes</option>
+                <option value="1200">Every 20 minutes (20-20-20 rule)</option>
+                <option value="30">Demo: every 30 seconds</option>
+              </select>
             </div>
-            <div class="check-item">
-              <h4>2. Water-Free Anti-Evaporation Drops</h4>
-              <strong>Perfluorohexyloctane</strong> (<em>Miebo</em> / <em>EvoTears</em>) is preservative-free and water-free—it spreads as an ultra-thin shield over tears to block evaporation directly.
-            </div>
-            <div class="check-item">
-              <h4>3. Lid-Margin &amp; <em>Demodex</em> Check</h4>
-              Microscopic lash-follicle mites (<em>Demodex</em>) cause crusty collars and chronic lid inflammation that clog gland openings; targeted drops (e.g., <strong>lotilaner</strong>) treat them cleanly if present.
-            </div>
-            <div class="check-item">
-              <h4>4. In-Office Thermal Pulsation / IPL</h4>
-              Devices like <strong>LipiFlow / TearCare</strong> heat the <em>inner</em> lid to 42.5°C + express glands safely; <strong>IPL</strong> reduces abnormal lid-margin inflammation &amp; softens meibum.
-            </div>
-            <div class="check-item">
-              <h4>5. Hidden Systemic "Dry-Gland" Meds</h4>
-              Oral retinoids (<code>RARA</code>), certain antihistamines/antidepressants with <code>CHRM3</code> blockade, and anti-androgens can quietly suppress tear &amp; meibum output—worth reviewing with a doctor.
-            </div>
-            <div class="check-item">
-              <h4>6. Emerging Pipeline (Keratolysis &amp; Cold Reflex)</h4>
-              Watch clinical updates on <strong>AZR-MD-001</strong> (topical selenium sulfide dissolving keratin plugs blocking gland exits) and <strong>TRPM8</strong> corneal cold-reflex tear stimulants.
+            <div class="field">
+              <label for="coachSound">Soft Chime Audio</label>
+              <select id="coachSound">
+                <option value="1" selected>Gentle soft tone ON</option>
+                <option value="0">Visual pulse only (silent)</option>
+              </select>
             </div>
           </div>
+          <div class="btn-row">
+            <button class="btn-teal" type="button" id="coachToggle">Start Screen Blink Coach</button>
+          </div>
+          <div class="coach-pulse" id="coachStatus">Blink Coach paused — click Start when working on screens.</div>
         </section>
       </div>
     </div>
 
-    <!-- TAB 4: PRIVATE N-OF-1 COMFORT TRACKER -->
+    <!-- TAB 6: VALIDATED OSDI-6 SCORE + PRIVATE N-OF-1 TRACKER -->
     <div class="tab-panel" id="tab-tracker">
-      <div class="grid">
+      <div class="grid-even">
         <section class="card">
-          <h2>Log Today's Routine (100% Local <code>localStorage</code>)</h2>
+          <h2>Official Clinical OSDI-6 Score (0–100 Scale)</h2>
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+            Rate the past week (<code>0 = None of the time</code> &rarr; <code>4 = All of the time</code>). Measure on <strong>Day 1</strong> before changing products/routines and again on <strong>Day 14</strong> to track objective clinical improvement:
+          </p>
+          <div class="row2">
+            <div class="field"><label for="o1">1. Eyes sensitive to light?</label><select id="o1"><option value="0">0 - None</option><option value="1">1 - Some</option><option value="2" selected>2 - Half</option><option value="3">3 - Most</option><option value="4">4 - All</option></select></div>
+            <div class="field"><label for="o2">2. Gritty / sandy feeling?</label><select id="o2"><option value="0">0 - None</option><option value="1">1 - Some</option><option value="2">2 - Half</option><option value="3" selected>3 - Most</option><option value="4">4 - All</option></select></div>
+            <div class="field"><label for="o3">3. Painful / sore / burning eyes?</label><select id="o3"><option value="0">0 - None</option><option value="1">1 - Some</option><option value="2" selected>2 - Half</option><option value="3">3 - Most</option><option value="4">4 - All</option></select></div>
+            <div class="field"><label for="o4">4. Blurred or fluctuating vision?</label><select id="o4"><option value="0">0 - None</option><option value="1" selected>1 - Some</option><option value="2">2 - Half</option><option value="3">3 - Most</option><option value="4">4 - All</option></select></div>
+            <div class="field"><label for="o5">5. Discomfort on computer / reading?</label><select id="o5"><option value="0">0 - None</option><option value="1">1 - Some</option><option value="2">2 - Half</option><option value="3" selected>3 - Most</option><option value="4">4 - All</option></select></div>
+            <div class="field"><label for="o6">6. Discomfort in AC / windy / dry air?</label><select id="o6"><option value="0">0 - None</option><option value="1">1 - Some</option><option value="2">2 - Half</option><option value="3" selected>3 - Most</option><option value="4">4 - All</option></select></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:6px;">
+            <div>
+              <div style="font-size:0.74rem;text-transform:uppercase;color:#64748b;font-weight:700;">Calculated OSDI Score</div>
+              <div style="font-size:1.55rem;font-weight:900;" id="osdiVal">--</div>
+            </div>
+            <span id="osdiPill" class="pill pill-warn">--</span>
+            <button class="btn-primary" type="button" id="saveOsdiBtn">Save Snapshot</button>
+          </div>
+          <div id="osdiHist" style="margin-top:10px;font-size:0.81rem;color:#334155;"></div>
+        </section>
+
+        <section class="card">
+          <h2>Private N-of-1 Daily Routine Log (<code>localStorage</code>)</h2>
           <div class="row2">
             <div class="field"><label for="mDate">Date</label><input type="date" id="mDate" /></div>
             <div class="field"><label for="mScreen">Screen Hours</label><input type="number" id="mScreen" value="8" min="0" max="18" step="0.5" /></div>
           </div>
           <div class="field">
-            <label for="mRoutine">Primary Routine Tested</label>
+            <label for="mRoutine">Primary Lever Tested Today</label>
             <select id="mRoutine">
-              <option value="Baseline (drops only)">Baseline (standard artificial tears only)</option>
+              <option value="Baseline (before changes)">Baseline (before changes)</option>
+              <option value="Cosmetic / Cream Detox (TFOS clean)">Cosmetic / Cream Detox (TFOS clean)</option>
+              <option value="Perfluorohexyloctane (EvoTears/Miebo)">Perfluorohexyloctane (EvoTears / Miebo)</option>
               <option value="Sustained 10m Warm Mask + Blinks">Sustained 10-min Warm Mask + Full Blinks</option>
-              <option value="Mask + Desk Humidifier (50% RH)">Warm Mask + Desk Humidifier (50% RH)</option>
-              <option value="Mask + Anti-Evap / Lipid Drops">Warm Mask + Preservative-Free Lipid / F6H8 Drops</option>
-              <option value="Lid Hygiene + Blink Breaks">Hypochlorous / Lid Hygiene + 20-20-20 Blinks</option>
-              <option value="Post In-Office Treatment">Post In-Office (IPL / LipiFlow / TearCare)</option>
+              <option value="Clean Creams + Mask + Lipid Shield">Combined: Clean Creams + Mask + Lipid Shield</option>
+              <option value="Lid Hygiene + Humidifier (50% RH)">HOCl Lid Hygiene + Humidifier (50% RH)</option>
             </select>
           </div>
           <div class="row2">
             <div class="field"><label for="mAm">Morning Dryness (0–10)</label><input type="number" id="mAm" value="5" min="0" max="10" /></div>
             <div class="field"><label for="mPm">Evening Dryness (0–10)</label><input type="number" id="mPm" value="6" min="0" max="10" /></div>
           </div>
-          <div class="field"><label for="mNote">Short Note</label><input type="text" id="mNote" placeholder="e.g. AC office, windy walk, felt oil film right after mask" /></div>
+          <div class="field"><label for="mNote">Short Note</label><input type="text" id="mNote" placeholder="e.g. removed retinol eye cream, tried EvoTears" /></div>
           <div class="btn-row">
-            <button class="btn-primary" type="button" id="mAdd">Save Day Locally</button>
-            <button class="btn-ghost" type="button" id="mSeed">Load Demo 10 Days</button>
-            <button class="btn-ghost" type="button" id="mExport">Export CSV for Eye Doctor</button>
+            <button class="btn-primary" type="button" id="mAdd">Save Day</button>
+            <button class="btn-ghost" type="button" id="mSeed">Demo 8 Days</button>
+            <button class="btn-ghost" type="button" id="mExport">Export CSV</button>
             <button class="btn-danger" type="button" id="mClear">Clear</button>
           </div>
         </section>
-
-        <section class="card">
-          <h2>Routine Comparison Summary (Your Browser Only)</h2>
-          <div id="mSummary" style="font-size:0.86rem;color:#334155;margin-bottom:12px;">No entries logged yet. Track 5–7 baseline days vs. a single routine change so you and your eye doctor can see what truly improves evening comfort.</div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>Date</th><th>Routine</th><th>AM</th><th>PM</th><th>Screen</th><th>Note</th></tr></thead>
-              <tbody id="mBody"></tbody>
-            </table>
-          </div>
-        </section>
       </div>
+
+      <section class="card">
+        <h2>Routine Comparison Summary (Your Browser Only)</h2>
+        <div id="mSummary" style="font-size:0.86rem;color:#334155;margin-bottom:12px;">No entries logged yet.</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Date</th><th>Lever</th><th>AM</th><th>PM</th><th>Screen</th><th>Note</th></tr></thead>
+            <tbody id="mBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- PRINTABLE 1-PAGE EYE-DOCTOR PREP SHEET -->
+    <div id="printSheet">
+      <h2>Evaporative Dry Eye &amp; MGD — Ophthalmology Specialist Visit Prep Sheet</h2>
+      <p><em>Generated locally from Meibomian Lab (research &amp; self-observation summary — no data stored online).</em></p>
+      <h3>1. Priority Diagnostic Tests to Discuss</h3>
+      <ul>
+        <li>[ ] <strong>Infrared Meibography (upper &amp; lower lids):</strong> quantify gland length/dropout vs. reversible ductal obstruction (Meiboscore).</li>
+        <li>[ ] <strong>Non-Invasive Tear Breakup Time (NIBUT / TBUT) &amp; Lipid Layer Thickness:</strong> confirm evaporative rate.</li>
+        <li>[ ] <strong>Slit-Lamp Lid Margin &amp; Lash Root Check:</strong> inspect for keratinized orifice plugs, telangiectasia, and <em>Demodex</em> cylindrical collarettes.</li>
+        <li>[ ] <strong>Aqueous vs. Inflammatory Overlap:</strong> Tear Meniscus Height (TMH) / Schirmer, corneal/conjunctival staining, Tear Osmolarity, and MMP-9.</li>
+        <li>[ ] <strong>Nocturnal Eyelid Seal Check:</strong> screen for subtle nocturnal lagophthalmos if waking dryness is severe.</li>
+      </ul>
+      <h3>2. Targeted Next-Step Questions (Especially If Prior IPL Gave Limited Relief)</h3>
+      <ul>
+        <li>Are glands obstructed by hard keratin plugs requiring mechanical clearance (microblepharoexfoliation / thermal pulsation + expression) rather than light alone?</li>
+        <li>Would a preservative-free, water-free anti-evaporation shield (<strong>perfluorohexyloctane</strong>, e.g., <em>EvoTears / Miebo</em>) or cationic lipid emulsion help bridge low oil output?</li>
+        <li>Is ocular surface inflammation (high staining / MMP-9) or occult <em>Demodex</em> blocking response to physical therapies?</li>
+        <li>Should any periocular skincare/cosmetic actives or systemic medications be paused or substituted?</li>
+      </ul>
+      <h3>3. Locally Logged Summary (OSDI &amp; Audited Shelf Products)</h3>
+      <div id="printDynamic"></div>
     </div>
 
     <footer>
-      Investigation 04 · Open Science Lab (MIT License) · Grounded in Borchman/Blackie MGD lipid physics, TFOS DEWS II, Open Targets v4, ChEMBL v3 &amp; GTEx v2.
+      Investigation 04 (v0.2) &middot; Open Science Lab (MIT License) &middot; TFOS Lifestyle 2023, GOBI/MOJAVE Phase 3 Trials, Borchman/Blackie Bioheat Physics, Open Targets v4, ChEMBL v3 &amp; GTEx v2.
       <a href="https://github.com/estevecastells/science/tree/main/04-meibomian-lipid-film">Audit code &amp; raw data on GitHub</a>.
     </footer>
   </div>
 
   <script>
-    // Tab switching
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -378,21 +587,208 @@
       });
     });
 
-    // TAB 1: Live 1D Pennes Bioheat PDE (Backward Euler Thomas algorithm — 1:1 with model_mgd_biophysics.py)
+    // TAB 1: TFOS-2023 INGREDIENT SCANNER (1:1 with tfos_2023_mgd_ingredients.yaml)
+    const TFOS_RULES = [
+      { id: "retinoids", tier: "CRITICAL_AVOID", category: "Retinoids / Vitamin A Derivatives",
+        patterns: ["retinol","retinal","retinaldehyde","retinyl palmitate","retinyl acetate","retinyl propionate","retinyl linoleate","retinoic acid","tretinoin","adapalene","tazarotene","isotretinoin","hydroxypinacolone retinoate","granactive retinoid"],
+        mechanism: "Activates RARA in meibocytes: suppresses lipid output, induces cell death & keratinization, and causes gland atrophy—even when applied to cheeks/forehead via skin migration & pillowcase transfer.",
+        swap: "Keep all retinoids strictly off the orbital rim (and wash hands after applying to lower face); consider gentle ceramide/squalane/panthenol eye care.",
+        citation: "Ding et al. IOVS 2013; TFOS Lifestyle 2023" },
+      { id: "prostaglandins", tier: "CRITICAL_AVOID", category: "Prostaglandin Analogues (Lash Serums)",
+        patterns: ["isopropyl cloprostenate","ethyl tafluprostamide","dechloro dihydroxy difluoro ethylcloprostenolamide","methylamido dihydro noralfaprostal","bimatoprost","latanoprost","travoprost","tafluprost","cloprostenate","prostamide"],
+        mechanism: "Causes prostaglandin-associated periorbitopathy: lid inflammation, orbital fat loss, and severe meibomian gland dropout.",
+        swap: "Discontinue prostaglandin lash serums immediately; if desired, switch to simple peptide/panthenol-only conditioners free of phenoxyethanol.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "bak", tier: "CRITICAL_AVOID", category: "Benzalkonium Chloride (BAK) & Harsh Quats",
+        patterns: ["benzalkonium chloride","benzalkonium","cetalkonium","benzethonium chloride","cetrimonium bromide"],
+        mechanism: "Detergent that dissolves the tear lipid layer on contact and kills corneal & meibomian epithelial cells.",
+        swap: "Switch immediately to truly preservative-free single-dose or one-way-valve eye drops (e.g., perfluorohexyloctane / cationic lipid PF drops).",
+        citation: "TFOS DEWS II 2017; TFOS Lifestyle 2023" },
+      { id: "formaldehyde", tier: "CRITICAL_AVOID", category: "Formaldehyde & Formaldehyde-Releasing Preservatives",
+        patterns: ["formaldehyde","dmdm hydantoin","imidazolidinyl urea","diazolidinyl urea","quaternium-15","bronopol","2-bromo-2-nitropropane-1,3-diol","sodium hydroxymethylglycinate","tosylamide/formaldehyde resin"],
+        mechanism: "Severe toxicity to human corneal, conjunctival & meibomian gland cells even at 100x–1,000x below cosmetic legal limits.",
+        swap: "Eliminate from eye makeup, lash glues, cleansers, and moisturizers.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "phenoxyethanol", tier: "HIGH_CONCERN", category: "Phenoxyethanol (Hidden in 'Gentle' Creams)",
+        patterns: ["phenoxyethanol"],
+        mechanism: "Ubiquitous in 'sensitive' eye creams and micellar waters, yet TFOS 2023 cites direct reduction in human meibomian gland cell survival even at fractions of the 1% limit.",
+        swap: "Keep phenoxyethanol creams off the upper/lower eyelids; look for sterile airless-pump preservative-free periocular balms or pure squalane/ophthalmic ointments.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "parabens", tier: "HIGH_CONCERN", category: "Parabens",
+        patterns: ["methylparaben","ethylparaben","propylparaben","butylparaben","isobutylparaben","isopropylparaben"],
+        mechanism: "Directly toxic to human corneal, conjunctival & meibomian gland epithelial cells in vitro; endocrine-disrupting activity opposes androgen-driven meibum synthesis.",
+        swap: "Replace paraben-preserved eye creams, foundations, and mascaras near the eye area.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "chlorphenesin", tier: "HIGH_CONCERN", category: "Chlorphenesin",
+        patterns: ["chlorphenesin"],
+        mechanism: "Flagged by TFOS 2023 as an ocular surface irritant, contact allergen, and epithelial disruptor common in gel moisturizers & serums.",
+        swap: "Avoid directly on eyelids and under-eye area.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "isothiazolinones", tier: "HIGH_CONCERN", category: "Isothiazolinones & Chlorhexidine",
+        patterns: ["methylisothiazolinone","methylchloroisothiazolinone","chlorhexidine","polyaminopropyl biguanide","phmb"],
+        mechanism: "Potent eyelid contact allergens capable of driving chronic lid-margin inflammation around gland openings.",
+        swap: "Use preservative-free hypochlorous acid 0.01% or pure water/gentle oil-free ophthalmologist-tested lid cleansers.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "waterproof", tier: "HIGH_CONCERN", category: "Waterproof Film-Formers & Carbon-Black Orifice Pluggers",
+        patterns: ["isododecane","trimethylsiloxysilicate","ci 77266","carbon black","d&c black no. 2","acrylates/octylacrylamide copolymer","vp/eicosene copolymer"],
+        mechanism: "Migrates across the lid margin, physically caps meibomian gland exits, destabilizes the tear lipid layer, and requires harsh scrubbing to remove.",
+        swap: "Avoid waterline tightlining; swap waterproof mascara for warm-water-removable tubing mascara.",
+        citation: "Wang & Craig 2018; TFOS Lifestyle 2023" },
+      { id: "chem_uv", tier: "MODERATE_CAUTION", category: "Chemical UV Filters (Tear-Film Stinging)",
+        patterns: ["butyl methoxydibenzoylmethane","avobenzone","benzophenone-3","oxybenzone","octocrylene","homosalate","ethylhexyl methoxycinnamate","octinoxate","ethylhexyl salicylate","octisalate"],
+        mechanism: "Creeps with sweat/sebum into tears, causing stinging and reflex watery tearing that washes away scarce natural meibum.",
+        swap: "Use non-migrating mineral UV sticks (zinc oxide / titanium dioxide) around the eye socket, or UV sunglasses.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "acids", tier: "MODERATE_CAUTION", category: "Exfoliating Acids (AHA / BHA) Near Eyelids",
+        patterns: ["glycolic acid","salicylic acid","lactic acid","mandelic acid","azelaic acid","gluconolactone"],
+        mechanism: "Low-pH acids irritate thin periorbital skin and disrupt the delicate lid-margin barrier if applied close to eyes.",
+        swap: "Keep exfoliating acids strictly outside the orbital bone.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "fragrance", tier: "MODERATE_CAUTION", category: "Fragrance, Menthol & Essential Oils (incl. Raw Tea Tree)",
+        patterns: ["parfum","fragrance","limonene","linalool","geraniol","citronellol","eugenol","menthol","eucalyptol","melaleuca alternifolia","tea tree","essential oil","lavandula angustifolia","citrus limon","peppermint"],
+        mechanism: "Major cause of allergic/irritant eyelid dermatitis. Raw/high-dose tea tree oil is directly toxic to meibocytes (use only clinician-guided low-dose terpinen-4-ol if Demodex confirmed).",
+        swap: "Choose strictly fragrance-free, essential-oil-free formulations near eyes.",
+        citation: "TFOS Lifestyle Cosmetics Report 2023" },
+      { id: "sec_pres", tier: "MODERATE_CAUTION", category: "Secondary Drop Preservatives / Chelators / Harsh Surfactants",
+        patterns: ["polyquaternium-1","polyquad","sodium chlorite","purite","sodium perborate","disodium edta","tetrasodium edta","sodium lauryl sulfate","sodium laureth sulfate","poloxamer 184"],
+        mechanism: "Milder than BAK, yet daily exposure on an already stressed evaporative surface can still irritate tight junctions or strip lipids.",
+        swap: "Prefer strictly preservative-free eye drops and gentle non-micellar lid cleansers.",
+        citation: "TFOS DEWS II 2017; TFOS Lifestyle 2023" },
+      { id: "friendly", tier: "EYE_FRIENDLY", category: "MGD-Friendly / Ocular-Surface Supportive Ingredients",
+        patterns: ["perfluorohexyloctane","trehalose","sodium hyaluronate","hyaluronic acid","ectoin","hypochlorous acid","squalane","ceramide","panthenol","glycerin","zinc oxide","titanium dioxide","castor oil","phospholipids","medium-chain triglycerides"],
+        mechanism: "Support tear-film stability, anti-evaporation shielding (perfluorohexyloctane), osmoprotection (trehalose/ectoin), gentle lid hygiene (hypochlorous acid), or non-migrating barrier hydration.",
+        swap: "Good foundation ingredients when paired with a TFOS-clean preservative system.",
+        citation: "GOBI & MOJAVE Trials 2023; TFOS DEWS II" }
+    ];
+
+    let lastScanResult = null;
+    function scanInci(rawText) {
+      const lower = " " + rawText.toLowerCase().replace(/[(),;:\n\r]+/g, " , ") + " ";
+      const hits = [];
+      for (const r of TFOS_RULES) {
+        const matched = [];
+        for (const p of r.patterns) {
+          const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const re = new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`, "i");
+          if (re.test(lower)) matched.push(p);
+        }
+        if (matched.length) hits.push({ ...r, matched });
+      }
+      const hasCrit = hits.some(h => h.tier === "CRITICAL_AVOID");
+      const hasHigh = hits.some(h => h.tier === "HIGH_CONCERN");
+      const hasMod  = hits.some(h => h.tier === "MODERATE_CAUTION");
+      let verdict = "CLEAN", vClass = "v-ok", badgeText = "No TFOS Red Flags", badgeCls = "pill-ok";
+      let summary = "No TFOS-2023 high-risk meibomian gland saboteurs detected in this pasted text. (Always double-check full packaging INCI and avoid direct waterline application.)";
+      if (hasCrit) {
+        verdict = "CRITICAL AVOID NEAR EYES"; vClass = "v-crit"; badgeText = "Critical Avoid"; badgeCls = "pill-warn";
+        summary = "Contains one or more Tier-1 TFOS-2023 ingredients directly linked to meibomian gland atrophy, apoptosis, or tear lipid destruction. Avoid applying near the eyes or orbital rim.";
+      } else if (hasHigh) {
+        verdict = "HIGH CONCERN FOR MGD"; vClass = "v-high"; badgeText = "High Concern"; badgeCls = "pill-high";
+        summary = "Contains preservatives or waterproof film-formers linked by TFOS 2023 to reduced meibocyte survival or physical orifice plugging. Strongly worth swapping out in refractory MGD.";
+      } else if (hasMod) {
+        verdict = "USE CAUTION NEAR EYES"; vClass = "v-mod"; badgeText = "Caution"; badgeCls = "pill-mid";
+        summary = "No Tier-1/2 meibocyte toxins detected, but contains stinging UV filters, acids, fragrance, or secondary preservatives that can irritate eyelids or trigger reflex tearing.";
+      }
+      lastScanResult = { verdict, badgeText, badgeCls, hits };
+
+      const badge = document.getElementById("scanBadge");
+      badge.textContent = badgeText;
+      badge.className = "pill " + badgeCls;
+
+      let html = `<div class="verdict ${vClass}"><strong>${verdict}:</strong> ${summary}</div>`;
+      const tierCls = { CRITICAL_AVOID: "hit-crit", HIGH_CONCERN: "hit-high", MODERATE_CAUTION: "hit-mod", EYE_FRIENDLY: "hit-ok" };
+      const tierPill = { CRITICAL_AVOID: ["pill-warn","Critical Avoid"], HIGH_CONCERN: ["pill-high","High Concern"], MODERATE_CAUTION: ["pill-mid","Caution"], EYE_FRIENDLY: ["pill-ok","MGD-Friendly"] };
+      for (const h of hits) {
+        const [pc, pl] = tierPill[h.tier];
+        html += `<div class="hit-card ${tierCls[h.tier]}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong>${h.category}</strong><span class="pill ${pc}">${pl}</span>
+          </div>
+          <div style="margin-bottom:4px;">Matched: ${h.matched.map(m => `<code>${m}</code>`).join(", ")}</div>
+          <div style="color:#334155;margin-bottom:4px;">${h.mechanism}</div>
+          <div style="font-size:0.8rem;color:#0369a1;"><strong>Practical swap:</strong> ${h.swap} <span style="color:#64748b;">(${h.citation})</span></div>
+        </div>`;
+      }
+      document.getElementById("scanResults").innerHTML = html;
+    }
+
+    document.getElementById("scanBtn").addEventListener("click", () => {
+      const t = document.getElementById("inciInput").value.trim();
+      if (t) scanInci(t);
+    });
+    document.getElementById("clearScanBtn").addEventListener("click", () => {
+      document.getElementById("prodName").value = "";
+      document.getElementById("inciInput").value = "";
+      document.getElementById("scanBadge").textContent = "Ready to scan";
+      document.getElementById("scanBadge").className = "pill pill-mid";
+      document.getElementById("scanResults").innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">Paste an ingredient list on the left to run a TFOS-2023 MGD safety check.</p>`;
+      lastScanResult = null;
+    });
+
+    // Example buttons
+    document.getElementById("exCream").addEventListener("click", () => {
+      document.getElementById("prodName").value = "Example Anti-Aging Eye Cream";
+      document.getElementById("inciInput").value = "Aqua, Glycerin, Dimethicone, Retinyl Palmitate, Retinol, Phenoxyethanol, Methylparaben, Chlorphenesin, Disodium EDTA, Parfum, Limonene";
+      scanInci(document.getElementById("inciInput").value);
+    });
+    document.getElementById("exLash").addEventListener("click", () => {
+      document.getElementById("prodName").value = "Example Lash Growth Serum";
+      document.getElementById("inciInput").value = "Aqua, Glycerin, Panthenol, Isopropyl Cloprostenate, Phenoxyethanol, DMDM Hydantoin, Chlorphenesin";
+      scanInci(document.getElementById("inciInput").value);
+    });
+    document.getElementById("exDrop").addEventListener("click", () => {
+      document.getElementById("prodName").value = "Example Preserved Drops / Waterproof Liner";
+      document.getElementById("inciInput").value = "Purified Water, Hypromellose, Benzalkonium Chloride, Disodium EDTA, Isododecane, Trimethylsiloxysilicate, CI 77266";
+      scanInci(document.getElementById("inciInput").value);
+    });
+    document.getElementById("exClean").addEventListener("click", () => {
+      document.getElementById("prodName").value = "Example Clean MGD Shield & Barrier";
+      document.getElementById("inciInput").value = "Perfluorohexyloctane, Squalane, Ceramide NP, Glycerin, Sodium Hyaluronate, Trehalose, Ectoin, Panthenol";
+      scanInci(document.getElementById("inciInput").value);
+    });
+
+    // Local Shelf Storage
+    const SHELF_KEY = "science_mgd_shelf_v1";
+    const loadShelf = () => { try { return JSON.parse(localStorage.getItem(SHELF_KEY) || "[]"); } catch { return []; } };
+    const saveShelf = arr => localStorage.setItem(SHELF_KEY, JSON.stringify(arr));
+    function renderShelf() {
+      const arr = loadShelf();
+      const box = document.getElementById("shelfList");
+      if (!arr.length) {
+        box.textContent = "No products saved yet. Scan your eye creams, cleansers, and drops and click 'Save to My Shelf' to build a complete red/yellow/green audit.";
+        return;
+      }
+      box.innerHTML = arr.map((item, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9;gap:8px;">
+          <div><strong>${item.name}</strong> <span style="color:#64748b;font-size:0.78rem;">(${item.flags || "clean"})</span></div>
+          <span class="pill ${item.badgeCls}">${item.badgeText}</span>
+        </div>`).join("");
+    }
+    document.getElementById("saveProdBtn").addEventListener("click", () => {
+      const txt = document.getElementById("inciInput").value.trim();
+      if (!txt) return;
+      scanInci(txt);
+      const name = document.getElementById("prodName").value.trim() || "Unnamed Product";
+      const bad = lastScanResult.hits.filter(h => h.tier !== "EYE_FRIENDLY").flatMap(h => h.matched).slice(0, 5).join(", ");
+      const arr = loadShelf();
+      arr.unshift({ name, badgeText: lastScanResult.badgeText, badgeCls: lastScanResult.badgeCls, flags: bad });
+      saveShelf(arr);
+      renderShelf();
+    });
+    document.getElementById("clearShelfBtn").addEventListener("click", () => { localStorage.removeItem(SHELF_KEY); renderShelf(); });
+
+    // TAB 3: Live 1D Pennes Bioheat PDE (Backward Euler Thomas algorithm)
     function solveTridiag(a, b, c, d) {
       const n = d.length;
-      const cp = new Float64Array(n - 1);
-      const dp = new Float64Array(n);
-      cp[0] = c[0] / b[0];
-      dp[0] = d[0] / b[0];
+      const cp = new Float64Array(n - 1), dp = new Float64Array(n);
+      cp[0] = c[0] / b[0]; dp[0] = d[0] / b[0];
       for (let i = 1; i < n - 1; i++) {
         const denom = b[i] - a[i - 1] * cp[i - 1];
         cp[i] = c[i] / denom;
         dp[i] = (d[i] - a[i - 1] * dp[i - 1]) / denom;
       }
       dp[n - 1] = (d[n - 1] - a[n - 2] * dp[n - 2]) / (b[n - 1] - a[n - 2] * cp[n - 2]);
-      const x = new Float64Array(n);
-      x[n - 1] = dp[n - 1];
+      const x = new Float64Array(n); x[n - 1] = dp[n - 1];
       for (let i = n - 2; i >= 0; i--) x[i] = dp[i] - cp[i] * x[i + 1];
       return x;
     }
@@ -411,28 +807,23 @@
       for (let i = 0; i < nx - 1; i++) kh[i] = 0.5 * (k[i] + k[i + 1]);
       let T = new Float64Array(nx);
       for (let i = 0; i < nx; i++) T[i] = 33.5 + (1.3 * i) / (nx - 1);
-
       const glandIdx = Math.round((1.65e-3) / dx);
       const rcBlood = 3.85e6, Tblood = 36.8, Tcornea = 34.5;
       const nSteps = Math.round(totalMin * 60 / dt);
       const times = [], gTemps = [];
-
       const a = new Float64Array(nx - 1), b = new Float64Array(nx), c = new Float64Array(nx - 1), rhs = new Float64Array(nx);
       for (let step = 0; step <= nSteps; step++) {
         const tMin = (step * dt) / 60.0;
         if (step % 5 === 0) { times.push(tMin); gTemps.push(T[glandIdx]); }
         let Text = startTemp, hext = 480.0, useInner = false;
-        if (mode === "washcloth_once") {
-          Text = 33.0 + (startTemp - 33.0) * Math.exp(-tMin / 1.8);
-        } else if (mode === "washcloth_redip") {
+        if (mode === "washcloth_once") Text = 33.0 + (startTemp - 33.0) * Math.exp(-tMin / 1.8);
+        else if (mode === "washcloth_redip") {
           const cyc = tMin % 2.0;
           if (cyc > 1.75) { Text = 22.0; hext = 12.0; }
           else Text = 33.5 + (startTemp - 33.5) * Math.exp(-cyc / 1.8);
-        } else if (mode === "sustained_mask") {
-          Text = startTemp + 0.2 - 0.14 * tMin;
-        } else if (mode === "inner_pulsation") {
-          Text = 36.5; hext = 25.0; useInner = true;
-        }
+        } else if (mode === "sustained_mask") Text = startTemp + 0.2 - 0.14 * tMin;
+        else if (mode === "inner_pulsation") { Text = 36.5; hext = 25.0; useInner = true; }
+
         for (let i = 1; i < nx - 1; i++) {
           const cl = (dt / rc[i]) * (kh[i - 1] / (dx * dx));
           const cr = (dt / rc[i]) * (kh[i] / (dx * dx));
@@ -440,20 +831,13 @@
           a[i - 1] = -cl; b[i] = 1 + cl + cr + p; c[i] = -cr; rhs[i] = T[i] + p * Tblood;
         }
         const v0 = 0.5 * dx;
-        const cr0 = (dt / rc[0]) * (kh[0] / (dx * v0));
-        const ht0 = (dt / rc[0]) * (hext / v0);
-        const p0 = (dt / rc[0]) * (rcBlood * wb[0]);
+        const cr0 = (dt / rc[0]) * (kh[0] / (dx * v0)), ht0 = (dt / rc[0]) * (hext / v0), p0 = (dt / rc[0]) * (rcBlood * wb[0]);
         b[0] = 1 + cr0 + ht0 + p0; c[0] = -cr0; rhs[0] = T[0] + ht0 * Text + p0 * Tblood;
-
-        const hin = useInner ? 700.0 : 120.0;
-        const Tin = useInner ? 42.5 : Tcornea;
-        const clN = (dt / rc[nx - 1]) * (kh[nx - 2] / (dx * v0));
-        const htN = (dt / rc[nx - 1]) * (hin / v0);
-        const pN = (dt / rc[nx - 1]) * (rcBlood * wb[nx - 1]);
+        const hin = useInner ? 700.0 : 120.0, Tin = useInner ? 42.5 : Tcornea;
+        const clN = (dt / rc[nx - 1]) * (kh[nx - 2] / (dx * v0)), htN = (dt / rc[nx - 1]) * (hin / v0), pN = (dt / rc[nx - 1]) * (rcBlood * wb[nx - 1]);
         a[nx - 2] = -clN; b[nx - 1] = 1 + clN + htN + pN; rhs[nx - 1] = T[nx - 1] + htN * Tin + pN * Tblood;
         T = solveTridiag(a, b, c, rhs);
       }
-
       let peak = 0, min40 = 0, liqSum = 0, maxLiq = 0;
       for (const gt of gTemps) {
         if (gt > peak) peak = gt;
@@ -462,8 +846,7 @@
         liqSum += lq * (5 / 60);
         if (lq > maxLiq) maxLiq = lq;
       }
-      const meltPct = 100 * maxLiq * (0.35 + 0.65 * Math.min(1, liqSum / 4.5));
-      return { times, gTemps, peak, min40, meltPct };
+      return { times, gTemps, peak, min40, meltPct: 100 * maxLiq * (0.35 + 0.65 * Math.min(1, liqSum / 4.5)) };
     }
 
     function updateHeatUI() {
@@ -472,39 +855,30 @@
       const holdMin = parseInt(document.getElementById("holdMin").value, 10);
       document.getElementById("maskTempVal").textContent = `${startTemp.toFixed(1)}°C`;
       document.getElementById("holdMinVal").textContent = `${holdMin} min`;
-
       const sim = runBioheat(mode, startTemp, holdMin);
       document.getElementById("kpiPeakT").textContent = `${sim.peak.toFixed(1)}°C`;
       document.getElementById("kpiMin40").textContent = `${sim.min40.toFixed(1)} min`;
       document.getElementById("kpiMelt").textContent = `${sim.meltPct.toFixed(0)}%`;
-
       const pill = document.getElementById("heatPill");
       if (sim.meltPct >= 45) { pill.textContent = "Effective Oil Melt"; pill.className = "pill pill-ok"; }
       else if (sim.meltPct >= 18) { pill.textContent = "Partial Softening"; pill.className = "pill pill-mid"; }
       else { pill.textContent = "Below MGD Melt Threshold"; pill.className = "pill pill-warn"; }
-
       const svg = document.getElementById("heatChart");
-      const W = 700, H = 280, pad = { l: 56, r: 20, t: 20, b: 40 };
-      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const W = 700, H = 280, pad = { l: 56, r: 20, t: 20, b: 40 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
       const sx = t => pad.l + (t / holdMin) * pw;
       const sy = v => pad.t + ph - ((Math.max(32, Math.min(43, v)) - 32) / 11) * ph;
-
       let html = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fff" />`;
       html += `<rect x="${pad.l}" y="${sy(42.5)}" width="${pw}" height="${sy(40) - sy(42.5)}" fill="#fee2e2" opacity="0.65" />`;
       html += `<line x1="${pad.l}" y1="${sy(40)}" x2="${pad.l + pw}" y2="${sy(40)}" stroke="#dc2626" stroke-dasharray="5,4" stroke-width="1.5" />`;
       html += `<text x="${pad.l + 8}" y="${sy(42.1)}" fill="#991b1b" font-size="10.5" font-weight="700">OBSTRUCTED MGD MELTING ZONE (40–42°C)</text>`;
       html += `<rect x="${pad.l}" y="${sy(34.5)}" width="${pw}" height="${sy(32.5) - sy(34.5)}" fill="#dcfce7" opacity="0.6" />`;
       html += `<text x="${pad.l + pw - 8}" y="${sy(33.2)}" text-anchor="end" fill="#166534" font-size="10" font-weight="700">Healthy oil melts here (32–34°C)</text>`;
-
       for (let yt = 34; yt <= 42; yt += 2) {
         html += `<line x1="${pad.l}" y1="${sy(yt)}" x2="${pad.l + pw}" y2="${sy(yt)}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
         html += `<text x="${pad.l - 8}" y="${sy(yt) + 4}" text-anchor="end" fill="#475569" font-size="11">${yt}°C</text>`;
       }
       const stepX = holdMin <= 6 ? 1 : 2;
-      for (let xt = 0; xt <= holdMin; xt += stepX) {
-        html += `<text x="${sx(xt)}" y="${pad.t + ph + 18}" text-anchor="middle" fill="#475569" font-size="11">${xt}m</text>`;
-      }
-
+      for (let xt = 0; xt <= holdMin; xt += stepX) html += `<text x="${sx(xt)}" y="${pad.t + ph + 18}" text-anchor="middle" fill="#475569" font-size="11">${xt}m</text>`;
       const pts = sim.times.map((t, i) => `${i === 0 ? "M" : "L"}${sx(t).toFixed(1)},${sy(sim.gTemps[i]).toFixed(1)}`).join(" ");
       const col = sim.meltPct >= 45 ? "#0284c7" : sim.meltPct >= 18 ? "#d97706" : "#e11d48";
       html += `<path d="${pts}" fill="none" stroke="${col}" stroke-width="3" />`;
@@ -512,72 +886,57 @@
       html += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#94a3b8" />`;
       html += `<text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">Warming Duration (minutes)</text>`;
       svg.innerHTML = html;
-
       document.getElementById("heatExplain").textContent = sim.peak < 40.0
-        ? `Inner meibomian glands peak at only ${sim.peak.toFixed(1)}°C—below the 40°C melting point of thickened MGD oil—because the cloth cools while eyelid blood flow carries heat away. Try switching to a sustained 45°C warm mask for 8–10 minutes.`
-        : `Inner meibomian glands reach ${sim.peak.toFixed(1)}°C and stay above 40°C for ${sim.min40.toFixed(1)} minutes (~${sim.meltPct.toFixed(0)}% estimated liquefaction). Follow immediately with 10 slow, complete blinks to express liquefied oil smoothly onto the tear film.`;
+        ? `Inner meibomian glands peak at only ${sim.peak.toFixed(1)}°C—below the 40°C melting threshold of thickened MGD oil—because the cloth cools while eyelid blood flow carries heat away. Switch to a sustained 45°C warm mask for 8–10 minutes.`
+        : `Inner meibomian glands reach ${sim.peak.toFixed(1)}°C and stay above 40°C for ${sim.min40.toFixed(1)} minutes (~${sim.meltPct.toFixed(0)}% estimated liquefaction). Follow immediately with 10 slow full blinks to express melted oil smoothly.`;
     }
 
-    // TAB 2: Tear Evaporation & Screen-Work Simulator
+    // TAB 4: Tear Evaporation
     function updateEvapUI() {
       const lq = parseFloat(document.getElementById("lipidQ").value);
       const rh = parseFloat(document.getElementById("roomRh").value);
       const bl = parseFloat(document.getElementById("blinkRate").value);
       const af = parseFloat(document.getElementById("airFlow").value);
-
       document.getElementById("roomRhVal").textContent = `${rh}% RH`;
       document.getElementById("blinkRateVal").textContent = `${bl} blinks/min`;
       document.getElementById("lipidQVal").textContent = document.getElementById("lipidQ").selectedOptions[0].text.split("(")[0].trim();
       document.getElementById("airFlowVal").textContent = document.getElementById("airFlow").selectedOptions[0].text.split("(")[0].trim();
-
-      const vpdRef = 5.47 - 2.64 * 0.45;
-      const vpd = Math.max(0.8, 5.47 - 2.64 * (rh / 100));
+      const vpdRef = 5.47 - 2.64 * 0.45, vpd = Math.max(0.8, 5.47 - 2.64 * (rh / 100));
       let barrier = 1.0 + 3.6 * Math.exp(-3.1 * lq);
       if (lq > 1.0) barrier *= Math.max(0.68, 1.0 - 1.4 * (lq - 1.0));
       const evap = 0.14 * barrier * (vpd / vpdRef) * af;
-      const tbut = Math.min(28.0, 2.16 / evap);
-      const ibi = 60.0 / bl;
-      const margin = tbut - ibi;
-
+      const tbut = Math.min(28.0, 2.16 / evap), ibi = 60.0 / bl, margin = tbut - ibi;
       document.getElementById("kpiTbut").textContent = `${tbut.toFixed(1)} s`;
       document.getElementById("kpiIbi").textContent = `${ibi.toFixed(1)} s`;
       document.getElementById("kpiMargin").textContent = `${margin >= 0 ? "+" : ""}${margin.toFixed(1)} s`;
       document.getElementById("kpiEvapRate").textContent = `Evap rate: ${evap.toFixed(2)} uL/min`;
-
       const pill = document.getElementById("evapPill");
       if (margin >= 2.5) { pill.textContent = "Tear Film Protected"; pill.className = "pill pill-ok"; }
       else if (margin >= 0) { pill.textContent = "Borderline Margin"; pill.className = "pill pill-mid"; }
       else { pill.textContent = "Breaks Before Blink!"; pill.className = "pill pill-warn"; }
-
       const svg = document.getElementById("evapChart");
-      const maxS = Math.max(20, tbut + 2, ibi + 2);
-      const x0 = 150, w = 510;
+      const maxS = Math.max(20, tbut + 2, ibi + 2), x0 = 150, w = 510;
       const sx = v => x0 + (Math.min(maxS, v) / maxS) * w;
       let html = `<rect x="0" y="0" width="700" height="220" fill="#fff" />`;
       html += `<text x="140" y="68" text-anchor="end" font-size="12" font-weight="700" fill="#0369a1">Tear Breakup (TBUT)</text>`;
       html += `<rect x="${x0}" y="46" width="${sx(tbut) - x0}" height="34" rx="6" fill="#0284c7" />`;
       html += `<text x="${sx(tbut) + 8}" y="68" font-size="12" font-weight="800" fill="#0369a1">${tbut.toFixed(1)} s</text>`;
-
       html += `<text x="140" y="132" text-anchor="end" font-size="12" font-weight="700" fill="#9a3412">Time Between Blinks</text>`;
       html += `<rect x="${x0}" y="110" width="${sx(ibi) - x0}" height="34" rx="6" fill="#f97316" />`;
       html += `<text x="${sx(ibi) + 8}" y="132" font-size="12" font-weight="800" fill="#9a3412">${ibi.toFixed(1)} s</text>`;
-
       if (margin < 0) {
         html += `<rect x="${sx(tbut)}" y="46" width="${sx(ibi) - sx(tbut)}" height="34" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="4,3" />`;
         html += `<text x="${(sx(tbut) + sx(ibi)) / 2}" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">EXPOSED DRY GAP (${Math.abs(margin).toFixed(1)} s/blink)</text>`;
       }
       html += `<line x1="${x0}" y1="176" x2="${x0 + w}" y2="176" stroke="#94a3b8" />`;
-      for (let t = 0; t <= maxS; t += 5) {
-        html += `<text x="${sx(t)}" y="196" text-anchor="middle" fill="#475569" font-size="11">${t}s</text>`;
-      }
+      for (let t = 0; t <= maxS; t += 5) html += `<text x="${sx(t)}" y="196" text-anchor="middle" fill="#475569" font-size="11">${t}s</text>`;
       svg.innerHTML = html;
-
       document.getElementById("evapExplain").textContent = margin < 0
-        ? `Your tear film breaks after ~${tbut.toFixed(1)} s, but at ${bl} blinks/min your next blink does not arrive until ${ibi.toFixed(1)} s—leaving the corneal surface exposed for ${Math.abs(margin).toFixed(1)} seconds on every single blink cycle! Restoring the oil layer, raising room RH toward 50%, or increasing full blinks flips this margin positive.`
-        : `Your tear film stays intact for ~${tbut.toFixed(1)} s while blinks arrive every ${ibi.toFixed(1)} s, giving a +${margin.toFixed(1)} s safety buffer against ocular surface desiccation.`;
+        ? `Tear film breaks after ~${tbut.toFixed(1)} s, but at ${bl} blinks/min the next blink arrives at ${ibi.toFixed(1)} s—exposing the cornea for ${Math.abs(margin).toFixed(1)} s every cycle. Adding a lipid/perfluorohexyloctane shield, raising humidity, or blinking fully flips this positive.`
+        : `Tear film stays intact for ~${tbut.toFixed(1)} s while blinks arrive every ${ibi.toFixed(1)} s (+${margin.toFixed(1)} s protection buffer).`;
     }
 
-    // TAB 3: Guided 10-Min Warm Mask & Full-Blink Timer
+    // TAB 5: Guided 10-Min Timer + Screen Blink Coach
     let timerId = null, modeTimer = "idle", remSec = 600, blinkCount = 0;
     function renderTimer() {
       const m = Math.floor(remSec / 60), s = remSec % 60;
@@ -586,65 +945,126 @@
         const elapsed = (600 - remSec) / 60;
         document.getElementById("timerFill").style.width = `${((600 - remSec) / 600) * 100}%`;
         const estT = (34.5 + 6.2 * (1 - Math.exp(-elapsed / 1.45))).toFixed(1);
-        document.getElementById("timerPhase").textContent = elapsed < 3.0
-          ? `Phase 1 — Conducting heat past eyelid blood vessels (est. inner gland ~${estT}°C)... keep mask steady!`
+        document.getElementById("timerPhase").textContent = elapsed < 1.5
+          ? `Phase 1 — Conducting heat past eyelid blood vessels (est. inner gland ~${estT}°C)...`
           : `Phase 2 — Inner glands ~${estT}°C (above 40°C melt line!) — thickened oil is liquefying cleanly.`;
       }
     }
     document.getElementById("timerStart").addEventListener("click", () => {
-      clearInterval(timerId);
-      modeTimer = "mask";
+      clearInterval(timerId); modeTimer = "mask";
       if (remSec <= 0 || remSec > 600) remSec = 600;
       renderTimer();
       timerId = setInterval(() => {
-        remSec--;
-        renderTimer();
+        remSec--; renderTimer();
         if (remSec <= 0) {
           clearInterval(timerId);
-          document.getElementById("timerPhase").textContent = "10 minutes complete! Remove mask and click 'Start 10x Full-Blink Cadence' to gently express melted oil.";
+          document.getElementById("timerPhase").textContent = "10 minutes done! Remove mask and click 'Start 10x Full-Blink Cadence'.";
         }
       }, 1000);
     });
     document.getElementById("blinkGuideBtn").addEventListener("click", () => {
-      clearInterval(timerId);
-      modeTimer = "blink";
-      blinkCount = 0;
-      let stepSec = 0;
+      clearInterval(timerId); modeTimer = "blink"; blinkCount = 0; let stepSec = 0;
       document.getElementById("timerDisplay").textContent = "Blink 1/10";
       document.getElementById("timerFill").style.width = "10%";
       document.getElementById("timerPhase").textContent = "Close eyelids gently...";
       timerId = setInterval(() => {
-        stepSec++;
-        const cyc = stepSec % 6;
+        stepSec++; const cyc = stepSec % 6;
         if (cyc === 0) {
           blinkCount++;
           if (blinkCount >= 10) {
             clearInterval(timerId);
             document.getElementById("timerDisplay").textContent = "Done!";
             document.getElementById("timerFill").style.width = "100%";
-            document.getElementById("timerPhase").textContent = "10 full gentle blinks complete! Your tear lipid film should feel noticeably smoother.";
+            document.getElementById("timerPhase").textContent = "10 full gentle blinks complete!";
             return;
           }
           document.getElementById("timerDisplay").textContent = `Blink ${blinkCount + 1}/10`;
           document.getElementById("timerFill").style.width = `${((blinkCount + 1) / 10) * 100}%`;
           document.getElementById("timerPhase").textContent = "Close eyelids gently...";
-        } else if (cyc === 2) {
-          document.getElementById("timerPhase").textContent = "Gentle squeeze (do not press eyes with fingers)...";
-        } else if (cyc === 4) {
-          document.getElementById("timerPhase").textContent = "Open & relax for 2 seconds...";
-        }
+        } else if (cyc === 2) document.getElementById("timerPhase").textContent = "Gentle squeeze (do not press eyes)...";
+        else if (cyc === 4) document.getElementById("timerPhase").textContent = "Open & relax for 2 seconds...";
       }, 1000);
     });
     document.getElementById("timerReset").addEventListener("click", () => {
-      clearInterval(timerId);
-      modeTimer = "idle";
-      remSec = 600;
+      clearInterval(timerId); modeTimer = "idle"; remSec = 600;
       document.getElementById("timerDisplay").textContent = "10:00";
       document.getElementById("timerFill").style.width = "0%";
-      document.getElementById("timerPhase").textContent = "Ready: heat your eye mask to a comfortable ~44–45°C (never scalding), rest back, and start.";
+      document.getElementById("timerPhase").textContent = "Ready: heat your eye mask to a comfortable ~44–45°C, rest back, and start.";
     });
 
-    // TAB 4: Local N-of-1 Comfort Tracker
+    // Gentle Screen Blink Coach
+    let coachTimer = null, coachCountdown = 0;
+    function softChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = 528;
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
+        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.75);
+      } catch {}
+    }
+    document.getElementById("coachToggle").addEventListener("click", () => {
+      const btn = document.getElementById("coachToggle");
+      const box = document.getElementById("coachStatus");
+      if (coachTimer) {
+        clearInterval(coachTimer); coachTimer = null;
+        btn.textContent = "Start Screen Blink Coach";
+        box.textContent = "Blink Coach paused.";
+        box.style.background = "#eff6ff";
+        return;
+      }
+      const period = parseInt(document.getElementById("coachInterval").value, 10);
+      coachCountdown = period;
+      btn.textContent = "Stop Blink Coach";
+      coachTimer = setInterval(() => {
+        coachCountdown--;
+        if (coachCountdown <= 0) {
+          coachCountdown = period;
+          if (document.getElementById("coachSound").value === "1") softChime();
+          box.style.background = "#dcfce7";
+          box.textContent = "BLINK BREAK: Look 6m away & do 5 slow, COMPLETE blinks right now!";
+          setTimeout(() => { if (coachTimer) box.style.background = "#eff6ff"; }, 8000);
+        } else {
+          const m = Math.floor(coachCountdown / 60), s = coachCountdown % 60;
+          if (box.style.background !== "rgb(220, 252, 231)") {
+            box.textContent = `Next gentle 5-blink cue in ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+          }
+        }
+      }, 1000);
+    });
+
+    // TAB 6: Validated OSDI-6 Score + Private N-of-1 Log
+    const OSDI_KEY = "science_mgd_osdi_v1";
+    const loadOsdi = () => { try { return JSON.parse(localStorage.getItem(OSDI_KEY) || "[]"); } catch { return []; } };
+    function calcOsdi() {
+      const vals = ["o1","o2","o3","o4","o5","o6"].map(id => parseInt(document.getElementById(id).value, 10));
+      const sum = vals.reduce((a, b) => a + b, 0);
+      // Standard OSDI formula: (sum * 25) / n_answered -> 0..100
+      const score = Math.round((sum * 25) / 6);
+      document.getElementById("osdiVal").textContent = `${score} / 100`;
+      const p = document.getElementById("osdiPill");
+      if (score <= 12) { p.textContent = "Normal (0–12)"; p.className = "pill pill-ok"; }
+      else if (score <= 22) { p.textContent = "Mild (13–22)"; p.className = "pill pill-mid"; }
+      else if (score <= 32) { p.textContent = "Moderate (23–32)"; p.className = "pill pill-high"; }
+      else { p.textContent = "Severe (33–100)"; p.className = "pill pill-warn"; }
+      return score;
+    }
+    function renderOsdiHist() {
+      const arr = loadOsdi();
+      document.getElementById("osdiHist").innerHTML = arr.length
+        ? "<strong>Saved OSDI snapshots:</strong> " + arr.map(x => `${x.date}: <strong>${x.score}/100</strong>`).join(" &rarr; ")
+        : "No OSDI snapshots saved yet. Save today as Day 1, then re-score on Day 14.";
+    }
+    ["o1","o2","o3","o4","o5","o6"].forEach(id => document.getElementById(id).addEventListener("change", calcOsdi));
+    document.getElementById("saveOsdiBtn").addEventListener("click", () => {
+      const arr = loadOsdi();
+      arr.push({ date: new Date().toISOString().slice(0, 10), score: calcOsdi() });
+      localStorage.setItem(OSDI_KEY, JSON.stringify(arr));
+      renderOsdiHist();
+    });
+
     const MKEY = "science_mgd_n_of_1_v1";
     const loadM = () => { try { return JSON.parse(localStorage.getItem(MKEY) || "[]"); } catch { return []; } };
     const saveM = rows => localStorage.setItem(MKEY, JSON.stringify(rows));
@@ -653,10 +1073,7 @@
     function renderM() {
       const rows = loadM().sort((a, b) => b.date.localeCompare(a.date));
       const tb = document.getElementById("mBody");
-      if (!rows.length) {
-        tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No days logged locally yet.</td></tr>`;
-        return;
-      }
+      if (!rows.length) { tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No days logged locally yet.</td></tr>`; return; }
       tb.innerHTML = rows.map(r => `<tr><td>${r.date}</td><td><strong>${r.routine}</strong></td><td>${r.am}/10</td><td>${r.pm}/10</td><td>${r.screen}h</td><td>${r.note || ""}</td></tr>`).join("");
       const byR = {};
       for (const r of rows) {
@@ -664,7 +1081,7 @@
         byR[r.routine].n++; byR[r.routine].am += Number(r.am); byR[r.routine].pm += Number(r.pm);
       }
       document.getElementById("mSummary").innerHTML = Object.entries(byR)
-        .map(([k, v]) => `<div style="margin-bottom:4px;"><strong>${k}</strong> (n=${v.n}): avg AM dryness <strong>${(v.am / v.n).toFixed(1)}/10</strong> · avg PM dryness <strong>${(v.pm / v.n).toFixed(1)}/10</strong></div>`)
+        .map(([k, v]) => `<div style="margin-bottom:4px;"><strong>${k}</strong> (n=${v.n}): avg AM <strong>${(v.am/v.n).toFixed(1)}/10</strong> · avg PM <strong>${(v.pm/v.n).toFixed(1)}/10</strong></div>`)
         .join("");
     }
     document.getElementById("mAdd").addEventListener("click", () => {
@@ -681,13 +1098,13 @@
     });
     document.getElementById("mSeed").addEventListener("click", () => {
       saveM([
-        { date: "2026-11-18", routine: "Baseline (drops only)", am: 6, pm: 8, screen: 9, note: "Burning by 4 PM" },
-        { date: "2026-11-19", routine: "Baseline (drops only)", am: 5, pm: 8, screen: 8.5, note: "Drops evaporate fast" },
-        { date: "2026-11-20", routine: "Baseline (drops only)", am: 6, pm: 7, screen: 8, note: "Gritty evening eyes" },
-        { date: "2026-11-21", routine: "Sustained 10m Warm Mask + Blinks", am: 4, pm: 5, screen: 8, note: "Brief blur right after mask (oils moving!)" },
-        { date: "2026-11-22", routine: "Sustained 10m Warm Mask + Blinks", am: 3, pm: 4, screen: 8.5, note: "Noticeably calmer afternoon" },
-        { date: "2026-11-23", routine: "Mask + Anti-Evap / Lipid Drops", am: 2, pm: 3, screen: 9, note: "Tears stayed comfortable until night" },
-        { date: "2026-11-24", routine: "Mask + Anti-Evap / Lipid Drops", am: 2, pm: 2, screen: 8, note: "Best screen day in months" },
+        { date: "2026-11-18", routine: "Baseline (before changes)", am: 6, pm: 8, screen: 9, note: "Burning afternoon eyes" },
+        { date: "2026-11-19", routine: "Baseline (before changes)", am: 6, pm: 8, screen: 8.5, note: "Watery drops evaporated fast" },
+        { date: "2026-11-20", routine: "Cosmetic / Cream Detox (TFOS clean)", am: 5, pm: 6, screen: 8, note: "Stopped retinol + phenoxyethanol eye cream" },
+        { date: "2026-11-21", routine: "Cosmetic / Cream Detox (TFOS clean)", am: 4, pm: 6, screen: 8, note: "Less lid redness" },
+        { date: "2026-11-22", routine: "Perfluorohexyloctane (EvoTears/Miebo)", am: 3, pm: 4, screen: 8.5, note: "Tears stayed comfortable hours longer" },
+        { date: "2026-11-23", routine: "Combined: Clean Creams + Mask + Lipid Shield", am: 2, pm: 3, screen: 9, note: "10m warm mask + EvoTears" },
+        { date: "2026-11-24", routine: "Combined: Clean Creams + Mask + Lipid Shield", am: 2, pm: 2, screen: 8, note: "Best screen day in months" },
       ]);
       renderM();
     });
@@ -703,6 +1120,18 @@
     });
     document.getElementById("mClear").addEventListener("click", () => { localStorage.removeItem(MKEY); renderM(); });
 
+    // Printable 1-Page Eye-Doctor Prep Sheet
+    document.getElementById("printPrepBtn").addEventListener("click", () => {
+      const osdi = loadOsdi();
+      const shelf = loadShelf();
+      const flagged = shelf.filter(s => s.badgeText !== "No TFOS Red Flags");
+      document.getElementById("printDynamic").innerHTML = `
+        <p><strong>OSDI-6 History:</strong> ${osdi.length ? osdi.map(x => `${x.date}: ${x.score}/100`).join(" -> ") : "Current score: " + calcOsdi() + "/100"}</p>
+        <p><strong>Periocular Products Audited Locally:</strong> ${shelf.length} total (${flagged.length} flagged for TFOS-2023 ingredients: ${flagged.map(f => `${f.name} [${f.flags}]`).join("; ") || "none saved"}).</p>
+      `;
+      window.print();
+    });
+
     ["heatMode", "maskTemp", "holdMin"].forEach(id => {
       document.getElementById(id).addEventListener("input", updateHeatUI);
       document.getElementById(id).addEventListener("change", updateHeatUI);
@@ -714,6 +1143,9 @@
 
     updateHeatUI();
     updateEvapUI();
+    calcOsdi();
+    renderOsdiHist();
+    renderShelf();
     renderM();
   </script>
 </body>

@@ -54,6 +54,13 @@ Querying live **Open Targets Platform v4**, **ChEMBL v3**, and **GTEx v2 (54 hum
 
 ![MGD 18-Gene Drug Landscape and GTEx Expression](./figures/fig3_mgd_target_landscape_gtex.png)
 
+### 4. v0.2 Practical Translation: TFOS-2023 Cosmetic Saboteur Scanner & Why IPL Sometimes Fails
+Peer-reviewed reviews (**TFOS Lifestyle Cosmetics Report**, Sullivan et al. *The Ocular Surface* 2023; clinical IPL non-responder studies; Phase 3 **GOBI & MOJAVE** trials) highlight two practical reasons MGD stays refractory even after thermal masks or in-office Intense Pulsed Light (IPL):
+- **Hidden daily chemical re-insult ("mopping while the tap runs"):** Topical **retinoids** (`retinol`, `retinal`, `retinyl palmitate` — even applied on cheeks/forehead via migration & pillowcases), **prostaglandin lash serums** (`isopropyl cloprostenate`), **BAK**, **formaldehyde releasers** (toxic to human meibocytes even at 100×–1,000× below legal cosmetic limits), **phenoxyethanol**, **parabens**, **chlorphenesin**, and **waterproof orifice-pluggers** directly damage meibomian gland cells daily.
+- **Why IPL underperforms in non-responders & evidence-backed pivots:** IPL targets vascular telangiectasia rather than solid keratin caps, severely shortened glands (high *Meiboscore*), high baseline `MMP-9`/staining, occult *Demodex* blepharitis, or nocturnal eyelid gaps (*lagophthalmos*). When glandular oil output remains low, **water-free 100% perfluorohexyloctane** (*EvoTears* OTC in Europe / *Miebo* Rx in US; Phase 3 **GOBI & MOJAVE**, `N > 1,200`, `p < 0.0001`) forms a preservative-free anti-evaporation shield that bypasses low gland output directly.
+
+![TFOS-2023 Periocular Saboteurs and Why IPL Fails](./figures/fig4_tfos_cosmetics_and_ipl_nonresponders.png)
+
 ---
 
 ## Reproducibility & Files
@@ -65,13 +72,14 @@ Querying live **Open Targets Platform v4**, **ChEMBL v3**, and **GTEx v2 (54 hum
 # 2. Fetch live GTEx v2 expression (via rate-limited GTEx wrapper)
 01-glycoref/.venv/bin/python 04-meibomian-lipid-film/scripts/fetch_gtex_mgd.py
 
-# 3. Solve 1D Pennes Bioheat PDE, tear evaporation model, and generate Figures 1–3
+# 3. Solve 1D Pennes Bioheat PDE, tear evaporation model, and generate Figures 1–4
 01-glycoref/.venv/bin/python 04-meibomian-lipid-film/scripts/model_mgd_biophysics.py
 01-glycoref/.venv/bin/python 04-meibomian-lipid-film/scripts/analyze_mgd_network.py
+01-glycoref/.venv/bin/python 04-meibomian-lipid-film/scripts/analyze_tfos_cosmetics_and_rcts.py
 ```
 
 - Raw API snapshots: [`data/raw/opentargets_mgd_network.json`](./data/raw/opentargets_mgd_network.json), [`data/raw/chembl_mgd_targets.json`](./data/raw/chembl_mgd_targets.json), [`data/raw/gtex_mgd_lipid_expression.json`](./data/raw/gtex_mgd_lipid_expression.json)
-- Curated outputs: [`data/curated/mgd_biophysics_benchmarks.json`](./data/curated/mgd_biophysics_benchmarks.json), [`data/curated/mgd_target_matrix.csv`](./data/curated/mgd_target_matrix.csv)
-- Offline 4-tab web app (Bioheat PDE + Evaporation Sim + Guided 10-Min Timer + Private N-of-1 Tracker): [`web/index.html`](./web/index.html) (live at https://estevecastells.github.io/science/mgd/)
+- Curated outputs: [`data/curated/mgd_biophysics_benchmarks.json`](./data/curated/mgd_biophysics_benchmarks.json), [`data/curated/mgd_target_matrix.csv`](./data/curated/mgd_target_matrix.csv), [`data/curated/tfos_2023_mgd_ingredients.yaml`](./data/curated/tfos_2023_mgd_ingredients.yaml)
+- Offline 6-tab web app (TFOS-2023 INCI Scanner + IPL Non-Responder & EU/US Evidence Guide + Bioheat PDE + Evaporation Sim + 10-Min Timer / Blink Coach + OSDI-6 & Printable Doctor Prep Sheet): [`web/index.html`](./web/index.html) (live at https://estevecastells.github.io/science/mgd/)
 
 *Data provenance: Open Targets Platform v4, EMBL-EBI ChEMBL v3, and GTEx Portal API v2 (see GTEx terms at https://gtexportal.org/home/license).*
