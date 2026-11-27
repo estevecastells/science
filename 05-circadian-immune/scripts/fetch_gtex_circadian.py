@@ -10,7 +10,7 @@ import subprocess
 import time
 from pathlib import Path
 
-GTEX_SKILL_DIR = Path("/Users/esteve/.gemini/config/plugins/genomics/skills/gtex_database")
+GTEX_SKILL_DIR = Path.home() / ".gemini" / "config" / "plugins" / "genomics" / "skills" / "gtex_database"
 GTEX_CLI = GTEX_SKILL_DIR / "scripts" / "gtex_cli.py"
 OUT_GTEX = Path(__file__).resolve().parents[1] / "data" / "raw" / "gtex_circadian_mast_cell.json"
 
