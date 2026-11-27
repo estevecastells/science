@@ -18,7 +18,14 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
 
 ## P0 — Up Next
 
-### 1. `04-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
+### 1. `04-meibomian-lipid-film` — Evaporative Dry Eye & Meibomian Gland Dysfunction (MGD) *(New Investigation)*
+- **Core question:** Why do eyelid oil glands clog so that tears evaporate 3×–10× faster, what heat-transfer & lipid-melting physics explain why quick warm washcloths underperform sustained `40–42°C` heat, and which emerging pharmacology targets (`SOAT1`, `PPARG`, `ELOVL4`, `AWAT2`, keratolysis, `perfluorohexyloctane`) address the root mechanical bottleneck instead of merely wetting the surface?
+- **Quantitative / Open-Science Plan:**
+  1. **Eyelid heat-transfer & lipid phase-transition model:** Model 1D thermal conduction through eyelid tissue against Borchman/Blackie meibum melting curves (`~32–34°C` healthy vs. `40–42°C+` obstructed MGD meibum) to compare washcloth cooling decay vs. sustained thermal masks / clinical pulsation, coupled to a tear-evaporation simulator (ambient RH × airflow × screen blink-rate drop × lipid-layer thickness).
+  2. **Open Targets v4 + ChEMBL meibogenesis & MGD drug audit:** Map clinical candidates and druggability across the 4 MGD failure modes: lipid biosynthesis/fluidity (`PPARG`, `SOAT1`, `ELOVL4`, `AWAT2`, `AR`), ductal hyperkeratinization (e.g., selenium-sulfide keratolysis `AZR-MD-001`), external anti-evaporation shields (`perfluorohexyloctane`), and *Demodex* lid-margin inflammation (`lotilaner`), plus systemic drugs that suppress tear/meibum output.
+  3. **Browser-local Tear-Evaporation Simulator & N-of-1 Comfort Tracker:** Let users test safe, non-pharmacological environmental/routine variables (room humidity, screen blink breaks, sustained warm-compress timing, lid hygiene) strictly in browser `localStorage` and export structured logs for their ophthalmologist/optometrist.
+
+### 2. `05-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
 - **Core question:** Which routine blood tests routinely trigger false clinical alarms because population cutoffs ignore germline genetics, ancestry, muscle mass, or sampling time?
 - **Initial modules (GWAS Catalog + gnomAD v4.1 + NHANES):**
   - **Duffy-null (`ACKR1`) benign ethnic neutropenia** (low baseline neutrophils without increased infection risk).
@@ -27,36 +34,36 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
   - **Red-cell lifespan variants (`G6PD`, hemoglobinopathies)** shifting `HbA1c` independently of true glycemia.
   - **Circadian sampling bias** in morning vs. afternoon cortisol, testosterone, TSH, and serum iron.
 
-### 2. `05-circadian-immune` — Why Allergy, Urticaria & Pruritus Flare at Night
+### 3. `06-circadian-immune` — Why Allergy, Urticaria & Pruritus Flare at Night
 - **Core question:** Quantify how peripheral circadian clock genes (`BMAL1`, `CLOCK`, `PER2`) in mast cells, evening cortisol nadir, and nocturnal skin-temperature / transepidermal water-loss (TEWL) rhythms synchronize nighttime flares—and review chronopharmacology timing data.
 
-### 3. `06-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
+### 4. `07-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
 - **Core question:** Separate rigorous biochemistry from internet folklore by modeling `DAO` (`AOC1`) and `HNMT` enzyme kinetics, population allele frequencies in gnomAD v4.1 across 5 world ancestries, and published clinical challenge thresholds.
 
 ---
 
 ## P1 — Deep-Dive Pipeline
 
-### 4. `07-regulatory-audit` — Non-Coding Variant Attribution Across Our Target Loci
-- **Core question:** Across top GWAS loci from `01-glycoref`, `02-cholu`, and `03-nocturnal-dryness`, separate true causal regulatory variants from linkage-disequilibrium (LD) bystanders using ENCODE cCREs, GTEx eQTLs, conservation, and deep-learning regulatory models.
+### 5. `08-regulatory-audit` — Non-Coding Variant Attribution Across Our Target Loci
+- **Core question:** Across top GWAS loci from `01-glycoref`, `02-cholu`, `03-nocturnal-dryness`, and `04-meibomian-lipid-film`, separate true causal regulatory variants from linkage-disequilibrium (LD) bystanders using ENCODE cCREs, GTEx eQTLs, conservation, and deep-learning regulatory models.
 
-### 5. `03-nocturnal-dryness` v0.2 — GTEx eQTL & `FUT2` Salivary Mucin Hydration Analysis
+### 6. `03-nocturnal-dryness` v0.2 — GTEx eQTL & `FUT2` Salivary Mucin Hydration Analysis
 - Test whether `FUT2` secretor status or `AQP5`/`MUC5B` eQTLs modulate baseline salivary mucin viscosity/expression in GTEx Minor Salivary Gland, and expand the ChEMBL `CHRM3` audit to 60+ common evening medications (antihypertensives, decongestants, bronchodilators, sleep aids).
 
-### 6. `01-glycoref` v0.5 — External Prospective Clinical Benchmark & LaTeX Preprint Build
+### 7. `01-glycoref` v0.5 — External Prospective Clinical Benchmark & LaTeX Preprint Build
 - Compile [`01-glycoref/MANUSCRIPT.md`](./01-glycoref/MANUSCRIPT.md) to submission-ready PDF/LaTeX and integrate structured feedback from clinical biochemists and statistical geneticists.
 
 ---
 
 ## P2 — Infrastructure & Community
 
-### 7. Automated Reproducibility CI (GitHub Actions)
+### 8. Automated Reproducibility CI (GitHub Actions)
 - Run `pytest` across all packages, verify JS syntax & link integrity under `docs/`, validate `SHA256SUMS.txt` provenance manifests, and guard against accidental large binaries on every push/PR.
 
-### 8. Interactive Visual Explainers ("Distill-Style" Open Medicine)
+### 9. Interactive Visual Explainers ("Distill-Style" Open Medicine)
 - Pair technical preprints with scannable, jargon-free visual essays on `estevecastells.github.io/science/`.
 
-### 9. Structured Expert Review Workflow (`CONTRIBUTING.md` & Issue Templates)
+### 10. Structured Expert Review Workflow (`CONTRIBUTING.md` & Issue Templates)
 - Lightweight GitHub issue templates (*"Report a biological/statistical flaw"*, *"Suggest a public dataset"*, *"Propose a new investigation"*).
 
 ---
