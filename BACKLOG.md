@@ -18,7 +18,15 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
 
 ## P0 — Up Next
 
-### 1. `06-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
+### 1. Open-Scholar Preprint & Publication Pipeline (`bioRxiv` / `ChemRxiv` / `arXiv` / `Zenodo` DOI)
+- **Core goal:** Turn our strongest verified investigations (starting with [`01-glycoref`](./01-glycoref) and [`06-mrgprx2-virtual-screen`](./06-mrgprx2-virtual-screen)) into peer-citable preprints indexed on **Google Scholar**, **Europe PMC**, and **ORCID**.
+- **Architecture:**
+  - Standardized LaTeX / Quarto manuscript template (`MANUSCRIPT.md` → camera-ready PDF + BibTeX + supplementary reproducibility tables).
+  - Automated `CITATION.cff` + **GitHub Releases → Zenodo DOI** minting for permanent citable software/data snapshots.
+  - Venue routing matrix & submission checklist: **`bioRxiv` / `medRxiv`** (genomics/biomarkers — no endorsement required, direct Google Scholar/Europe PMC indexing), **`ChemRxiv`** (computational chemistry / 3D docking / ML), and **`arXiv` (`q-bio`)** (quantitative biophysics / modeling, with endorsement workflow).
+  - Pre-submission scientific rigor audit: COIs, public-data provenance, AI-disclosure statement per venue policy, statistical power/negative-result transparency, and containerized reproduction check.
+
+### 2. `07-ref-ranges` — Context-Adjusted Reference Atlas for Everyday Lab Outliers
 - **Core question:** Which routine blood tests routinely trigger false clinical alarms because population cutoffs ignore germline genetics, ancestry, muscle mass, or sampling time?
 - **Initial modules (GWAS Catalog + gnomAD v4.1 + NHANES):**
   - **Duffy-null (`ACKR1`) benign ethnic neutropenia** (low baseline neutrophils without increased infection risk).
@@ -27,21 +35,28 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
   - **Red-cell lifespan variants (`G6PD`, hemoglobinopathies)** shifting `HbA1c` independently of true glycemia.
   - **Circadian sampling bias** in morning vs. afternoon cortisol, testosterone, TSH, and serum iron.
 
-### 2. `07-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
+### 3. `08-histamine-kinetics` — Stress-Testing the "Histamine Bucket" Hypothesis with Hard Enzymology
 - **Core question:** Separate rigorous biochemistry from internet folklore by modeling `DAO` (`AOC1`) and `HNMT` enzyme kinetics, population allele frequencies in gnomAD v4.1 across 5 world ancestries, and published clinical challenge thresholds.
 
 ---
 
 ## P1 — Deep-Dive Pipeline
 
-### 5. `08-regulatory-audit` — Non-Coding Variant Attribution Across Our Target Loci
+### 4. `09-enamel-whitening-physics` — Enamel Optics, Abrasivity (`RDA`/`PCR`) & Remineralization Chemistry
+- **Core question:** Why do some "whitening" toothpastes gradually make teeth look *more* yellow over time (thinning translucent enamel via high `RDA` abrasives to expose underlying yellow dentin), while low-RDA formulations pair optical/anti-stain chemistry (`PVP`, polyphosphates, perlite) with **nano-hydroxyapatite (`n-HAp`)** and fluoride remineralization?
+- **Planned modules:**
+  - Public **RDA (Relative Dentin Abrasivity) vs. PCR (Pellicle Cleaning Ratio)** evidence database across major EU/US toothpaste formulations (including low-RDA nano-HAp + phosphate systems vs. charcoal/high-RDA whitening pastes).
+  - Optical Kubelka–Munk enamel-translucency vs. dentin-yellowness model (how enamel thickness loss in µm shifts `CIE L*a*b*` yellowness `b*`).
+  - Salivary pH / critical-pH demineralization kinetics (`pH 5.5` hydroxyapatite vs. `pH 4.5` fluorapatite) + 100% browser-local toothpaste INCI & RDA comparator.
+
+### 5. `10-regulatory-audit` — Non-Coding Variant Attribution Across Our Target Loci
 - **Core question:** Across top GWAS loci from `01-glycoref`, `02-cholu`, `03-nocturnal-dryness`, and `04-meibomian-lipid-film`, separate true causal regulatory variants from linkage-disequilibrium (LD) bystanders using ENCODE cCREs, GTEx eQTLs, conservation, and deep-learning regulatory models.
 
 ### 6. `03-nocturnal-dryness` v0.2 — GTEx eQTL & `FUT2` Salivary Mucin Hydration Analysis
 - Test whether `FUT2` secretor status or `AQP5`/`MUC5B` eQTLs modulate baseline salivary mucin viscosity/expression in GTEx Minor Salivary Gland, and expand the ChEMBL `CHRM3` audit to 60+ common evening medications (antihypertensives, decongestants, bronchodilators, sleep aids).
 
 ### 7. `01-glycoref` v0.5 — External Prospective Clinical Benchmark & LaTeX Preprint Build
-- Compile [`01-glycoref/MANUSCRIPT.md`](./01-glycoref/MANUSCRIPT.md) to submission-ready PDF/LaTeX and integrate structured feedback from clinical biochemists and statistical geneticists.
+- Compile [`01-glycoref/MANUSCRIPT.md`](./01-glycoref/MANUSCRIPT.md) to submission-ready PDF/LaTeX via the Open-Scholar pipeline and integrate structured feedback from clinical biochemists and statistical geneticists.
 
 ---
 
