@@ -1,0 +1,32 @@
+{
+  "n_clinical_drugs_total": 2878,
+  "n_clinical_drugs_docked_4gpcr": 2637,
+  "total_vina_runs_completed": 11020,
+  "n_pass_strict_pareto_antagonist": 18,
+  "n_pains_flagged": 167,
+  "experimental_docking_benchmark": {
+    "n_tested_mrgprx2": 70,
+    "n_actives": 33,
+    "roc_auc_7s8o": 0.6421,
+    "roc_auc_7vdh": 0.6437,
+    "roc_auc_ensemble": 0.6568,
+    "active_median_kcal": -7.331,
+    "inactive_median_kcal": -7.018,
+    "mannwhitney_p_one_sided": 0.012313779938266812
+  },
+  "faers_prospective_validation": {
+    "faers_total_reports": 21054156,
+    "faers_mast_cell_reports": 353712,
+    "n_known_controls": 9,
+    "known_median_ror": 1.24,
+    "n_high_risk_unflagged": 20,
+    "high_risk_median_ror": 0.7,
+    "n_low_risk_controls": 20,
+    "low_risk_median_ror": 1.06,
+    "n_top_candidates": 8,
+    "candidates_median_ror": 1.0,
+    "mannwhitney_high_vs_low_p": 0.47339761412962167,
+    "spearman_rho": -0.108,
+    "spearman_p": 0.5063964999736725
+  }
+}

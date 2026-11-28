@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRGPRX2 3D Cryo-EM Virtual Screen &amp; Multi-Task Safety Atlas — Investigation 06</title>
+  <meta name="description" content="Interactive 3D cryo-EM MRGPRX2 (PDB 7S8O) pocket viewer and searchable ~11,900-run AutoDock Vina + Murcko-scaffold-CV deep learning screen across all approved & Phase 3 clinical drugs." />
+  <link rel="canonical" href="https://estevecastells.github.io/science/mrgprx2-screen/" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111b31;
+      --panel2: #0f172a;
+      --line: #233252;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+      --indigo: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 20px 60px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.85rem;
+    }
+    .topbar a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { text-decoration: underline; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.78rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 780px; font-size: 0.94rem; }
+    .badge {
+      background: rgba(45, 212, 191, 0.14); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+    }
+    .warning-banner {
+      background: rgba(251, 191, 36, 0.10); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.86rem; color: #fef3c7;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+    .kpi .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi .value { font-size: 1.35rem; font-weight: 800; color: var(--amber); margin: 4px 0 2px; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); }
+    .grid3d { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 960px) { .grid3d { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 1.06rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    #viewer3d {
+      width: 100%; height: 430px; position: relative; border-radius: 12px;
+      border: 1px solid var(--line); overflow: hidden; background: #070c17;
+    }
+    .pose-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+    .pose-btn {
+      width: 100%; text-align: left; background: rgba(255,255,255,0.03); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .pose-btn:hover { background: rgba(56, 189, 248, 0.08); border-color: var(--cyan); }
+    .pose-btn.active { background: rgba(45, 212, 191, 0.14); border-color: var(--teal); }
+    .pose-title { font-weight: 700; font-size: 0.86rem; display: flex; justify-content: space-between; gap: 8px; }
+    .pose-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .pill-teal { background: rgba(45, 212, 191, 0.18); color: var(--teal); }
+    .pill-rose { background: rgba(251, 113, 133, 0.18); color: var(--rose); }
+    .pill-amber { background: rgba(251, 191, 36, 0.18); color: var(--amber); }
+    .pill-cyan { background: rgba(56, 189, 248, 0.18); color: var(--cyan); }
+    .filters {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 860px) { .filters { grid-template-columns: 1fr 1fr; } }
+    input[type="text"], select {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--panel2); color: var(--ink); font-size: 0.85rem;
+    }
+    .filter-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-height: 490px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th {
+      position: sticky; top: 0; background: #0d1629; font-size: 0.71rem;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); cursor: pointer;
+    }
+    th:hover { color: var(--cyan); }
+    tr:hover td { background: rgba(56, 189, 248, 0.06); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.76rem; color: var(--muted); margin-top: 8px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 0.8rem; text-align: center; }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">&larr; Open Science Lab</a>
+      <a href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods, Code, 4 Figures &amp; Pytest Suite on GitHub &rarr;</a>
+    </nav>
+
+    <header>
+      <div>
+        <h1>MRGPRX2 3D Virtual Screen &amp; Safety Atlas <span style="font-size:0.95rem;color:var(--teal);font-weight:700;">06</span></h1>
+        <p class="subtitle">
+          <strong>~11,900 real 3D AutoDock Vina runs</strong> across 4 human GPCR cryo-EM/crystal structures (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>)
+          coupled with <strong>75 strict Bemis-Murcko scaffold-split ML/Deep-Learning models</strong> (PyTorch MPS GPU + HistGBDT + RF across 19,440 experimental compounds)
+          and live <strong>openFDA FAERS (21.05M reports)</strong> prospective cross-validation.
+        </p>
+      </div>
+      <div class="badge">100% Static Browser 3D Viewer &mdash; Zero Servers</div>
+    </header>
+
+    <div class="warning-banner">
+      <strong>Strict Computational Research Tool Only:</strong> All docking energies, 3D poses, ML scores, and candidate scaffolds represent <em>computational hypotheses</em> requiring wet-lab calcium-flux / &beta;-hexosaminidase receptor assays.
+      <strong>Never use virtual-screening outputs for medical advice, off-label repurposing, or changing prescribed therapy.</strong>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">3D Vina Runs</div>
+        <div class="value" id="kpiRuns">--</div>
+        <div class="sub">4 GPCRs &times; approved &amp; Ph3 drugs</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Crystal Redocking</div>
+        <div class="value" id="kpiRedock">--</div>
+        <div class="sub">HRH1 (0.60 &Aring;) &amp; CHRM3 (1.14 &Aring;)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Strict Pareto Hits</div>
+        <div class="value" id="kpiPareto">--</div>
+        <div class="sub">Non-cationic, CHRM3/hERG/PAINS clean, BBB&minus;</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Scaffold-CV BBB / M3</div>
+        <div class="value" id="kpiMl">--</div>
+        <div class="sub">Zero shared Murcko scaffolds across folds</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: INTERACTIVE 3D CRYO-EM POCKET VIEWER -->
+    <div class="grid3d">
+      <section class="card" style="margin-bottom:0;">
+        <h2>
+          <span>1. Interactive 3D Cryo-EM Human <code>MRGPRX2</code> Pocket (PDB <code>7S8O</code>, 2.58 &Aring;)</span>
+          <span class="pill pill-cyan" id="activePosePill">Loading 3D...</span>
+        </h2>
+        <div id="viewer3d"></div>
+        <div class="legend-row">
+          <span><strong style="color:#fb7185;">&#9632; Red sticks:</strong> Acidic agonist switch (<code>GLU164</code> / <code>ASP184</code>)</span>
+          <span><strong style="color:#2dd4bf;">&#9632; Teal sticks:</strong> Hydrophobic subpocket (<code>PHE170</code>, <code>TRP243</code>, <code>PHE244</code>, <code>LEU247</code>, <code>TRP248</code>)</span>
+          <span><strong style="color:#fbbf24;">&#9632; Gold ball-stick:</strong> Selected 3D docked ligand</span>
+        </div>
+        <div id="poseMetaBox" style="margin-top:10px;font-size:0.82rem;color:var(--muted);"></div>
+      </section>
+
+      <section class="card" style="margin-bottom:0;">
+        <h2>
+          <span>2. Select 3D Docked Pose</span>
+          <span class="pill pill-teal" id="poseCountPill">-- poses</span>
+        </h2>
+        <p style="margin:0 0 10px;font-size:0.8rem;color:var(--muted);">
+          Drag to rotate, scroll to zoom. Compare how cationic agonists engage the red <code>GLU164/ASP184</code> dyad vs. how non-cationic candidate scaffolds occupy the teal hydrophobic pocket.
+        </p>
+        <div class="pose-list" id="poseList"></div>
+      </section>
+    </div>
+
+    <!-- SECTION 2: SEARCHABLE ~2,878 CLINICAL DRUG VIRTUAL SCREENING TABLE -->
+    <section class="card" style="margin-top:18px;">
+      <h2>
+        <span>3. Full Multi-Modal Clinical Drug Explorer</span>
+        <span class="pill pill-cyan" id="tableCountPill">Loading drugs...</span>
+      </h2>
+
+      <div class="filters">
+        <div>
+          <label class="filter-label">Search drug name or ChEMBL ID</label>
+          <input id="fSearch" type="text" placeholder="e.g., fexofenadine, cetirizine, morphine..." />
+        </div>
+        <div>
+          <label class="filter-label">Preset Filter</label>
+          <select id="fPreset">
+            <option value="all">All Docked Approved &amp; Ph3 Drugs</option>
+            <option value="pareto">Strict Pareto Non-Cationic Candidates</option>
+            <option value="agonist">High-Risk Cationic Salt-Bridge (&le;4.5 &Aring;)</option>
+            <option value="known">Textbook MRGPRX2 Pseudo-Allergens</option>
+            <option value="faers">Drugs with Live openFDA FAERS ROR</option>
+          </select>
+        </div>
+        <div>
+          <label class="filter-label">pH 7.4 Charge Class</label>
+          <select id="fCharge">
+            <option value="all">Any charge</option>
+            <option value="neutral">Neutral</option>
+            <option value="cationic_base">Cationic Base</option>
+            <option value="zwitterion">Zwitterion</option>
+            <option value="anionic_acid">Anionic Acid</option>
+            <option value="quaternary_cation">Quaternary Cation</option>
+          </select>
+        </div>
+        <div>
+          <label class="filter-label">Max CHRM3 Dryness (pChEMBL)</label>
+          <select id="fChrm3">
+            <option value="99">Any CHRM3</option>
+            <option value="5.5">&lt; 5.5 (Dry-Mouth Clean)</option>
+            <option value="6.0">&lt; 6.0</option>
+          </select>
+        </div>
+        <div>
+          <label class="filter-label">Sort By</label>
+          <select id="fSort">
+            <option value="v_ens">Strongest 3D MRGPRX2 (kcal/mol)</option>
+            <option value="par_s">Highest Antagonist Pareto Score</option>
+            <option value="ag_s">Highest Cationic Agonist-Risk Score</option>
+            <option value="periph">Highest Peripheral P(BBB&minus;)</option>
+            <option value="faers_ror">Highest Live FAERS Mast-Cell ROR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Drug</th>
+              <th>Ph</th>
+              <th>Charge (pH 7.4)</th>
+              <th>MRGPRX2 Ens (kcal)</th>
+              <th>CHRM3 3D (kcal)</th>
+              <th>N+&rarr;Dyad (&Aring;)</th>
+              <th>Hydroph.</th>
+              <th>ML MRGPRX2</th>
+              <th>ML CHRM3</th>
+              <th>ML hERG</th>
+              <th>Periph. P(BBB&minus;)</th>
+              <th>FAERS MC ROR</th>
+              <th>Flags</th>
+            </tr>
+          </thead>
+          <tbody id="drugTableBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:8px;font-size:0.77rem;color:var(--muted);">
+        Showing top 150 matching rows for snappy browser performance. Full CSV with all docked drugs is available in the GitHub repository under <code>06-mrgprx2-virtual-screen/data/curated/master_drug_screen.csv</code>.
+      </div>
+    </section>
+
+    <footer>
+      Investigation 06 &middot; MIT License &middot; Data: RCSB PDB (<code>7S8O</code>, <code>7VDH</code>, <code>4U15</code>, <code>3RZE</code>), ChEMBL v3, B3DB, openFDA FAERS.
+      3D rendering powered by <a href="https://3dmol.csb.pitt.edu/" target="_blank" rel="noopener">3Dmol.js</a>.
+      <a href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">GitHub Repository</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      let allRows = [];
+      let posesData = null;
+      let viewer = null;
+
+      async function boot() {
+        const [sumRes, posesRes, tblRes] = await Promise.all([
+          fetch("./data/summary.json"),
+          fetch("./data/top_poses_3d.json"),
+          fetch("./data/screen_table.json")
+        ]);
+        const summary = await sumRes.json();
+        posesData = await posesRes.json();
+        allRows = await tblRes.json();
+
+        // Populate KPIs
+        const st = summary.screen_stats;
+        const ml = summary.ml_benchmarks.tasks;
+        document.getElementById("kpiRuns").textContent = (st.total_vina_runs_completed || 0).toLocaleString();
+        document.getElementById("kpiRedock").textContent =
+          summary.redock.HRH1_3RZE.top1_rmsd_a.toFixed(2) + " / " + summary.redock.CHRM3_4U15.top1_rmsd_a.toFixed(2) + " Å";
+        document.getElementById("kpiPareto").textContent = String(st.n_pass_strict_pareto_antagonist);
+        document.getElementById("kpiMl").textContent =
+          ml.BBB_B3DB.roc_auc_ensemble[0].toFixed(3) + " / " + ml.CHRM3_DRY.r2_ensemble[0].toFixed(2);
+
+        init3DViewer();
+        renderTable();
+      }
+
+      function init3DViewer() {
+        const el = document.getElementById("viewer3d");
+        viewer = $3Dmol.createViewer(el, { backgroundColor: "#070c17" });
+        const listEl = document.getElementById("poseList");
+        document.getElementById("poseCountPill").textContent = posesData.ligands.length + " 3D poses";
+
+        posesData.ligands.forEach((lig, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "pose-btn" + (idx === 0 ? " active" : "");
+          const tagCls = lig.category.includes("Candidate") ? "pill-teal" :
+                         (lig.category.includes("Agonist") ? "pill-rose" : "pill-amber");
+          btn.innerHTML =
+            `<div class="pose-title"><span>${lig.name}</span><span class="pill ${tagCls}">${lig.vina_7s8o.toFixed(2)} kcal</span></div>` +
+            `<div class="pose-sub">${lig.category} &middot; Charge: ${lig.charge} &middot; N+&rarr;Dyad: ${lig.dist_dyad < 50 ? lig.dist_dyad.toFixed(1) + " Å" : "None"}</div>`;
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".pose-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            showPose(idx);
+          });
+          listEl.appendChild(btn);
+        });
+
+        showPose(0);
+      }
+
+      function showPose(idx) {
+        const lig = posesData.ligands[idx];
+        viewer.clear();
+
+        // Add cryo-EM MRGPRX2 7S8O pocket shell
+        const recModel = viewer.addModel(posesData.pocket_pdb, "pdb");
+        recModel.setStyle({}, { cartoon: { color: "#475569", opacity: 0.78 } });
+        // Acidic agonist switch dyad (GLU164, ASP184) in glowing rose sticks
+        recModel.setStyle({ resi: [164, 184] }, { stick: { colorscheme: "redCarbon", radius: 0.22 }, cartoon: { color: "#fb7185" } });
+        // Hydrophobic subpocket (PHE170, TRP243, PHE244, LEU247, TRP248) in teal sticks
+        recModel.setStyle({ resi: [170, 243, 244, 247, 248] }, { stick: { colorscheme: "cyanCarbon", radius: 0.16 }, cartoon: { color: "#2dd4bf" } });
+        viewer.addLabel("GLU164", { position: { resi: 164, atom: "CD" }, backgroundColor: "#991b1b", fontSize: 11, fontColor: "white", backgroundOpacity: 0.85 });
+        viewer.addLabel("ASP184", { position: { resi: 184, atom: "CG" }, backgroundColor: "#991b1b", fontSize: 11, fontColor: "white", backgroundOpacity: 0.85 });
+        viewer.addLabel("TRP243", { position: { resi: 243, atom: "CZ2" }, backgroundColor: "#115e59", fontSize: 10, fontColor: "white", backgroundOpacity: 0.78 });
+
+        // Add selected docked ligand
+        const ligModel = viewer.addModel(lig.pdb, "pdb");
+        ligModel.setStyle({}, { stick: { colorscheme: "yellowCarbon", radius: 0.24 }, sphere: { scale: 0.22, colorscheme: "yellowCarbon" } });
+
+        viewer.zoomTo({ model: ligModel }, 450);
+        viewer.zoom(0.78);
+        viewer.render();
+
+        document.getElementById("activePosePill").textContent = lig.category;
+        const extras = [];
+        extras.push(`<strong>7S8O:</strong> ${lig.vina_7s8o.toFixed(2)} kcal/mol`);
+        extras.push(`<strong>Ensemble:</strong> ${lig.vina_ens.toFixed(2)} kcal/mol`);
+        if (lig.chrm3_pchembl != null) extras.push(`<strong>ML CHRM3:</strong> ${lig.chrm3_pchembl.toFixed(2)} pChEMBL`);
+        if (lig.herg_pchembl != null) extras.push(`<strong>ML hERG:</strong> ${lig.herg_pchembl.toFixed(2)} pChEMBL`);
+        if (lig.peripheral_prob != null) extras.push(`<strong>Peripheral P(BBB&minus;):</strong> ${(100 * lig.peripheral_prob).toFixed(0)}%`);
+        document.getElementById("poseMetaBox").innerHTML = extras.join(" &middot; ");
+      }
+
+      function renderTable() {
+        const q = document.getElementById("fSearch").value.trim().toLowerCase();
+        const preset = document.getElementById("fPreset").value;
+        const chg = document.getElementById("fCharge").value;
+        const maxM3 = parseFloat(document.getElementById("fChrm3").value);
+        const sortBy = document.getElementById("fSort").value;
+
+        let filt = allRows.filter(r => {
+          if (q && !(r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q))) return false;
+          if (preset === "pareto" && !r.par) return false;
+          if (preset === "agonist" && !(r.dyad !== null && r.dyad <= 4.5)) return false;
+          if (preset === "known" && !r.known) return false;
+          if (preset === "faers" && r.faers_ror === null) return false;
+          if (chg !== "all" && r.chg !== chg) return false;
+          if (r.ml_m3 !== null && r.ml_m3 >= maxM3) return false;
+          return true;
+        });
+
+        filt.sort((a, b) => {
+          if (sortBy === "v_ens") return a.v_ens - b.v_ens;
+          const av = a[sortBy] == null ? -999 : a[sortBy];
+          const bv = b[sortBy] == null ? -999 : b[sortBy];
+          return bv - av;
+        });
+
+        document.getElementById("tableCountPill").textContent = filt.length.toLocaleString() + " matching drugs";
+        const body = document.getElementById("drugTableBody");
+        const frag = document.createDocumentFragment();
+        filt.slice(0, 150).forEach(r => {
+          const tr = document.createElement("tr");
+          const flags = [];
+          if (r.par) flags.push('<span class="pill pill-teal">Pareto</span>');
+          if (r.known) flags.push('<span class="pill pill-rose">Known Agonist</span>');
+          if (r.pains) flags.push('<span class="pill pill-amber">PAINS</span>');
+          tr.innerHTML =
+            `<td><strong>${r.name}</strong><br><span style="font-size:0.7rem;color:var(--muted)">${r.id}</span></td>` +
+            `<td>Ph${r.ph}</td>` +
+            `<td>${r.chg}</td>` +
+            `<td style="font-weight:700;color:${r.v_ens <= -8.0 ? "var(--teal)" : "inherit"}">${r.v_ens.toFixed(2)}</td>` +
+            `<td>${r.v_m3 != null ? r.v_m3.toFixed(2) : "—"}</td>` +
+            `<td style="color:${r.dyad != null && r.dyad <= 4.5 ? "var(--rose)" : "var(--muted)"}">${r.dyad != null ? r.dyad.toFixed(1) + " Å" : "None"}</td>` +
+            `<td>${r.hyd}</td>` +
+            `<td>${r.ml_mrg != null ? (100 * r.ml_mrg).toFixed(0) + "%" : "—"}</td>` +
+            `<td style="color:${r.ml_m3 != null && r.ml_m3 >= 6.5 ? "var(--rose)" : "var(--teal)"}">${r.ml_m3 != null ? r.ml_m3.toFixed(2) : "—"}</td>` +
+            `<td style="color:${r.ml_herg != null && r.ml_herg >= 5.5 ? "var(--amber)" : "var(--teal)"}">${r.ml_herg != null ? r.ml_herg.toFixed(2) : "—"}</td>` +
+            `<td>${r.periph != null ? (100 * r.periph).toFixed(0) + "%" : "—"}</td>` +
+            `<td style="font-weight:${r.faers_ror != null && r.faers_ror >= 2 ? 700 : 400};color:${r.faers_ror != null && r.faers_ror >= 2 ? "var(--rose)" : "inherit"}">${r.faers_ror != null ? r.faers_ror.toFixed(2) + "×" : "—"}</td>` +
+            `<td>${flags.join(" ") || "—"}</td>`;
+          frag.appendChild(tr);
+        });
+        body.innerHTML = "";
+        body.appendChild(frag);
+      }
+
+      ["fSearch", "fPreset", "fCharge", "fChrm3", "fSort"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderTable);
+        document.getElementById(id).addEventListener("change", renderTable);
+      });
+
+      boot().catch(err => {
+        document.getElementById("activePosePill").textContent = "Load error";
+        console.error(err);
+      });
+    })();
+  </script>
+</body>
+</html>

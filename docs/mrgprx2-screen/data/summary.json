@@ -1,0 +1,265 @@
+{
+  "screen_stats": {
+    "n_clinical_drugs_total": 2878,
+    "n_clinical_drugs_docked_4gpcr": 2637,
+    "total_vina_runs_completed": 11020,
+    "n_pass_strict_pareto_antagonist": 18,
+    "n_pains_flagged": 167,
+    "experimental_docking_benchmark": {
+      "n_tested_mrgprx2": 70,
+      "n_actives": 33,
+      "roc_auc_7s8o": 0.6421,
+      "roc_auc_7vdh": 0.6437,
+      "roc_auc_ensemble": 0.6568,
+      "active_median_kcal": -7.331,
+      "inactive_median_kcal": -7.018,
+      "mannwhitney_p_one_sided": 0.012313779938266812
+    },
+    "faers_prospective_validation": {
+      "faers_total_reports": 21054156,
+      "faers_mast_cell_reports": 353712,
+      "n_known_controls": 9,
+      "known_median_ror": 1.24,
+      "n_high_risk_unflagged": 20,
+      "high_risk_median_ror": 0.7,
+      "n_low_risk_controls": 20,
+      "low_risk_median_ror": 1.06,
+      "n_top_candidates": 8,
+      "candidates_median_ror": 1.0,
+      "mannwhitney_high_vs_low_p": 0.47339761412962167,
+      "spearman_rho": -0.108,
+      "spearman_p": 0.5063964999736725
+    }
+  },
+  "ml_benchmarks": {
+    "device": "mps",
+    "total_runtime_s": 267.7,
+    "n_clinical_drugs_scored": 2878,
+    "tasks": {
+      "MRGPRX2_ACT": {
+        "task": "MRGPRX2_ACT",
+        "type": "classification",
+        "n_compounds": 128,
+        "n_unique_scaffolds": 105,
+        "n_positives": 56,
+        "pos_rate": 0.4375,
+        "roc_auc_mlp_mps": [
+          0.725,
+          0.6331,
+          0.8136
+        ],
+        "roc_auc_lgb": [
+          0.7436,
+          0.6589,
+          0.824
+        ],
+        "roc_auc_rf": [
+          0.7919,
+          0.7166,
+          0.8655
+        ],
+        "roc_auc_ensemble": [
+          0.7803,
+          0.7029,
+          0.85
+        ],
+        "pr_auc_ensemble": [
+          0.7257,
+          0.6083,
+          0.8322
+        ],
+        "brier_ensemble": 0.1973,
+        "runtime_s": 8.9
+      },
+      "HRH1_PKI": {
+        "task": "HRH1_PKI",
+        "type": "regression",
+        "n_compounds": 1806,
+        "n_unique_scaffolds": 972,
+        "r2_mlp_mps": [
+          0.6039,
+          0.5641,
+          0.6453
+        ],
+        "r2_lgb": [
+          0.6153,
+          0.5863,
+          0.6427
+        ],
+        "r2_rf": [
+          0.5852,
+          0.5594,
+          0.6092
+        ],
+        "r2_ensemble": [
+          0.6515,
+          0.6223,
+          0.6794
+        ],
+        "rmse_ensemble": [
+          0.7358,
+          0.7082,
+          0.7674
+        ],
+        "mae_ensemble": 0.5573,
+        "conformal_90_halfwidth_pchembl": 1.202,
+        "binary_threshold_pchembl": 7.0,
+        "roc_auc_at_threshold": [
+          0.9122,
+          0.8982,
+          0.9254
+        ],
+        "runtime_s": 28.3
+      },
+      "CHRM3_DRY": {
+        "task": "CHRM3_DRY",
+        "type": "regression",
+        "n_compounds": 2506,
+        "n_unique_scaffolds": 1298,
+        "r2_mlp_mps": [
+          0.7103,
+          0.686,
+          0.7336
+        ],
+        "r2_lgb": [
+          0.7268,
+          0.7066,
+          0.7441
+        ],
+        "r2_rf": [
+          0.6997,
+          0.6809,
+          0.7155
+        ],
+        "r2_ensemble": [
+          0.7467,
+          0.7273,
+          0.7627
+        ],
+        "rmse_ensemble": [
+          0.7975,
+          0.771,
+          0.8278
+        ],
+        "mae_ensemble": 0.6021,
+        "conformal_90_halfwidth_pchembl": 1.28,
+        "binary_threshold_pchembl": 6.5,
+        "roc_auc_at_threshold": [
+          0.9359,
+          0.9263,
+          0.9454
+        ],
+        "runtime_s": 39.3
+      },
+      "HERG_CARDIO": {
+        "task": "HERG_CARDIO",
+        "type": "regression",
+        "n_compounds": 10989,
+        "n_unique_scaffolds": 5984,
+        "r2_mlp_mps": [
+          0.4754,
+          0.4552,
+          0.4961
+        ],
+        "r2_lgb": [
+          0.5012,
+          0.484,
+          0.5194
+        ],
+        "r2_rf": [
+          0.4529,
+          0.4377,
+          0.4694
+        ],
+        "r2_ensemble": [
+          0.5208,
+          0.504,
+          0.5385
+        ],
+        "rmse_ensemble": [
+          0.6121,
+          0.5978,
+          0.6283
+        ],
+        "mae_ensemble": 0.4388,
+        "conformal_90_halfwidth_pchembl": 0.923,
+        "binary_threshold_pchembl": 5.5,
+        "roc_auc_at_threshold": [
+          0.8451,
+          0.8379,
+          0.852
+        ],
+        "runtime_s": 135.3
+      },
+      "BBB_B3DB": {
+        "task": "BBB_B3DB",
+        "type": "classification",
+        "n_compounds": 4011,
+        "n_unique_scaffolds": 2289,
+        "n_positives": 2501,
+        "pos_rate": 0.6235,
+        "roc_auc_mlp_mps": [
+          0.8535,
+          0.8427,
+          0.8648
+        ],
+        "roc_auc_lgb": [
+          0.8712,
+          0.8609,
+          0.8823
+        ],
+        "roc_auc_rf": [
+          0.8816,
+          0.8718,
+          0.8926
+        ],
+        "roc_auc_ensemble": [
+          0.8767,
+          0.867,
+          0.8874
+        ],
+        "pr_auc_ensemble": [
+          0.9221,
+          0.9135,
+          0.9313
+        ],
+        "brier_ensemble": 0.1413,
+        "runtime_s": 48.0
+      }
+    }
+  },
+  "redock": {
+    "MRGPRX2_7S8O": {
+      "top1_affinity_kcal": -6.037,
+      "top1_rmsd_a": 3.837,
+      "best_of_9_rmsd_a": 2.221,
+      "n_native_heavy": 23,
+      "n_docked_heavy": 23,
+      "runtime_s_exh32": 5.35
+    },
+    "MRGPRX2_7VDH": {
+      "top1_affinity_kcal": -6.894,
+      "top1_rmsd_a": 4.582,
+      "best_of_9_rmsd_a": 3.352,
+      "n_native_heavy": 38,
+      "n_docked_heavy": 38,
+      "runtime_s_exh32": 49.5
+    },
+    "CHRM3_4U15": {
+      "top1_affinity_kcal": -9.758,
+      "top1_rmsd_a": 1.142,
+      "best_of_9_rmsd_a": 1.138,
+      "n_native_heavy": 26,
+      "n_docked_heavy": 26,
+      "runtime_s_exh32": 13.39
+    },
+    "HRH1_3RZE": {
+      "top1_affinity_kcal": -10.912,
+      "top1_rmsd_a": 0.6,
+      "best_of_9_rmsd_a": 0.6,
+      "n_native_heavy": 21,
+      "n_docked_heavy": 21,
+      "runtime_s_exh32": 4.88
+    }
+  }
+}

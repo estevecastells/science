@@ -17,5 +17,11 @@ personal_data/
 .secrets/
 .env
 .env.*
+06-mrgprx2-virtual-screen/data/raw/chembl_*_raw.json
+06-mrgprx2-virtual-screen/data/raw/chembl_herg_activities.json
+06-mrgprx2-virtual-screen/data/raw/chembl_chrm3_activities.json
+06-mrgprx2-virtual-screen/data/raw/chembl_hrh1_activities.json
+06-mrgprx2-virtual-screen/data/dock_scratch/
+*.pdbqt
 
 
