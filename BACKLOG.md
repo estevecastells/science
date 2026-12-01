@@ -49,26 +49,34 @@ Want to critique a hypothesis, point to a better dataset, or co-author an invest
   - Optical Kubelka–Munk enamel-translucency vs. dentin-yellowness model (how enamel thickness loss in µm shifts `CIE L*a*b*` yellowness `b*`).
   - Salivary pH / critical-pH demineralization kinetics (`pH 5.5` hydroxyapatite vs. `pH 4.5` fluorapatite) + 100% browser-local toothpaste INCI & RDA comparator.
 
-### 5. `10-regulatory-audit` — Non-Coding Variant Attribution Across Our Target Loci
+### 5. `10-neuroimmune-stress-axis` — Cutaneous Neuro-Immune Stress Signaling, Pleiotropy & N-of-1 Confounder Separation
+- **Core question:** How does chronic psychological/autonomic stress translate into peripheral skin, nerve, and musculoskeletal symptoms — and where does real neuro-immune amplification end and confounding/coincidence begin?
+- **Planned modules:**
+  - **GTEx v2 54-tissue stress–itch co-expression atlas:** Quantify how peripheral HPA-axis & glucocorticoid-resistance genes (`CRHR1`, `NR3C1`, `FKBP5`, `ADRB2`, `TAC1`, `NGF`) co-express with histaminergic vs. non-histaminergic itch/mast-cell modules (`HRH1`, `MRGPRX2`, `FCER1A`, `IL31RA`, `TRPV1`, `TRPA1`) in Human Skin vs. colon/gut, skeletal muscle, and vascular tissues.
+  - **Neuro-immune target trial audit (Open Targets + ChEMBL + ClinicalTrials):** Compare why single-target neuropeptide blockers (e.g., `NK1R`/`TACR1` antagonists) showed mixed Phase 3 outcomes in chronic pruritus relative to `MRGPRX2`, `IL-31`, and `JAK` branches.
+  - **GWAS Catalog pleiotropy test:** Measure shared genetic architecture ("systemic gain knob") vs. organ-specific risk loci across chronic back pain, IBS, migraine, urticaria/pruritus, and stress-reactivity traits.
+  - **Browser-local N-of-1 Lag & Confounder Analyzer:** 100% local time-series tool testing discordant days and separating true stress lag (immediate sympathetic reflex vs. next-morning sleep/cortisol shift vs. multi-day load) from riding confounders (ambient heat, exertion, caffeine, sleep debt).
+
+### 6. `11-regulatory-audit` — Non-Coding Variant Attribution Across Our Target Loci
 - **Core question:** Across top GWAS loci from `01-glycoref`, `02-cholu`, `03-nocturnal-dryness`, and `04-meibomian-lipid-film`, separate true causal regulatory variants from linkage-disequilibrium (LD) bystanders using ENCODE cCREs, GTEx eQTLs, conservation, and deep-learning regulatory models.
 
-### 6. `03-nocturnal-dryness` v0.2 — GTEx eQTL & `FUT2` Salivary Mucin Hydration Analysis
+### 7. `03-nocturnal-dryness` v0.2 — GTEx eQTL & `FUT2` Salivary Mucin Hydration Analysis
 - Test whether `FUT2` secretor status or `AQP5`/`MUC5B` eQTLs modulate baseline salivary mucin viscosity/expression in GTEx Minor Salivary Gland, and expand the ChEMBL `CHRM3` audit to 60+ common evening medications (antihypertensives, decongestants, bronchodilators, sleep aids).
 
-### 7. `01-glycoref` v0.5 — External Prospective Clinical Benchmark & LaTeX Preprint Build
+### 8. `01-glycoref` v0.5 — External Prospective Clinical Benchmark & LaTeX Preprint Build
 - Compile [`01-glycoref/MANUSCRIPT.md`](./01-glycoref/MANUSCRIPT.md) to submission-ready PDF/LaTeX via the Open-Scholar pipeline and integrate structured feedback from clinical biochemists and statistical geneticists.
 
 ---
 
 ## P2 — Infrastructure & Community
 
-### 8. Automated Reproducibility CI (GitHub Actions)
+### 9. Automated Reproducibility CI (GitHub Actions)
 - Run `pytest` across all packages, verify JS syntax & link integrity under `docs/`, validate `SHA256SUMS.txt` provenance manifests, and guard against accidental large binaries on every push/PR.
 
-### 9. Interactive Visual Explainers ("Distill-Style" Open Medicine)
+### 10. Interactive Visual Explainers ("Distill-Style" Open Medicine)
 - Pair technical preprints with scannable, jargon-free visual essays on `estevecastells.github.io/science/`.
 
-### 10. Structured Expert Review Workflow (`CONTRIBUTING.md` & Issue Templates)
+### 11. Structured Expert Review Workflow (`CONTRIBUTING.md` & Issue Templates)
 - Lightweight GitHub issue templates (*"Report a biological/statistical flaw"*, *"Suggest a public dataset"*, *"Propose a new investigation"*).
 
 ---
