@@ -100,6 +100,35 @@ Applying all 9 strict filters simultaneously (**Zero PAINS**, **non-withdrawn**,
 
 ---
 
+### 5. v0.2 Independent `CellGemma` (`google/cellgemma-e4b`) Whole-Cell Transcriptional Safety & Name-vs-SMILES Blind Audit
+
+To test whether Google DeepMind's newly released open biological foundation model (**`google/cellgemma-e4b`**, Apache 2.0, Gemma 4 E4B) adds an orthogonal whole-cell safety layer on top of 3D pocket docking—and to audit how much CellGemma truly reads molecular SMILES structure versus memorized drug names—we executed **22 live local `Q6_K` inferences** (verified `USER_DEFINED` gene-token vocabulary + 15 BF16 overflow-protected layers + official Stage-2 `tahoe` `ExpressionDecoder`, control cell `95_006_105-lib_1873`, `S = 1,543`, `0.5 µM`, `T = 0.7`):
+
+1. **Name-vs-SMILES Blind Ablation Audit (All 3 Passed — Proving Genuine SMILES Reading):**
+   Replacing drug names with completely neutral blind IDs (`Compound_Alpha_01`, `Compound_Beta_02`, `Compound_Gamma_03`) while keeping canonical SMILES identical closely tracked the `T = 0.7` stochastic replicate ceiling:
+   - **Stochastic Replicate Ceiling (`Panobinostat` seed 42 vs. seed 137):** Residual cosine = **`0.885`** (`Top-50 Jaccard = 0.60`).
+   - **Blind `Tucidinostat` (`Compound_Beta_02`) vs. Named:** **`cos = 0.835`** (`Jaccard = 0.65`) — practically indistinguishable from sampling noise!
+   - **Blind `Panobinostat` (`Compound_Alpha_01`) vs. Named:** **`cos = 0.790`** (`0.821` vs. seed 137; `Jaccard = 0.57`) — recovering `+H1-0`, `+H3-3B`, `+CALR`, `-MDM2`, `+HSPA5`, `+HSP90AA1`, `-SERPINE1` from SMILES alone.
+   - **Blind `Dexamethasone` (`Compound_Gamma_03`) vs. Named:** **`cos = 0.730`** (`Jaccard = 0.51`).
+
+2. **Monotonic Structural Analog & Enantiomer Sensitivity:**
+   - **Enantiomer Pair (`Cetirizine` racemate vs. `Levocetirizine` `(R)`-enantiomer):** **`cos = 0.770`** (`Jaccard = 0.54`).
+   - **Close Structural Analogs (`Dolutegravir` vs. `Cabotegravir`, 6- vs. 5-membered ring):** **`cos = 0.533`** (`Jaccard = 0.28`).
+   - **Shared GR Class (`Dexamethasone` vs. endogenous `Hydrocortisone`):** **`cos = 0.336`** (`Jaccard = 0.12`).
+   - **Topical Vitamin D3 Analogs (`Calcipotriene` vs. `Tacalcitol`):** **`cos = 0.247`** (`Jaccard = 0.09`).
+   - **Metabolic Parent vs. Zwitterionic Acid (`Cetirizine` vs. `Hydroxyzine`):** **`cos = 0.161`** (`Jaccard = 0.08`).
+   - **Unrelated Negative Control (`Panobinostat` vs. `Indapamide`):** **`cos = 0.040`** (`Jaccard = 0.015` — clean null).
+
+3. **Brutally Honest Negative Findings & Epithelial Domain Boundaries:**
+   - **Tahoe A549 is NOT a mast cell:** Baseline expression has `MRGPRX2 = 0.0`, `FCER1A = 0.0`, `HDC = 0.0`, and `CHRM3 = 0.0` (while `NR3C1 = 0.348`, `PER1 = 0.321`, `HRH1 = 0.174`). CellGemma therefore audits *whole-cell off-target transcriptional liability*, not `MRGPRX2` antagonism.
+   - **HDAC Subtype Split (`Panobinostat` vs. `Tucidinostat`, `cos = 0.032`):** Both induced `+H1-0` (`+0.028` named / `+0.068` blind for `Tucidinostat`, which also carried the broadest Pareto pathway footprint with `5` hits across `chromatin`, `MAPK`, `cortisol/clock`, and `VDR`), yet globally the pan-HDAC hydroxamate (`L2 = 0.774`, `10` hits) and class-I benzamide (`L2 = 0.645`) remained orthogonal.
+   - **Epithelial Blindness on Hematopoietic Toxicity:** **`Duvelisib`** (`PI3Kδ/γ` inhibitor with an FDA boxed warning!) showed the second-lowest L2 (`0.612`) in Tahoe epithelial cells alongside benign non-oncology scaffolds (`Cabotegravir 0.608`, `Indapamide 0.621`)—proving that a quiet epithelial cancer-line signature does *not* clear lymphoid/immune toxicities.
+   - **Glucocorticoid Null & OOD Quirks:** Neither `Dexamethasone` nor `Hydrocortisone` induced textbook `FKBP5`/`PER1`/`TSC22D3`/`DUSP1` within top-70 DEGs (where baseline `FKBP5 = 0.0`), instead consistently inducing NF-κB brake **`+TNIP1`** (all 3 runs) and suppressing circadian paralog **`-BMAL2`** (both Dex runs) and **`-OSMR`** (IL-31 receptor β). Unexpectedly, `Fexofenadine` (`L2 = 0.679`) induced mitochondrial OXPHOS transcripts (`MT-ATP6/CO1/ND1/ND2/ND4/ND5`, negative cosine `-0.15` to `-0.22` vs. cetirizine/dex)—an OOD quirk in epithelial cancer cells reported transparently rather than filtered.
+
+![CellGemma v0.2 Transcriptional Off-Target & Name-vs-SMILES Blind Ablation Audit](./figures/fig5_cellgemma_transcriptional_audit.png)
+
+---
+
 ## Reproducibility & Automated Verification
 
 ```bash
@@ -122,6 +151,10 @@ cd 06-mrgprx2-virtual-screen
 .venv/bin/python scripts/06_generate_figures.py
 .venv/bin/python scripts/07_export_webapp_data.py
 
-# 6. Verify all scientific & non-leakage invariants
+# 6. v0.2 CellGemma whole-cell transcriptional & Name-vs-SMILES audit (requires local llama-server on :8080)
+.venv/bin/python scripts/08_cellgemma_transcriptional_audit.py --mode focused --n-predict 140
+.venv/bin/python scripts/09_cellgemma_figures_and_export.py
+
+# 7. Verify all scientific, non-leakage & CellGemma audit invariants
 .venv/bin/pytest -q
 ```

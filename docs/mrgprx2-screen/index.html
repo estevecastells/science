@@ -112,19 +112,19 @@
   <div class="wrap">
     <nav class="topbar">
       <a href="../">&larr; Open Science Lab</a>
-      <a href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods, Code, 4 Figures &amp; Pytest Suite on GitHub &rarr;</a>
+      <a href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods, Code, 5 Figures &amp; Pytest Suite on GitHub &rarr;</a>
     </nav>
 
     <header>
       <div>
-        <h1>MRGPRX2 3D Virtual Screen &amp; Safety Atlas <span style="font-size:0.95rem;color:var(--teal);font-weight:700;">06</span></h1>
+        <h1>MRGPRX2 3D Virtual Screen &amp; Safety Atlas <span style="font-size:0.95rem;color:var(--teal);font-weight:700;">06 &middot; v0.2</span></h1>
         <p class="subtitle">
-          <strong>~11,900 real 3D AutoDock Vina runs</strong> across 4 human GPCR cryo-EM/crystal structures (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>)
-          coupled with <strong>75 strict Bemis-Murcko scaffold-split ML/Deep-Learning models</strong> (PyTorch MPS GPU + HistGBDT + RF across 19,440 experimental compounds)
-          and live <strong>openFDA FAERS (21.05M reports)</strong> prospective cross-validation.
+          <strong>11,364 real 3D AutoDock Vina runs</strong> across 4 human GPCR cryo-EM/crystal structures (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>),
+          <strong>75 strict Bemis-Murcko scaffold-split ML models</strong> (19,440 compounds), live <strong>openFDA FAERS (21.05M reports)</strong> cross-validation,
+          and <strong>v0.2 Google DeepMind <code>CellGemma</code> (<code>google/cellgemma-e4b</code>)</strong> whole-cell transcriptional off-target &amp; Name-vs-SMILES blind audits.
         </p>
       </div>
-      <div class="badge">100% Static Browser 3D Viewer &mdash; Zero Servers</div>
+      <div class="badge">100% Static Browser 3D &amp; CellGemma Explorer &mdash; Zero Servers</div>
     </header>
 
     <div class="warning-banner">
@@ -263,8 +263,60 @@
       </div>
     </section>
 
+    <!-- SECTION 3: CELLGEMMA V0.2 WHOLE-CELL TRANSCRIPTIONAL OFF-TARGET & NAME-VS-SMILES AUDIT -->
+    <section class="card" style="margin-top:18px;">
+      <h2>
+        <span>4. CellGemma v0.2 Whole-Cell Transcriptional Audit (<code>google/cellgemma-e4b</code>)</span>
+        <span class="pill pill-teal" id="cgCountPill">Loading CellGemma...</span>
+      </h2>
+      <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+        Orthogonal whole-cell perturbation screen (Tahoe A549 human cells, <code>0.5 &micro;M</code>, official Stage-2 <code>ExpressionDecoder</code>) auditing
+        which v0.1 <code>MRGPRX2</code> Pareto candidates carry hidden chromatin/p53/proteostasis cytotoxicity liabilities, alongside independent
+        <strong>Name-vs-SMILES blind ablations</strong> and <strong>enantiomer/analog sensitivity tests</strong>.
+      </p>
+      <div id="cgDomainNote" style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.32);border-radius:10px;padding:10px 12px;font-size:0.79rem;color:#fde68a;margin-bottom:12px;"></div>
+
+      <div id="cgPairGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px;"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:10px;">
+        <div style="min-width:220px;">
+          <label class="filter-label">Filter CellGemma Group</label>
+          <select id="cgGroupFilter">
+            <option value="all">All Audited Runs</option>
+            <option value="pareto_candidate">v0.1 Pareto Candidates</option>
+            <option value="positive_control">Positive Controls (Panobinostat, Trametinib, Dex, Cortisol)</option>
+            <option value="blind_smiles_ablation">Name-vs-SMILES Blind Ablations</option>
+            <option value="h1_antihistamine">Clinical H1 Antihistamines</option>
+          </select>
+        </div>
+        <div style="font-size:0.77rem;color:var(--muted);padding-bottom:6px;">
+          Sorted by global residual shift <code>&Vert;&delta;<sub>res</sub>&Vert;<sub>2</sub></code> (descending). High chromatin/p53/proteostasis shift flags systemic off-target liability missed by 3D pocket docking.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Compound (Prompt Name)</th>
+              <th>Class / Role</th>
+              <th>&Vert;&delta;<sub>res</sub>&Vert;<sub>2</sub></th>
+              <th>Chromatin / HDAC</th>
+              <th>p53 / DNA</th>
+              <th>ER / Stress</th>
+              <th>MAPK</th>
+              <th>Cortisol / Clock</th>
+              <th>Top +UP Residual Genes</th>
+              <th>Top &minus;DOWN Residual Genes</th>
+            </tr>
+          </thead>
+          <tbody id="cgTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <footer>
-      Investigation 06 &middot; MIT License &middot; Data: RCSB PDB (<code>7S8O</code>, <code>7VDH</code>, <code>4U15</code>, <code>3RZE</code>), ChEMBL v3, B3DB, openFDA FAERS.
+      Investigation 06 v0.2 &middot; MIT License &middot; Data: RCSB PDB (<code>7S8O</code>, <code>7VDH</code>, <code>4U15</code>, <code>3RZE</code>), ChEMBL v3, B3DB, openFDA FAERS, Google DeepMind <code>google/cellgemma-e4b</code> (Apache 2.0).
       3D rendering powered by <a href="https://3dmol.csb.pitt.edu/" target="_blank" rel="noopener">3Dmol.js</a>.
       <a href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">GitHub Repository</a>
     </footer>
@@ -276,17 +328,22 @@
 
       let allRows = [];
       let posesData = null;
+      let cgData = null;
       let viewer = null;
 
       async function boot() {
-        const [sumRes, posesRes, tblRes] = await Promise.all([
+        const [sumRes, posesRes, tblRes, cgRes] = await Promise.all([
           fetch("./data/summary.json"),
           fetch("./data/top_poses_3d.json"),
-          fetch("./data/screen_table.json")
+          fetch("./data/screen_table.json"),
+          fetch("./data/cellgemma_audit.json").catch(() => null)
         ]);
         const summary = await sumRes.json();
         posesData = await posesRes.json();
         allRows = await tblRes.json();
+        if (cgRes && cgRes.ok) {
+          cgData = await cgRes.json();
+        }
 
         // Populate KPIs
         const st = summary.screen_stats;
@@ -300,6 +357,91 @@
 
         init3DViewer();
         renderTable();
+        renderCellGemma();
+      }
+
+      function renderCellGemma() {
+        const pill = document.getElementById("cgCountPill");
+        if (!cgData || !cgData.runs) {
+          pill.textContent = "Pending data";
+          return;
+        }
+        pill.textContent = cgData.runs.length + " live runs";
+        const dom = cgData.domain_boundary_audit_tahoe_ctrl || {};
+        document.getElementById("cgDomainNote").innerHTML =
+          `<strong>Honest Domain Boundary (Tahoe A549 Control <code>${cgData.control_cell_id}</code>):</strong> ` +
+          `Baseline expression has <code>MRGPRX2 = ${dom.MRGPRX2}</code> &amp; <code>FCER1A = ${dom.FCER1A}</code> (not mast cells!), ` +
+          `while <code>NR3C1 = ${dom.NR3C1}</code>, <code>HRH1 = ${dom.HRH1}</code>, and <code>PER1 = ${dom.PER1}</code> are expressed. ` +
+          `CellGemma therefore audits <em>whole-cell off-target transcriptional liabilities &amp; model sensitivity</em>, not MRGPRX2 receptor antagonism.`;
+
+        const pairSpecs = [
+          ["panobinostat_seed42_vs_seed137", "Replicate Noise Floor", "Panobinostat (Seed 42 vs 137)", "var(--indigo)"],
+          ["panobinostat_named_vs_blind_smiles", "Name-vs-SMILES Blind", "Panobinostat vs Compound_Alpha", "var(--amber)"],
+          ["tucidinostat_named_vs_blind_smiles", "Name-vs-SMILES Blind", "Tucidinostat vs Compound_Beta", "var(--amber)"],
+          ["dexamethasone_named_vs_blind_smiles", "Name-vs-SMILES Blind", "Dexamethasone vs Compound_Gamma", "var(--amber)"],
+          ["panobinostat_vs_tucidinostat_hdac", "Shared HDACi Class", "Panobinostat vs Tucidinostat", "var(--rose)"],
+          ["dexamethasone_vs_hydrocortisone_gr", "Shared Cortisol/GR", "Dexamethasone vs Hydrocortisone", "var(--teal)"],
+          ["cetirizine_vs_levocetirizine_enantiomers", "Enantiomer Pair", "Cetirizine vs Levocetirizine", "var(--cyan)"],
+          ["dolutegravir_vs_cabotegravir_analogs", "HIV-Integrase Analogs", "Dolutegravir vs Cabotegravir", "var(--teal)"],
+          ["calcipotriene_vs_tacalcitol_vitd3", "Topical Vit-D3 Analogs", "Calcipotriene vs Tacalcitol", "var(--teal)"],
+          ["panobinostat_vs_indapamide_negative_pair", "Unrelated Negative Pair", "Panobinostat vs Indapamide", "var(--muted)"]
+        ];
+        const pairs = cgData.key_pair_comparisons || {};
+        const pGrid = document.getElementById("cgPairGrid");
+        pGrid.innerHTML = "";
+        pairSpecs.forEach(([key, title, sub, color]) => {
+          const v = pairs[key];
+          if (!v) return;
+          const div = document.createElement("div");
+          div.style.cssText = "background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;";
+          div.innerHTML =
+            `<div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:${color};font-weight:700;">${title}</div>` +
+            `<div style="font-size:1.18rem;font-weight:800;margin:2px 0;">cos ${v.cosine_residual.toFixed(2)} <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">· Jac ${v.jaccard_top50.toFixed(2)}</span></div>` +
+            `<div style="font-size:0.73rem;color:var(--muted);">${sub}</div>`;
+          pGrid.appendChild(div);
+        });
+
+        renderCellGemmaTable();
+      }
+
+      function renderCellGemmaTable() {
+        if (!cgData || !cgData.runs) return;
+        const grp = document.getElementById("cgGroupFilter").value;
+        const rows = cgData.runs
+          .filter(r => grp === "all" || r.group === grp)
+          .slice()
+          .sort((a, b) => b.l2_residual_norm - a.l2_residual_norm);
+
+        const body = document.getElementById("cgTableBody");
+        const frag = document.createDocumentFragment();
+        const pwCell = (pw) => {
+          if (!pw || !pw.n_hits) return '<span style="color:#475569;">&middot;</span>';
+          const cls = pw.n_hits >= 3 ? "pill-rose" : (pw.n_hits >= 2 ? "pill-amber" : "pill-cyan");
+          return `<span class="pill ${cls}" title="${(pw.hits || []).join(", ")}">${pw.n_hits}g (${pw.mean_abs_res.toFixed(3)})</span>`;
+        };
+        rows.forEach(r => {
+          const tr = document.createElement("tr");
+          const upStr = (r.top_up || []).slice(0, 4).map(x => `+${x.gene}`).join(" ");
+          const dnStr = (r.top_down || []).slice(0, 4).map(x => `-${x.gene}`).join(" ");
+          const p = r.pathways || {};
+          const tag = r.group === "blind_smiles_ablation"
+            ? ' <span class="pill pill-amber">BLIND</span>'
+            : (r.group === "positive_control" ? ' <span class="pill pill-cyan">CTRL</span>' : "");
+          tr.innerHTML =
+            `<td><strong>${r.prompt_drug_name}</strong>${tag}<br><span style="font-size:0.7rem;color:var(--muted);">${r.canonical_name}</span></td>` +
+            `<td style="font-size:0.76rem;color:var(--muted);">${r.mech_class}</td>` +
+            `<td style="font-weight:800;color:${r.l2_residual_norm >= 0.45 ? "var(--rose)" : "var(--teal)"}">${r.l2_residual_norm.toFixed(3)}</td>` +
+            `<td>${pwCell(p.chromatin_hdac)}</td>` +
+            `<td>${pwCell(p.p53_dna_damage)}</td>` +
+            `<td>${pwCell(p.proteostasis_er_stress)}</td>` +
+            `<td>${pwCell(p.mapk_growth)}</td>` +
+            `<td>${pwCell(p.glucocorticoid_clock)}</td>` +
+            `<td style="font-family:monospace;font-size:0.74rem;color:var(--teal);">${upStr}</td>` +
+            `<td style="font-family:monospace;font-size:0.74rem;color:var(--rose);">${dnStr}</td>`;
+          frag.appendChild(tr);
+        });
+        body.innerHTML = "";
+        body.appendChild(frag);
       }
 
       function init3DViewer() {
@@ -418,6 +560,7 @@
         document.getElementById(id).addEventListener("input", renderTable);
         document.getElementById(id).addEventListener("change", renderTable);
       });
+      document.getElementById("cgGroupFilter").addEventListener("change", renderCellGemmaTable);
 
       boot().catch(err => {
         document.getElementById("activePosePill").textContent = "Load error";

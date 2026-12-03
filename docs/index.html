@@ -235,13 +235,13 @@
     </article>
 
     <article class="card">
-      <span class="tag">Investigation 05 &middot; Chronobiology, Pharmacovigilance &amp; Cutaneous Immunology (v0.1)</span>
-      <h2>Circadian Immune Lab — Morning Mast-Cell Flares, H1 Chronopharmacology &amp; openFDA Withdrawal Audit</h2>
+      <span class="tag">Investigation 05 &middot; Chronobiology, Pharmacovigilance, Immunology &amp; CellGemma (v0.2)</span>
+      <h2>Circadian Immune Lab — Morning Flares, openFDA Withdrawal Audit &amp; CellGemma PBMC/Stress-Clock Lab</h2>
       <p>
         Independently reproduces the <strong>FDA May 2025 cetirizine / levocetirizine withdrawal pruritus signal</strong> across
-        <strong>21.05M live openFDA FAERS reports</strong> (indication-controlled active-comparator ROR <strong>6.6&times;</strong> &amp; <strong>4.2&times;</strong> vs. all 6 control H1s at parity),
-        maps a live <strong>GTEx v2 54-tissue skin-clock hub</strong> (<code>NR1D1</code>, <code>PER2</code>, <code>FCER1A</code>, <code>MRGPRX2</code> all rank <strong>#1 in Human Skin</strong>),
-        and simulates coupled 24-hour dawn vulnerability &amp; H1 dosing timing locally in your browser.
+        <strong>21.05M live openFDA FAERS reports</strong> (active-comparator ROR <strong>6.6&times;</strong> &amp; <strong>4.2&times;</strong>),
+        maps a live <strong>GTEx v2 54-tissue skin-clock hub</strong> (<code>NR1D1</code>, <code>PER2</code>, <code>FCER1A</code>, <code>MRGPRX2</code> all #1 in Skin),
+        and adds a <strong>v0.2 live <code>CellGemma</code> (<code>google/cellgemma-e4b</code>)</strong> audit across primary 10x human PBMC monocytes &amp; <code>k562</code> cortisol-clock CRISPRi.
       </p>
       <div class="stats">
         <div class="stat">
@@ -253,23 +253,24 @@
           <span>NR1D1 (525 TPM), PER2, FCER1A &amp; MRGPRX2 all peak #1/54 GTEx tissues in Skin</span>
         </div>
         <div class="stat">
-          <strong>+23 pts Dawn RO</strong>
-          <span>Modeled 07:00&ndash;09:00 H1 trough gap: 08:00 AM (57%) vs. 22:00 PM (80%) cetirizine</span>
+          <strong>12 CellGemma Runs</strong>
+          <span>IFNG (9 ISGs), zero-shot IL-6 (cos 0.69 vs TNF), NR1D1&rarr;+BHLHE40 &amp; NR3C1+FKBP5 epistasis</span>
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./circadian-immune/">Open Circadian Immune Lab</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/05-circadian-immune">Read openFDA + GTEx Audit &amp; 2 Figures</a>
+        <a class="btn btn-primary" href="./circadian-immune/">Open Circadian Immune Lab v0.2</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/05-circadian-immune">Read openFDA + GTEx + CellGemma Audit &amp; 3 Figures</a>
       </div>
     </article>
 
     <article class="card">
-      <span class="tag">Investigation 06 &middot; Structure-Based 3D Docking, Deep Learning (MPS GPU) &amp; Pharmacovigilance</span>
-      <h2>MRGPRX2 3D Virtual Screen — 11,364 AutoDock Vina Runs, Scaffold-CV ML &amp; Interactive 3Dmol Pocket Viewer</h2>
+      <span class="tag">Investigation 06 &middot; 3D Cryo-EM Docking, Scaffold-CV Deep Learning, FAERS &amp; CellGemma (v0.2)</span>
+      <h2>MRGPRX2 3D Virtual Screen — 11,364 Vina Runs, 75 Scaffold Models &amp; CellGemma Blind-SMILES Audit</h2>
       <p>
-        A ~6-hour Apple M5 Pro overnight compute run docking <strong>2,637 approved &amp; Phase-3 human drugs</strong> across <strong>4 cryo-EM/crystal human GPCRs</strong>
-        (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>), coupled with <strong>75 strict Bemis-Murcko scaffold-split ML/Deep-Learning models</strong>
-        (19,440 experimental compounds) and honest <strong>live openFDA FAERS (21.05M reports)</strong> prospective testing&mdash;paired with an interactive 3D cryo-EM pocket explorer.
+        Docks <strong>2,637 approved &amp; Phase-3 human drugs</strong> across <strong>4 experimental human GPCRs</strong>
+        (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>), pairs <strong>75 strict Bemis-Murcko scaffold-split ML models</strong>
+        with honest <strong>openFDA FAERS</strong> testing, and adds a <strong>v0.2 live <code>CellGemma</code> (<code>google/cellgemma-e4b</code>)</strong> transcriptional off-target &amp;
+        Name-vs-SMILES blind ablation audit (<code>cos 0.73&ndash;0.84</code> proving genuine chemical-structure reading).
       </p>
       <div class="stats">
         <div class="stat">
@@ -281,13 +282,13 @@
           <span>Zero shared Murcko scaffolds: BBB AUC 0.877, CHRM3 R&sup2; 0.747 (AUC 0.936), hERG AUC 0.845</span>
         </div>
         <div class="stat">
-          <strong>18 Pareto Scaffolds</strong>
-          <span>Non-cationic, PAINS/CHRM3/hERG clean, BBB&minus; (plus honest FAERS null test &amp; dye red flag)</span>
+          <strong>cos 0.73&ndash;0.84 Blind</strong>
+          <span>22 live CellGemma runs: blind SMILES ablations pass; cetirizine/levocetirizine 0.77; negative 0.04</span>
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./mrgprx2-screen/">Launch 3D Cryo-EM Viewer &amp; Drug Atlas</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods &amp; 4 Figures</a>
+        <a class="btn btn-primary" href="./mrgprx2-screen/">Launch 3D Cryo-EM &amp; CellGemma Atlas v0.2</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods &amp; 5 Figures</a>
       </div>
     </article>
 

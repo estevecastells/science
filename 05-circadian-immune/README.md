@@ -88,9 +88,33 @@ Combining published cutaneous chronobiology (Nakao/Nakamura circadian mast-cell 
 
 ---
 
+### 4. v0.2 Live `CellGemma` (`google/cellgemma-e4b`) Perturbation Audit: Human PBMC Cytokines & Cortisol-Clock CRISPRi
+
+To stress-test Google DeepMind's newly released open foundation model (**`google/cellgemma-e4b`**, Apache 2.0, Gemma 4 E4B two-stage residual perturbation model) on immune-stress & circadian biology, we ran **12 live local `Q6_K` inferences** (verified `USER_DEFINED` whole-gene tokens + 15 BF16 overflow-protected layers + official Stage-2 `ExpressionDecoder`s) across two complementary human cellular contexts:
+
+1. **Primary Human CD14+ PBMC Monocyte Cytokine Screen (`n = 354` real 10x Genomics `pbmc3k` cells, official `parse` 10M PBMC decoder normalized to DeepMind's exact Table M.4 library depth `S = 52,998`):**
+   - **Th1 Positive Control (`IFNG`):** Nailed textbook human monocyte IFN-γ activation (`9` canonical ISGs in top 80 DEGs; **`+CXCL10` #1, `+CXCL9` #2, `+GBP1` #3, `+GBP5` #4, `+IDO1`, `+STAT1`, `+HLA-DRA`, `+B2M`**; downregulation of `-S100A9`, `-S100A8`, `-JUNB`, `-FOS`, `-DUSP1`), orthogonal to `TNF` (`cos = 0.083`).
+   - **Zero-Shot Stress Cytokine (`IL6`, explicitly held out as a zero-shot anchor in CellGemma's Parse benchmark):** Predicted acute-phase pro-inflammatory monocyte activation (**`+MMP9`, `+CXCL8` [IL-8], `+CTSB`, `+PLA2G7`, `+CTSL`**, `-S100A9`, `-S100A8`), clustering tightly with `TNF` (`cos = 0.691`).
+   - **Honest Caveats on Type-2 & Pruritic Cytokines (`IL4`, `IL13`, `IL31`):** On resting blood monocytes, `IL4` drove complement `C1q` genes (`+C1QB`, `+C1QA`, `+C1QC`; `‖δ_res‖₂ = 3.39`) while `IL13` drove MHC-II / `TMEM176A/B` (`‖δ_res‖₂ = 1.82`), with low overlap between the two (`cos = 0.117`) and `0` hits on classic tissue-macrophage chemokines (`CCL17`/`CCL22`/`ALOX15`). Meanwhile, `IL31` ("the itch cytokine") triggered **`11` interferon/JAK-STAT genes** (`+IFI27`, `+IFIT2`, `+IFIT3`, `+MMP9`, `+IL1RN`) — highlighting how gp130/JAK-STAT cytokines bleed into ISG responses when modeled in resting blood monocytes lacking dermal sensory-neuron `IL31RA` context.
+
+2. **Official In-Distribution `k562` CRISPRi Stress-Axis & Circadian Knockdowns (`S = 12,142`, official `k562` decoder):**
+   - **Positive Control (`MYC` KD):** Cleanly reproduced DeepMind's benchmark signature (**`+GYPB`, `+BLVRB`, `+SLC25A37`, `+HBZ`, `+ALAS2`** erythroid maturation; **`-C1QBP`, `-NOLC1`** ribosome collapse; `10` erythroid/MYC control hits).
+   - **Circadian Clock (`NR1D1` KD — `#1` in GTEx Skin):** Ranked **`+BHLHE40` (`DEC1`)** — a core circadian transcriptional regulator directly repressed by `REV-ERBα` — as the **#1 upregulated residual gene**.
+   - **Cortisol Receptor (`NR3C1`), Chronic-Stress GR Brake (`FKBP5`), & Dual Combinatorial (`NR3C1 + FKBP5`) KD:** All three converged on **`+HSPA1A` (`HSP70`)** — the exact chaperone complex assembling the `NR3C1`–`FKBP5`–`HSP90` glucocorticoid receptor heterocomplex (with `NR3C1` KD simultaneously suppressing **`-HSP90AA1`**) — while dual `NR3C1 + FKBP5` knockdown diverged strongly from the linear sum (`cos(Dual, Linear Sum) = 0.33`; `‖δ‖₂` `0.63` vs. additive `0.97`).
+
+3. **Honest Domain-Boundary Audit & HGNC Self-Correction (GTEx v2 Skin vs. PBMC vs. `k562`):**
+   - During visual QA of Figure 3, we caught a silent HGNC legacy-symbol mismatch where `ARNTL` (2016 `hg19` 10x `pbmc3k`) failed to align to modern `BMAL1` (`parse` vocabulary), displaying `0.0`. Adding an explicit `BMAL1↔ARNTL` alias restored true CD14+ PBMC `ARNTL` expression (`0.493`) and added a permanent pytest regression guard.
+   - Across our 14 GTEx skin-clock/mast-cell genes, primary 10x CD14+ PBMC monocytes express `NR3C1` (`1.15`), `PER1` (`1.27`), `ARNTL` (`0.49`), `NR1D1` (`0.25`), `FCER1A` (`1.45`), and `HNMT` (`1.73`) — **but 4 skin-resident mast-cell/histamine genes (`MRGPRX2`, `TPSAB1`, `HDC`, `HRH1`) are strictly `0.0` in both PBMCs and `k562`**, defining the hard boundary of what current single-cell perturbation models can and cannot see without primary cutaneous mast-cell training data.
+
+![CellGemma v0.2 Immune Cytokine, Circadian Clock & Stress-Axis Perturbation Audit](./figures/fig3_cellgemma_immune_stress_perturbations.png)
+
+*GTEx Portal API v2 data used under the [GTEx Portal Terms of Use](https://gtexportal.org/home/license). CellGemma (`google/cellgemma-e4b`) used under Apache 2.0.*
+
+---
+
 ## Reproducibility
 
-All live data fetching, statistical analysis, and figure generation are 100% reproducible:
+All live data fetching, statistical analysis, CellGemma inference, and figure generation are 100% reproducible:
 
 ```bash
 # 1. Fetch live openFDA FAERS pharmacovigilance data (21M+ reports)
@@ -101,13 +125,23 @@ python3 05-circadian-immune/scripts/fetch_gtex_circadian.py
 
 # 3. Compute active-comparator RORs, circadian ODE/PK model, curated CSV/JSON, and Fig 1–2
 python3 05-circadian-immune/scripts/analyze_circadian_immune.py
+
+# 4. Run v0.2 CellGemma immune & stress-clock perturbation audit (requires local llama-server on :8080)
+python3 05-circadian-immune/scripts/run_cellgemma_immune_stress_audit.py --mode focused --n-predict 160
+python3 05-circadian-immune/scripts/plot_cellgemma_immune_stress.py
+
+# 5. Verify all scientific & HGNC-alias invariants
+pytest -q 05-circadian-immune/tests
 ```
 
 ### Folder Structure
 - `scripts/fetch_openfda_withdrawal.py` — Live openFDA FAERS API fetcher across 8 H1 antihistamines.
 - `scripts/fetch_gtex_circadian.py` — Live GTEx Portal API v2 fetcher across 14 circadian/mast-cell/cortisol genes.
-- `scripts/analyze_circadian_immune.py` — Active-comparator ROR engine, GTEx skin ranking, coupled 24h physiology + H1 chronopharmacology model, and 300-DPI figure generator.
+- `scripts/analyze_circadian_immune.py` — Active-comparator ROR engine, GTEx skin ranking, coupled 24h physiology + H1 chronopharmacology model, and 300-DPI Fig 1–2 generator.
+- `scripts/run_cellgemma_immune_stress_audit.py` — Live `google/cellgemma-e4b` perturbation runner across 10x primary human CD14+ PBMC monocytes (`parse` decoder) & official `k562` CRISPRi controls.
+- `scripts/plot_cellgemma_immune_stress.py` — 300-DPI Fig 3 generator & static JSON exporter for `docs/circadian-immune/data/cellgemma_immune_stress.json`.
 - `data/raw/` — Raw API provenance JSON files (`openfda_antihistamine_withdrawal.json`, `gtex_circadian_mast_cell.json`).
-- `data/curated/` — Audited tables (`openfda_antihistamine_withdrawal.csv`, `gtex_skin_circadian_mast_cell.csv`, `circadian_immune_summary.json`).
-- `figures/` — `fig1_openfda_antihistamine_withdrawal_signal.png` & `fig2_circadian_mast_cell_morning_window.png`.
+- `data/curated/` — Audited tables (`openfda_antihistamine_withdrawal.csv`, `gtex_skin_circadian_mast_cell.csv`, `circadian_immune_summary.json`, `cellgemma_immune_stress_audit.csv`, `cellgemma_immune_stress_audit.json`).
+- `figures/` — `fig1_openfda_antihistamine_withdrawal_signal.png`, `fig2_circadian_mast_cell_morning_window.png`, & `fig3_cellgemma_immune_stress_perturbations.png`.
+- `tests/` — Automated pytest verification suite (`test_circadian_cellgemma.py`).
 - `web/index.html` — Mirror of the live browser app deployed at `docs/circadian-immune/index.html`.

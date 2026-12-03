@@ -1,0 +1,4057 @@
+{
+  "model": "google/cellgemma-e4b",
+  "quantization": "Q6_K (galinilin verified USER_DEFINED gene tokens + 15 BF16 overflow-protected layers)",
+  "decoders": {
+    "k562": "official k562 (S=12,142)",
+    "parse": "official parse 10M PBMC (S=52,998)"
+  },
+  "pbmc_control_meta": {
+    "source": "10x Genomics pbmc3k (primary human PBMCs, CD14+ LYZ>=5 monocyte cluster)",
+    "n_cells_pseudobulk": 354,
+    "target_library_depth": 52998.0,
+    "n_nonzero_genes": 10161
+  },
+  "gtex_domain_boundary_comparison": [
+    {
+      "gene": "NR1D1",
+      "pathway": "Circadian Clock",
+      "gtex_skin_max_tpm": 524.54,
+      "gtex_skin_rank_of_54": 1,
+      "gtex_whole_blood_tpm": 4.414,
+      "pbmc_cd14_monocyte_log1p": 0.254,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "PER2",
+      "pathway": "Circadian Clock",
+      "gtex_skin_max_tpm": 26.475,
+      "gtex_skin_rank_of_54": 1,
+      "gtex_whole_blood_tpm": 1.869,
+      "pbmc_cd14_monocyte_log1p": 0.056,
+      "k562_ctrl_log1p": 0.246
+    },
+    {
+      "gene": "PER1",
+      "pathway": "Circadian Clock",
+      "gtex_skin_max_tpm": 291.104,
+      "gtex_skin_rank_of_54": 2,
+      "gtex_whole_blood_tpm": 77.311,
+      "pbmc_cd14_monocyte_log1p": 1.267,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "ARNTL",
+      "pathway": "Circadian Clock",
+      "gtex_skin_max_tpm": 25.701,
+      "gtex_skin_rank_of_54": 4,
+      "gtex_whole_blood_tpm": 15.765,
+      "pbmc_cd14_monocyte_log1p": 0.493,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "CRY1",
+      "pathway": "Circadian Clock",
+      "gtex_skin_max_tpm": 15.271,
+      "gtex_skin_rank_of_54": 26,
+      "gtex_whole_blood_tpm": 2.059,
+      "pbmc_cd14_monocyte_log1p": 0.16,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "CLOCK",
+      "pathway": "Circadian Clock",
+      "gtex_skin_max_tpm": 6.674,
+      "gtex_skin_rank_of_54": 34,
+      "gtex_whole_blood_tpm": 0.781,
+      "pbmc_cd14_monocyte_log1p": 0.11,
+      "k562_ctrl_log1p": 0.443
+    },
+    {
+      "gene": "NR3C1",
+      "pathway": "Cortisol Signaling",
+      "gtex_skin_max_tpm": 21.299,
+      "gtex_skin_rank_of_54": 17,
+      "gtex_whole_blood_tpm": 11.068,
+      "pbmc_cd14_monocyte_log1p": 1.146,
+      "k562_ctrl_log1p": 0.246
+    },
+    {
+      "gene": "FCER1A",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 15.265,
+      "gtex_skin_rank_of_54": 1,
+      "gtex_whole_blood_tpm": 1.858,
+      "pbmc_cd14_monocyte_log1p": 1.446,
+      "k562_ctrl_log1p": null
+    },
+    {
+      "gene": "MRGPRX2",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 1.168,
+      "gtex_skin_rank_of_54": 1,
+      "gtex_whole_blood_tpm": 0.0,
+      "pbmc_cd14_monocyte_log1p": 0.0,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "TPSAB1",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 68.088,
+      "gtex_skin_rank_of_54": 5,
+      "gtex_whole_blood_tpm": 0.6,
+      "pbmc_cd14_monocyte_log1p": 0.0,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "HDC",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 8.623,
+      "gtex_skin_rank_of_54": 6,
+      "gtex_whole_blood_tpm": 1.055,
+      "pbmc_cd14_monocyte_log1p": 0.0,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "HNMT",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 7.57,
+      "gtex_skin_rank_of_54": 32,
+      "gtex_whole_blood_tpm": 2.281,
+      "pbmc_cd14_monocyte_log1p": 1.729,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "HRH1",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 5.756,
+      "gtex_skin_rank_of_54": 11,
+      "gtex_whole_blood_tpm": 0.036,
+      "pbmc_cd14_monocyte_log1p": 0.0,
+      "k562_ctrl_log1p": 0.0
+    },
+    {
+      "gene": "HRH4",
+      "pathway": "Mast-Cell / Histamine",
+      "gtex_skin_max_tpm": 0.101,
+      "gtex_skin_rank_of_54": 16,
+      "gtex_whole_blood_tpm": 0.155,
+      "pbmc_cd14_monocyte_log1p": 0.0,
+      "k562_ctrl_log1p": 0.0
+    }
+  ],
+  "combinatorial_epistasis_nr3c1_fkbp5": {
+    "cosine_dual_vs_linear_sum": 0.3255,
+    "cosine_dual_vs_nr3c1_only": 0.2497,
+    "cosine_dual_vs_fkbp5_only": 0.2367,
+    "dual_l2_norm": 0.6339,
+    "linear_sum_l2_norm": 0.9749
+  },
+  "similarity_k562": {
+    "run_ids": [
+      "k562_kd_myc",
+      "k562_kd_nr3c1",
+      "k562_kd_fkbp5",
+      "k562_kd_nr3c1_fkbp5",
+      "k562_kd_nr1d1",
+      "k562_kd_per2"
+    ],
+    "cosine_matrix": [
+      [
+        1.0,
+        0.23659999668598175,
+        0.11429999768733978,
+        0.10419999808073044,
+        0.039900001138448715,
+        0.058800000697374344
+      ],
+      [
+        0.23659999668598175,
+        1.0,
+        0.11720000207424164,
+        0.24969999492168427,
+        0.02239999920129776,
+        0.06289999932050705
+      ],
+      [
+        0.11429999768733978,
+        0.11720000207424164,
+        1.0,
+        0.23669999837875366,
+        0.07909999787807465,
+        0.1956000030040741
+      ],
+      [
+        0.10419999808073044,
+        0.24969999492168427,
+        0.23669999837875366,
+        1.0,
+        0.03269999846816063,
+        0.1054999977350235
+      ],
+      [
+        0.039900001138448715,
+        0.02239999920129776,
+        0.07909999787807465,
+        0.03269999846816063,
+        1.0,
+        0.08749999850988388
+      ],
+      [
+        0.058800000697374344,
+        0.06289999932050705,
+        0.1956000030040741,
+        0.1054999977350235,
+        0.08749999850988388,
+        1.0
+      ]
+    ]
+  },
+  "similarity_pbmc": {
+    "run_ids": [
+      "pbmc_cyto_ifng",
+      "pbmc_cyto_tnf",
+      "pbmc_cyto_il4",
+      "pbmc_cyto_il13",
+      "pbmc_cyto_il31",
+      "pbmc_cyto_il6"
+    ],
+    "cosine_matrix": [
+      [
+        1.0,
+        0.08269999921321869,
+        0.16979999840259552,
+        0.15299999713897705,
+        0.22110000252723694,
+        0.11010000109672546
+      ],
+      [
+        0.08269999921321869,
+        1.0,
+        0.2484000027179718,
+        0.23579999804496765,
+        0.19609999656677246,
+        0.6909999847412109
+      ],
+      [
+        0.16979999840259552,
+        0.2484000027179718,
+        1.0,
+        0.11670000106096268,
+        0.10989999771118164,
+        0.250900000333786
+      ],
+      [
+        0.15299999713897705,
+        0.23579999804496765,
+        0.11670000106096268,
+        1.0,
+        0.2734000086784363,
+        0.25029999017715454
+      ],
+      [
+        0.22110000252723694,
+        0.19609999656677246,
+        0.10989999771118164,
+        0.2734000086784363,
+        1.0,
+        0.17069999873638153
+      ],
+      [
+        0.11010000109672546,
+        0.6909999847412109,
+        0.250900000333786,
+        0.25029999017715454,
+        0.17069999873638153,
+        1.0
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "k562_kd_myc",
+      "arm": "k562_crispri",
+      "label": "MYC KD (Positive Control)",
+      "targets": [
+        "MYC"
+      ],
+      "role": "Master oncogene benchmark",
+      "seed": 42,
+      "cell_context": "k562:GGGACCTGTCATGGCC-1",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4484,
+      "predicted_tokens": 160,
+      "wall_s": 307.7,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 0.6298,
+      "l1_residual_norm": 4.9965,
+      "max_abs_residual": 0.1294,
+      "up_genes": [
+        "GYPB",
+        "BLVRB",
+        "SLC25A37",
+        "HBZ",
+        "ALAS2",
+        "CRYM",
+        "HEMGN",
+        "BTG1",
+        "SLC7A8",
+        "CPXM1",
+        "SH3BGRL3",
+        "GYPC",
+        "LGALS1",
+        "BSDC1",
+        "CTSL",
+        "UROD",
+        "ACP5",
+        "CCND3",
+        "NENF",
+        "PLD3",
+        "FAM210B",
+        "SLC4A1",
+        "CD63",
+        "TF",
+        "RHCE",
+        "LYZ",
+        "TUBA1A",
+        "MYL4",
+        "IDH2",
+        "BBLN",
+        "PPIC",
+        "PSAP",
+        "ASRGL1",
+        "PRDX5",
+        "APOE",
+        "C17ORF99",
+        "KEL",
+        "FAM83A",
+        "NTS",
+        "FAXDC2"
+      ],
+      "down_genes": [
+        "PAICS",
+        "VIM",
+        "C1QBP",
+        "PHB1",
+        "NOLC1",
+        "PABPC4",
+        "RSL1D1",
+        "CCT5",
+        "NPM1",
+        "NOP56",
+        "HSP90AB1",
+        "PHB2",
+        "HSP90AA1",
+        "TOMM40",
+        "DCTPP1",
+        "LDHB",
+        "BZW2",
+        "MGST1",
+        "TCP1",
+        "RPL36",
+        "PPA1",
+        "SNRPD1",
+        "TKT",
+        "NOP16",
+        "CYCS",
+        "VDAC1",
+        "CCT3",
+        "COMT",
+        "SRM",
+        "HSPD1",
+        "ENO1",
+        "DKC1",
+        "RRP9",
+        "HMGA1",
+        "NCL",
+        "NME1",
+        "BRIX1",
+        "POLR2H",
+        "POLR2F",
+        "EEF2"
+      ],
+      "top_up": [
+        {
+          "gene": "GYPB",
+          "res": -0.0329,
+          "lfc": 0.101
+        },
+        {
+          "gene": "BLVRB",
+          "res": -0.0247,
+          "lfc": 0.0493
+        },
+        {
+          "gene": "SLC25A37",
+          "res": -0.0305,
+          "lfc": 0.0673
+        },
+        {
+          "gene": "HBZ",
+          "res": -0.0607,
+          "lfc": 0.0962
+        },
+        {
+          "gene": "ALAS2",
+          "res": -0.0258,
+          "lfc": 0.1348
+        },
+        {
+          "gene": "CRYM",
+          "res": -0.0441,
+          "lfc": 0.0216
+        },
+        {
+          "gene": "HEMGN",
+          "res": -0.0335,
+          "lfc": -0.0017
+        },
+        {
+          "gene": "BTG1",
+          "res": -0.0517,
+          "lfc": 0.2411
+        },
+        {
+          "gene": "SLC7A8",
+          "res": -0.0398,
+          "lfc": 0.0773
+        },
+        {
+          "gene": "CPXM1",
+          "res": -0.0477,
+          "lfc": 0.045
+        },
+        {
+          "gene": "SH3BGRL3",
+          "res": -0.0567,
+          "lfc": 0.1765
+        },
+        {
+          "gene": "GYPC",
+          "res": -0.0653,
+          "lfc": -0.047
+        },
+        {
+          "gene": "LGALS1",
+          "res": -0.0632,
+          "lfc": 0.1256
+        },
+        {
+          "gene": "BSDC1",
+          "res": -0.057,
+          "lfc": 0.0599
+        },
+        {
+          "gene": "CTSL",
+          "res": -0.0602,
+          "lfc": 0.0827
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "PAICS",
+          "res": -0.1285,
+          "lfc": -0.2822
+        },
+        {
+          "gene": "VIM",
+          "res": -0.0914,
+          "lfc": -0.0346
+        },
+        {
+          "gene": "C1QBP",
+          "res": -0.0806,
+          "lfc": -0.2709
+        },
+        {
+          "gene": "PHB1",
+          "res": -0.0769,
+          "lfc": -0.2195
+        },
+        {
+          "gene": "NOLC1",
+          "res": -0.077,
+          "lfc": -0.239
+        },
+        {
+          "gene": "PABPC4",
+          "res": -0.0611,
+          "lfc": -0.1826
+        },
+        {
+          "gene": "RSL1D1",
+          "res": -0.0268,
+          "lfc": -0.0519
+        },
+        {
+          "gene": "CCT5",
+          "res": 0.0122,
+          "lfc": -0.0673
+        },
+        {
+          "gene": "NPM1",
+          "res": 0.0088,
+          "lfc": -0.1768
+        },
+        {
+          "gene": "NOP56",
+          "res": 0.0033,
+          "lfc": -0.1364
+        },
+        {
+          "gene": "HSP90AB1",
+          "res": 0.0107,
+          "lfc": -0.1255
+        },
+        {
+          "gene": "PHB2",
+          "res": 0.0325,
+          "lfc": -0.1323
+        },
+        {
+          "gene": "HSP90AA1",
+          "res": 0.0168,
+          "lfc": -0.1189
+        },
+        {
+          "gene": "TOMM40",
+          "res": 0.0414,
+          "lfc": -0.0715
+        },
+        {
+          "gene": "DCTPP1",
+          "res": 0.0522,
+          "lfc": -0.0629
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 10,
+          "hits": [
+            "+GYPB",
+            "+GYPC",
+            "+HBZ",
+            "+ALAS2",
+            "+BLVRB",
+            "+SLC25A37",
+            "-C1QBP",
+            "-SRM",
+            "-NPM1",
+            "-NOLC1"
+          ],
+          "mean_abs_res": 0.02971,
+          "signed_mean_res": -0.01998
+        }
+      },
+      "raw_output": "+GYPB -PAICS +BLVRB -VIM +SLC25A37 -C1QBP +HBZ -PHB1 +ALAS2 -NOLC1 +CRYM -PABPC4 +HEMGN -RSL1D1 +BTG1 -CCT5 +SLC7A8 -NPM1 +CPXM1 -NOP56 +SH3BGRL3 -HSP90AB1 +GYPC -PHB2 +LGALS1 -HSP90AA1 +BSDC1 -TOMM40 +CTSL -DCTPP1 +UROD -LDHB +ACP5 -BZW2 +CCND3 -MGST1 +NENF -TCP1 +PLD3 -RPL36 +FAM210B -PPA1 +SLC4A1 -SNRPD1 +CD63 -TKT +TF -NOP16 +RHCE -CYCS +LYZ -VDAC1 +TUBA1A -CCT3 +MYL4 -COMT +IDH2 -SRM +BBLN -HSPD1 +PPIC -ENO1 +PSAP -DKC1 +ASRGL1 -RRP9 +PRDX5 -HMGA1 +APOE -NCL +C17ORF99 -NME1 +KEL -BRIX1 +FAM83A -POLR2H +NTS -POLR2F +FAXDC2 -EEF2"
+    },
+    {
+      "run_id": "k562_kd_nr3c1",
+      "arm": "k562_crispri",
+      "label": "NR3C1 KD (Cortisol Receptor)",
+      "targets": [
+        "NR3C1"
+      ],
+      "role": "Glucocorticoid receptor loss",
+      "seed": 42,
+      "cell_context": "k562:GGGACCTGTCATGGCC-1",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4599,
+      "predicted_tokens": 160,
+      "wall_s": 313.9,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 0.6704,
+      "l1_residual_norm": 5.2456,
+      "max_abs_residual": 0.1494,
+      "up_genes": [
+        "HSPA1A",
+        "UBXN1",
+        "CHI3L2",
+        "MDK",
+        "PRDX5",
+        "GYPB",
+        "GYPE",
+        "HBZ",
+        "BTG1",
+        "TXNIP",
+        "CST3",
+        "HBA1",
+        "GSTP1",
+        "CTDSP1",
+        "FTH1",
+        "PSAP",
+        "PPIC",
+        "ZNF431",
+        "TRAPPC6A",
+        "LGALS1",
+        "CLCA1",
+        "TUBA1A",
+        "PRG2",
+        "APOC1",
+        "POLD4",
+        "SH3BGRL3",
+        "ABRAXAS1",
+        "CD63",
+        "BTG2",
+        "APOE",
+        "ALAS2",
+        "TF",
+        "AK8",
+        "PGLS",
+        "CPXM1",
+        "BLVRB",
+        "MT-CYB",
+        "SLC7A8",
+        "CTSL",
+        "NENF"
+      ],
+      "down_genes": [
+        "RNPS1",
+        "TSR1",
+        "UQCRFS1",
+        "ACTB",
+        "HSP90AA1",
+        "MRPL41",
+        "YARS2",
+        "RAN",
+        "TOMM40",
+        "PFN1",
+        "HMGA1",
+        "HSP90B1",
+        "NCL",
+        "HSPD1",
+        "RANBP1",
+        "ATP5F1B",
+        "PTMA",
+        "CALR",
+        "PRDX1",
+        "SERBP1",
+        "HMGB1",
+        "CYCS",
+        "ODC1",
+        "YBX1",
+        "ATP5MC3",
+        "HNRNPC",
+        "H2AZ1",
+        "SET",
+        "HSPA5",
+        "RPS26",
+        "TOMM5",
+        "HSPE1",
+        "ANP32B",
+        "MARCKSL1",
+        "HSPA8",
+        "HNRNPA2B1",
+        "XRCC5",
+        "LRPPRC",
+        "SAE1",
+        "HNRNPU"
+      ],
+      "top_up": [
+        {
+          "gene": "HSPA1A",
+          "res": -0.0275,
+          "lfc": -0.0903
+        },
+        {
+          "gene": "UBXN1",
+          "res": -0.0336,
+          "lfc": 0.0124
+        },
+        {
+          "gene": "CHI3L2",
+          "res": -0.0269,
+          "lfc": 0.0149
+        },
+        {
+          "gene": "MDK",
+          "res": -0.0366,
+          "lfc": 0.1223
+        },
+        {
+          "gene": "PRDX5",
+          "res": -0.0464,
+          "lfc": 0.0423
+        },
+        {
+          "gene": "GYPB",
+          "res": -0.0455,
+          "lfc": 0.0884
+        },
+        {
+          "gene": "GYPE",
+          "res": -0.038,
+          "lfc": 0.0273
+        },
+        {
+          "gene": "HBZ",
+          "res": -0.0724,
+          "lfc": 0.0844
+        },
+        {
+          "gene": "BTG1",
+          "res": -0.0544,
+          "lfc": 0.2384
+        },
+        {
+          "gene": "TXNIP",
+          "res": -0.0501,
+          "lfc": 0.2522
+        },
+        {
+          "gene": "CST3",
+          "res": -0.0575,
+          "lfc": -0.0061
+        },
+        {
+          "gene": "HBA1",
+          "res": -0.0575,
+          "lfc": -0.0549
+        },
+        {
+          "gene": "GSTP1",
+          "res": -0.1038,
+          "lfc": -0.075
+        },
+        {
+          "gene": "CTDSP1",
+          "res": -0.0579,
+          "lfc": -0.0583
+        },
+        {
+          "gene": "FTH1",
+          "res": -0.1188,
+          "lfc": 0.0383
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "RNPS1",
+          "res": -0.1265,
+          "lfc": -0.1215
+        },
+        {
+          "gene": "TSR1",
+          "res": -0.135,
+          "lfc": -0.236
+        },
+        {
+          "gene": "UQCRFS1",
+          "res": -0.1274,
+          "lfc": -0.2232
+        },
+        {
+          "gene": "ACTB",
+          "res": -0.0154,
+          "lfc": -0.0499
+        },
+        {
+          "gene": "HSP90AA1",
+          "res": -0.007,
+          "lfc": -0.1426
+        },
+        {
+          "gene": "MRPL41",
+          "res": -0.048,
+          "lfc": -0.136
+        },
+        {
+          "gene": "YARS2",
+          "res": -0.104,
+          "lfc": -0.13
+        },
+        {
+          "gene": "RAN",
+          "res": 0.0171,
+          "lfc": -0.1253
+        },
+        {
+          "gene": "TOMM40",
+          "res": 0.0002,
+          "lfc": -0.1127
+        },
+        {
+          "gene": "PFN1",
+          "res": 0.0256,
+          "lfc": -0.0228
+        },
+        {
+          "gene": "HMGA1",
+          "res": 0.0215,
+          "lfc": -0.1212
+        },
+        {
+          "gene": "HSP90B1",
+          "res": 0.0339,
+          "lfc": -0.0981
+        },
+        {
+          "gene": "NCL",
+          "res": 0.0187,
+          "lfc": -0.1829
+        },
+        {
+          "gene": "HSPD1",
+          "res": 0.0194,
+          "lfc": -0.2004
+        },
+        {
+          "gene": "RANBP1",
+          "res": 0.0149,
+          "lfc": -0.1465
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 5,
+          "hits": [
+            "+GYPB",
+            "+HBZ",
+            "+ALAS2",
+            "+BLVRB",
+            "-TSR1"
+          ],
+          "mean_abs_res": 0.02644,
+          "signed_mean_res": -0.02644
+        }
+      },
+      "raw_output": "+HSPA1A -RNPS1 +UBXN1 -TSR1 +CHI3L2 -UQCRFS1 +MDK -ACTB +PRDX5 -HSP90AA1 +GYPB -MRPL41 +GYPE -YARS2 +HBZ -RAN +BTG1 -TOMM40 +TXNIP -PFN1 +CST3 -HMGA1 +HBA1 -HSP90B1 +GSTP1 -NCL +CTDSP1 -HSPD1 +FTH1 -RANBP1 +PSAP -ATP5F1B +PPIC -PTMA +ZNF431 -CALR +TRAPPC6A -PRDX1 +LGALS1 -SERBP1 +CLCA1 -HMGB1 +TUBA1A -CYCS +PRG2 -ODC1 +APOC1 -YBX1 +POLD4 -ATP5MC3 +SH3BGRL3 -HNRNPC +ABRAXAS1 -H2AZ1 +CD63 -SET +BTG2 -HSPA5 +APOE -RPS26 +ALAS2 -TOMM5 +TF -HSPE1 +AK8 -ANP32B +PGLS -MARCKSL1 +CPXM1 -HSPA8 +BLVRB -HNRNPA2B1 +MT-CYB -XRCC5 +SLC7A8 -LRPPRC +CTSL -SAE1 +NENF -HNRNPU"
+    },
+    {
+      "run_id": "k562_kd_fkbp5",
+      "arm": "k562_crispri",
+      "label": "FKBP5 KD (Stress GR Brake)",
+      "targets": [
+        "FKBP5"
+      ],
+      "role": "Chronic-stress GR co-chaperone",
+      "seed": 42,
+      "cell_context": "k562:GGGACCTGTCATGGCC-1",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4644,
+      "predicted_tokens": 160,
+      "wall_s": 320.0,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 79,
+        "duplicates": 0,
+        "unknown_genes": 1,
+        "malformed": 0
+      },
+      "n_valid_degs": 79,
+      "n_up": 39,
+      "n_down": 40,
+      "l2_residual_norm": 0.6336,
+      "l1_residual_norm": 4.9952,
+      "max_abs_residual": 0.1333,
+      "up_genes": [
+        "HSPA1A",
+        "PRSS57",
+        "MDK",
+        "TXNIP",
+        "BTG1",
+        "TSC22D1",
+        "BTG2",
+        "UBE2H",
+        "NUDT4",
+        "HSPH1",
+        "TMEM158",
+        "ATF7IP2",
+        "JCHAIN",
+        "MAP1A",
+        "YPEL2",
+        "DDIT4",
+        "BAG3",
+        "JUN",
+        "CHD2",
+        "IRF2BP2",
+        "SH3BGRL3",
+        "KDM5B",
+        "S100A11",
+        "KRT8",
+        "YPEL5",
+        "CAVIN1",
+        "GYPB",
+        "TMBIM6",
+        "PDCD4",
+        "S100A13",
+        "TUBA1A",
+        "EMC3",
+        "CD63",
+        "SAT2",
+        "ATP6V0B",
+        "AAK1",
+        "CAP1",
+        "KRT18",
+        "TFPI"
+      ],
+      "down_genes": [
+        "HBG2",
+        "HBZ",
+        "GP1BB",
+        "MARCKSL1",
+        "CALR",
+        "STMN1",
+        "PRKAR2B",
+        "SRM",
+        "TOMM5",
+        "MRPS15",
+        "H2AZ1",
+        "ODC1",
+        "HSPE1",
+        "PTMA",
+        "SNRPE",
+        "RAN",
+        "PEBP1",
+        "ATP5MC1",
+        "HNRNPC",
+        "SRSF7",
+        "RANBP1",
+        "HMGB1",
+        "HMGN2",
+        "PCLAF",
+        "HSPD1",
+        "MRTO4",
+        "NOP16",
+        "PHB1",
+        "C1QBP",
+        "KCNH2",
+        "MRPL12",
+        "EBNA1BP2",
+        "UQCRQ",
+        "NCL",
+        "ISOC2",
+        "STAR",
+        "NPM1",
+        "BOLA3",
+        "PPA1",
+        "CKB"
+      ],
+      "top_up": [
+        {
+          "gene": "HSPA1A",
+          "res": -0.0282,
+          "lfc": -0.091
+        },
+        {
+          "gene": "PRSS57",
+          "res": -0.0291,
+          "lfc": -0.0469
+        },
+        {
+          "gene": "MDK",
+          "res": -0.0347,
+          "lfc": 0.1242
+        },
+        {
+          "gene": "TXNIP",
+          "res": -0.0347,
+          "lfc": 0.2676
+        },
+        {
+          "gene": "BTG1",
+          "res": -0.0443,
+          "lfc": 0.2485
+        },
+        {
+          "gene": "TSC22D1",
+          "res": -0.0341,
+          "lfc": 0.1148
+        },
+        {
+          "gene": "BTG2",
+          "res": -0.0376,
+          "lfc": 0.1642
+        },
+        {
+          "gene": "UBE2H",
+          "res": -0.0391,
+          "lfc": 0.1013
+        },
+        {
+          "gene": "NUDT4",
+          "res": -0.0464,
+          "lfc": -0.0136
+        },
+        {
+          "gene": "HSPH1",
+          "res": -0.0575,
+          "lfc": -0.1662
+        },
+        {
+          "gene": "TMEM158",
+          "res": -0.0448,
+          "lfc": 0.0161
+        },
+        {
+          "gene": "ATF7IP2",
+          "res": -0.0569,
+          "lfc": -0.0117
+        },
+        {
+          "gene": "JCHAIN",
+          "res": -0.0071,
+          "lfc": 0.0
+        },
+        {
+          "gene": "MAP1A",
+          "res": -0.0518,
+          "lfc": -0.0041
+        },
+        {
+          "gene": "YPEL2",
+          "res": -0.0418,
+          "lfc": 0.0026
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "HBG2",
+          "res": -0.0814,
+          "lfc": -0.127
+        },
+        {
+          "gene": "HBZ",
+          "res": -0.0948,
+          "lfc": 0.0621
+        },
+        {
+          "gene": "GP1BB",
+          "res": -0.0559,
+          "lfc": -0.2264
+        },
+        {
+          "gene": "MARCKSL1",
+          "res": -0.0688,
+          "lfc": -0.1805
+        },
+        {
+          "gene": "CALR",
+          "res": -0.041,
+          "lfc": -0.1734
+        },
+        {
+          "gene": "STMN1",
+          "res": -0.0104,
+          "lfc": -0.0035
+        },
+        {
+          "gene": "PRKAR2B",
+          "res": -0.0426,
+          "lfc": -0.208
+        },
+        {
+          "gene": "SRM",
+          "res": -0.0197,
+          "lfc": -0.174
+        },
+        {
+          "gene": "TOMM5",
+          "res": -0.0063,
+          "lfc": -0.1493
+        },
+        {
+          "gene": "MRPS15",
+          "res": 0.0087,
+          "lfc": -0.0952
+        },
+        {
+          "gene": "H2AZ1",
+          "res": 0.0188,
+          "lfc": -0.1721
+        },
+        {
+          "gene": "ODC1",
+          "res": 0.0377,
+          "lfc": -0.1251
+        },
+        {
+          "gene": "HSPE1",
+          "res": 0.0251,
+          "lfc": -0.2113
+        },
+        {
+          "gene": "PTMA",
+          "res": 0.013,
+          "lfc": -0.2467
+        },
+        {
+          "gene": "SNRPE",
+          "res": 0.0373,
+          "lfc": -0.0247
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 1,
+          "hits": [
+            "+DDIT4"
+          ],
+          "mean_abs_res": 0.00392,
+          "signed_mean_res": -0.00392
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 6,
+          "hits": [
+            "+GYPB",
+            "-HBZ",
+            "-HBG2",
+            "-C1QBP",
+            "-SRM",
+            "-NPM1"
+          ],
+          "mean_abs_res": 0.02962,
+          "signed_mean_res": -0.00743
+        }
+      },
+      "raw_output": "+HSPA1A -HBG2 +PRSS57 -HBZ +MDK -GP1BB +TXNIP -MARCKSL1 +BTG1 -CALR +TSC22D1 -STMN1 +BTG2 -PRKAR2B +UBE2H -SRM +HSPA1B -TOMM5 +NUDT4 -MRPS15 +HSPH1 -H2AZ1 +TMEM158 -ODC1 +ATF7IP2 -HSPE1 +JCHAIN -PTMA +MAP1A -SNRPE +YPEL2 -RAN +DDIT4 -PEBP1 +BAG3 -ATP5MC1 +JUN -HNRNPC +CHD2 -SRSF7 +IRF2BP2 -RANBP1 +SH3BGRL3 -HMGB1 +KDM5B -HMGN2 +S100A11 -PCLAF +KRT8 -HSPD1 +YPEL5 -MRTO4 +CAVIN1 -NOP16 +GYPB -PHB1 +TMBIM6 -C1QBP +PDCD4 -KCNH2 +S100A13 -MRPL12 +TUBA1A -EBNA1BP2 +EMC3 -UQCRQ +CD63 -NCL +SAT2 -ISOC2 +ATP6V0B -STAR +AAK1 -NPM1 +CAP1 -BOLA3 +KRT18 -PPA1 +TFPI -CKB"
+    },
+    {
+      "run_id": "k562_kd_nr3c1_fkbp5",
+      "arm": "k562_crispri",
+      "label": "NR3C1 + FKBP5 Dual KD",
+      "targets": [
+        "NR3C1",
+        "FKBP5"
+      ],
+      "role": "Combinatorial GR-axis epistasis",
+      "seed": 42,
+      "cell_context": "k562:GGGACCTGTCATGGCC-1",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 5165,
+      "predicted_tokens": 160,
+      "wall_s": 349.3,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 79,
+        "duplicates": 0,
+        "unknown_genes": 1,
+        "malformed": 0
+      },
+      "n_valid_degs": 79,
+      "n_up": 39,
+      "n_down": 40,
+      "l2_residual_norm": 0.6339,
+      "l1_residual_norm": 4.987,
+      "max_abs_residual": 0.136,
+      "up_genes": [
+        "HSPA1A",
+        "MDK",
+        "BTG1",
+        "TXNIP",
+        "BTG2",
+        "RAB11FIP1",
+        "CPEB4",
+        "PSAP",
+        "HSPH1",
+        "PDCD4",
+        "GYPB",
+        "APOE",
+        "DNAJB1",
+        "CTSL",
+        "DNAJB6",
+        "JUN",
+        "TUBA1A",
+        "TSC22D1",
+        "HSP90AA1",
+        "SLC40A1",
+        "PPP1R15A",
+        "MAP1A",
+        "DDIT4",
+        "CPXM1",
+        "APOC1",
+        "LGALS1",
+        "NARF",
+        "FTH1",
+        "SMIM14",
+        "SLC7A8",
+        "POLD4",
+        "SH3BGRL3",
+        "JCHAIN",
+        "SP6",
+        "GPAT3",
+        "IRF2BP2",
+        "CREB3L2",
+        "S100A13",
+        "CREBRF"
+      ],
+      "down_genes": [
+        "TOMM5",
+        "CALR",
+        "PITX1",
+        "CYCS",
+        "MGST1",
+        "RAN",
+        "GP1BB",
+        "BCL7C",
+        "HMGA1",
+        "TOMM40",
+        "HMGB1",
+        "PTMA",
+        "UQCRFS1",
+        "EXOSC7",
+        "NCL",
+        "NME1",
+        "GADD45GIP1",
+        "RANBP1",
+        "PHB1",
+        "PRDX2",
+        "SRM",
+        "EEF1E1",
+        "H2AZ1",
+        "ATP5MC3",
+        "C1QBP",
+        "KCNH2",
+        "CKB",
+        "ACTB",
+        "HSPE1",
+        "HSPD1",
+        "MIF",
+        "TMA7",
+        "NOLC1",
+        "ODC1",
+        "SNRPD1",
+        "HSPA8",
+        "PA2G4",
+        "MRPS34",
+        "RPS26",
+        "MRPL41"
+      ],
+      "top_up": [
+        {
+          "gene": "HSPA1A",
+          "res": -0.0282,
+          "lfc": -0.091
+        },
+        {
+          "gene": "MDK",
+          "res": -0.0322,
+          "lfc": 0.1266
+        },
+        {
+          "gene": "BTG1",
+          "res": -0.039,
+          "lfc": 0.2538
+        },
+        {
+          "gene": "TXNIP",
+          "res": -0.0347,
+          "lfc": 0.2676
+        },
+        {
+          "gene": "BTG2",
+          "res": -0.0324,
+          "lfc": 0.1695
+        },
+        {
+          "gene": "RAB11FIP1",
+          "res": -0.0433,
+          "lfc": 0.0216
+        },
+        {
+          "gene": "CPEB4",
+          "res": -0.0365,
+          "lfc": 0.1021
+        },
+        {
+          "gene": "PSAP",
+          "res": -0.0398,
+          "lfc": 0.1371
+        },
+        {
+          "gene": "HSPH1",
+          "res": -0.0549,
+          "lfc": -0.1636
+        },
+        {
+          "gene": "PDCD4",
+          "res": -0.0427,
+          "lfc": 0.0299
+        },
+        {
+          "gene": "GYPB",
+          "res": -0.0597,
+          "lfc": 0.0742
+        },
+        {
+          "gene": "APOE",
+          "res": -0.0995,
+          "lfc": 0.0065
+        },
+        {
+          "gene": "DNAJB1",
+          "res": -0.0469,
+          "lfc": -0.0778
+        },
+        {
+          "gene": "CTSL",
+          "res": -0.0583,
+          "lfc": 0.0846
+        },
+        {
+          "gene": "DNAJB6",
+          "res": -0.062,
+          "lfc": -0.0295
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "TOMM5",
+          "res": -0.136,
+          "lfc": -0.2791
+        },
+        {
+          "gene": "CALR",
+          "res": -0.0904,
+          "lfc": -0.2228
+        },
+        {
+          "gene": "PITX1",
+          "res": -0.1073,
+          "lfc": -0.1829
+        },
+        {
+          "gene": "CYCS",
+          "res": -0.0778,
+          "lfc": -0.2058
+        },
+        {
+          "gene": "MGST1",
+          "res": -0.0929,
+          "lfc": -0.2354
+        },
+        {
+          "gene": "RAN",
+          "res": 0.0004,
+          "lfc": -0.142
+        },
+        {
+          "gene": "GP1BB",
+          "res": 0.0078,
+          "lfc": -0.1627
+        },
+        {
+          "gene": "BCL7C",
+          "res": -0.0465,
+          "lfc": -0.0784
+        },
+        {
+          "gene": "HMGA1",
+          "res": 0.0202,
+          "lfc": -0.1225
+        },
+        {
+          "gene": "TOMM40",
+          "res": 0.0153,
+          "lfc": -0.0976
+        },
+        {
+          "gene": "HMGB1",
+          "res": 0.0207,
+          "lfc": -0.1285
+        },
+        {
+          "gene": "PTMA",
+          "res": 0.0117,
+          "lfc": -0.248
+        },
+        {
+          "gene": "UQCRFS1",
+          "res": 0.0295,
+          "lfc": -0.0663
+        },
+        {
+          "gene": "EXOSC7",
+          "res": 0.0443,
+          "lfc": -0.059
+        },
+        {
+          "gene": "NCL",
+          "res": 0.0201,
+          "lfc": -0.1816
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 1,
+          "hits": [
+            "+DDIT4"
+          ],
+          "mean_abs_res": 0.00427,
+          "signed_mean_res": -0.00427
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 4,
+          "hits": [
+            "+GYPB",
+            "-C1QBP",
+            "-SRM",
+            "-NOLC1"
+          ],
+          "mean_abs_res": 0.0155,
+          "signed_mean_res": 0.00804
+        }
+      },
+      "raw_output": "+HSPA1A -TOMM5 +MDK -CALR +BTG1 -PITX1 +TXNIP -CYCS +BTG2 -MGST1 +RAB11FIP1 -RAN +CPEB4 -GP1BB +PSAP -BCL7C +HSPA1B -HMGA1 +HSPH1 -TOMM40 +PDCD4 -HMGB1 +GYPB -PTMA +APOE -UQCRFS1 +DNAJB1 -EXOSC7 +CTSL -NCL +DNAJB6 -NME1 +JUN -GADD45GIP1 +TUBA1A -RANBP1 +TSC22D1 -PHB1 +HSP90AA1 -PRDX2 +SLC40A1 -SRM +PPP1R15A -EEF1E1 +MAP1A -H2AZ1 +DDIT4 -ATP5MC3 +CPXM1 -C1QBP +APOC1 -KCNH2 +LGALS1 -CKB +NARF -ACTB +FTH1 -HSPE1 +SMIM14 -HSPD1 +SLC7A8 -MIF +POLD4 -TMA7 +SH3BGRL3 -NOLC1 +JCHAIN -ODC1 +SP6 -SNRPD1 +GPAT3 -HSPA8 +IRF2BP2 -PA2G4 +CREB3L2 -MRPS34 +S100A13 -RPS26 +CREBRF -MRPL41"
+    },
+    {
+      "run_id": "k562_kd_nr1d1",
+      "arm": "k562_crispri",
+      "label": "NR1D1 KD (REV-ERB\u03b1 Clock)",
+      "targets": [
+        "NR1D1"
+      ],
+      "role": "Circadian repressor (#1 in Skin)",
+      "seed": 42,
+      "cell_context": "k562:GGGACCTGTCATGGCC-1",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4684,
+      "predicted_tokens": 160,
+      "wall_s": 324.0,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 0.6722,
+      "l1_residual_norm": 5.3658,
+      "max_abs_residual": 0.1576,
+      "up_genes": [
+        "BHLHE40",
+        "RAP1B",
+        "ATP6V1F",
+        "ECI2",
+        "MDK",
+        "PRKCB",
+        "GABARAPL2",
+        "BNIP3L",
+        "PRKAR2A",
+        "GYPB",
+        "VAMP8",
+        "CD47",
+        "BTG1",
+        "HPF1",
+        "NENF",
+        "FNIP2",
+        "ALAS2",
+        "SNAPC5",
+        "MARK3",
+        "CCAR1",
+        "SCNM1",
+        "SAMSN1",
+        "EPB41",
+        "RBX1",
+        "CCDC34",
+        "CASP6",
+        "PPP1R14A",
+        "PHKB",
+        "PIGP",
+        "ATP6V0B",
+        "WAC",
+        "COMMD3",
+        "S100A11",
+        "STXBP6",
+        "RHOH",
+        "STX16",
+        "GYPC",
+        "LAPTM4B",
+        "CSTB",
+        "COX8A"
+      ],
+      "down_genes": [
+        "NOP16",
+        "PABPC4",
+        "MCM4",
+        "TOMM5",
+        "MARCKSL1",
+        "NOLC1",
+        "RPL38",
+        "FTL",
+        "VIM",
+        "TFDP1",
+        "NEFH",
+        "MTHFD2",
+        "DDX18",
+        "MT-ND4L",
+        "MIF",
+        "PTGES3",
+        "RPS28",
+        "RPL39",
+        "H2AZ1",
+        "RPL23",
+        "RPS21",
+        "RPL34",
+        "RBM3",
+        "RPL36",
+        "HSP90AA1",
+        "C1QBP",
+        "RPL12",
+        "RPL4",
+        "RPS15",
+        "EEF1A1",
+        "RPLP1",
+        "RPS3",
+        "PCLAF",
+        "MT-ND5",
+        "RPS8",
+        "RPS12",
+        "PRDX1",
+        "RPLP2",
+        "RPS24",
+        "RPL7"
+      ],
+      "top_up": [
+        {
+          "gene": "BHLHE40",
+          "res": -0.03,
+          "lfc": 0.0638
+        },
+        {
+          "gene": "RAP1B",
+          "res": -0.0335,
+          "lfc": 0.008
+        },
+        {
+          "gene": "ATP6V1F",
+          "res": -0.0405,
+          "lfc": -0.0047
+        },
+        {
+          "gene": "ECI2",
+          "res": -0.0336,
+          "lfc": -0.0575
+        },
+        {
+          "gene": "MDK",
+          "res": -0.0393,
+          "lfc": 0.1195
+        },
+        {
+          "gene": "PRKCB",
+          "res": -0.0407,
+          "lfc": 0.0086
+        },
+        {
+          "gene": "GABARAPL2",
+          "res": -0.0453,
+          "lfc": 0.0196
+        },
+        {
+          "gene": "BNIP3L",
+          "res": -0.0486,
+          "lfc": 0.0513
+        },
+        {
+          "gene": "PRKAR2A",
+          "res": -0.0415,
+          "lfc": -0.0645
+        },
+        {
+          "gene": "GYPB",
+          "res": -0.0563,
+          "lfc": 0.0776
+        },
+        {
+          "gene": "VAMP8",
+          "res": -0.0554,
+          "lfc": -0.0255
+        },
+        {
+          "gene": "CD47",
+          "res": -0.0608,
+          "lfc": -0.0712
+        },
+        {
+          "gene": "BTG1",
+          "res": -0.065,
+          "lfc": 0.2279
+        },
+        {
+          "gene": "HPF1",
+          "res": -0.0583,
+          "lfc": -0.0366
+        },
+        {
+          "gene": "NENF",
+          "res": -0.0637,
+          "lfc": -0.0314
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "NOP16",
+          "res": -0.1576,
+          "lfc": -0.2702
+        },
+        {
+          "gene": "PABPC4",
+          "res": -0.1249,
+          "lfc": -0.2464
+        },
+        {
+          "gene": "MCM4",
+          "res": -0.1096,
+          "lfc": -0.2409
+        },
+        {
+          "gene": "TOMM5",
+          "res": -0.0884,
+          "lfc": -0.2315
+        },
+        {
+          "gene": "MARCKSL1",
+          "res": -0.0523,
+          "lfc": -0.164
+        },
+        {
+          "gene": "NOLC1",
+          "res": -0.0608,
+          "lfc": -0.2228
+        },
+        {
+          "gene": "RPL38",
+          "res": -0.0041,
+          "lfc": -0.0444
+        },
+        {
+          "gene": "FTL",
+          "res": 0.0028,
+          "lfc": 0.0475
+        },
+        {
+          "gene": "VIM",
+          "res": 0.0194,
+          "lfc": 0.0762
+        },
+        {
+          "gene": "TFDP1",
+          "res": -0.0034,
+          "lfc": -0.0832
+        },
+        {
+          "gene": "NEFH",
+          "res": -0.065,
+          "lfc": -0.2014
+        },
+        {
+          "gene": "MTHFD2",
+          "res": 0.0291,
+          "lfc": -0.0003
+        },
+        {
+          "gene": "DDX18",
+          "res": 0.0418,
+          "lfc": -0.0075
+        },
+        {
+          "gene": "MT-ND4L",
+          "res": 0.0358,
+          "lfc": -0.1217
+        },
+        {
+          "gene": "MIF",
+          "res": 0.0294,
+          "lfc": -0.1473
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "circadian_clock": {
+          "n_hits": 1,
+          "hits": [
+            "+BHLHE40"
+          ],
+          "mean_abs_res": 0.002,
+          "signed_mean_res": -0.002
+        },
+        "erythroid_myc_control": {
+          "n_hits": 5,
+          "hits": [
+            "+GYPB",
+            "+GYPC",
+            "+ALAS2",
+            "-C1QBP",
+            "-NOLC1"
+          ],
+          "mean_abs_res": 0.02068,
+          "signed_mean_res": -0.01438
+        }
+      },
+      "raw_output": "+BHLHE40 -NOP16 +RAP1B -PABPC4 +ATP6V1F -MCM4 +ECI2 -TOMM5 +MDK -MARCKSL1 +PRKCB -NOLC1 +GABARAPL2 -RPL38 +BNIP3L -FTL +PRKAR2A -VIM +GYPB -TFDP1 +VAMP8 -NEFH +CD47 -MTHFD2 +BTG1 -DDX18 +HPF1 -MT-ND4L +NENF -MIF +FNIP2 -PTGES3 +ALAS2 -RPS28 +SNAPC5 -RPL39 +MARK3 -H2AZ1 +CCAR1 -RPL23 +SCNM1 -RPS21 +SAMSN1 -RPL34 +EPB41 -RBM3 +RBX1 -RPL36 +CCDC34 -HSP90AA1 +CASP6 -C1QBP +PPP1R14A -RPL12 +PHKB -RPL4 +PIGP -RPS15 +ATP6V0B -EEF1A1 +WAC -RPLP1 +COMMD3 -RPS3 +S100A11 -PCLAF +STXBP6 -MT-ND5 +RHOH -RPS8 +STX16 -RPS12 +GYPC -PRDX1 +LAPTM4B -RPLP2 +CSTB -RPS24 +COX8A -RPL7"
+    },
+    {
+      "run_id": "k562_kd_per2",
+      "arm": "k562_crispri",
+      "label": "PER2 KD (Circadian Oscillator)",
+      "targets": [
+        "PER2"
+      ],
+      "role": "Core clock gene (#1 in Skin)",
+      "seed": 42,
+      "cell_context": "k562:GGGACCTGTCATGGCC-1",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4729,
+      "predicted_tokens": 160,
+      "wall_s": 324.3,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 79,
+        "duplicates": 1,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 79,
+      "n_up": 39,
+      "n_down": 40,
+      "l2_residual_norm": 0.6474,
+      "l1_residual_norm": 5.0327,
+      "max_abs_residual": 0.1284,
+      "up_genes": [
+        "TXNIP",
+        "SLC3A2",
+        "RAB11FIP1",
+        "DDIT3",
+        "JUN",
+        "BTG1",
+        "RSF1",
+        "PSMB6",
+        "TUBA1A",
+        "ZBTB38",
+        "UBE2H",
+        "BSDC1",
+        "SAT1",
+        "S100A13",
+        "KLF6",
+        "PPP1R15A",
+        "AAK1",
+        "ZNF431",
+        "UPP1",
+        "ATP6V1D",
+        "VIM",
+        "PNPLA8",
+        "EIF1",
+        "TNRC6B",
+        "RB1CC1",
+        "UBC",
+        "VAT1",
+        "RALA",
+        "SYF2",
+        "SOCS2",
+        "LAPTM5",
+        "S100A11",
+        "ATF4",
+        "SPCS2",
+        "SDCBP",
+        "NPR3",
+        "FAM107B",
+        "CAP1",
+        "OPTN"
+      ],
+      "down_genes": [
+        "MARCKSL1",
+        "CALR",
+        "EIF2B3",
+        "RPL12",
+        "NOP16",
+        "TOMM40",
+        "NOLC1",
+        "HSPA8",
+        "SRM",
+        "NCL",
+        "HSPD1",
+        "PTMA",
+        "ODC1",
+        "HSPE1",
+        "PPA1",
+        "NEFH",
+        "RANBP1",
+        "TFDP1",
+        "GAL",
+        "ATP5MC3",
+        "PEBP1",
+        "H3-3A",
+        "HMGA1",
+        "NPM1",
+        "GP1BB",
+        "RPS26",
+        "NME1",
+        "ANP32B",
+        "COCH",
+        "C1QBP",
+        "LDHB",
+        "H2AZ1",
+        "GAPDH",
+        "ATP5F1D",
+        "TOMM5",
+        "ISOC2",
+        "MIF",
+        "FASN",
+        "EIF1AX",
+        "RPS28"
+      ],
+      "top_up": [
+        {
+          "gene": "TXNIP",
+          "res": -0.0271,
+          "lfc": 0.2752
+        },
+        {
+          "gene": "SLC3A2",
+          "res": -0.0345,
+          "lfc": 0.1308
+        },
+        {
+          "gene": "RAB11FIP1",
+          "res": -0.0351,
+          "lfc": 0.0298
+        },
+        {
+          "gene": "DDIT3",
+          "res": -0.0331,
+          "lfc": 0.1739
+        },
+        {
+          "gene": "JUN",
+          "res": -0.0278,
+          "lfc": 0.1049
+        },
+        {
+          "gene": "BTG1",
+          "res": -0.0471,
+          "lfc": 0.2458
+        },
+        {
+          "gene": "RSF1",
+          "res": -0.0421,
+          "lfc": 0.0502
+        },
+        {
+          "gene": "PSMB6",
+          "res": -0.0515,
+          "lfc": -0.0296
+        },
+        {
+          "gene": "TUBA1A",
+          "res": -0.0362,
+          "lfc": 0.0971
+        },
+        {
+          "gene": "ZBTB38",
+          "res": -0.043,
+          "lfc": 0.044
+        },
+        {
+          "gene": "UBE2H",
+          "res": -0.0467,
+          "lfc": 0.0937
+        },
+        {
+          "gene": "BSDC1",
+          "res": -0.0527,
+          "lfc": 0.0642
+        },
+        {
+          "gene": "SAT1",
+          "res": -0.0517,
+          "lfc": 0.0926
+        },
+        {
+          "gene": "S100A13",
+          "res": -0.0545,
+          "lfc": 0.0964
+        },
+        {
+          "gene": "KLF6",
+          "res": -0.0536,
+          "lfc": 0.0131
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "MARCKSL1",
+          "res": -0.1175,
+          "lfc": -0.2291
+        },
+        {
+          "gene": "CALR",
+          "res": -0.0904,
+          "lfc": -0.2228
+        },
+        {
+          "gene": "EIF2B3",
+          "res": -0.1245,
+          "lfc": -0.2138
+        },
+        {
+          "gene": "RPL12",
+          "res": -0.0151,
+          "lfc": -0.0984
+        },
+        {
+          "gene": "NOP16",
+          "res": -0.0976,
+          "lfc": -0.2102
+        },
+        {
+          "gene": "TOMM40",
+          "res": -0.0492,
+          "lfc": -0.1621
+        },
+        {
+          "gene": "NOLC1",
+          "res": -0.0445,
+          "lfc": -0.2065
+        },
+        {
+          "gene": "HSPA8",
+          "res": 0.0143,
+          "lfc": -0.2121
+        },
+        {
+          "gene": "SRM",
+          "res": -0.0033,
+          "lfc": -0.1576
+        },
+        {
+          "gene": "NCL",
+          "res": 0.0168,
+          "lfc": -0.1849
+        },
+        {
+          "gene": "HSPD1",
+          "res": 0.0175,
+          "lfc": -0.2023
+        },
+        {
+          "gene": "PTMA",
+          "res": 0.0117,
+          "lfc": -0.248
+        },
+        {
+          "gene": "ODC1",
+          "res": 0.0387,
+          "lfc": -0.1241
+        },
+        {
+          "gene": "HSPE1",
+          "res": 0.0259,
+          "lfc": -0.2106
+        },
+        {
+          "gene": "PPA1",
+          "res": 0.0364,
+          "lfc": -0.1117
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 4,
+          "hits": [
+            "-C1QBP",
+            "-SRM",
+            "-NPM1",
+            "-NOLC1"
+          ],
+          "mean_abs_res": 0.01035,
+          "signed_mean_res": 0.00438
+        }
+      },
+      "raw_output": "+TXNIP -MARCKSL1 +SLC3A2 -CALR +RAB11FIP1 -EIF2B3 +DDIT3 -RPL12 +JUN -NOP16 +BTG1 -TOMM40 +RSF1 -NOLC1 +PSMB6 -HSPA8 +TUBA1A -SRM +ZBTB38 -NCL +UBE2H -HSPD1 +BSDC1 -PTMA +SAT1 -ODC1 +S100A13 -HSPE1 +KLF6 -PPA1 +PPP1R15A -NEFH +AAK1 -RANBP1 +ZNF431 -TFDP1 +UPP1 -GAL +ATP6V1D -ATP5MC3 +VIM -PEBP1 +PNPLA8 -H3-3A +EIF1 -HMGA1 +TNRC6B -NPM1 +RB1CC1 -GP1BB +UBC -RPS26 +VAT1 -NME1 +RALA -ANP32B +SYF2 -COCH +SOCS2 -C1QBP +LAPTM5 -LDHB +S100A11 -H2AZ1 +ATF4 -GAPDH +SPCS2 -ATP5F1D +SDCBP -TOMM5 +NPR3 -ISOC2 +FAM107B -MIF +CAP1 -FASN +UPP1 -EIF1AX +OPTN -RPS28"
+    },
+    {
+      "run_id": "pbmc_cyto_ifng",
+      "arm": "parse_pbmc_cytokine",
+      "label": "IFN-\u03b3 (IFNG \u2014 Th1 Pos Ctrl)",
+      "targets": [
+        "IFNG"
+      ],
+      "role": "Canonical JAK-STAT1 / ISG trigger",
+      "seed": 42,
+      "cell_context": "10x_pbmc3k:CD14_monocyte_pseudobulk_S52998",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 5,
+      "predicted_tokens": 160,
+      "wall_s": 62.5,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 3.0988,
+      "l1_residual_norm": 16.2253,
+      "max_abs_residual": 1.4308,
+      "up_genes": [
+        "CXCL10",
+        "CXCL9",
+        "GBP1",
+        "GBP5",
+        "TXN",
+        "IDO1",
+        "HLA-DPA1",
+        "CHI3L1",
+        "HLA-DQA1",
+        "SERPING1",
+        "HLA-A",
+        "SLAMF7",
+        "HLA-DRB5",
+        "HLA-DRB1",
+        "HLA-B",
+        "CALHM6",
+        "PLAAT4",
+        "CTSC",
+        "CD74",
+        "HLA-DQB1",
+        "TMEM176B",
+        "SNX10",
+        "LAP3",
+        "FGL2",
+        "STAT1",
+        "TAP1",
+        "PARP14",
+        "PDIA3",
+        "PRDX1",
+        "CD63",
+        "HLA-DRA",
+        "PTPRC",
+        "TUBA1B",
+        "PSAP",
+        "CTSL",
+        "B2M",
+        "VAMP5",
+        "HLA-C",
+        "GBP4",
+        "UBC"
+      ],
+      "down_genes": [
+        "S100A9",
+        "S100A8",
+        "S100A4",
+        "TMSB4X",
+        "JUNB",
+        "FOS",
+        "SRGN",
+        "CD14",
+        "DUSP1",
+        "ANXA1",
+        "LGALS1",
+        "AP1S2",
+        "RPL7",
+        "CEBPD",
+        "CD52",
+        "AIF1",
+        "COTL1",
+        "FOSB",
+        "RPS7",
+        "EIF1",
+        "CCL3",
+        "RPL6",
+        "RPL15",
+        "RPL29",
+        "PFDN5",
+        "ID2",
+        "RPL23",
+        "CDA",
+        "RPL26",
+        "MT-ND1",
+        "NACA",
+        "CORO1A",
+        "RGS2",
+        "FXYD5",
+        "PGLS",
+        "C1ORF162",
+        "EMP3",
+        "ZFP36L2",
+        "RPL18A",
+        "CEBPB"
+      ],
+      "top_up": [
+        {
+          "gene": "CXCL10",
+          "res": 0.8222,
+          "lfc": 0.9323
+        },
+        {
+          "gene": "CXCL9",
+          "res": 1.4308,
+          "lfc": 1.5157
+        },
+        {
+          "gene": "GBP1",
+          "res": 0.6516,
+          "lfc": 0.8345
+        },
+        {
+          "gene": "GBP5",
+          "res": 1.005,
+          "lfc": 1.2023
+        },
+        {
+          "gene": "TXN",
+          "res": 0.3174,
+          "lfc": 0.3578
+        },
+        {
+          "gene": "IDO1",
+          "res": 1.1947,
+          "lfc": 1.2369
+        },
+        {
+          "gene": "HLA-DPA1",
+          "res": 0.0502,
+          "lfc": 0.0879
+        },
+        {
+          "gene": "CHI3L1",
+          "res": 0.4424,
+          "lfc": 0.4452
+        },
+        {
+          "gene": "HLA-DQA1",
+          "res": 0.1795,
+          "lfc": 0.1855
+        },
+        {
+          "gene": "SERPING1",
+          "res": 0.7749,
+          "lfc": 0.81
+        },
+        {
+          "gene": "HLA-A",
+          "res": 0.0339,
+          "lfc": 0.0052
+        },
+        {
+          "gene": "SLAMF7",
+          "res": 0.9477,
+          "lfc": 1.0249
+        },
+        {
+          "gene": "HLA-DRB5",
+          "res": 0.0435,
+          "lfc": 0.0748
+        },
+        {
+          "gene": "HLA-DRB1",
+          "res": 0.0222,
+          "lfc": 0.031
+        },
+        {
+          "gene": "HLA-B",
+          "res": 0.0173,
+          "lfc": -0.0767
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "S100A9",
+          "res": -0.3312,
+          "lfc": -0.3629
+        },
+        {
+          "gene": "S100A8",
+          "res": -0.4052,
+          "lfc": -0.4326
+        },
+        {
+          "gene": "S100A4",
+          "res": -0.3832,
+          "lfc": -0.4304
+        },
+        {
+          "gene": "TMSB4X",
+          "res": -0.2651,
+          "lfc": -0.4079
+        },
+        {
+          "gene": "JUNB",
+          "res": -0.4733,
+          "lfc": -0.4202
+        },
+        {
+          "gene": "FOS",
+          "res": -0.4379,
+          "lfc": -0.3926
+        },
+        {
+          "gene": "SRGN",
+          "res": -0.4283,
+          "lfc": -0.5171
+        },
+        {
+          "gene": "CD14",
+          "res": -0.4218,
+          "lfc": -0.4425
+        },
+        {
+          "gene": "DUSP1",
+          "res": -0.3565,
+          "lfc": -0.3031
+        },
+        {
+          "gene": "ANXA1",
+          "res": -0.362,
+          "lfc": -0.3351
+        },
+        {
+          "gene": "LGALS1",
+          "res": -0.2743,
+          "lfc": -0.2982
+        },
+        {
+          "gene": "AP1S2",
+          "res": -0.2867,
+          "lfc": -0.2877
+        },
+        {
+          "gene": "RPL7",
+          "res": -0.2458,
+          "lfc": -0.3125
+        },
+        {
+          "gene": "CEBPD",
+          "res": -0.2651,
+          "lfc": -0.2859
+        },
+        {
+          "gene": "CD52",
+          "res": -0.1953,
+          "lfc": -0.3152
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 9,
+          "hits": [
+            "+STAT1",
+            "+GBP1",
+            "+GBP4",
+            "+GBP5",
+            "+CXCL9",
+            "+CXCL10",
+            "+IDO1",
+            "+B2M",
+            "+HLA-DRA"
+          ],
+          "mean_abs_res": 0.2698,
+          "signed_mean_res": 0.24366
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 1,
+          "hits": [
+            "-CCL3"
+          ],
+          "mean_abs_res": 0.00617,
+          "signed_mean_res": -0.00617
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 1,
+          "hits": [
+            "-DUSP1"
+          ],
+          "mean_abs_res": 0.02547,
+          "signed_mean_res": -0.02547
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        }
+      },
+      "raw_output": "+CXCL10 -S100A9 +CXCL9 -S100A8 +GBP1 -S100A4 +GBP5 -TMSB4X +TXN -JUNB +IDO1 -FOS +HLA-DPA1 -SRGN +CHI3L1 -CD14 +HLA-DQA1 -DUSP1 +SERPING1 -ANXA1 +HLA-A -LGALS1 +SLAMF7 -AP1S2 +HLA-DRB5 -RPL7 +HLA-DRB1 -CEBPD +HLA-B -CD52 +CALHM6 -AIF1 +PLAAT4 -COTL1 +CTSC -FOSB +CD74 -RPS7 +HLA-DQB1 -EIF1 +TMEM176B -CCL3 +SNX10 -RPL6 +LAP3 -RPL15 +FGL2 -RPL29 +STAT1 -PFDN5 +TAP1 -ID2 +PARP14 -RPL23 +PDIA3 -CDA +PRDX1 -RPL26 +CD63 -MT-ND1 +HLA-DRA -NACA +PTPRC -CORO1A +TUBA1B -RGS2 +PSAP -FXYD5 +CTSL -PGLS +B2M -C1ORF162 +VAMP5 -EMP3 +HLA-C -ZFP36L2 +GBP4 -RPL18A +UBC -CEBPB"
+    },
+    {
+      "run_id": "pbmc_cyto_tnf",
+      "arm": "parse_pbmc_cytokine",
+      "label": "TNF-\u03b1 (TNF \u2014 NF-\u03baB Stress Ctrl)",
+      "targets": [
+        "TNF"
+      ],
+      "role": "Acute NF-\u03baB stress inflammation",
+      "seed": 42,
+      "cell_context": "10x_pbmc3k:CD14_monocyte_pseudobulk_S52998",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4870,
+      "predicted_tokens": 160,
+      "wall_s": 332.6,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 2.9369,
+      "l1_residual_norm": 18.032,
+      "max_abs_residual": 1.077,
+      "up_genes": [
+        "MMP9",
+        "CTSB",
+        "GLUL",
+        "STAT1",
+        "PLA2G7",
+        "IFI30",
+        "CTSZ",
+        "CTSL",
+        "C1QC",
+        "FUCA1",
+        "LGMN",
+        "CCL8",
+        "CTSD",
+        "CD68",
+        "CTSC",
+        "ACP5",
+        "SERPING1",
+        "GPNMB",
+        "HLA-DQA1",
+        "CMKLR1",
+        "FCER1G",
+        "IL18BP",
+        "CD163",
+        "HLA-B",
+        "C1QB",
+        "MPP1",
+        "ACP2",
+        "C1QA",
+        "PSAP",
+        "PRDX1",
+        "TMEM176B",
+        "ARL4C",
+        "GRN",
+        "CD38",
+        "GM2A",
+        "IL4I1",
+        "CALR",
+        "MARCKS",
+        "CD63",
+        "SLC1A3"
+      ],
+      "down_genes": [
+        "RPL13A",
+        "LYZ",
+        "TMSB4X",
+        "RPL12",
+        "RPS2",
+        "RPL13",
+        "S100A9",
+        "RPL10",
+        "RPL32",
+        "RPS18",
+        "RPS14",
+        "RPS7",
+        "RPL26",
+        "RPL29",
+        "RPS6",
+        "RPL15",
+        "RPL3",
+        "RPS3",
+        "RPL18A",
+        "RPL7",
+        "RPS16",
+        "RPL11",
+        "RPS9",
+        "RPS4X",
+        "RPL5",
+        "RPL4",
+        "RPL8",
+        "LGALS2",
+        "RPS3A",
+        "RPS15A",
+        "RPL6",
+        "CCL3",
+        "RPLP1",
+        "RPL19",
+        "RPS8",
+        "RPL21",
+        "RPSA",
+        "RPL10A",
+        "RPL34",
+        "COTL1"
+      ],
+      "top_up": [
+        {
+          "gene": "MMP9",
+          "res": 0.8957,
+          "lfc": 0.8947
+        },
+        {
+          "gene": "CTSB",
+          "res": 0.185,
+          "lfc": 0.2372
+        },
+        {
+          "gene": "GLUL",
+          "res": 0.3349,
+          "lfc": 0.3513
+        },
+        {
+          "gene": "STAT1",
+          "res": 0.4191,
+          "lfc": 0.5929
+        },
+        {
+          "gene": "PLA2G7",
+          "res": 0.6155,
+          "lfc": 0.6429
+        },
+        {
+          "gene": "IFI30",
+          "res": 0.1403,
+          "lfc": 0.1705
+        },
+        {
+          "gene": "CTSZ",
+          "res": 0.2236,
+          "lfc": 0.2616
+        },
+        {
+          "gene": "CTSL",
+          "res": 0.5516,
+          "lfc": 0.6141
+        },
+        {
+          "gene": "C1QC",
+          "res": 1.077,
+          "lfc": 1.0817
+        },
+        {
+          "gene": "FUCA1",
+          "res": 0.6576,
+          "lfc": 0.6323
+        },
+        {
+          "gene": "LGMN",
+          "res": 1.042,
+          "lfc": 1.0618
+        },
+        {
+          "gene": "CCL8",
+          "res": 0.9156,
+          "lfc": 0.9555
+        },
+        {
+          "gene": "CTSD",
+          "res": 0.1175,
+          "lfc": 0.099
+        },
+        {
+          "gene": "CD68",
+          "res": 0.0626,
+          "lfc": 0.0992
+        },
+        {
+          "gene": "CTSC",
+          "res": 0.1321,
+          "lfc": 0.228
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "RPL13A",
+          "res": -0.4168,
+          "lfc": -0.5458
+        },
+        {
+          "gene": "LYZ",
+          "res": -0.2841,
+          "lfc": -0.3426
+        },
+        {
+          "gene": "TMSB4X",
+          "res": -0.2693,
+          "lfc": -0.4121
+        },
+        {
+          "gene": "RPL12",
+          "res": -0.4534,
+          "lfc": -0.5682
+        },
+        {
+          "gene": "RPS2",
+          "res": -0.2974,
+          "lfc": -0.3665
+        },
+        {
+          "gene": "RPL13",
+          "res": -0.289,
+          "lfc": -0.4748
+        },
+        {
+          "gene": "S100A9",
+          "res": -0.2589,
+          "lfc": -0.2906
+        },
+        {
+          "gene": "RPL10",
+          "res": -0.2496,
+          "lfc": -0.2931
+        },
+        {
+          "gene": "RPL32",
+          "res": -0.2626,
+          "lfc": -0.4102
+        },
+        {
+          "gene": "RPS18",
+          "res": -0.2483,
+          "lfc": -0.2294
+        },
+        {
+          "gene": "RPS14",
+          "res": -0.2465,
+          "lfc": -0.3719
+        },
+        {
+          "gene": "RPS7",
+          "res": -0.2631,
+          "lfc": -0.2014
+        },
+        {
+          "gene": "RPL26",
+          "res": -0.2416,
+          "lfc": -0.3403
+        },
+        {
+          "gene": "RPL29",
+          "res": -0.219,
+          "lfc": -0.2415
+        },
+        {
+          "gene": "RPS6",
+          "res": -0.194,
+          "lfc": -0.3526
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 1,
+          "hits": [
+            "+STAT1"
+          ],
+          "mean_abs_res": 0.02095,
+          "signed_mean_res": 0.02095
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 1,
+          "hits": [
+            "-CCL3"
+          ],
+          "mean_abs_res": 0.00164,
+          "signed_mean_res": -0.00164
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 2,
+          "hits": [
+            "+CD163",
+            "+GLUL"
+          ],
+          "mean_abs_res": 0.04937,
+          "signed_mean_res": 0.04937
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        }
+      },
+      "raw_output": "+MMP9 -RPL13A +CTSB -LYZ +GLUL -TMSB4X +STAT1 -RPL12 +PLA2G7 -RPS2 +IFI30 -RPL13 +CTSZ -S100A9 +CTSL -RPL10 +C1QC -RPL32 +FUCA1 -RPS18 +LGMN -RPS14 +CCL8 -RPS7 +CTSD -RPL26 +CD68 -RPL29 +CTSC -RPS6 +ACP5 -RPL15 +SERPING1 -RPL3 +GPNMB -RPS3 +HLA-DQA1 -RPL18A +CMKLR1 -RPL7 +FCER1G -RPS16 +IL18BP -RPL11 +CD163 -RPS9 +HLA-B -RPS4X +C1QB -RPL5 +MPP1 -RPL4 +ACP2 -RPL8 +C1QA -LGALS2 +PSAP -RPS3A +PRDX1 -RPS15A +TMEM176B -RPL6 +ARL4C -CCL3 +GRN -RPLP1 +CD38 -RPL19 +GM2A -RPS8 +IL4I1 -RPL21 +CALR -RPSA +MARCKS -RPL10A +CD63 -RPL34 +SLC1A3 -COTL1"
+    },
+    {
+      "run_id": "pbmc_cyto_il4",
+      "arm": "parse_pbmc_cytokine",
+      "label": "IL-4 (Th2 Allergic Pruritus)",
+      "targets": [
+        "IL4"
+      ],
+      "role": "Type-2 allergic / itch cytokine",
+      "seed": 42,
+      "cell_context": "10x_pbmc3k:CD14_monocyte_pseudobulk_S52998",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4910,
+      "predicted_tokens": 160,
+      "wall_s": 329.0,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 3.3945,
+      "l1_residual_norm": 20.1652,
+      "max_abs_residual": 1.3193,
+      "up_genes": [
+        "C1QB",
+        "C1QA",
+        "C1QC",
+        "TXN",
+        "CTSC",
+        "FABP5",
+        "TNFRSF4",
+        "CTSL",
+        "HLA-DPA1",
+        "SYNGR2",
+        "IL4I1",
+        "SEMA4A",
+        "CD74",
+        "SLAMF7",
+        "MS4A7",
+        "PRDX1",
+        "CALR",
+        "CD83",
+        "MARCKS",
+        "ADAMTS14",
+        "HLA-DPB1",
+        "ACP2",
+        "MGLL",
+        "TMEM176B",
+        "CD63",
+        "KYNU",
+        "BLTP3A",
+        "IL18BP",
+        "AKR1A1",
+        "TMEM176A",
+        "SGPL1",
+        "LRP12",
+        "SMIM3",
+        "CSF2RA",
+        "HLA-DQB1",
+        "HLA-DRB5",
+        "GPR137B",
+        "CDK6",
+        "HLA-DRB1",
+        "HLA-DRA"
+      ],
+      "down_genes": [
+        "S100A9",
+        "S100A8",
+        "RPL13A",
+        "JUNB",
+        "MS4A6A",
+        "TSPO",
+        "ISG15",
+        "AP1S2",
+        "IFITM2",
+        "CFD",
+        "NACA",
+        "CORO1A",
+        "PLAC8",
+        "RPS4Y1",
+        "EIF1",
+        "FOS",
+        "DUSP1",
+        "CSF3R",
+        "ZFP36L2",
+        "RPL13",
+        "RPL7",
+        "RPL32",
+        "CST3",
+        "MNDA",
+        "FCN1",
+        "RPL14",
+        "RGS2",
+        "RPLP1",
+        "C1ORF162",
+        "RPL11",
+        "RPL28",
+        "RPS16",
+        "RPS15",
+        "S100A12",
+        "RPL29",
+        "RPL19",
+        "ANXA1",
+        "FOSB",
+        "EMP3",
+        "LY6E"
+      ],
+      "top_up": [
+        {
+          "gene": "C1QB",
+          "res": 1.0776,
+          "lfc": 1.0744
+        },
+        {
+          "gene": "C1QA",
+          "res": 0.8392,
+          "lfc": 0.8356
+        },
+        {
+          "gene": "C1QC",
+          "res": 1.3193,
+          "lfc": 1.324
+        },
+        {
+          "gene": "TXN",
+          "res": 0.3501,
+          "lfc": 0.3904
+        },
+        {
+          "gene": "CTSC",
+          "res": 0.2588,
+          "lfc": 0.3546
+        },
+        {
+          "gene": "FABP5",
+          "res": 1.005,
+          "lfc": 1.025
+        },
+        {
+          "gene": "TNFRSF4",
+          "res": 0.9323,
+          "lfc": 0.9319
+        },
+        {
+          "gene": "CTSL",
+          "res": 0.5516,
+          "lfc": 0.6141
+        },
+        {
+          "gene": "HLA-DPA1",
+          "res": 0.0421,
+          "lfc": 0.0798
+        },
+        {
+          "gene": "SYNGR2",
+          "res": 0.2223,
+          "lfc": 0.2273
+        },
+        {
+          "gene": "IL4I1",
+          "res": 1.0285,
+          "lfc": 1.0583
+        },
+        {
+          "gene": "SEMA4A",
+          "res": 0.5202,
+          "lfc": 0.5554
+        },
+        {
+          "gene": "CD74",
+          "res": 0.0306,
+          "lfc": 0.0371
+        },
+        {
+          "gene": "SLAMF7",
+          "res": 0.8685,
+          "lfc": 0.9457
+        },
+        {
+          "gene": "MS4A7",
+          "res": 0.1324,
+          "lfc": 0.1011
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "S100A9",
+          "res": -0.3312,
+          "lfc": -0.3629
+        },
+        {
+          "gene": "S100A8",
+          "res": -0.4052,
+          "lfc": -0.4326
+        },
+        {
+          "gene": "RPL13A",
+          "res": -0.3646,
+          "lfc": -0.4935
+        },
+        {
+          "gene": "JUNB",
+          "res": -0.5007,
+          "lfc": -0.4476
+        },
+        {
+          "gene": "MS4A6A",
+          "res": -0.5443,
+          "lfc": -0.5441
+        },
+        {
+          "gene": "TSPO",
+          "res": -0.4641,
+          "lfc": -0.4993
+        },
+        {
+          "gene": "ISG15",
+          "res": -0.438,
+          "lfc": -0.3562
+        },
+        {
+          "gene": "AP1S2",
+          "res": -0.4181,
+          "lfc": -0.419
+        },
+        {
+          "gene": "IFITM2",
+          "res": -0.387,
+          "lfc": -0.3766
+        },
+        {
+          "gene": "CFD",
+          "res": -0.3486,
+          "lfc": -0.3654
+        },
+        {
+          "gene": "NACA",
+          "res": -0.3023,
+          "lfc": -0.3779
+        },
+        {
+          "gene": "CORO1A",
+          "res": -0.2856,
+          "lfc": -0.2087
+        },
+        {
+          "gene": "PLAC8",
+          "res": -0.3554,
+          "lfc": -0.3185
+        },
+        {
+          "gene": "RPS4Y1",
+          "res": -0.2263,
+          "lfc": -0.2093
+        },
+        {
+          "gene": "EIF1",
+          "res": -0.211,
+          "lfc": -0.2468
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 2,
+          "hits": [
+            "-ISG15",
+            "+HLA-DRA"
+          ],
+          "mean_abs_res": 0.02446,
+          "signed_mean_res": -0.02446
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 1,
+          "hits": [
+            "-DUSP1"
+          ],
+          "mean_abs_res": 0.0128,
+          "signed_mean_res": -0.0128
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        }
+      },
+      "raw_output": "+C1QB -S100A9 +C1QA -S100A8 +C1QC -RPL13A +TXN -JUNB +CTSC -MS4A6A +FABP5 -TSPO +TNFRSF4 -ISG15 +CTSL -AP1S2 +HLA-DPA1 -IFITM2 +SYNGR2 -CFD +IL4I1 -NACA +SEMA4A -CORO1A +CD74 -PLAC8 +SLAMF7 -RPS4Y1 +MS4A7 -EIF1 +PRDX1 -FOS +CALR -DUSP1 +CD83 -CSF3R +MARCKS -ZFP36L2 +ADAMTS14 -RPL13 +HLA-DPB1 -RPL7 +ACP2 -RPL32 +MGLL -CST3 +TMEM176B -MNDA +CD63 -FCN1 +KYNU -RPL14 +BLTP3A -RGS2 +IL18BP -RPLP1 +AKR1A1 -C1ORF162 +TMEM176A -RPL11 +SGPL1 -RPL28 +LRP12 -RPS16 +SMIM3 -RPS15 +CSF2RA -S100A12 +HLA-DQB1 -RPL29 +HLA-DRB5 -RPL19 +GPR137B -ANXA1 +CDK6 -FOSB +HLA-DRB1 -EMP3 +HLA-DRA -LY6E"
+    },
+    {
+      "run_id": "pbmc_cyto_il13",
+      "arm": "parse_pbmc_cytokine",
+      "label": "IL-13 (Th2 Barrier & Itch)",
+      "targets": [
+        "IL13"
+      ],
+      "role": "Type-2 allergic / skin barrier cytokine",
+      "seed": 42,
+      "cell_context": "10x_pbmc3k:CD14_monocyte_pseudobulk_S52998",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4910,
+      "predicted_tokens": 160,
+      "wall_s": 329.1,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 1.8239,
+      "l1_residual_norm": 11.6457,
+      "max_abs_residual": 0.7667,
+      "up_genes": [
+        "TMEM176B",
+        "TMEM176A",
+        "HLA-DRB5",
+        "IFI30",
+        "CD74",
+        "HLA-DRB1",
+        "CTSC",
+        "HLA-DQA1",
+        "HLA-A",
+        "HLA-DPA1",
+        "IFI27",
+        "IFITM1",
+        "HLA-B",
+        "CALHM6",
+        "HLA-DRA",
+        "HLA-DQB1",
+        "HLA-DPB1",
+        "HLA-DMA",
+        "CTSD",
+        "CD68",
+        "SERPING1",
+        "CTSB",
+        "SYNGR2",
+        "ITM2B",
+        "FPR3",
+        "CALR",
+        "IFITM3",
+        "ITIH5",
+        "HLA-C",
+        "B2M",
+        "IL18BP",
+        "MARCKS",
+        "HSPA8",
+        "RPS27L",
+        "GBP1",
+        "FUCA1",
+        "LAP3",
+        "GLUL",
+        "SRGN",
+        "ANKRD22"
+      ],
+      "down_genes": [
+        "S100A9",
+        "S100A8",
+        "RPL13A",
+        "RPL10",
+        "RPL32",
+        "RPL13",
+        "RPL3",
+        "GAPDH",
+        "RPS9",
+        "RPL15",
+        "RPS3A",
+        "RPL27A",
+        "RPS4X",
+        "RPS10",
+        "LYZ",
+        "RPL28",
+        "RPL7",
+        "RPL27",
+        "RPS7",
+        "RPL6",
+        "RPS18",
+        "RPS3",
+        "TSPO",
+        "RPL26",
+        "RPL11",
+        "COTL1",
+        "RPLP2",
+        "RPL18A",
+        "JUNB",
+        "RPS14",
+        "RPL29",
+        "RPL7A",
+        "RPL35",
+        "RPL10A",
+        "RPS15A",
+        "CORO1A",
+        "RPS6",
+        "RPL21",
+        "RPSA",
+        "RPL18"
+      ],
+      "top_up": [
+        {
+          "gene": "TMEM176B",
+          "res": 0.3699,
+          "lfc": 0.3592
+        },
+        {
+          "gene": "TMEM176A",
+          "res": 0.7667,
+          "lfc": 0.7488
+        },
+        {
+          "gene": "HLA-DRB5",
+          "res": 0.0838,
+          "lfc": 0.1151
+        },
+        {
+          "gene": "IFI30",
+          "res": 0.162,
+          "lfc": 0.1922
+        },
+        {
+          "gene": "CD74",
+          "res": 0.0631,
+          "lfc": 0.0696
+        },
+        {
+          "gene": "HLA-DRB1",
+          "res": 0.0547,
+          "lfc": 0.0635
+        },
+        {
+          "gene": "CTSC",
+          "res": 0.219,
+          "lfc": 0.3149
+        },
+        {
+          "gene": "HLA-DQA1",
+          "res": 0.1905,
+          "lfc": 0.1965
+        },
+        {
+          "gene": "HLA-A",
+          "res": 0.042,
+          "lfc": 0.0133
+        },
+        {
+          "gene": "HLA-DPA1",
+          "res": 0.038,
+          "lfc": 0.0758
+        },
+        {
+          "gene": "IFI27",
+          "res": 0.5919,
+          "lfc": 0.6412
+        },
+        {
+          "gene": "IFITM1",
+          "res": 0.1993,
+          "lfc": 0.3184
+        },
+        {
+          "gene": "HLA-B",
+          "res": 0.0254,
+          "lfc": -0.0686
+        },
+        {
+          "gene": "CALHM6",
+          "res": -0.0079,
+          "lfc": 0.0
+        },
+        {
+          "gene": "HLA-DRA",
+          "res": 0.0221,
+          "lfc": -0.0098
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "S100A9",
+          "res": -0.3312,
+          "lfc": -0.3629
+        },
+        {
+          "gene": "S100A8",
+          "res": -0.4052,
+          "lfc": -0.4326
+        },
+        {
+          "gene": "RPL13A",
+          "res": -0.3646,
+          "lfc": -0.4935
+        },
+        {
+          "gene": "RPL10",
+          "res": -0.2979,
+          "lfc": -0.3414
+        },
+        {
+          "gene": "RPL32",
+          "res": -0.3462,
+          "lfc": -0.4938
+        },
+        {
+          "gene": "RPL13",
+          "res": -0.289,
+          "lfc": -0.4748
+        },
+        {
+          "gene": "RPL3",
+          "res": -0.3656,
+          "lfc": -0.4412
+        },
+        {
+          "gene": "GAPDH",
+          "res": -0.3808,
+          "lfc": -0.4143
+        },
+        {
+          "gene": "RPS9",
+          "res": -0.3118,
+          "lfc": -0.3719
+        },
+        {
+          "gene": "RPL15",
+          "res": -0.275,
+          "lfc": -0.3994
+        },
+        {
+          "gene": "RPS3A",
+          "res": -0.3014,
+          "lfc": -0.2928
+        },
+        {
+          "gene": "RPL27A",
+          "res": -0.2681,
+          "lfc": -0.381
+        },
+        {
+          "gene": "RPS4X",
+          "res": -0.2286,
+          "lfc": -0.3202
+        },
+        {
+          "gene": "RPS10",
+          "res": -0.2217,
+          "lfc": -0.3574
+        },
+        {
+          "gene": "LYZ",
+          "res": -0.2203,
+          "lfc": -0.2788
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 3,
+          "hits": [
+            "+GBP1",
+            "+B2M",
+            "+HLA-DRA"
+          ],
+          "mean_abs_res": 0.00687,
+          "signed_mean_res": -0.00466
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 1,
+          "hits": [
+            "+GLUL"
+          ],
+          "mean_abs_res": 0.00714,
+          "signed_mean_res": -0.00714
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        }
+      },
+      "raw_output": "+TMEM176B -S100A9 +TMEM176A -S100A8 +HLA-DRB5 -RPL13A +IFI30 -RPL10 +CD74 -RPL32 +HLA-DRB1 -RPL13 +CTSC -RPL3 +HLA-DQA1 -GAPDH +HLA-A -RPS9 +HLA-DPA1 -RPL15 +IFI27 -RPS3A +IFITM1 -RPL27A +HLA-B -RPS4X +CALHM6 -RPS10 +HLA-DRA -LYZ +HLA-DQB1 -RPL28 +HLA-DPB1 -RPL7 +HLA-DMA -RPL27 +CTSD -RPS7 +CD68 -RPL6 +SERPING1 -RPS18 +CTSB -RPS3 +SYNGR2 -TSPO +ITM2B -RPL26 +FPR3 -RPL11 +CALR -COTL1 +IFITM3 -RPLP2 +ITIH5 -RPL18A +HLA-C -JUNB +B2M -RPS14 +IL18BP -RPL29 +MARCKS -RPL7A +HSPA8 -RPL35 +RPS27L -RPL10A +GBP1 -RPS15A +FUCA1 -CORO1A +LAP3 -RPS6 +GLUL -RPL21 +SRGN -RPSA +ANKRD22 -RPL18"
+    },
+    {
+      "run_id": "pbmc_cyto_il31",
+      "arm": "parse_pbmc_cytokine",
+      "label": "IL-31 (Pruritus 'Itch' Cytokine)",
+      "targets": [
+        "IL31"
+      ],
+      "role": "Neuro-immune itch cytokine (IL31RA/OSMR)",
+      "seed": 42,
+      "cell_context": "10x_pbmc3k:CD14_monocyte_pseudobulk_S52998",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4440,
+      "predicted_tokens": 160,
+      "wall_s": 306.4,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 2.7686,
+      "l1_residual_norm": 17.6231,
+      "max_abs_residual": 0.9255,
+      "up_genes": [
+        "MMP9",
+        "IFI27",
+        "IL1RN",
+        "IFIT2",
+        "IFIT3",
+        "IFIT1",
+        "MX1",
+        "APOBEC3A",
+        "GBP5",
+        "RSAD2",
+        "IFIH1",
+        "TNFSF10",
+        "SAMD9L",
+        "XRN1",
+        "PTPRC",
+        "PARP14",
+        "SAMD9",
+        "RNF213",
+        "OAS3",
+        "OASL",
+        "TNFSF13B",
+        "PARP9",
+        "GBP1",
+        "NT5C3A",
+        "DDX60L",
+        "OAS1",
+        "NRIP1",
+        "SP110",
+        "RUBCN",
+        "SP100",
+        "CXCL10",
+        "GBP4",
+        "WARS1",
+        "CPEB2",
+        "TFEC",
+        "GBP2",
+        "PARP12",
+        "SLFN5",
+        "JMJD1C",
+        "STAT2"
+      ],
+      "down_genes": [
+        "S100A9",
+        "S100A8",
+        "EIF1",
+        "GPX1",
+        "LYZ",
+        "JUNB",
+        "RPS6",
+        "RPL13A",
+        "FOS",
+        "ZFP36",
+        "RPL6",
+        "DUSP1",
+        "TMSB4X",
+        "AP1S2",
+        "RPL10",
+        "RPS3",
+        "TSPO",
+        "RPS7",
+        "RPL15",
+        "RPL8",
+        "RPL3",
+        "RPS2",
+        "RPS4X",
+        "RPL26",
+        "RPS9",
+        "RPS4Y1",
+        "GSTP1",
+        "RPL5",
+        "RPL7",
+        "RPL29",
+        "RPL13",
+        "RPL35A",
+        "RPS16",
+        "RPL12",
+        "SLC25A5",
+        "IER2",
+        "FOSB",
+        "S100A4",
+        "RPL18A",
+        "HNRNPA1"
+      ],
+      "top_up": [
+        {
+          "gene": "MMP9",
+          "res": 0.8957,
+          "lfc": 0.8947
+        },
+        {
+          "gene": "IFI27",
+          "res": 0.9255,
+          "lfc": 0.9748
+        },
+        {
+          "gene": "IL1RN",
+          "res": 0.8226,
+          "lfc": 0.8976
+        },
+        {
+          "gene": "IFIT2",
+          "res": 0.3661,
+          "lfc": 0.5377
+        },
+        {
+          "gene": "IFIT3",
+          "res": 0.3054,
+          "lfc": 0.5215
+        },
+        {
+          "gene": "IFIT1",
+          "res": 0.2866,
+          "lfc": 0.475
+        },
+        {
+          "gene": "MX1",
+          "res": 0.2219,
+          "lfc": 0.4474
+        },
+        {
+          "gene": "APOBEC3A",
+          "res": 0.1268,
+          "lfc": 0.1782
+        },
+        {
+          "gene": "GBP5",
+          "res": 0.8093,
+          "lfc": 1.0066
+        },
+        {
+          "gene": "RSAD2",
+          "res": 0.477,
+          "lfc": 0.7195
+        },
+        {
+          "gene": "IFIH1",
+          "res": 0.805,
+          "lfc": 0.9398
+        },
+        {
+          "gene": "TNFSF10",
+          "res": 0.1196,
+          "lfc": 0.2641
+        },
+        {
+          "gene": "SAMD9L",
+          "res": 0.3258,
+          "lfc": 0.4334
+        },
+        {
+          "gene": "XRN1",
+          "res": 0.7206,
+          "lfc": 0.8381
+        },
+        {
+          "gene": "PTPRC",
+          "res": 0.1315,
+          "lfc": 0.182
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "S100A9",
+          "res": -0.3312,
+          "lfc": -0.3629
+        },
+        {
+          "gene": "S100A8",
+          "res": -0.4052,
+          "lfc": -0.4326
+        },
+        {
+          "gene": "EIF1",
+          "res": -0.5194,
+          "lfc": -0.5552
+        },
+        {
+          "gene": "GPX1",
+          "res": -0.5044,
+          "lfc": -0.5538
+        },
+        {
+          "gene": "LYZ",
+          "res": -0.2624,
+          "lfc": -0.321
+        },
+        {
+          "gene": "JUNB",
+          "res": -0.4458,
+          "lfc": -0.3926
+        },
+        {
+          "gene": "RPS6",
+          "res": -0.3125,
+          "lfc": -0.4712
+        },
+        {
+          "gene": "RPL13A",
+          "res": -0.2675,
+          "lfc": -0.3964
+        },
+        {
+          "gene": "FOS",
+          "res": -0.3533,
+          "lfc": -0.308
+        },
+        {
+          "gene": "ZFP36",
+          "res": -0.3444,
+          "lfc": -0.2657
+        },
+        {
+          "gene": "RPL6",
+          "res": -0.2511,
+          "lfc": -0.3358
+        },
+        {
+          "gene": "DUSP1",
+          "res": -0.2706,
+          "lfc": -0.2172
+        },
+        {
+          "gene": "TMSB4X",
+          "res": -0.2272,
+          "lfc": -0.37
+        },
+        {
+          "gene": "AP1S2",
+          "res": -0.2264,
+          "lfc": -0.2273
+        },
+        {
+          "gene": "RPL10",
+          "res": -0.2061,
+          "lfc": -0.2495
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 11,
+          "hits": [
+            "+GBP1",
+            "+GBP2",
+            "+GBP4",
+            "+GBP5",
+            "+CXCL10",
+            "+WARS1",
+            "+IFIT1",
+            "+IFIT2",
+            "+IFIT3",
+            "+MX1",
+            "+OAS1"
+          ],
+          "mean_abs_res": 0.11932,
+          "signed_mean_res": 0.0892
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 1,
+          "hits": [
+            "-DUSP1"
+          ],
+          "mean_abs_res": 0.01933,
+          "signed_mean_res": -0.01933
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        }
+      },
+      "raw_output": "+MMP9 -S100A9 +IFI27 -S100A8 +IL1RN -EIF1 +IFIT2 -GPX1 +IFIT3 -LYZ +IFIT1 -JUNB +MX1 -RPS6 +APOBEC3A -RPL13A +GBP5 -FOS +RSAD2 -ZFP36 +IFIH1 -RPL6 +TNFSF10 -DUSP1 +SAMD9L -TMSB4X +XRN1 -AP1S2 +PTPRC -RPL10 +PARP14 -RPS3 +SAMD9 -TSPO +RNF213 -RPS7 +OAS3 -RPL15 +OASL -RPL8 +TNFSF13B -RPL3 +PARP9 -RPS2 +GBP1 -RPS4X +NT5C3A -RPL26 +DDX60L -RPS9 +OAS1 -RPS4Y1 +NRIP1 -GSTP1 +SP110 -RPL5 +RUBCN -RPL7 +SP100 -RPL29 +CXCL10 -RPL13 +GBP4 -RPL35A +WARS1 -RPS16 +CPEB2 -RPL12 +TFEC -SLC25A5 +GBP2 -IER2 +PARP12 -FOSB +SLFN5 -S100A4 +JMJD1C -RPL18A +STAT2 -HNRNPA1"
+    },
+    {
+      "run_id": "pbmc_cyto_il6",
+      "arm": "parse_pbmc_cytokine",
+      "label": "IL-6 (Stress Cytokine / Zero-Shot)",
+      "targets": [
+        "IL6"
+      ],
+      "role": "Stress cytokine & Parse zero-shot anchor",
+      "seed": 42,
+      "cell_context": "10x_pbmc3k:CD14_monocyte_pseudobulk_S52998",
+      "n_predict_budget": 160,
+      "temperature": 0.7,
+      "prompt_tokens": 4845,
+      "predicted_tokens": 160,
+      "wall_s": 324.7,
+      "stopped_eos": false,
+      "parse_stats": {
+        "raw_tokens": 80,
+        "valid_signed": 80,
+        "duplicates": 0,
+        "unknown_genes": 0,
+        "malformed": 0
+      },
+      "n_valid_degs": 80,
+      "n_up": 40,
+      "n_down": 40,
+      "l2_residual_norm": 3.0827,
+      "l1_residual_norm": 17.8419,
+      "max_abs_residual": 1.2512,
+      "up_genes": [
+        "MMP9",
+        "CXCL8",
+        "CTSB",
+        "PLA2G7",
+        "CTSL",
+        "CCL8",
+        "CCL2",
+        "SERPING1",
+        "C1QC",
+        "GLUL",
+        "CTSZ",
+        "CTSC",
+        "CXCL10",
+        "STAT1",
+        "CTSD",
+        "CD63",
+        "IFI30",
+        "CD68",
+        "HLA-B",
+        "MARCKS",
+        "FUCA1",
+        "ACP5",
+        "FCER1G",
+        "IFITM3",
+        "MFSD1",
+        "GPNMB",
+        "HLA-A",
+        "LILRB4",
+        "LAP3",
+        "CD163",
+        "C1QB",
+        "ANXA5",
+        "TMEM176B",
+        "PRDX1",
+        "IDO1",
+        "GBP1",
+        "IFI27",
+        "GBP5",
+        "MAFB",
+        "NCF1"
+      ],
+      "down_genes": [
+        "S100A9",
+        "S100A8",
+        "RPL13A",
+        "RPL26",
+        "RPS16",
+        "TMSB4X",
+        "RPLP1",
+        "RPL3",
+        "LYZ",
+        "RPL13",
+        "RPLP2",
+        "RPL15",
+        "RPL32",
+        "RPL18A",
+        "RPS6",
+        "RPL29",
+        "RPS9",
+        "RPL10",
+        "RPS3",
+        "RPS7",
+        "RPS18",
+        "RPL12",
+        "RPS15",
+        "RPL21",
+        "RPS2",
+        "RPS27",
+        "RPSA",
+        "EIF1",
+        "RPL11",
+        "RPL7",
+        "RPL27",
+        "RPL6",
+        "RPL23",
+        "RPL35",
+        "RPS24",
+        "MT-ND1",
+        "RPS19",
+        "RPL8",
+        "RPS4X",
+        "RPL10A"
+      ],
+      "top_up": [
+        {
+          "gene": "MMP9",
+          "res": 0.8957,
+          "lfc": 0.8947
+        },
+        {
+          "gene": "CXCL8",
+          "res": 0.5552,
+          "lfc": 0.5776
+        },
+        {
+          "gene": "CTSB",
+          "res": 0.1711,
+          "lfc": 0.2233
+        },
+        {
+          "gene": "PLA2G7",
+          "res": 0.6552,
+          "lfc": 0.6825
+        },
+        {
+          "gene": "CTSL",
+          "res": 0.6755,
+          "lfc": 0.7381
+        },
+        {
+          "gene": "CCL8",
+          "res": 1.2512,
+          "lfc": 1.2911
+        },
+        {
+          "gene": "CCL2",
+          "res": 1.1669,
+          "lfc": 1.1952
+        },
+        {
+          "gene": "SERPING1",
+          "res": 0.8441,
+          "lfc": 0.8792
+        },
+        {
+          "gene": "C1QC",
+          "res": 1.077,
+          "lfc": 1.0817
+        },
+        {
+          "gene": "GLUL",
+          "res": 0.2047,
+          "lfc": 0.2211
+        },
+        {
+          "gene": "CTSZ",
+          "res": 0.1796,
+          "lfc": 0.2176
+        },
+        {
+          "gene": "CTSC",
+          "res": 0.164,
+          "lfc": 0.2599
+        },
+        {
+          "gene": "CXCL10",
+          "res": 0.3962,
+          "lfc": 0.5063
+        },
+        {
+          "gene": "STAT1",
+          "res": 0.1831,
+          "lfc": 0.357
+        },
+        {
+          "gene": "CTSD",
+          "res": 0.1061,
+          "lfc": 0.0876
+        }
+      ],
+      "top_down": [
+        {
+          "gene": "S100A9",
+          "res": -0.3312,
+          "lfc": -0.3629
+        },
+        {
+          "gene": "S100A8",
+          "res": -0.4052,
+          "lfc": -0.4326
+        },
+        {
+          "gene": "RPL13A",
+          "res": -0.3646,
+          "lfc": -0.4935
+        },
+        {
+          "gene": "RPL26",
+          "res": -0.4887,
+          "lfc": -0.5874
+        },
+        {
+          "gene": "RPS16",
+          "res": -0.4661,
+          "lfc": -0.5683
+        },
+        {
+          "gene": "TMSB4X",
+          "res": -0.2567,
+          "lfc": -0.3995
+        },
+        {
+          "gene": "RPLP1",
+          "res": -0.2927,
+          "lfc": -0.4691
+        },
+        {
+          "gene": "RPL3",
+          "res": -0.3371,
+          "lfc": -0.4127
+        },
+        {
+          "gene": "LYZ",
+          "res": -0.2456,
+          "lfc": -0.3041
+        },
+        {
+          "gene": "RPL13",
+          "res": -0.2407,
+          "lfc": -0.4265
+        },
+        {
+          "gene": "RPLP2",
+          "res": -0.2933,
+          "lfc": -0.4695
+        },
+        {
+          "gene": "RPL15",
+          "res": -0.2385,
+          "lfc": -0.3629
+        },
+        {
+          "gene": "RPL32",
+          "res": -0.2142,
+          "lfc": -0.3619
+        },
+        {
+          "gene": "RPL18A",
+          "res": -0.2041,
+          "lfc": -0.1973
+        },
+        {
+          "gene": "RPS6",
+          "res": -0.194,
+          "lfc": -0.3526
+        }
+      ],
+      "pathways": {
+        "interferon_isg": {
+          "n_hits": 5,
+          "hits": [
+            "+STAT1",
+            "+GBP1",
+            "+GBP5",
+            "+CXCL10",
+            "+IDO1"
+          ],
+          "mean_abs_res": 0.04886,
+          "signed_mean_res": 0.00907
+        },
+        "nfkb_acute_stress": {
+          "n_hits": 2,
+          "hits": [
+            "+CCL2",
+            "+CXCL8"
+          ],
+          "mean_abs_res": 0.09567,
+          "signed_mean_res": 0.09567
+        },
+        "type2_allergic_itch": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "glucocorticoid_axis": {
+          "n_hits": 2,
+          "hits": [
+            "+CD163",
+            "+GLUL"
+          ],
+          "mean_abs_res": 0.02043,
+          "signed_mean_res": 0.02043
+        },
+        "circadian_clock": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        },
+        "erythroid_myc_control": {
+          "n_hits": 0,
+          "hits": [],
+          "mean_abs_res": 0.0,
+          "signed_mean_res": 0.0
+        }
+      },
+      "raw_output": "+MMP9 -S100A9 +CXCL8 -S100A8 +CTSB -RPL13A +PLA2G7 -RPL26 +CTSL -RPS16 +CCL8 -TMSB4X +CCL2 -RPLP1 +SERPING1 -RPL3 +C1QC -LYZ +GLUL -RPL13 +CTSZ -RPLP2 +CTSC -RPL15 +CXCL10 -RPL32 +STAT1 -RPL18A +CTSD -RPS6 +CD63 -RPL29 +IFI30 -RPS9 +CD68 -RPL10 +HLA-B -RPS3 +MARCKS -RPS7 +FUCA1 -RPS18 +ACP5 -RPL12 +FCER1G -RPS15 +IFITM3 -RPL21 +MFSD1 -RPS2 +GPNMB -RPS27 +HLA-A -RPSA +LILRB4 -EIF1 +LAP3 -RPL11 +CD163 -RPL7 +C1QB -RPL27 +ANXA5 -RPL6 +TMEM176B -RPL23 +PRDX1 -RPL35 +IDO1 -RPS24 +GBP1 -MT-ND1 +IFI27 -RPS19 +GBP5 -RPL8 +MAFB -RPS4X +NCF1 -RPL10A"
+    }
+  ]
+}

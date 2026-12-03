@@ -374,10 +374,64 @@
       </section>
     </div>
 
+    <!-- SECTION 4: CELLGEMMA V0.2 IMMUNE CYTOKINE, CIRCADIAN CLOCK & GLUCOCORTICOID-STRESS AUDIT -->
+    <section class="card" style="margin-top:16px;">
+      <h2>
+        <span>7. CellGemma v0.2 Perturbation Lab: Human PBMC Cytokines &amp; Cortisol-Clock CRISPRi (<code>google/cellgemma-e4b</code>)</span>
+        <span class="pill pill-info" id="cgImmPill">Loading CellGemma...</span>
+      </h2>
+      <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+        Live open-weight perturbation audit across two complementary human contexts: <strong>10x Genomics primary human CD14+ PBMC monocytes</strong>
+        (official <code>parse</code> 10M PBMC decoder, Table M.4 library depth <code>S = 52,998</code>) stimulated with Th1/stress/Type-2/pruritic cytokines
+        (<code>IFNG</code>, <code>TNF</code>, <code>IL4</code>, <code>IL13</code>, <code>IL31</code>, zero-shot <code>IL6</code>), and official
+        <strong><code>k562</code> CRISPRi knockdowns</strong> testing cortisol receptor (<code>NR3C1</code>), chronic-stress GR brake (<code>FKBP5</code>),
+        dual combinatorial <code>NR3C1 + FKBP5</code> epistasis, and skin-peak circadian clock genes (<code>NR1D1</code>, <code>PER2</code>).
+      </p>
+
+      <div id="cgImmEpistasis" class="callout" style="margin-bottom:12px;font-size:0.8rem;"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Perturbation Arm:</label>
+        <select id="cgImmArm" style="width:auto;min-width:250px;">
+          <option value="all">All 12 CellGemma Perturbations</option>
+          <option value="parse_pbmc_cytokine">Primary Human CD14+ PBMC Cytokines (Parse)</option>
+          <option value="k562_crispri">In-Distribution k562 CRISPRi (Stress &amp; Clock)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Perturbation</th>
+              <th>Arm / Role</th>
+              <th>&Vert;&delta;<sub>res</sub>&Vert;<sub>2</sub></th>
+              <th>IFN-&gamma; / ISG</th>
+              <th>NF-&kappa;B Stress</th>
+              <th>Type-2 Itch</th>
+              <th>Cortisol / GR</th>
+              <th>Clock</th>
+              <th>Top +UP Genes</th>
+              <th>Top &minus;DOWN Genes</th>
+            </tr>
+          </thead>
+          <tbody id="cgImmBody"></tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="margin-top:10px;font-size:0.79rem;">
+        <strong>Honest Domain Boundary (GTEx v2 vs. CellGemma Controls):</strong> Primary 10x CD14+ PBMC monocytes express
+        <code>NR3C1</code>, <code>FKBP5</code>, <code>PER1</code>, and <code>FCER1A</code>, and official <code>k562</code> controls express <code>NR3C1</code>, <code>FKBP5</code>, and <code>PER2</code> &mdash;
+        <strong>but skin-selective <code>MRGPRX2</code> is 0.000 in both blood PBMCs and k562</strong> (matching GTEx Whole Blood = 0.000 TPM vs. Skin #1/54;
+        <a href="https://gtexportal.org/home/license" target="_blank" rel="noopener">GTEx Terms of Use</a>). Research hypotheses only &mdash; requires wet-lab validation.
+      </div>
+    </section>
+
     <footer>
-      Investigation 05 &middot; MIT License &middot; 100% client-side, zero telemetry.
-      Data: <a href="https://open.fda.gov/" target="_blank" rel="noopener">openFDA FAERS</a> &amp;
-      <a href="https://gtexportal.org/home/license" target="_blank" rel="noopener">GTEx Portal API v2</a>.
+      Investigation 05 v0.2 &middot; MIT License &middot; 100% client-side, zero telemetry.
+      Data: <a href="https://open.fda.gov/" target="_blank" rel="noopener">openFDA FAERS</a>,
+      <a href="https://gtexportal.org/home/license" target="_blank" rel="noopener">GTEx Portal API v2</a>,
+      10x Genomics <code>pbmc3k</code>, &amp; Google DeepMind <code>google/cellgemma-e4b</code> (Apache 2.0).
       <a href="https://github.com/estevecastells/science/tree/main/05-circadian-immune">Source Code &amp; Preprint Notes</a>
     </footer>
   </div>
@@ -749,6 +803,65 @@
           renderLogs();
         }
       });
+
+      let cgImmData = null;
+      function renderCgImm() {
+        const pill = document.getElementById("cgImmPill");
+        if (!cgImmData || !cgImmData.runs) {
+          pill.textContent = "Pending data";
+          return;
+        }
+        pill.textContent = cgImmData.runs.length + " live runs";
+        const epi = cgImmData.combinatorial_epistasis_nr3c1_fkbp5 || {};
+        const epiBox = document.getElementById("cgImmEpistasis");
+        if (epi.cosine_dual_vs_linear_sum != null) {
+          epiBox.innerHTML =
+            `<strong>Combinatorial Cortisol-Brake Epistasis (<code>NR3C1 + FKBP5</code> Dual KD in k562):</strong> ` +
+            `Dual vs. linear additive sum cosine = <strong>${epi.cosine_dual_vs_linear_sum.toFixed(2)}</strong> &middot; ` +
+            `Dual vs. <code>NR3C1</code> only = <strong>${epi.cosine_dual_vs_nr3c1_only.toFixed(2)}</strong> &middot; ` +
+            `Dual vs. <code>FKBP5</code> only = <strong>${epi.cosine_dual_vs_fkbp5_only.toFixed(2)}</strong> ` +
+            `(<code>&Vert;&delta;&Vert;<sub>2</sub></code> dual ${epi.dual_l2_norm.toFixed(2)} vs. linear sum ${epi.linear_sum_l2_norm.toFixed(2)}).`;
+        } else {
+          epiBox.textContent = "Loaded live CellGemma perturbation predictions across primary human CD14+ PBMC monocytes and k562 CRISPRi knockdowns.";
+        }
+
+        const arm = document.getElementById("cgImmArm").value;
+        const rows = cgImmData.runs.filter(r => arm === "all" || r.arm === arm);
+        const body = document.getElementById("cgImmBody");
+        const frag = document.createDocumentFragment();
+        const pwBadge = (pw) => {
+          if (!pw || !pw.n_hits) return '<span style="color:#94a3b8;">&middot;</span>';
+          const cls = pw.n_hits >= 4 ? "pill-warn" : (pw.n_hits >= 2 ? "pill-info" : "pill-ok");
+          return `<span class="pill ${cls}" title="${(pw.hits || []).join(", ")}">${pw.n_hits}g (${pw.mean_abs_res.toFixed(3)})</span>`;
+        };
+        rows.forEach(r => {
+          const tr = document.createElement("tr");
+          const p = r.pathways || {};
+          const up = (r.top_up || []).slice(0, 4).map(x => `+${x.gene}`).join(" ");
+          const dn = (r.top_down || []).slice(0, 4).map(x => `-${x.gene}`).join(" ");
+          const armTag = r.arm === "parse_pbmc_cytokine" ? "PBMC Parse" : "k562 CRISPRi";
+          tr.innerHTML =
+            `<td><strong>${r.label}</strong></td>` +
+            `<td style="font-size:0.75rem;color:var(--muted);">${armTag} &middot; ${r.role}</td>` +
+            `<td style="font-weight:700;">${r.l2_residual_norm.toFixed(3)}</td>` +
+            `<td>${pwBadge(p.interferon_isg)}</td>` +
+            `<td>${pwBadge(p.nfkb_acute_stress)}</td>` +
+            `<td>${pwBadge(p.type2_allergic_itch)}</td>` +
+            `<td>${pwBadge(p.glucocorticoid_axis)}</td>` +
+            `<td>${pwBadge(p.circadian_clock)}</td>` +
+            `<td style="font-family:monospace;font-size:0.74rem;color:var(--teal);">${up}</td>` +
+            `<td style="font-family:monospace;font-size:0.74rem;color:var(--rose);">${dn}</td>`;
+          frag.appendChild(tr);
+        });
+        body.innerHTML = "";
+        body.appendChild(frag);
+      }
+
+      document.getElementById("cgImmArm").addEventListener("change", renderCgImm);
+      fetch("./data/cellgemma_immune_stress.json")
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { cgImmData = d; renderCgImm(); })
+        .catch(() => renderCgImm());
 
       loadChecklist();
       renderLogs();

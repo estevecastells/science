@@ -1,0 +1,13 @@
+run_id,arm,label,targets,role,n_valid_degs,n_up,n_down,l2_residual_norm,pw_isg_hits,pw_nfkb_hits,pw_type2_hits,pw_gr_hits,pw_clock_hits,pw_erythroid_myc_hits,top5_up,top5_down,wall_s
+k562_kd_myc,k562_crispri,MYC KD (Positive Control),MYC,Master oncogene benchmark,80,40,40,0.6298,0,0,0,0,0,10,GYPB BLVRB SLC25A37 HBZ ALAS2,PAICS VIM C1QBP PHB1 NOLC1,307.7
+k562_kd_nr3c1,k562_crispri,NR3C1 KD (Cortisol Receptor),NR3C1,Glucocorticoid receptor loss,80,40,40,0.6704,0,0,0,0,0,5,HSPA1A UBXN1 CHI3L2 MDK PRDX5,RNPS1 TSR1 UQCRFS1 ACTB HSP90AA1,313.9
+k562_kd_fkbp5,k562_crispri,FKBP5 KD (Stress GR Brake),FKBP5,Chronic-stress GR co-chaperone,79,39,40,0.6336,0,0,0,1,0,6,HSPA1A PRSS57 MDK TXNIP BTG1,HBG2 HBZ GP1BB MARCKSL1 CALR,320.0
+k562_kd_nr3c1_fkbp5,k562_crispri,NR3C1 + FKBP5 Dual KD,NR3C1+FKBP5,Combinatorial GR-axis epistasis,79,39,40,0.6339,0,0,0,1,0,4,HSPA1A MDK BTG1 TXNIP BTG2,TOMM5 CALR PITX1 CYCS MGST1,349.3
+k562_kd_nr1d1,k562_crispri,NR1D1 KD (REV-ERBα Clock),NR1D1,Circadian repressor (#1 in Skin),80,40,40,0.6722,0,0,0,0,1,5,BHLHE40 RAP1B ATP6V1F ECI2 MDK,NOP16 PABPC4 MCM4 TOMM5 MARCKSL1,324.0
+k562_kd_per2,k562_crispri,PER2 KD (Circadian Oscillator),PER2,Core clock gene (#1 in Skin),79,39,40,0.6474,0,0,0,0,0,4,TXNIP SLC3A2 RAB11FIP1 DDIT3 JUN,MARCKSL1 CALR EIF2B3 RPL12 NOP16,324.3
+pbmc_cyto_ifng,parse_pbmc_cytokine,IFN-γ (IFNG — Th1 Pos Ctrl),IFNG,Canonical JAK-STAT1 / ISG trigger,80,40,40,3.0988,9,1,0,1,0,0,CXCL10 CXCL9 GBP1 GBP5 TXN,S100A9 S100A8 S100A4 TMSB4X JUNB,62.5
+pbmc_cyto_tnf,parse_pbmc_cytokine,TNF-α (TNF — NF-κB Stress Ctrl),TNF,Acute NF-κB stress inflammation,80,40,40,2.9369,1,1,0,2,0,0,MMP9 CTSB GLUL STAT1 PLA2G7,RPL13A LYZ TMSB4X RPL12 RPS2,332.6
+pbmc_cyto_il4,parse_pbmc_cytokine,IL-4 (Th2 Allergic Pruritus),IL4,Type-2 allergic / itch cytokine,80,40,40,3.3945,2,0,0,1,0,0,C1QB C1QA C1QC TXN CTSC,S100A9 S100A8 RPL13A JUNB MS4A6A,329.0
+pbmc_cyto_il13,parse_pbmc_cytokine,IL-13 (Th2 Barrier & Itch),IL13,Type-2 allergic / skin barrier cytokine,80,40,40,1.8239,3,0,0,1,0,0,TMEM176B TMEM176A HLA-DRB5 IFI30 CD74,S100A9 S100A8 RPL13A RPL10 RPL32,329.1
+pbmc_cyto_il31,parse_pbmc_cytokine,IL-31 (Pruritus 'Itch' Cytokine),IL31,Neuro-immune itch cytokine (IL31RA/OSMR),80,40,40,2.7686,11,0,0,1,0,0,MMP9 IFI27 IL1RN IFIT2 IFIT3,S100A9 S100A8 EIF1 GPX1 LYZ,306.4
+pbmc_cyto_il6,parse_pbmc_cytokine,IL-6 (Stress Cytokine / Zero-Shot),IL6,Stress cytokine & Parse zero-shot anchor,80,40,40,3.0827,5,2,0,2,0,0,MMP9 CXCL8 CTSB PLA2G7 CTSL,S100A9 S100A8 RPL13A RPL26 RPS16,324.7
