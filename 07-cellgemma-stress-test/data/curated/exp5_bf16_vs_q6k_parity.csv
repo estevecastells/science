@@ -1,0 +1,19 @@
+label,decoder,q6k_run_id,bf16_run_id,q6k_l2,bf16_l2,cos_bf16_vs_q6k,jacc_bf16_vs_q6k
+Panobinostat (Tahoe),tahoe,ctrl_panobinostat,e1_true_panobinostat,0.774,0.8202,0.7828,0.5152
+Trametinib (Tahoe),tahoe,ctrl_trametinib,e1_true_trametinib,0.6519,0.6744,0.6511,0.3514
+Dexamethasone (Tahoe),tahoe,ctrl_dexamethasone,e1_true_dexamethasone,0.6544,0.6605,0.7695,0.5152
+Hydrocortisone (Tahoe),tahoe,ctrl_hydrocortisone,e1_true_hydrocortisone,0.6149,0.6532,0.6847,0.4327
+Panobinostat Blind (Tahoe),tahoe,blind_panobinostat,e1_blind_panobinostat,0.7678,0.8173,0.8615,0.6304
+Tucidinostat Blind (Tahoe),tahoe,blind_tucidinostat,e1_blind_tucidinostat,0.6729,0.7021,0.8523,0.5152
+Dexamethasone Blind (Tahoe),tahoe,blind_dexamethasone,e1_blind_dexamethasone,0.6675,0.6702,0.8462,0.6667
+Tucidinostat (Tahoe),tahoe,pareto_chembl3621988,e1_true_tucidinostat,0.645,0.6888,0.6688,0.4151
+Pevonedistat (Tahoe),tahoe,pareto_chembl1231160,e1_true_pevonedistat,0.6264,0.6942,0.7745,0.6022
+Cetirizine (Tahoe),tahoe,h1_cetirizine,e1_true_cetirizine,0.6213,0.6532,0.8476,0.6304
+Levocetirizine (Tahoe),tahoe,h1_levocetirizine,e2_named_enant_en01_cetirizine,0.6317,0.6604,0.8785,0.6854
+Fexofenadine (Tahoe),tahoe,h1_fexofenadine,e1_true_fexofenadine,0.6787,0.7338,0.8604,0.5851
+IFNG (CD14+ PBMC),parse,pbmc_cyto_ifng,e4_pbmc_cd14_monocyte_ifng,3.0988,3.3192,0.8455,0.6667
+TNF (CD14+ PBMC),parse,pbmc_cyto_tnf,e4_pbmc_cd14_monocyte_tnf,2.9369,2.2426,0.5922,0.4815
+IL4 (CD14+ PBMC),parse,pbmc_cyto_il4,e4_pbmc_cd14_monocyte_il4,3.3945,3.1613,0.5338,0.3333
+IL13 (CD14+ PBMC),parse,pbmc_cyto_il13,e4_pbmc_cd14_monocyte_il13,1.8239,1.9238,0.7609,0.6667
+IL31 (CD14+ PBMC),parse,pbmc_cyto_il31,e4_pbmc_cd14_monocyte_il31,2.7687,2.2821,0.1288,0.1679
+IL6 (CD14+ PBMC),parse,pbmc_cyto_il6,e4_pbmc_cd14_monocyte_il6,3.0827,2.8612,0.7419,0.6495

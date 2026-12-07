@@ -23,5 +23,5 @@ personal_data/
 06-mrgprx2-virtual-screen/data/raw/chembl_hrh1_activities.json
 06-mrgprx2-virtual-screen/data/dock_scratch/
 *.pdbqt
-
-
+07-cellgemma-stress-test/data/curated/experiment_manifest.json
+06-mrgprx2-virtual-screen/data/structures/boltz2_cifs/

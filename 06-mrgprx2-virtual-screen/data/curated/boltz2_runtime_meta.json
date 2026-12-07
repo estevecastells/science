@@ -1,0 +1,8 @@
+{
+  "boltz_version": "2.2.1",
+  "gpu_name": "Tesla T4",
+  "gpu_vram_gib": 14.56,
+  "gpu_compute_capability": "7.5",
+  "use_no_kernels": true,
+  "pytorch_version": "2.14.1+cu130"
+}

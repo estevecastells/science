@@ -264,31 +264,61 @@
     </article>
 
     <article class="card">
-      <span class="tag">Investigation 06 &middot; 3D Cryo-EM Docking, Scaffold-CV Deep Learning, FAERS &amp; CellGemma (v0.2)</span>
-      <h2>MRGPRX2 3D Virtual Screen — 11,364 Vina Runs, 75 Scaffold Models &amp; CellGemma Blind-SMILES Audit</h2>
+      <span class="tag">Investigation 06 &middot; 3D Cryo-EM Docking, Boltz-2 Flexible Co-Folding, Scaffold-CV ML &amp; CellGemma (v0.3)</span>
+      <h2>MRGPRX2 3D Virtual Screen — 11,364 Vina Runs, 92 GPU <code>Boltz-2</code> Co-Folds &amp; 75 Scaffold Models</h2>
       <p>
         Docks <strong>2,637 approved &amp; Phase-3 human drugs</strong> across <strong>4 experimental human GPCRs</strong>
         (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>), pairs <strong>75 strict Bemis-Murcko scaffold-split ML models</strong>
-        with honest <strong>openFDA FAERS</strong> testing, and adds a <strong>v0.2 live <code>CellGemma</code> (<code>google/cellgemma-e4b</code>)</strong> transcriptional off-target &amp;
-        Name-vs-SMILES blind ablation audit (<code>cos 0.73&ndash;0.84</code> proving genuine chemical-structure reading).
+        with honest <strong>openFDA FAERS</strong> &amp; <code>CellGemma</code> testing, and adds a <strong>v0.3 head-to-head <code>Boltz-2</code> (MIT) flexible 3D co-folding benchmark</strong>
+        across <strong>92 complexes</strong> (honestly showing rigid 2-state cryo-EM Vina <code>AUC 0.657</code> beats standalone Boltz-2 affinity <code>0.552&ndash;0.577</code>, while Consensus hits <code>0.668</code> &amp; flexible geometry filters rigid artifacts!).
       </p>
       <div class="stats">
         <div class="stat">
-          <strong>11,364 Vina Runs</strong>
-          <span>4 GPCRs (0.60 &Aring; HRH1 / 1.14 &Aring; CHRM3 redock) + exh=32 refinement of 168 finalists</span>
+          <strong>11.4k Vina + 92 B2</strong>
+          <span>Rigid Vina AUC 0.657 vs. Boltz-2 ipTM 0.614 / P 0.552; Consensus 0.668 (p=0.008; &rho;=+0.45)</span>
         </div>
         <div class="stat">
           <strong>75 Scaffold Models</strong>
           <span>Zero shared Murcko scaffolds: BBB AUC 0.877, CHRM3 R&sup2; 0.747 (AUC 0.936), hERG AUC 0.845</span>
         </div>
         <div class="stat">
-          <strong>cos 0.73&ndash;0.84 Blind</strong>
-          <span>22 live CellGemma runs: blind SMILES ablations pass; cetirizine/levocetirizine 0.77; negative 0.04</span>
+          <strong>3D Vina &harr; Boltz-2</strong>
+          <span>Interactive 3Dmol.js toggle comparing rigid 7S8O docking vs. flexible Boltz-2 Q96LB1 co-folds</span>
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./mrgprx2-screen/">Launch 3D Cryo-EM &amp; CellGemma Atlas v0.2</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods &amp; 5 Figures</a>
+        <a class="btn btn-primary" href="./mrgprx2-screen/">Launch 3D Vina &amp; Boltz-2 Atlas v0.3</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">Read Full Methods &amp; 6 Figures</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag">Investigation 07 &middot; Virtual-Cell Foundation Models &amp; Causal Interpretability (Native BF16 + Preprint Draft)</span>
+      <h2>CellGemma-E4B Causal Stress Test — 324 Native <code>bfloat16</code> GPU Runs Auditing SMILES Attribution, Chirality, Dose &amp; PBMCs</h2>
+      <p>
+        Audits Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> in pure unquantized <code>torch.bfloat16</code> across
+        <strong>40 FDA drugs (8 orthogonal classes)</strong>, all <strong>9 ChEMBL clinical enantiomer pairs</strong>,
+        <strong>4-decade dose&ndash;response curves</strong>, <strong>4 primary <code>10x pbmc3k</code> immune lineages &times; 8 cytokines</strong>,
+        and <code>BF16</code>-vs-<code>Q6_K</code> quantization parity&mdash;exposing both genuine SMILES structure reading and sharp stereochemical, dose-floor, and T-cell failure boundaries.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <strong>40/40 SMILES Wins</strong>
+          <span>Causal Name&times;SMILES swap: median SDI +0.615 (p = 1.82&times;10<sup>&minus;12</sup>); butane decoy null (p = 0.43)</span>
+        </div>
+        <div class="stat">
+          <strong>0.947 (@ &harr; @@)</strong>
+          <span>Zero-noise greedy chiral flip: tokenization fragility, flat dose (p = 0.53) &amp; T-cell +IGKC collapse</span>
+        </div>
+        <div class="stat">
+          <strong>r = 0.983 Parity</strong>
+          <span>Native GPU BF16 vs. local CPU Q6_K GGUF across 18 Tahoe + Parse runs (1 OOD outlier: IL31)</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./cellgemma-audit/">Open CellGemma Causal Audit Lab</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Read Preprint Draft</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, 324 Runs &amp; 4 Figures</a>
       </div>
     </article>
 

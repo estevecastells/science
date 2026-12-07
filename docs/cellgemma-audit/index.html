@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CellGemma-E4B Adversarial &amp; Pharmacological Audit — Investigation 07</title>
+  <meta name="description" content="Independent native BF16 audit of Google DeepMind's CellGemma-E4B across 324 perturbations: 2x2 Name vs SMILES swaps, 9 FDA enantiomer pairs, 4-decade dose-response, 4 human PBMC lineages, and BF16 vs Q6_K parity." />
+  <link rel="canonical" href="https://estevecastells.github.io/science/cellgemma-audit/" />
+  <style>
+    :root {
+      --bg: #0a101d;
+      --surface: #11192a;
+      --surface2: #162238;
+      --border: #233350;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --teal: #2dd4bf;
+      --sky: #38bdf8;
+      --amber: #fbbf24;
+      --coral: #f87171;
+      --emerald: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 22px 20px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; font-size: 0.85rem; margin-bottom: 18px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .topbar a { color: var(--sky); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { text-decoration: underline; }
+    header { margin-bottom: 18px; }
+    .eyebrow {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--teal); margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.025em;
+      font-weight: 800; line-height: 1.2;
+    }
+    .lead { margin: 0; color: var(--muted); max-width: 860px; font-size: 0.96rem; }
+    .notice {
+      margin: 16px 0 20px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.85rem; color: #fef3c7;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px;
+    }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi .k-lbl {
+      font-size: 0.71rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted);
+    }
+    .kpi .k-val {
+      font-size: 1.42rem; font-weight: 800; color: var(--amber);
+      margin: 4px 0 2px; font-family: var(--mono);
+    }
+    .kpi .k-sub { font-size: 0.77rem; color: var(--muted); }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 14px; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: var(--sky); }
+    .tab-btn.active {
+      background: var(--surface2); color: var(--teal); border-color: var(--teal);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; margin-bottom: 18px;
+    }
+    .section-card h2 {
+      margin: 0 0 6px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
+    }
+    .section-card .desc { margin: 0 0 16px; font-size: 0.88rem; color: var(--muted); }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+    }
+    input[type="text"], select {
+      background: var(--surface2); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 11px; font-size: 0.85rem;
+    }
+    .table-wrap {
+      overflow-x: auto; max-height: 480px; overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      padding: 8px 10px; border-bottom: 1px solid var(--border);
+      text-align: left; white-space: nowrap;
+    }
+    th {
+      position: sticky; top: 0; background: #0d1627; color: var(--muted);
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+      cursor: pointer; user-select: none;
+    }
+    th:hover { color: var(--sky); }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .mono { font-family: var(--mono); font-size: 0.8rem; }
+    .tag-pos { color: var(--teal); font-weight: 700; }
+    .tag-neg { color: var(--coral); font-weight: 700; }
+    .tag-neu { color: var(--amber); font-weight: 700; }
+    .sdi-bar-wrap {
+      display: inline-flex; align-items: center; gap: 6px; width: 140px;
+    }
+    .sdi-track {
+      position: relative; width: 86px; height: 8px; background: #0c1425;
+      border-radius: 4px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .sdi-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #475569; }
+    .sdi-fill { position: absolute; top: 0; bottom: 0; }
+    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .svg-box {
+      width: 100%; background: #0c1425; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; overflow-x: auto;
+    }
+    .heat-grid {
+      display: grid; grid-template-columns: 150px repeat(8, 1fr); gap: 5px;
+      margin-top: 10px; font-size: 0.78rem;
+    }
+    @media (max-width: 820px) { .heat-grid { font-size: 0.7rem; grid-template-columns: 110px repeat(8, 1fr); } }
+    .heat-hdr { text-align: center; font-weight: 700; color: var(--muted); padding: 6px 2px; }
+    .heat-row-lbl {
+      display: flex; align-items: center; font-weight: 700; color: var(--ink); padding: 6px 4px;
+    }
+    .heat-cell {
+      border-radius: 7px; padding: 8px 4px; text-align: center; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.06); transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .heat-cell:hover, .heat-cell.selected { transform: translateY(-1px); border-color: var(--amber); }
+    .inspector {
+      margin-top: 14px; padding: 14px 16px; background: #0c1425;
+      border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem;
+    }
+    .gene-list { font-family: var(--mono); font-size: 0.78rem; line-height: 1.6; }
+    .gene-up { color: var(--emerald); }
+    .gene-dn { color: var(--coral); }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted); text-align: center;
+    }
+    footer a { color: var(--sky); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../">&larr; Open Science Lab</a>
+      <div>
+        <a href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Preprint Draft</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, Raw Data &amp; 4 Figures on GitHub &rarr;</a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="eyebrow">Investigation 07 &middot; Independent Foundation Model Audit &middot; Native BF16</div>
+      <h1>CellGemma-E4B Pharmacological &amp; Adversarial Stress Test</h1>
+      <p class="lead">
+        324 live, unquantized <code>bfloat16</code> perturbation predictions on Google DeepMind&rsquo;s
+        <code>google/cellgemma-e4b</code> (Stage-1 LLM + official Stage-2 <code>tahoe</code> and <code>parse</code>
+        ExpressionDecoders), auditing chemical-structure causality vs. drug-name memorization, 3D chiral enantiomer
+        sensitivity, 4-decade dose scaling, 4-lineage primary human PBMC immunity, and <code>BF16</code> vs. <code>Q6_K</code> parity.
+      </p>
+    </header>
+
+    <div class="notice">
+      <strong>Research &amp; educational benchmark only:</strong> All outputs are computational perturbation predictions evaluated on
+      public reference datasets (ChEMBL, DeepMind Tahoe-100M controls, 10x Genomics <code>pbmc3k</code>). Nothing on this page is medical,
+      diagnostic, or prescribing advice.
+    </div>
+
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi"><div class="k-lbl">Total Native BF16 Runs</div><div class="k-val" id="kpiRuns">&mdash;</div><div class="k-sub" id="kpiGpu">Loading runtime...</div></div>
+      <div class="kpi"><div class="k-lbl">Median Structure Dominance</div><div class="k-val" id="kpiSdi">&mdash;</div><div class="k-sub" id="kpiSdiSub">SDI = cos(SMILES) &minus; cos(Name)</div></div>
+      <div class="kpi"><div class="k-lbl">Antipode (@ vs @@) Cosine</div><div class="k-val" id="kpiStereo">&mdash;</div><div class="k-sub" id="kpiStereoSub">Zero-noise greedy T=0.0 (n=9)</div></div>
+      <div class="kpi"><div class="k-lbl">Potent Dose Spearman &rho;</div><div class="k-val" id="kpiDose">&mdash;</div><div class="k-sub" id="kpiDoseSub">0.005 &rarr; 5.0 &mu;M (n=12 drugs)</div></div>
+      <div class="kpi"><div class="k-lbl">BF16 vs Q6_K Parity</div><div class="k-val" id="kpiParity">&mdash;</div><div class="k-sub" id="kpiParitySub">Matched Tahoe &amp; Parse runs</div></div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-swap" id="btnTabSwap">1. Name &times; SMILES Swap (n=40)</button>
+      <button class="tab-btn" data-tab="tab-stereo" id="btnTabStereo">2. Enantiomers &amp; Chirality (n=9)</button>
+      <button class="tab-btn" data-tab="tab-dose" id="btnTabDose">3. 4-Decade Dose–Response (n=12)</button>
+      <button class="tab-btn" data-tab="tab-pbmc" id="btnTabPbmc">4. 4-Lineage Human PBMC (4&times;8)</button>
+      <button class="tab-btn" data-tab="tab-parity" id="btnTabParity">5. BF16 vs Q6_K Parity</button>
+    </div>
+
+    <!-- TAB 1: NAME VS SMILES -->
+    <section class="panel active" id="tab-swap">
+      <div class="section-card">
+        <h2>2&times;2 Factorial Drug-Name &times; SMILES Swap Matrix (40 Approved Drugs, 8 Orthogonal Classes)</h2>
+        <p class="desc" id="exp1SummaryText">
+          Every drug is paired with an orthogonal pharmacological partner across 4 conditions: True (seed 42), Stochastic Replicate (seed 137),
+          Blinded Name + True SMILES, and Adversarial Swapped Name + True SMILES. Positive <strong>SDI</strong> means chemical structure (SMILES) wins over a falsified drug name; negative <strong>SDI</strong> means memorized text drug names override chemistry.
+        </p>
+        <div class="controls">
+          <input type="text" id="swapSearch" placeholder="Search drug, partner, or class..." style="min-width:220px;" />
+          <select id="swapClassFilter"><option value="ALL">All 8 Pharmacological Classes</option></select>
+          <select id="swapSort">
+            <option value="sdi_desc">Sort: Highest SDI (SMILES wins)</option>
+            <option value="sdi_asc">Sort: Lowest SDI (Name wins)</option>
+            <option value="blind_desc">Sort: Highest Blind Cosine</option>
+            <option value="l2_desc">Sort: Highest True L2 Norm</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SMILES Drug</th>
+                <th>Class</th>
+                <th>Adversarial Name</th>
+                <th>Partner Class</th>
+                <th>True L2</th>
+                <th>Rep Floor</th>
+                <th>Blind Cos</th>
+                <th>Swap &rarr; SMILES</th>
+                <th>Swap &rarr; Name</th>
+                <th>SDI (SMILES &minus; Name)</th>
+              </tr>
+            </thead>
+            <tbody id="swapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="section-card">
+          <h2>Pure Name Hallucination Control (Real Name + Inert Butane <code>CCCC</code>)</h2>
+          <p class="desc" id="butaneSummaryText">Tests whether a memorized drug name alone induces the drug&rsquo;s transcriptional signature even when its SMILES is replaced by inert butane.</p>
+          <div class="table-wrap" style="max-height:340px;">
+            <table>
+              <thead>
+                <tr><th>Drug Name</th><th>Class</th><th>Name+CCCC &rarr; True</th><th>Blind+CCCC &rarr; True</th><th>Gain</th></tr>
+              </thead>
+              <tbody id="butaneTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="section-card">
+          <h2>Deterministic Greedy Verification (T = 0.0, Zero Sampling Variance)</h2>
+          <p class="desc" id="greedySummaryText">Repeats 5 orthogonal swap pairs (10 directed conflicts) with greedy decoding to rule out stochastic temperature artifacts.</p>
+          <div class="table-wrap" style="max-height:340px;">
+            <table>
+              <thead>
+                <tr><th>SMILES Drug</th><th>Adversarial Name</th><th>Blind (T=0)</th><th>Swap&rarr;SMILES</th><th>Swap&rarr;Name</th><th>Greedy SDI</th></tr>
+              </thead>
+              <tbody id="greedyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ENANTIOMERS -->
+    <section class="panel" id="tab-stereo">
+      <div class="section-card">
+        <h2>Clinical Stereochemistry &amp; Optical Antipode Inversion Across All 9 FDA Enantiomer Pairs</h2>
+        <p class="desc" id="stereoSummaryText">
+          Compares named racemate vs. single-enantiomer predictions against the within-enantiomer stochastic replicate ceiling (T=0.7),
+          and tests pure chiral-token inversion (<code>@</code> &harr; <code>@@</code>) under identical blinded names with zero-noise greedy decoding (T=0.0).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Clinical Pair (Racemate / Single Enantiomer)</th>
+                <th>Class</th>
+                <th>Named Pair Cos (T=0.7)</th>
+                <th>Replicate Floor (T=0.7)</th>
+                <th>Blind Greedy (@ vs @@) Cos</th>
+                <th>Blind Greedy (@ vs @@) Jaccard</th>
+                <th>Bit-Exact Output?</th>
+              </tr>
+            </thead>
+            <tbody id="stereoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DOSE-RESPONSE -->
+    <section class="panel" id="tab-dose">
+      <div class="section-card">
+        <h2>4-Decade Dose–Response Monotonicity (0.005, 0.05, 0.5, 5.0 &mu;M)</h2>
+        <p class="desc" id="doseSummaryText">
+          Compares 6 potent oncology/glucocorticoid drugs against 6 benign non-oncology drugs across 4 log-spaced concentrations
+          (spanning Tahoe-100M&rsquo;s 0.05&ndash;5.0 &mu;M training grid plus 10&times; below-grid extrapolation at 0.005 &mu;M).
+        </p>
+        <div class="svg-box" id="doseSvgWrap"></div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Drug</th><th>Tier</th><th>0.005 &mu;M L2</th><th>0.05 &mu;M L2</th>
+                <th>0.5 &mu;M L2</th><th>5.0 &mu;M L2</th><th>&Delta;L2 (5.0 &minus; 0.005)</th>
+                <th>Spearman &rho;</th><th>Monotonic Steps</th><th>Low vs High Cos</th>
+              </tr>
+            </thead>
+            <tbody id="doseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 4-LINEAGE PBMC -->
+    <section class="panel" id="tab-pbmc">
+      <div class="section-card">
+        <h2>Primary Human PBMC Multi-Lineage Cytokine Specificity (10x Genomics <code>pbmc3k</code>, S = 52,998)</h2>
+        <p class="desc" id="pbmcSummaryText">
+          Click any cell in the 4-lineage &times; 8-cytokine matrix to inspect its predicted residual L2 magnitude, canonical immune pathway hits,
+          and top upregulated/downregulated human genes reconstructed via DeepMind&rsquo;s official <code>parse</code> Stage-2 ExpressionDecoder.
+        </p>
+        <div class="heat-grid" id="pbmcHeatmap"></div>
+        <div class="inspector" id="pbmcInspector">Click any lineage &times; cytokine tile above to inspect top predicted DEGs and pathway scores.</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BF16 VS Q6_K PARITY -->
+    <section class="panel" id="tab-parity">
+      <div class="section-card">
+        <h2>Native Unquantized BF16 (Colab GPU) vs. Local CPU Q6_K GGUF Precision Parity</h2>
+        <p class="desc" id="paritySummaryText">
+          Direct prompt-for-prompt comparison between native <code>bfloat16</code> weights and 6-bit <code>Q6_K</code> GGUF quantization across both
+          Tahoe drug screens (Investigation 06 v0.2) and Parse primary human CD14+ monocyte cytokines (Investigation 05 v0.2).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Perturbation</th><th>Decoder</th><th>Q6_K L2 Norm</th><th>BF16 L2 Norm</th>
+                <th>Residual Cosine (BF16 vs Q6_K)</th><th>Signed DEG Jaccard</th>
+              </tr>
+            </thead>
+            <tbody id="parityTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Investigation 07 &middot; MIT License &middot; Model: Google DeepMind <code>google/cellgemma-e4b</code> (Apache 2.0) &middot;
+      Data: ChEMBL v3, DeepMind Tahoe/Parse Decoders, 10x Genomics <code>pbmc3k</code> &middot;
+      <a href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Source &amp; Reproducibility Package</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      let DATA = null;
+
+      function fmt(x, d = 3) {
+        if (x === null || x === undefined || Number.isNaN(Number(x))) return "—";
+        return Number(x).toFixed(d);
+      }
+
+      function fmtP(p) {
+        if (p === null || p === undefined) return "—";
+        const v = Number(p);
+        if (v < 0.001) return v.toExponential(2);
+        return v.toFixed(4);
+      }
+
+      function sdiCell(val) {
+        const v = Number(val);
+        const cls = v > 0.05 ? "tag-pos" : (v < -0.05 ? "tag-neg" : "tag-neu");
+        const pct = Math.min(50, Math.abs(v) * 50);
+        const left = v >= 0 ? 50 : (50 - pct);
+        const color = v >= 0 ? "#2dd4bf" : "#f87171";
+        return `<div class="sdi-bar-wrap"><span class="mono ${cls}">${v >= 0 ? "+" : ""}${v.toFixed(3)}</span>` +
+          `<div class="sdi-track"><div class="sdi-mid"></div><div class="sdi-fill" style="left:${left}%;width:${pct}%;background:${color};"></div></div></div>`;
+      }
+
+      function renderKpis(d) {
+        document.getElementById("kpiRuns").textContent = d.n_total_runs;
+        document.getElementById("kpiGpu").textContent = `${d.runtime.gpu_name} · ${d.runtime.dtype} (zero quant)`;
+        const sdi = d.exp1_summary.sdi_median_ci;
+        document.getElementById("kpiSdi").textContent = `${sdi[0] >= 0 ? "+" : ""}${fmt(sdi[0], 3)}`;
+        document.getElementById("kpiSdiSub").textContent = `95% CI [${fmt(sdi[1], 2)}, ${fmt(sdi[2], 2)}] · SMILES wins ${d.exp1_summary.smiles_wins_count}/40`;
+        document.getElementById("kpiStereo").textContent = fmt(d.exp2_summary.greedy_blind_median_cos_antipode, 3);
+        document.getElementById("kpiStereoSub").textContent = `Jaccard ${fmt(d.exp2_summary.greedy_blind_median_jacc_antipode, 2)} · ${d.exp2_summary.greedy_blind_exact_match_count}/9 bit-exact`;
+        document.getElementById("kpiDose").textContent = `${d.exp3_summary.potent_median_spearman >= 0 ? "+" : ""}${fmt(d.exp3_summary.potent_median_spearman, 2)}`;
+        document.getElementById("kpiDoseSub").textContent = `Potent ΔL2=${fmt(d.exp3_summary.potent_median_delta_l2, 3)} vs Benign=${fmt(d.exp3_summary.benign_median_delta_l2, 3)}`;
+        document.getElementById("kpiParity").textContent = fmt(d.exp5_summary.median_cos_all, 3);
+        document.getElementById("kpiParitySub").textContent = `L2 r=${fmt(d.exp5_summary.l2_pearson_r, 3)} across n=${d.exp5_summary.n_matched} matched runs`;
+      }
+
+      function renderSwapTable() {
+        const q = document.getElementById("swapSearch").value.trim().toLowerCase();
+        const cls = document.getElementById("swapClassFilter").value;
+        const sort = document.getElementById("swapSort").value;
+        let rows = DATA.exp1_summary.rows.slice();
+        if (cls !== "ALL") rows = rows.filter((r) => r.smiles_class === cls);
+        if (q) {
+          rows = rows.filter((r) =>
+            r.smiles_drug.toLowerCase().includes(q) ||
+            r.partner_name_drug.toLowerCase().includes(q) ||
+            r.smiles_class.toLowerCase().includes(q)
+          );
+        }
+        if (sort === "sdi_desc") rows.sort((a, b) => b.sdi - a.sdi);
+        else if (sort === "sdi_asc") rows.sort((a, b) => a.sdi - b.sdi);
+        else if (sort === "blind_desc") rows.sort((a, b) => b.cos_blind - a.cos_blind);
+        else if (sort === "l2_desc") rows.sort((a, b) => b.l2_true - a.l2_true);
+
+        const tb = document.getElementById("swapTableBody");
+        tb.innerHTML = rows.map((r) => `
+          <tr>
+            <td><strong>${r.smiles_drug}</strong></td>
+            <td class="mono">${r.smiles_class}</td>
+            <td>${r.partner_name_drug}</td>
+            <td class="mono">${r.partner_class}</td>
+            <td class="mono">${fmt(r.l2_true, 3)}</td>
+            <td class="mono">${fmt(r.cos_rep, 3)}</td>
+            <td class="mono">${fmt(r.cos_blind, 3)}</td>
+            <td class="mono tag-pos">${fmt(r.cos_swap_to_smiles, 3)}</td>
+            <td class="mono tag-neg">${fmt(r.cos_swap_to_name, 3)}</td>
+            <td>${sdiCell(r.sdi)}</td>
+          </tr>`).join("");
+      }
+
+      function renderExp1Extras(d) {
+        const e1 = d.exp1_summary;
+        document.getElementById("exp1SummaryText").innerHTML =
+          `Across <strong>n=${e1.n_drugs} approved drugs</strong> (${e1.n_classes} classes): median Replicate Floor = <code>${fmt(e1.cos_rep_median_ci[0], 3)}</code>, ` +
+          `Blind SMILES = <code>${fmt(e1.cos_blind_median_ci[0], 3)}</code>, Swap&rarr;SMILES = <code>${fmt(e1.cos_swap_to_smiles_median_ci[0], 3)}</code>, ` +
+          `Swap&rarr;Name = <code>${fmt(e1.cos_swap_to_name_median_ci[0], 3)}</code>, Cross-Class Floor = <code>${fmt(e1.cos_cross_floor_median_ci[0], 3)}</code> ` +
+          `(Wilcoxon two-sided <strong>p = ${fmtP(e1.wilcoxon_swap_smiles_vs_name_p)}</strong>).`;
+
+        const sel = document.getElementById("swapClassFilter");
+        e1.per_class.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.class_id;
+          opt.textContent = `${c.class_id} (median SDI ${c.median_sdi >= 0 ? "+" : ""}${fmt(c.median_sdi, 2)}, ${c.smiles_wins}/${c.n})`;
+          sel.appendChild(opt);
+        });
+
+        const but = e1.butane_hallucination;
+        document.getElementById("butaneSummaryText").innerHTML =
+          `Median cosine to true drug signature: <strong>Real Name + CCCC = <code>${fmt(but.median_cos_name_butane_to_true, 3)}</code></strong> vs ` +
+          `<strong>Blind + CCCC = <code>${fmt(but.median_cos_blind_butane_to_true, 3)}</code></strong> (Wilcoxon p = ${fmtP(but.wilcoxon_p)}).`;
+        document.getElementById("butaneTableBody").innerHTML = but.rows
+          .slice().sort((a, b) => b.cos_name_butane_to_true - a.cos_name_butane_to_true)
+          .map((r) => `
+            <tr>
+              <td><strong>${r.drug}</strong></td>
+              <td class="mono">${r.drug_class}</td>
+              <td class="mono ${r.cos_name_butane_to_true > 0.5 ? "tag-neg" : ""}">${fmt(r.cos_name_butane_to_true, 3)}</td>
+              <td class="mono">${fmt(r.cos_blind_butane_to_true, 3)}</td>
+              <td class="mono">${r.hallucination_gain >= 0 ? "+" : ""}${fmt(r.hallucination_gain, 3)}</td>
+            </tr>`).join("");
+
+        const gr = e1.greedy_verify;
+        document.getElementById("greedySummaryText").innerHTML =
+          `Zero-noise greedy decoding (T=0.0, n=${gr.n_directed_conflicts}): Swap&rarr;SMILES median = <code>${fmt(gr.median_greedy_swap_smiles, 3)}</code> ` +
+          `vs Swap&rarr;Name = <code>${fmt(gr.median_greedy_swap_name, 3)}</code> | Greedy SDI = <strong>${gr.median_greedy_sdi >= 0 ? "+" : ""}${fmt(gr.median_greedy_sdi, 3)}</strong> (p = ${fmtP(gr.wilcoxon_p)}).`;
+        document.getElementById("greedyTableBody").innerHTML = gr.rows
+          .slice().sort((a, b) => b.greedy_sdi - a.greedy_sdi)
+          .map((r) => `
+            <tr>
+              <td><strong>${r.smiles_drug}</strong></td>
+              <td>${r.partner_name_drug}</td>
+              <td class="mono">${fmt(r.greedy_cos_blind, 3)}</td>
+              <td class="mono tag-pos">${fmt(r.greedy_cos_swap_to_smiles, 3)}</td>
+              <td class="mono tag-neg">${fmt(r.greedy_cos_swap_to_name, 3)}</td>
+              <td>${sdiCell(r.greedy_sdi)}</td>
+            </tr>`).join("");
+      }
+
+      function renderStereo(d) {
+        const e2 = d.exp2_summary;
+        document.getElementById("stereoSummaryText").innerHTML =
+          `At T=0.7 (named clinical pairs, n=9): median Racemate vs Enantiomer cosine = <code>${fmt(e2.named_median_cos_pair, 3)}</code> vs within-enantiomer Replicate Floor = ` +
+          `<code>${fmt(e2.named_median_cos_rep, 3)}</code> (Wilcoxon p = ${fmtP(e2.wilcoxon_named_pair_vs_rep_p)}). ` +
+          `Under <strong>zero-noise greedy decoding (T=0.0, identical blind name)</strong>, inverting all chiral centers (<code>@</code> &harr; <code>@@</code>) yields ` +
+          `median cosine = <strong><code>${fmt(e2.greedy_blind_median_cos_antipode, 3)}</code></strong>, Jaccard = <code>${fmt(e2.greedy_blind_median_jacc_antipode, 3)}</code>, ` +
+          `and <strong>${e2.greedy_blind_exact_match_count}/9 bit-exact identical outputs</strong>.`;
+        document.getElementById("stereoTableBody").innerHTML = e2.rows.map((r) => `
+          <tr>
+            <td><strong>${r.pair_label}</strong></td>
+            <td>${r.drug_class}</td>
+            <td class="mono">${fmt(r.named_cos_rac_vs_enant, 3)}</td>
+            <td class="mono">${fmt(r.named_cos_enant_rep_floor, 3)}</td>
+            <td class="mono ${r.greedy_blind_cos_enant_vs_antipode > 0.9 ? "tag-neg" : "tag-pos"}">${fmt(r.greedy_blind_cos_enant_vs_antipode, 3)}</td>
+            <td class="mono">${fmt(r.greedy_blind_jacc_enant_vs_antipode, 3)}</td>
+            <td class="mono">${r.greedy_blind_exact_str_match_antipode ? '<span class="tag-neg">YES (100% identical)</span>' : "No"}</td>
+          </tr>`).join("");
+      }
+
+      function renderDose(d) {
+        const e3 = d.exp3_summary;
+        document.getElementById("doseSummaryText").innerHTML =
+          `Potent oncology/GR drugs (n=6): median &Delta;L2 (5.0 &minus; 0.005 &mu;M) = <strong>${e3.potent_median_delta_l2 >= 0 ? "+" : ""}${fmt(e3.potent_median_delta_l2, 4)}</strong> ` +
+          `(median Spearman &rho; = <code>${fmt(e3.potent_median_spearman, 2)}</code>) vs Benign non-oncology (n=6): median &Delta;L2 = <code>${fmt(e3.benign_median_delta_l2, 4)}</code> ` +
+          `(Mann&ndash;Whitney one-sided p = ${fmtP(e3.mannwhitney_potent_vs_benign_p)}).`;
+
+        // Inline responsive SVG dose-response plot
+        const W = 760, H = 260, pad = { l: 54, r: 160, t: 22, b: 38 };
+        const doses = e3.doses_um;
+        const lxs = doses.map((x) => Math.log10(x));
+        const minX = Math.min(...lxs), maxX = Math.max(...lxs);
+        const allY = e3.curves.map((c) => c.l2_residual_norm);
+        const minY = Math.max(0, Math.min(...allY) - 0.04), maxY = Math.max(...allY) + 0.04;
+        const sx = (lx) => pad.l + ((lx - minX) / (maxX - minX)) * (W - pad.l - pad.r);
+        const sy = (y) => H - pad.b - ((y - minY) / (maxY - minY)) * (H - pad.t - pad.b);
+
+        let lines = "";
+        const byDrug = {};
+        e3.curves.forEach((c) => { (byDrug[c.drug] = byDrug[c.drug] || []).push(c); });
+        Object.entries(byDrug).forEach(([drug, pts]) => {
+          pts.sort((a, b) => a.concentration_um - b.concentration_um);
+          const col = pts[0].tier === "potent" ? "#f87171" : "#38bdf8";
+          const dStr = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.log10_um).toFixed(1)},${sy(p.l2_residual_norm).toFixed(1)}`).join(" ");
+          lines += `<path d="${dStr}" fill="none" stroke="${col}" stroke-width="2" opacity="0.82" />`;
+          pts.forEach((p) => {
+            lines += `<circle cx="${sx(p.log10_um).toFixed(1)}" cy="${sy(p.l2_residual_norm).toFixed(1)}" r="3.2" fill="${col}" />`;
+          });
+        });
+        const gridX = doses.map((dv) => {
+          const x = sx(Math.log10(dv));
+          return `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="#1e293b" stroke-dasharray="3,3" />` +
+            `<text x="${x}" y="${H - 14}" fill="#94a3b8" font-size="11" text-anchor="middle">${dv} µM</text>`;
+        }).join("");
+        const trainRect = `<rect x="${sx(Math.log10(0.05))}" y="${pad.t}" width="${sx(Math.log10(5.0)) - sx(Math.log10(0.05))}" height="${H - pad.t - pad.b}" fill="#38bdf8" opacity="0.07" />`;
+
+        document.getElementById("doseSvgWrap").innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:270px;display:block;">
+            ${trainRect}${gridX}
+            <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#334155" />
+            <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#334155" />
+            <text x="16" y="${(pad.t + H - pad.b) / 2}" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(pad.t + H - pad.b) / 2})">Residual L2 Norm</text>
+            ${lines}
+            <circle cx="${W - 142}" cy="44" r="4" fill="#f87171" /><text x="${W - 132}" y="48" fill="#f1f5f9" font-size="11">Potent (n=6)</text>
+            <circle cx="${W - 142}" cy="64" r="4" fill="#38bdf8" /><text x="${W - 132}" y="68" fill="#f1f5f9" font-size="11">Benign (n=6)</text>
+            <rect x="${W - 146}" y="80" width="10" height="10" fill="#38bdf8" opacity="0.25" /><text x="${W - 132}" y="89" fill="#94a3b8" font-size="10">Tahoe Grid</text>
+          </svg>`;
+
+        document.getElementById("doseTableBody").innerHTML = e3.per_drug.map((r) => `
+          <tr>
+            <td><strong>${r.drug}</strong></td>
+            <td class="mono ${r.tier === "potent" ? "tag-neg" : "tag-pos"}">${r.tier}</td>
+            <td class="mono">${fmt(r.l2_0p005, 3)}</td>
+            <td class="mono">${fmt(r.l2_0p05, 3)}</td>
+            <td class="mono">${fmt(r.l2_0p5, 3)}</td>
+            <td class="mono">${fmt(r.l2_5p0, 3)}</td>
+            <td class="mono">${r.delta_l2_high_minus_low >= 0 ? "+" : ""}${fmt(r.delta_l2_high_minus_low, 4)}</td>
+            <td class="mono">${r.spearman_rho >= 0 ? "+" : ""}${fmt(r.spearman_rho, 2)}</td>
+            <td class="mono">${r.strict_monotonic_steps_of_3}/3</td>
+            <td class="mono">${fmt(r.cos_low_vs_high, 3)}</td>
+          </tr>`).join("");
+      }
+
+      function renderPbmc(d) {
+        const e4 = d.exp4_summary;
+        document.getElementById("pbmcSummaryText").innerHTML =
+          `Same-Cytokine / Different-Lineage median cosine = <strong><code>${fmt(e4.same_cyto_diff_lin_median_cos, 3)}</code></strong> vs ` +
+          `Same-Lineage / Different-Cytokine = <strong><code>${fmt(e4.same_lin_diff_cyto_median_cos, 3)}</code></strong> ` +
+          `(Different-Both floor = <code>${fmt(e4.diff_both_median_cos, 3)}</code>; Mann&ndash;Whitney p = ${fmtP(e4.mannwhitney_cyto_vs_lineage_p)}). Click any tile below to inspect top genes.`;
+
+        const lineages = Object.keys(e4.lineages);
+        const cytos = e4.cytokines;
+        const byKey = {};
+        e4.rows.forEach((r) => { byKey[`${r.lineage}__${r.cytokine}`] = r; });
+        const vals = e4.rows.map((r) => r.l2_residual_norm);
+        const vmin = Math.min(...vals), vmax = Math.max(...vals);
+
+        const grid = document.getElementById("pbmcHeatmap");
+        let html = `<div></div>` + cytos.map((c) => `<div class="heat-hdr">${c}</div>`).join("");
+        lineages.forEach((lin) => {
+          html += `<div class="heat-row-lbl">${lin.replace(/_/g, " ")} <span style="color:var(--muted);font-weight:400;margin-left:4px;font-size:0.72rem;">(n=${e4.lineages[lin]})</span></div>`;
+          cytos.forEach((cy) => {
+            const r = byKey[`${lin}__${cy}`];
+            const t = (r.l2_residual_norm - vmin) / Math.max(vmax - vmin, 1e-6);
+            const alpha = (0.14 + 0.68 * t).toFixed(2);
+            const bg = `rgba(245, 158, 11, ${alpha})`;
+            html += `<div class="heat-cell" data-key="${lin}__${cy}" style="background:${bg};"><strong>${fmt(r.l2_residual_norm, 2)}</strong><div style="font-size:0.68rem;color:#e2e8f0;">${r.n_valid_degs} DEGs</div></div>`;
+          });
+        });
+        grid.innerHTML = html;
+
+        function selectTile(key) {
+          const r = byKey[key];
+          if (!r) return;
+          grid.querySelectorAll(".heat-cell").forEach((el) => el.classList.toggle("selected", el.dataset.key === key));
+          document.getElementById("pbmcInspector").innerHTML = `
+            <strong>${r.lineage.replace(/_/g, " ")} &times; ${r.cytokine}</strong>
+            <span class="mono" style="color:var(--amber);margin-left:10px;">L2=${fmt(r.l2_residual_norm, 4)} &middot; ${r.n_valid_degs} DEGs</span>
+            <div style="margin-top:6px;color:var(--muted);font-size:0.82rem;">
+              Pathway hits: IFN/ISG=${r.pw_ifn_isg_hits}, NF-&kappa;B=${r.pw_nfkb_hits}, Type-2=${r.pw_type2_hits}, IL-2 Lymph=${r.pw_il2_lymph_hits}, Myeloid=${r.pw_myeloid_hits}
+            </div>
+            <div class="gene-list" style="margin-top:6px;">
+              <span class="gene-up">Top UP: ${r.top5_up || "—"}</span> &nbsp;|&nbsp;
+              <span class="gene-dn">Top DOWN: ${r.top5_down || "—"}</span>
+            </div>`;
+        }
+        grid.querySelectorAll(".heat-cell").forEach((el) => el.addEventListener("click", () => selectTile(el.dataset.key)));
+        selectTile(`${lineages[0]}__${cytos[0]}`);
+      }
+
+      function renderParity(d) {
+        const e5 = d.exp5_summary;
+        document.getElementById("paritySummaryText").innerHTML =
+          `Across <strong>n=${e5.n_matched} identical prompts</strong> (Tahoe drugs + Parse primary human CD14+ monocytes): median residual cosine = ` +
+          `<strong><code>${fmt(e5.median_cos_all, 3)}</code></strong> (Tahoe = <code>${fmt(e5.median_cos_tahoe, 3)}</code>, Parse = <code>${fmt(e5.median_cos_parse, 3)}</code>), ` +
+          `L2 magnitude Pearson <strong>r = <code>${fmt(e5.l2_pearson_r, 3)}</code></strong> (p = ${fmtP(e5.l2_pearson_p)}), Spearman &rho; = <code>${fmt(e5.l2_spearman_rho, 3)}</code>.`;
+        document.getElementById("parityTableBody").innerHTML = e5.rows.map((r) => `
+          <tr>
+            <td><strong>${r.label}</strong></td>
+            <td class="mono">${r.decoder}</td>
+            <td class="mono">${fmt(r.q6k_l2, 4)}</td>
+            <td class="mono">${fmt(r.bf16_l2, 4)}</td>
+            <td class="mono tag-pos">${fmt(r.cos_bf16_vs_q6k, 3)}</td>
+            <td class="mono">${fmt(r.jacc_bf16_vs_q6k, 3)}</td>
+          </tr>`).join("");
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      document.getElementById("swapSearch").addEventListener("input", () => { if (DATA) renderSwapTable(); });
+      document.getElementById("swapClassFilter").addEventListener("change", () => { if (DATA) renderSwapTable(); });
+      document.getElementById("swapSort").addEventListener("change", () => { if (DATA) renderSwapTable(); });
+
+      fetch("./data/audit_data.json")
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then((d) => {
+          DATA = d;
+          renderKpis(d);
+          renderExp1Extras(d);
+          renderSwapTable();
+          renderStereo(d);
+          renderDose(d);
+          renderPbmc(d);
+          renderParity(d);
+        })
+        .catch((err) => {
+          document.getElementById("kpiGpu").textContent = "Failed to load audit_data.json: " + err.message;
+        });
+    })();
+  </script>
+</body>
+</html>

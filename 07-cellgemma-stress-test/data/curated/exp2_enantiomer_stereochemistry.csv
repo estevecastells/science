@@ -1,0 +1,10 @@
+pair_id,pair_label,drug_class,named_cos_rac_vs_enant,named_cos_enant_rep_floor,named_jacc_rac_vs_enant,named_jacc_enant_rep,greedy_blind_cos_enant_vs_antipode,greedy_blind_jacc_enant_vs_antipode,greedy_blind_exact_str_match_antipode,greedy_blind_cos_rac_vs_enant,greedy_blind_jacc_rac_vs_enant,l2_greedy_enant,l2_greedy_antipode
+en01_cetirizine,Cetirizine / Levocetirizine,H1 Antihistamine,0.7874,0.8181,0.5385,0.6327,0.9479,0.7021,False,0.7857,0.5238,0.6533,0.6585
+en02_omeprazole,Omeprazole / Esomeprazole,Proton Pump Inhibitor,0.7645,0.7869,0.6061,0.5385,0.9742,0.7582,False,0.9296,0.7978,0.6697,0.6714
+en03_citalopram,Citalopram / Escitalopram,SSRI Antidepressant,0.2995,0.8156,0.1429,0.5842,0.6439,0.5238,False,0.3314,0.1679,0.6861,0.662
+en04_ofloxacin,Ofloxacin / Levofloxacin,Fluoroquinolone,0.8192,0.8508,0.5238,0.6392,0.1246,0.0533,False,0.9057,0.7444,0.6477,0.7047
+en05_ketamine,Ketamine / Esketamine,NMDA Antagonist,0.1113,0.853,0.0458,0.5686,0.1687,0.1511,False,0.0995,0.0596,0.6747,0.7048
+en06_modafinil,Modafinil / Armodafinil,Wakefulness Agent,0.5769,0.507,0.3793,0.3675,0.9737,0.7778,False,0.6998,0.5238,0.6504,0.6502
+en07_bupivacaine,Bupivacaine / Levobupivacaine,Local Anesthetic,0.1667,0.8639,0.0822,0.6774,0.9839,0.8353,False,0.1703,0.0676,0.6475,0.6465
+en08_lansoprazole,Lansoprazole / Dexlansoprazole,Proton Pump Inhibitor,0.7092,0.8568,0.4545,0.6061,0.9472,0.6667,False,0.9423,0.6,0.6532,0.6565
+en09_methylphenidate,Methylphenidate / Dexmethylphenidate,CNS Stimulant,0.4272,0.7268,0.2698,0.5686,0.7081,0.5385,False,0.7154,0.4679,0.6264,0.6501

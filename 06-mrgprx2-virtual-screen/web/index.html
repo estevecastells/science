@@ -117,18 +117,19 @@
 
     <header>
       <div>
-        <h1>MRGPRX2 3D Virtual Screen &amp; Safety Atlas <span style="font-size:0.95rem;color:var(--teal);font-weight:700;">06 &middot; v0.2</span></h1>
+        <h1>MRGPRX2 3D Virtual Screen &amp; Safety Atlas <span style="font-size:0.95rem;color:var(--teal);font-weight:700;">06 &middot; v0.3</span></h1>
         <p class="subtitle">
           <strong>11,364 real 3D AutoDock Vina runs</strong> across 4 human GPCR cryo-EM/crystal structures (<code>MRGPRX2 7S8O/7VDH</code>, <code>CHRM3 4U15</code>, <code>HRH1 3RZE</code>),
-          <strong>75 strict Bemis-Murcko scaffold-split ML models</strong> (19,440 compounds), live <strong>openFDA FAERS (21.05M reports)</strong> cross-validation,
-          and <strong>v0.2 Google DeepMind <code>CellGemma</code> (<code>google/cellgemma-e4b</code>)</strong> whole-cell transcriptional off-target &amp; Name-vs-SMILES blind audits.
+          <strong>75 strict Bemis-Murcko scaffold-split ML models</strong> (19,440 compounds), live <strong>openFDA FAERS (21.05M reports)</strong>,
+          <strong>v0.2 <code>CellGemma</code> (<code>google/cellgemma-e4b</code>)</strong> transcriptional audit, and
+          <strong>v0.3 <code>Boltz-2</code> (MIT)</strong> flexible 3D co-folding &amp; affinity head-to-head validation.
         </p>
       </div>
-      <div class="badge">100% Static Browser 3D &amp; CellGemma Explorer &mdash; Zero Servers</div>
+      <div class="badge">100% Static Browser 3D, Boltz-2 &amp; CellGemma Explorer</div>
     </header>
 
     <div class="warning-banner">
-      <strong>Strict Computational Research Tool Only:</strong> All docking energies, 3D poses, ML scores, and candidate scaffolds represent <em>computational hypotheses</em> requiring wet-lab calcium-flux / &beta;-hexosaminidase receptor assays.
+      <strong>Strict Computational Research Tool Only:</strong> All docking energies, flexible 3D co-folded poses, ML scores, and candidate scaffolds represent <em>computational hypotheses</em> requiring wet-lab calcium-flux / &beta;-hexosaminidase receptor assays.
       <strong>Never use virtual-screening outputs for medical advice, off-label repurposing, or changing prescribed therapy.</strong>
     </div>
 
@@ -159,25 +160,29 @@
     <div class="grid3d">
       <section class="card" style="margin-bottom:0;">
         <h2>
-          <span>1. Interactive 3D Cryo-EM Human <code>MRGPRX2</code> Pocket (PDB <code>7S8O</code>, 2.58 &Aring;)</span>
+          <span id="viewerTitle">1. Interactive 3D Cryo-EM Human <code>MRGPRX2</code> Pocket (PDB <code>7S8O</code>, 2.58 &Aring;)</span>
           <span class="pill pill-cyan" id="activePosePill">Loading 3D...</span>
         </h2>
         <div id="viewer3d"></div>
         <div class="legend-row">
           <span><strong style="color:#fb7185;">&#9632; Red sticks:</strong> Acidic agonist switch (<code>GLU164</code> / <code>ASP184</code>)</span>
           <span><strong style="color:#2dd4bf;">&#9632; Teal sticks:</strong> Hydrophobic subpocket (<code>PHE170</code>, <code>TRP243</code>, <code>PHE244</code>, <code>LEU247</code>, <code>TRP248</code>)</span>
-          <span><strong style="color:#fbbf24;">&#9632; Gold ball-stick:</strong> Selected 3D docked ligand</span>
+          <span><strong style="color:#fbbf24;">&#9632; Gold ball-stick:</strong> Selected 3D ligand (Rigid Vina or Flexible Boltz-2)</span>
         </div>
         <div id="poseMetaBox" style="margin-top:10px;font-size:0.82rem;color:var(--muted);"></div>
       </section>
 
       <section class="card" style="margin-bottom:0;">
         <h2>
-          <span>2. Select 3D Docked Pose</span>
+          <span>2. Select 3D Pose</span>
           <span class="pill pill-teal" id="poseCountPill">-- poses</span>
         </h2>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <button id="modeVinaBtn" class="pose-btn active" style="padding:7px 10px;text-align:center;font-weight:700;font-size:0.78rem;">Rigid Vina (7S8O)</button>
+          <button id="modeBoltzBtn" class="pose-btn" style="padding:7px 10px;text-align:center;font-weight:700;font-size:0.78rem;">Flexible Boltz-2 (MIT)</button>
+        </div>
         <p style="margin:0 0 10px;font-size:0.8rem;color:var(--muted);">
-          Drag to rotate, scroll to zoom. Compare how cationic agonists engage the red <code>GLU164/ASP184</code> dyad vs. how non-cationic candidate scaffolds occupy the teal hydrophobic pocket.
+          Drag to rotate, scroll to zoom. Toggle between rigid cryo-EM docking (<code>7S8O</code>) and full flexible protein&ndash;ligand <code>Boltz-2</code> co-folding (UniProt <code>Q96LB1</code>).
         </p>
         <div class="pose-list" id="poseList"></div>
       </section>
@@ -315,8 +320,40 @@
       </div>
     </section>
 
+    <!-- SECTION 5: BOLTZ-2 V0.3 FLEXIBLE 3D CO-FOLDING VS RIGID VINA HEAD-TO-HEAD -->
+    <section class="card" style="margin-top:18px;">
+      <h2>
+        <span>5. Boltz-2 v0.3 Flexible 3D Co-Folding &amp; Affinity vs. Rigid AutoDock Vina (MIT)</span>
+        <span class="pill pill-teal" id="b2CountPill">Loading Boltz-2...</span>
+      </h2>
+      <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);" id="b2SummaryText">
+        Head-to-head validation of full flexible protein&ndash;ligand 3D co-folding + affinity prediction (<code>Boltz-2</code>, MIT) against
+        rigid cryo-EM AutoDock Vina on the exact <code>n=70</code> ChEMBL <code>MRGPRX2</code> experimental benchmark (33 actives, 37 inactives)
+        plus all 18 strict v0.1 Pareto repurposing candidates and literature controls.
+      </p>
+      <div id="b2KpiGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Compound</th>
+              <th>Role</th>
+              <th>Boltz-2 P(bind)</th>
+              <th>Boltz-2 pIC50</th>
+              <th>Rigid Vina (kcal)</th>
+              <th>ipTM</th>
+              <th>Complex pLDDT</th>
+              <th>Flex Any&rarr;Dyad (&Aring;)</th>
+              <th>3D View</th>
+            </tr>
+          </thead>
+          <tbody id="b2TableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <footer>
-      Investigation 06 v0.2 &middot; MIT License &middot; Data: RCSB PDB (<code>7S8O</code>, <code>7VDH</code>, <code>4U15</code>, <code>3RZE</code>), ChEMBL v3, B3DB, openFDA FAERS, Google DeepMind <code>google/cellgemma-e4b</code> (Apache 2.0).
+      Investigation 06 v0.3 &middot; MIT License &middot; Data: RCSB PDB (<code>7S8O</code>, <code>7VDH</code>, <code>4U15</code>, <code>3RZE</code>), ChEMBL v3, B3DB, openFDA FAERS, Google DeepMind <code>google/cellgemma-e4b</code> (Apache 2.0), <code>Boltz-2</code> (MIT).
       3D rendering powered by <a href="https://3dmol.csb.pitt.edu/" target="_blank" rel="noopener">3Dmol.js</a>.
       <a href="https://github.com/estevecastells/science/tree/main/06-mrgprx2-virtual-screen">GitHub Repository</a>
     </footer>
@@ -329,21 +366,26 @@
       let allRows = [];
       let posesData = null;
       let cgData = null;
+      let b2Summary = null;
+      let b2Poses = null;
+      let viewerMode = "vina";
       let viewer = null;
 
       async function boot() {
-        const [sumRes, posesRes, tblRes, cgRes] = await Promise.all([
+        const [sumRes, posesRes, tblRes, cgRes, b2SumRes, b2PoseRes] = await Promise.all([
           fetch("./data/summary.json"),
           fetch("./data/top_poses_3d.json"),
           fetch("./data/screen_table.json"),
-          fetch("./data/cellgemma_audit.json").catch(() => null)
+          fetch("./data/cellgemma_audit.json").catch(() => null),
+          fetch("./data/boltz2_vs_vina_summary.json").catch(() => null),
+          fetch("./data/boltz2_poses_3d.json").catch(() => null)
         ]);
         const summary = await sumRes.json();
         posesData = await posesRes.json();
         allRows = await tblRes.json();
-        if (cgRes && cgRes.ok) {
-          cgData = await cgRes.json();
-        }
+        if (cgRes && cgRes.ok) cgData = await cgRes.json();
+        if (b2SumRes && b2SumRes.ok) b2Summary = await b2SumRes.json();
+        if (b2PoseRes && b2PoseRes.ok) b2Poses = await b2PoseRes.json();
 
         // Populate KPIs
         const st = summary.screen_stats;
@@ -358,6 +400,7 @@
         init3DViewer();
         renderTable();
         renderCellGemma();
+        renderBoltz2();
       }
 
       function renderCellGemma() {
@@ -447,26 +490,175 @@
       function init3DViewer() {
         const el = document.getElementById("viewer3d");
         viewer = $3Dmol.createViewer(el, { backgroundColor: "#070c17" });
-        const listEl = document.getElementById("poseList");
-        document.getElementById("poseCountPill").textContent = posesData.ligands.length + " 3D poses";
-
-        posesData.ligands.forEach((lig, idx) => {
-          const btn = document.createElement("button");
-          btn.className = "pose-btn" + (idx === 0 ? " active" : "");
-          const tagCls = lig.category.includes("Candidate") ? "pill-teal" :
-                         (lig.category.includes("Agonist") ? "pill-rose" : "pill-amber");
-          btn.innerHTML =
-            `<div class="pose-title"><span>${lig.name}</span><span class="pill ${tagCls}">${lig.vina_7s8o.toFixed(2)} kcal</span></div>` +
-            `<div class="pose-sub">${lig.category} &middot; Charge: ${lig.charge} &middot; N+&rarr;Dyad: ${lig.dist_dyad < 50 ? lig.dist_dyad.toFixed(1) + " Å" : "None"}</div>`;
-          btn.addEventListener("click", () => {
-            document.querySelectorAll(".pose-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            showPose(idx);
-          });
-          listEl.appendChild(btn);
+        const vinaBtn = document.getElementById("modeVinaBtn");
+        const boltzBtn = document.getElementById("modeBoltzBtn");
+        vinaBtn.addEventListener("click", () => {
+          viewerMode = "vina";
+          vinaBtn.classList.add("active");
+          boltzBtn.classList.remove("active");
+          renderPoseList();
         });
+        boltzBtn.addEventListener("click", () => {
+          if (!b2Poses || !Object.keys(b2Poses).length) return;
+          viewerMode = "boltz";
+          boltzBtn.classList.add("active");
+          vinaBtn.classList.remove("active");
+          renderPoseList();
+        });
+        if (!b2Poses || !Object.keys(b2Poses).length) {
+          boltzBtn.style.opacity = "0.5";
+          boltzBtn.title = "Boltz-2 3D poses pending";
+        }
+        renderPoseList();
+      }
 
-        showPose(0);
+      function renderPoseList() {
+        const listEl = document.getElementById("poseList");
+        listEl.innerHTML = "";
+        if (viewerMode === "vina") {
+          document.getElementById("viewerTitle").innerHTML =
+            '1. Interactive 3D Cryo-EM Human <code>MRGPRX2</code> Pocket (PDB <code>7S8O</code>, 2.58 &Aring;)';
+          document.getElementById("poseCountPill").textContent = posesData.ligands.length + " Vina poses";
+          posesData.ligands.forEach((lig, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "pose-btn" + (idx === 0 ? " active" : "");
+            const tagCls = lig.category.includes("Candidate") ? "pill-teal" :
+                           (lig.category.includes("Agonist") ? "pill-rose" : "pill-amber");
+            btn.innerHTML =
+              `<div class="pose-title"><span>${lig.name}</span><span class="pill ${tagCls}">${lig.vina_7s8o.toFixed(2)} kcal</span></div>` +
+              `<div class="pose-sub">${lig.category} &middot; Charge: ${lig.charge} &middot; N+&rarr;Dyad: ${lig.dist_dyad < 50 ? lig.dist_dyad.toFixed(1) + " Å" : "None"}</div>`;
+            btn.addEventListener("click", () => {
+              listEl.querySelectorAll(".pose-btn").forEach(b => b.classList.remove("active"));
+              btn.classList.add("active");
+              showPose(idx);
+            });
+            listEl.appendChild(btn);
+          });
+          showPose(0);
+        } else {
+          const entries = Object.values(b2Poses || {});
+          document.getElementById("viewerTitle").innerHTML =
+            '1. Interactive Flexible 3D <code>Boltz-2</code> Co-Fold (Human <code>MRGPRX2</code> UniProt <code>Q96LB1</code>)';
+          document.getElementById("poseCountPill").textContent = entries.length + " Boltz-2 poses";
+          entries.forEach((p, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "pose-btn" + (idx === 0 ? " active" : "");
+            btn.dataset.bid = p.boltz_id;
+            const roleTxt = (p.roles || []).includes("cocrystal_agonist")
+              ? "Co-crystal Agonist"
+              : ((p.roles || []).includes("literature_antagonist") ? "Lit Antagonist" : "Pareto Candidate");
+            const tagCls = roleTxt.includes("Agonist") ? "pill-rose" : (roleTxt.includes("Lit") ? "pill-amber" : "pill-teal");
+            const dyTxt = p.boltz_dist_any_dyad_a != null ? p.boltz_dist_any_dyad_a.toFixed(1) + " Å" : "n/a";
+            btn.innerHTML =
+              `<div class="pose-title"><span>${p.pref_name}</span><span class="pill ${tagCls}">P=${p.affinity_probability_binary.toFixed(2)} · pIC50 ${p.boltz_pic50.toFixed(1)}</span></div>` +
+              `<div class="pose-sub">${roleTxt} &middot; ipTM ${p.iptm.toFixed(2)} &middot; Flex Dyad: ${dyTxt} &middot; Vina ${p.vina_ens_mean != null ? p.vina_ens_mean.toFixed(2) : "—"} kcal</div>`;
+            btn.addEventListener("click", () => {
+              listEl.querySelectorAll(".pose-btn").forEach(b => b.classList.remove("active"));
+              btn.classList.add("active");
+              showBoltzPose(p.boltz_id);
+            });
+            listEl.appendChild(btn);
+          });
+          if (entries.length) showBoltzPose(entries[0].boltz_id);
+        }
+      }
+
+      function showBoltzPose(bid) {
+        const p = b2Poses && b2Poses[bid];
+        if (!p) return;
+        viewer.clear();
+        const m = viewer.addModel(p.pdb, "pdb");
+        m.setStyle({ chain: "A" }, { cartoon: { color: "#475569", opacity: 0.75 } });
+        m.setStyle({ chain: "A", resi: [164, 184] }, { stick: { colorscheme: "redCarbon", radius: 0.22 }, cartoon: { color: "#fb7185" } });
+        m.setStyle({ chain: "A", resi: [170, 243, 244, 247, 248] }, { stick: { colorscheme: "cyanCarbon", radius: 0.16 }, cartoon: { color: "#2dd4bf" } });
+        m.setStyle({ chain: "B" }, { stick: { colorscheme: "yellowCarbon", radius: 0.24 }, sphere: { scale: 0.22, colorscheme: "yellowCarbon" } });
+        viewer.addLabel("GLU164", { position: { chain: "A", resi: 164, atom: "CD" }, backgroundColor: "#991b1b", fontSize: 11, fontColor: "white", backgroundOpacity: 0.85 });
+        viewer.addLabel("ASP184", { position: { chain: "A", resi: 184, atom: "CG" }, backgroundColor: "#991b1b", fontSize: 11, fontColor: "white", backgroundOpacity: 0.85 });
+        viewer.addLabel("TRP243", { position: { chain: "A", resi: 243, atom: "CZ2" }, backgroundColor: "#115e59", fontSize: 10, fontColor: "white", backgroundOpacity: 0.78 });
+        viewer.zoomTo({ chain: "B" }, 450);
+        viewer.zoom(0.75);
+        viewer.render();
+
+        document.getElementById("activePosePill").textContent = "Flexible Boltz-2 Co-Fold";
+        const dy = p.boltz_dist_any_dyad_a != null ? p.boltz_dist_any_dyad_a.toFixed(2) + " Å" : "—";
+        const ndy = p.boltz_dist_N_dyad_a != null ? p.boltz_dist_N_dyad_a.toFixed(2) + " Å" : "None";
+        document.getElementById("poseMetaBox").innerHTML =
+          `<strong>Boltz-2 P(bind):</strong> ${(100 * p.affinity_probability_binary).toFixed(1)}% &middot; ` +
+          `<strong>pIC50:</strong> ${p.boltz_pic50.toFixed(2)} &middot; ` +
+          `<strong>ipTM:</strong> ${p.iptm.toFixed(3)} &middot; ` +
+          `<strong>pLDDT:</strong> ${p.complex_plddt.toFixed(3)} &middot; ` +
+          `<strong>Flex Any&rarr;Dyad:</strong> ${dy} (N&rarr;Dyad: ${ndy}) &middot; ` +
+          `<strong>Rigid Vina:</strong> ${p.vina_ens_mean != null ? p.vina_ens_mean.toFixed(2) + " kcal/mol" : "—"}`;
+      }
+
+      function renderBoltz2() {
+        const pill = document.getElementById("b2CountPill");
+        if (!b2Summary) {
+          pill.textContent = "Pending Boltz-2 run";
+          return;
+        }
+        pill.textContent = b2Summary.n_complexes_completed + " flexible 3D complexes";
+        const bm = b2Summary.benchmark_metrics || {};
+        const dp = (b2Summary.paired_delta_auc_vs_vina || {}).boltz2_prob || {};
+        const dc = (b2Summary.paired_delta_auc_vs_vina || {}).consensus || {};
+        const sp = b2Summary.pchembl_spearman || {};
+        document.getElementById("b2SummaryText").innerHTML =
+          `Head-to-head on exact <strong>n=${b2Summary.n_benchmark} ChEMBL MRGPRX2 compounds</strong> (${b2Summary.n_benchmark_actives} actives vs ${b2Summary.n_benchmark - b2Summary.n_benchmark_actives} inactives; ` +
+          `<code>Boltz-2 v${b2Summary.runtime.boltz_version}</code> on ${b2Summary.runtime.gpu_name}): ` +
+          `Paired &Delta;AUC (Boltz-2 P(bind) &minus; Rigid Vina) = <strong>${dp.delta_auc >= 0 ? "+" : ""}${dp.delta_auc.toFixed(3)}</strong> ` +
+          `(95% CI [${dp.ci_lo.toFixed(3)}, ${dp.ci_hi.toFixed(3)}], p=${dp.p_two_sided.toFixed(3)}) &middot; ` +
+          `Consensus &Delta;AUC = <strong>${dc.delta_auc >= 0 ? "+" : ""}${dc.delta_auc.toFixed(3)}</strong> &middot; ` +
+          `Quantitative pChEMBL Spearman: Boltz-2 &rho;=${sp.boltz2_rho >= 0 ? "+" : ""}${sp.boltz2_rho.toFixed(2)} vs Vina &rho;=${sp.vina_rho >= 0 ? "+" : ""}${sp.vina_rho.toFixed(2)}.`;
+
+        const cards = [
+          ["Rigid Vina Ensemble", bm.vina_ensemble, "var(--muted)"],
+          ["Flexible Boltz-2 P(bind)", bm.boltz2_prob, "var(--rose)"],
+          ["Flexible Boltz-2 pIC50", bm.boltz2_pic50, "var(--amber)"],
+          ["Consensus (Vina + Boltz-2)", bm.consensus_vina_boltz2, "var(--teal)"]
+        ];
+        const kGrid = document.getElementById("b2KpiGrid");
+        kGrid.innerHTML = cards.map(([title, m, col]) => {
+          if (!m) return "";
+          return `<div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;">` +
+            `<div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:${col};font-weight:700;">${title}</div>` +
+            `<div style="font-size:1.22rem;font-weight:800;margin:2px 0;">AUC ${m.roc_auc.toFixed(3)} <span style="font-size:0.76rem;color:var(--muted);font-weight:600;">[${m.roc_auc_ci95[0].toFixed(2)}–${m.roc_auc_ci95[1].toFixed(2)}]</span></div>` +
+            `<div style="font-size:0.73rem;color:var(--muted);">PR-AUC ${m.pr_auc.toFixed(3)} &middot; MW p=${m.mannwhitney_p_one_sided < 0.001 ? m.mannwhitney_p_one_sided.toExponential(1) : m.mannwhitney_p_one_sided.toFixed(4)}</div>` +
+          `</div>`;
+        }).join("");
+
+        const tb = document.getElementById("b2TableBody");
+        const rows = b2Summary.controls_and_pareto || [];
+        const byNamePose = {};
+        Object.values(b2Poses || {}).forEach(p => { byNamePose[p.pref_name.toUpperCase()] = p.boltz_id; });
+        tb.innerHTML = rows.map(r => {
+          const role = (r.roles_str || "").includes("cocrystal") ? '<span class="pill pill-rose">7S8O Agonist</span>'
+            : ((r.roles_str || "").includes("literature") ? '<span class="pill pill-amber">Lit Antag</span>' : '<span class="pill pill-teal">Pareto</span>');
+          const bid = byNamePose[(r.pref_name || "").toUpperCase()];
+          const vbtn = bid ? `<button class="pose-btn" style="padding:3px 8px;width:auto;font-size:0.72rem;" data-open-b2="${bid}">Load 3D</button>` : "—";
+          return `<tr>` +
+            `<td><strong>${r.pref_name}</strong></td>` +
+            `<td>${role}</td>` +
+            `<td style="font-weight:700;color:${r.affinity_probability_binary >= 0.5 ? "var(--teal)" : "var(--muted)"}">${(100 * r.affinity_probability_binary).toFixed(1)}%</td>` +
+            `<td>${r.boltz_pic50.toFixed(2)}</td>` +
+            `<td>${r.vina_ens_mean != null ? r.vina_ens_mean.toFixed(2) : "—"}</td>` +
+            `<td>${r.iptm.toFixed(3)}</td>` +
+            `<td>${r.complex_plddt != null ? r.complex_plddt.toFixed(3) : "—"}</td>` +
+            `<td>${r.boltz_dist_any_dyad_a != null ? r.boltz_dist_any_dyad_a.toFixed(2) + " Å" : "—"}</td>` +
+            `<td>${vbtn}</td>` +
+          `</tr>`;
+        }).join("");
+
+        tb.querySelectorAll("[data-open-b2]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const bid = btn.dataset.openB2;
+            viewerMode = "boltz";
+            document.getElementById("modeBoltzBtn").classList.add("active");
+            document.getElementById("modeVinaBtn").classList.remove("active");
+            renderPoseList();
+            showBoltzPose(bid);
+            document.getElementById("viewer3d").scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
       }
 
       function showPose(idx) {
