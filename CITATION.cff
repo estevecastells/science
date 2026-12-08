@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this mechanistic audit, code, curated native bfloat16 outputs, or wet-lab benchmarks in your research, please cite this work as below."
+type: software
+title: "White-Box Mechanistic Circuit and Wet-Lab Ground-Truth Auditing of a Single-Cell Perturbation Foundation Model (CellGemma-E4B) in Native bfloat16"
+authors:
+  - family-names: "Castells"
+    given-names: "Esteve"
+    affiliation: "Independent Researcher, Open Science Lab"
+abstract: >-
+  Autoregressive virtual-cell models such as DeepMind's CellGemma-E4B (google/cellgemma-e4b) predict ranked transcriptional responses (+GENE/-GENE) from single-cell states (Source:), SMILES graphs, STRING protein-interaction networks, and cytokines via Stage-2 ExpressionDecoder MLPs. We executed 805 native bfloat16 GPU inferences across 10 experiments—including 173 full 2,048-token natural-<eos> runs spanning 100% of three wet-lab suites—plus 42-layer and 16-head causal patching, 56-head attribution, knockouts, and probing, separating 100% zero-leakage OOD Adamson 2016 CRISPRi from in-distribution Norman 2019 CRISPRa and SciPlex 3 A549 versus strictly OOD LODO Ridge. CellGemma parses genuine biological structure (SMILES wins 40/40 drug swaps, p = 1.82e-12; STRING-KG wins 11/12 Norman swaps, p = 0.0034) via a 1.76x super-additive dual-route bottleneck at KV-shared global Layer 29 (+67.8%, 211x max local layer) combining direct-SMILES L29.H2 (+15.0%) and Source:-relay L29.H6 (+14.6%; rho = +0.84, p = 3.9e-5), while exposing four deployment hazards: Stage-2 BatchNorm1d sign inversion under 160-token truncation (4/5 official decoders), weak-OOD 4.1x amplitude hallucination on Adamson 2016, additive double-counting degrading 30/30 Norman doubles below linear additivity (r = 0.794 vs. 0.848, p = 1.86e-9), and 100% OOD Ridge outperforming in-distribution untruncated CellGemma on 96/96 SciPlex 3 conditions (r = 0.455 vs. 0.054, p = 1.78e-17).
+repository-code: "https://github.com/estevecastells/science"
+url: "https://estevecastells.github.io/science/cellgemma-audit/"
+license: MIT
+version: "2.1.0"
+date-released: "2026-12-08"
+keywords:
+  - single-cell transcriptomics
+  - virtual cell
+  - foundation models
+  - mechanistic interpretability
+  - activation patching
+  - Perturb-seq
+  - CellGemma
+  - epistasis
+  - dose-response
+  - reproducibility
