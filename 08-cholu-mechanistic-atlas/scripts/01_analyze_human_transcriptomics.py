@@ -175,52 +175,74 @@ def analyze_gse305684() -> dict[str, Any]:
     comp_df = pd.DataFrame(comp_rows)
     comp_df.to_csv(OUT / "gse305684_cell_composition.csv", index=False)
 
-    # Focused within-cell-type DE: Eccrine_Secretory (anhidrotic_pre vs hidrotic_post)
-    # BOTH per-patient (AIGA1, AIGA2) AND pooled!
+    # Clear vs Dark Secretory sub-classification inside Eccrine_Secretory (audits compositional shift!)
     assert genes_ref is not None and g2i_ref is not None
-    ecc_pre_1 = sample_data["AIGA1_pre"]["norm"][:, sample_data["AIGA1_pre"]["labels"] == "Eccrine_Secretory"]
-    ecc_post_1 = sample_data["AIGA1_post"]["norm"][:, sample_data["AIGA1_post"]["labels"] == "Eccrine_Secretory"]
-    ecc_pre_2 = sample_data["AIGA2_pre"]["norm"][:, sample_data["AIGA2_pre"]["labels"] == "Eccrine_Secretory"]
-    ecc_post_2 = sample_data["AIGA2_post"]["norm"][:, sample_data["AIGA2_post"]["labels"] == "Eccrine_Secretory"]
+    sub_comp: dict[str, dict[str, Any]] = {}
+    for sid, sdict in sample_data.items():
+        ecc_mask = sdict["labels"] == "Eccrine_Secretory"
+        ecc_mat = sdict["norm"][:, ecc_mask]
+        sc_clear = score_module(ecc_mat, g2i_ref, ["AQP5", "SLC12A2", "CHRM3", "CLDN10"])
+        sc_dark = score_module(ecc_mat, g2i_ref, ["DCD", "PIP", "SCGB2A2", "MUCL1"])
+        sub_lbl = np.full(ecc_mat.shape[1], "Eccrine_Other", dtype=object)
+        sub_lbl[(sc_clear > sc_dark) & (sc_clear > 0.25)] = "Clear_Secretory"
+        sub_lbl[(sc_dark >= sc_clear) & (sc_dark > 0.25)] = "Dark_Secretory"
+        sdict["ecc_norm"] = ecc_mat
+        sdict["ecc_sublabels"] = sub_lbl
+        n_cl = int((sub_lbl == "Clear_Secretory").sum())
+        n_dk = int((sub_lbl == "Dark_Secretory").sum())
+        n_tot_e = int(ecc_mat.shape[1])
+        sub_comp[sid] = {
+            "n_eccrine_secretory": n_tot_e,
+            "n_clear": n_cl, "pct_clear": round(100.0 * n_cl / max(n_tot_e, 1), 1),
+            "n_dark": n_dk, "pct_dark": round(100.0 * n_dk / max(n_tot_e, 1), 1),
+            "clear_to_dark_ratio": round(n_cl / max(n_dk, 1), 3),
+        }
+        print(f"    {sid} EccSec split: Clear={n_cl} ({sub_comp[sid]['pct_clear']}%) | Dark={n_dk} ({sub_comp[sid]['pct_dark']}%) | ratio={sub_comp[sid]['clear_to_dark_ratio']}", flush=True)
+
+    # Focused within-cell-type DE: Eccrine_Secretory (anhidrotic_pre vs hidrotic_post)
+    # BOTH per-patient (AIGA1, AIGA2) AND pooled — tracking BOTH log1p(CP10K) delta (rank-consistent!) and linear CP10K log2FC!
+    ecc_pre_1 = sample_data["AIGA1_pre"]["ecc_norm"]
+    ecc_post_1 = sample_data["AIGA1_post"]["ecc_norm"]
+    ecc_pre_2 = sample_data["AIGA2_pre"]["ecc_norm"]
+    ecc_post_2 = sample_data["AIGA2_post"]["ecc_norm"]
 
     ecc_pre_all = sp.hstack([ecc_pre_1, ecc_pre_2], format="csr")
     ecc_post_all = sp.hstack([ecc_post_1, ecc_post_2], format="csr")
 
-    # Unbiased transcriptome-wide DE inside Eccrine_Secretory (genes expressed in >=5% of either group)
     expr_pre_pct = np.asarray((ecc_pre_all > 0).mean(axis=1)).ravel()
     expr_post_pct = np.asarray((ecc_post_all > 0).mean(axis=1)).ravel()
     mean_pre = np.asarray(ecc_pre_all.mean(axis=1)).ravel()
     mean_post = np.asarray(ecc_post_all.mean(axis=1)).ravel()
-    mean_pre_1 = np.asarray(ecc_pre_1.mean(axis=1)).ravel()
-    mean_post_1 = np.asarray(ecc_post_1.mean(axis=1)).ravel()
-    mean_pre_2 = np.asarray(ecc_pre_2.mean(axis=1)).ravel()
-    mean_post_2 = np.asarray(ecc_post_2.mean(axis=1)).ravel()
 
     cand_idx = set(np.where((expr_pre_pct >= 0.05) | (expr_post_pct >= 0.05))[0].tolist())
     for g in PANEL_GENES:
         if g in g2i_ref:
             cand_idx.add(g2i_ref[g])
     cand_idx = sorted(cand_idx)
-    print(f"  Running unbiased within-Eccrine_Secretory DE across {len(cand_idx)} expressed genes...", flush=True)
+    print(f"  Running pooled + Clear/Dark subtype-stratified DE across {len(cand_idx)} expressed genes...", flush=True)
 
     de_rows = []
     for idx in cand_idx:
         g = genes_ref[idx]
         x_pre = np.asarray(ecc_pre_all[idx, :].todense()).ravel()
         x_post = np.asarray(ecc_post_all[idx, :].todense()).ravel()
-        # log2FC in linear CP10K space: log2((mean(expm1(x_pre)) + 0.1) / (mean(expm1(x_post)) + 0.1))
         lin_pre = float(np.mean(np.expm1(x_pre)))
         lin_post = float(np.mean(np.expm1(x_post)))
         lfc_pool = math.log2((lin_pre + 0.1) / (lin_post + 0.1))
+        dlog_pool = float(np.mean(x_pre) - np.mean(x_post))
 
-        # Per-patient linear log2FC (anhidrotic_pre vs hidrotic_post)
         x1_pre = np.asarray(ecc_pre_1[idx, :].todense()).ravel()
         x1_post = np.asarray(ecc_post_1[idx, :].todense()).ravel()
         x2_pre = np.asarray(ecc_pre_2[idx, :].todense()).ravel()
         x2_post = np.asarray(ecc_post_2[idx, :].todense()).ravel()
         lfc_p1 = math.log2((float(np.mean(np.expm1(x1_pre))) + 0.1) / (float(np.mean(np.expm1(x1_post))) + 0.1))
         lfc_p2 = math.log2((float(np.mean(np.expm1(x2_pre))) + 0.1) / (float(np.mean(np.expm1(x2_post))) + 0.1))
-        concordant = (lfc_p1 > 0 and lfc_p2 > 0) or (lfc_p1 < 0 and lfc_p2 < 0)
+        dlog_p1 = float(np.mean(x1_pre) - np.mean(x1_post))
+        dlog_p2 = float(np.mean(x2_pre) - np.mean(x2_post))
+        # Strict rank/log-scale concordance (prevents linear-mean vs Mann-Whitney sign inversion!)
+        concordant_log = (dlog_p1 > 0 and dlog_p2 > 0 and lfc_p1 > 0 and lfc_p2 > 0) or (
+            dlog_p1 < 0 and dlog_p2 < 0 and lfc_p1 < 0 and lfc_p2 < 0
+        )
 
         if np.all(x_pre == x_post[0]) and np.all(x_post == x_post[0]):
             pval = 1.0
@@ -228,7 +250,6 @@ def analyze_gse305684() -> dict[str, Any]:
             _, pval = stats.mannwhitneyu(x_pre, x_post, alternative="two-sided")
             pval = float(pval)
 
-        # Also per-patient p-values for panel or strong DEGs
         p1_p = float(stats.mannwhitneyu(x1_pre, x1_post, alternative="two-sided")[1]) if (np.std(x1_pre) + np.std(x1_post) > 0) else 1.0
         p2_p = float(stats.mannwhitneyu(x2_pre, x2_post, alternative="two-sided")[1]) if (np.std(x2_pre) + np.std(x2_post) > 0) else 1.0
 
@@ -239,10 +260,13 @@ def analyze_gse305684() -> dict[str, Any]:
             "pct_post": round(float(expr_post_pct[idx]), 4),
             "mean_log_pre": round(float(mean_pre[idx]), 4),
             "mean_log_post": round(float(mean_post[idx]), 4),
+            "delta_log_pre_vs_post": round(dlog_pool, 4),
+            "delta_log_aiga1": round(dlog_p1, 4),
+            "delta_log_aiga2": round(dlog_p2, 4),
             "log2fc_pre_vs_post": round(lfc_pool, 4),
             "log2fc_aiga1": round(lfc_p1, 4),
             "log2fc_aiga2": round(lfc_p2, 4),
-            "patient_concordant": bool(concordant),
+            "patient_concordant": bool(concordant_log),
             "pval_pool": pval,
             "pval_aiga1": p1_p,
             "pval_aiga2": p2_p,
@@ -258,6 +282,69 @@ def analyze_gse305684() -> dict[str, Any]:
     )
     de_df.sort_values(["both_sig_concordant", "fdr_pool", "log2fc_pre_vs_post"], ascending=[False, True, False], inplace=True)
     de_df.to_csv(OUT / "gse305684_eccrine_secretory_de.csv", index=False)
+
+    # Subtype-stratified DE strictly WITHIN Dark_Secretory and WITHIN Clear_Secretory (eliminates 115-fold Clear/Dark shift!)
+    strat_rows = []
+    strat_summary: dict[str, Any] = {}
+    for stype in ["Dark_Secretory", "Clear_Secretory"]:
+        m1_pre = sample_data["AIGA1_pre"]["ecc_norm"][:, sample_data["AIGA1_pre"]["ecc_sublabels"] == stype]
+        m1_post = sample_data["AIGA1_post"]["ecc_norm"][:, sample_data["AIGA1_post"]["ecc_sublabels"] == stype]
+        m2_pre = sample_data["AIGA2_pre"]["ecc_norm"][:, sample_data["AIGA2_pre"]["ecc_sublabels"] == stype]
+        m2_post = sample_data["AIGA2_post"]["ecc_norm"][:, sample_data["AIGA2_post"]["ecc_sublabels"] == stype]
+        m_pre_all = sp.hstack([m1_pre, m2_pre], format="csr")
+        m_post_all = sp.hstack([m1_post, m2_post], format="csr")
+        s_rows_local = []
+        for idx in cand_idx:
+            g = genes_ref[idx]
+            xp = np.asarray(m_pre_all[idx, :].todense()).ravel()
+            xq = np.asarray(m_post_all[idx, :].todense()).ravel()
+            if (xp > 0).mean() < 0.05 and (xq > 0).mean() < 0.05 and g not in PANEL_GENES:
+                continue
+            x1p = np.asarray(m1_pre[idx, :].todense()).ravel()
+            x1q = np.asarray(m1_post[idx, :].todense()).ravel()
+            x2p = np.asarray(m2_pre[idx, :].todense()).ravel()
+            x2q = np.asarray(m2_post[idx, :].todense()).ravel()
+            dlog = float(np.mean(xp) - np.mean(xq))
+            d1 = float(np.mean(x1p) - np.mean(x1q))
+            d2 = float(np.mean(x2p) - np.mean(x2q))
+            lfc = math.log2((float(np.mean(np.expm1(xp))) + 0.1) / (float(np.mean(np.expm1(xq))) + 0.1))
+            lfc1 = math.log2((float(np.mean(np.expm1(x1p))) + 0.1) / (float(np.mean(np.expm1(x1q))) + 0.1))
+            lfc2 = math.log2((float(np.mean(np.expm1(x2p))) + 0.1) / (float(np.mean(np.expm1(x2q))) + 0.1))
+            pv = float(stats.mannwhitneyu(xp, xq, alternative="two-sided")[1]) if (np.std(xp) + np.std(xq) > 0) else 1.0
+            p1 = float(stats.mannwhitneyu(x1p, x1q, alternative="two-sided")[1]) if (np.std(x1p) + np.std(x1q) > 0) else 1.0
+            p2 = float(stats.mannwhitneyu(x2p, x2q, alternative="two-sided")[1]) if (np.std(x2p) + np.std(x2q) > 0) else 1.0
+            conc = (d1 > 0 and d2 > 0 and lfc1 > 0 and lfc2 > 0) or (d1 < 0 and d2 < 0 and lfc1 < 0 and lfc2 < 0)
+            s_rows_local.append({
+                "subtype": stype, "gene": g, "in_panel": g in PANEL_GENES,
+                "n_pre_aiga1": int(len(x1p)), "n_post_aiga1": int(len(x1q)),
+                "n_pre_aiga2": int(len(x2p)), "n_post_aiga2": int(len(x2q)),
+                "delta_log_pool": round(dlog, 4), "delta_log_aiga1": round(d1, 4), "delta_log_aiga2": round(d2, 4),
+                "log2fc_pool": round(lfc, 4), "log2fc_aiga1": round(lfc1, 4), "log2fc_aiga2": round(lfc2, 4),
+                "patient_concordant_log": bool(conc),
+                "pval_pool": pv, "pval_aiga1": p1, "pval_aiga2": p2,
+            })
+        sdf = pd.DataFrame(s_rows_local)
+        sdf["fdr_pool"] = multipletests(sdf["pval_pool"].values, method="fdr_bh")[1]
+        sdf["both_sig_concordant"] = (
+            sdf["patient_concordant_log"]
+            & (sdf["pval_aiga1"] < 0.05)
+            & (sdf["pval_aiga2"] < 0.05)
+            & (sdf["fdr_pool"] < 0.05)
+        )
+        strat_rows.append(sdf)
+        up_s = sdf[sdf["both_sig_concordant"] & (sdf["delta_log_pool"] > 0.25)].sort_values("delta_log_pool", ascending=False)
+        dn_s = sdf[sdf["both_sig_concordant"] & (sdf["delta_log_pool"] < -0.25)].sort_values("delta_log_pool", ascending=True)
+        strat_summary[stype] = {
+            "n_pre": int(m_pre_all.shape[1]), "n_post": int(m_post_all.shape[1]),
+            "n_genes_tested": int(len(sdf)),
+            "concordant_up_dlog025_n": int(len(up_s)),
+            "concordant_down_dlog025_n": int(len(dn_s)),
+            "top_up": up_s.head(15)[["gene", "delta_log_pool", "delta_log_aiga1", "delta_log_aiga2", "log2fc_pool", "fdr_pool"]].to_dict("records"),
+            "top_down": dn_s.head(15)[["gene", "delta_log_pool", "delta_log_aiga1", "delta_log_aiga2", "log2fc_pool", "fdr_pool"]].to_dict("records"),
+        }
+        print(f"    Within-{stype} DE ({len(sdf)} genes): {len(up_s)} concordant UP, {len(dn_s)} concordant DOWN (dLog>0.25 & both p<0.05)", flush=True)
+    strat_df = pd.concat(strat_rows, ignore_index=True)
+    strat_df.to_csv(OUT / "gse305684_eccrine_subtype_stratified_de.csv", index=False)
 
     # Also compute within-Endothelial & within-Fibroblast & within-Eccrine_Duct panel shifts (niche remodeling!)
     niche_rows = []
@@ -296,14 +383,16 @@ def analyze_gse305684() -> dict[str, Any]:
 
     n_conc_up = int(((de_df["both_sig_concordant"]) & (de_df["log2fc_pre_vs_post"] > 0.5)).sum())
     n_conc_dn = int(((de_df["both_sig_concordant"]) & (de_df["log2fc_pre_vs_post"] < -0.5)).sum())
-    top_up = de_df[(de_df["both_sig_concordant"]) & (de_df["log2fc_pre_vs_post"] > 0)].sort_values("log2fc_pre_vs_post", ascending=False).head(15)[["gene", "log2fc_pre_vs_post", "log2fc_aiga1", "log2fc_aiga2", "fdr_pool"]].to_dict("records")
-    top_dn = de_df[(de_df["both_sig_concordant"]) & (de_df["log2fc_pre_vs_post"] < 0)].sort_values("log2fc_pre_vs_post", ascending=True).head(15)[["gene", "log2fc_pre_vs_post", "log2fc_aiga1", "log2fc_aiga2", "fdr_pool"]].to_dict("records")
+    top_up = de_df[(de_df["both_sig_concordant"]) & (de_df["log2fc_pre_vs_post"] > 0)].sort_values("log2fc_pre_vs_post", ascending=False).head(15)[["gene", "log2fc_pre_vs_post", "log2fc_aiga1", "log2fc_aiga2", "delta_log_aiga1", "delta_log_aiga2", "fdr_pool"]].to_dict("records")
+    top_dn = de_df[(de_df["both_sig_concordant"]) & (de_df["log2fc_pre_vs_post"] < 0)].sort_values("log2fc_pre_vs_post", ascending=True).head(15)[["gene", "log2fc_pre_vs_post", "log2fc_aiga1", "log2fc_aiga2", "delta_log_aiga1", "delta_log_aiga2", "fdr_pool"]].to_dict("records")
 
     return {
         "total_cells_qc": int(sum(v["n_cells"] for v in sample_data.values())),
         "eccrine_secretory_pre": int(ecc_pre_all.shape[1]),
         "eccrine_secretory_post": int(ecc_post_all.shape[1]),
         "eccrine_secretory_tested_genes": int(len(de_df)),
+        "clear_vs_dark_composition_audit": sub_comp,
+        "subtype_stratified_de": strat_summary,
         "concordant_up_in_anhidrotic_n": n_conc_up,
         "concordant_down_in_anhidrotic_n": n_conc_dn,
         "top_concordant_up_in_anhidrotic": top_up,
@@ -481,19 +570,22 @@ def analyze_gse130973_crosstalk() -> dict[str, Any]:
                 rm = float(v_rec[r_mask].mean())
                 rp = float((v_rec[r_mask] > 0).mean())
                 score = math.sqrt(max(lm, 0.0) * max(rm, 0.0))
-                if score < 0.02:
+                # Guard against 1-cell ambient/doublet artifacts (e.g. 1/22 mast cells = 4.5% CD4)
+                if score < 0.02 or rp < 0.10 or lp < 0.05:
                     continue
-                # Fast permutation null (200 draws of cell labels)
-                n_s, n_r = int(s_mask.sum()), int(r_mask.sum())
-                n_tot = len(labels)
+                # Sender-only specificity permutation test (1,000 draws holding receiver fixed, testing whether
+                # sender s_ct genuinely enriches ligand L over random non-receiver skin cells, preventing
+                # mast-cell receiver restriction from inflating every sender!)
+                non_rec_idx = np.where(~r_mask)[0]
+                n_s = int(s_mask.sum())
+                v_lig_pool = v_lig[non_rec_idx]
                 null_ge = 0
-                for _ in range(200):
-                    idx_s = rng.integers(0, n_tot, size=n_s)
-                    idx_r = rng.integers(0, n_tot, size=n_r)
-                    sc0 = math.sqrt(max(float(v_lig[idx_s].mean()), 0.0) * max(float(v_rec[idx_r].mean()), 0.0))
+                for _ in range(1000):
+                    idx_s = rng.integers(0, len(v_lig_pool), size=n_s)
+                    sc0 = math.sqrt(max(float(v_lig_pool[idx_s].mean()), 0.0) * max(rm, 0.0))
                     if sc0 >= score:
                         null_ge += 1
-                p_perm = (null_ge + 1) / 201.0
+                p_perm = (null_ge + 1) / 1001.0
                 lr_rows.append({
                     "sender": s_ct, "receiver": r_ct, "ligand": lig, "receptor": rec,
                     "pathway": pathway, "lig_mean": round(lm, 4), "lig_pct": round(lp * 100, 1),
@@ -501,12 +593,14 @@ def analyze_gse130973_crosstalk() -> dict[str, Any]:
                     "lr_score": round(score, 4), "p_perm": round(p_perm, 4),
                 })
     lr_df = pd.DataFrame(lr_rows).sort_values("lr_score", ascending=False)
+    lr_df["fdr_perm"] = multipletests(lr_df["p_perm"].values, method="fdr_bh")[1]
     lr_df.to_csv(OUT / "gse130973_eccrine_mast_crosstalk.csv", index=False)
     return {
         "total_cells": int(len(labels)),
         "mast_cells": int((labels == "Mast_Cell").sum()),
         "eccrine_secretory": int((labels == "Eccrine_Secretory").sum()),
         "eccrine_duct": int((labels == "Eccrine_Duct").sum()),
+        "permutation_design": "Sender-only 1,000-draw permutation holding receiver fixed (rec_pct>=10%, lig_pct>=5%) with BH-FDR",
         "top_mast_crosstalk": lr_df[lr_df["receiver"] == "Mast_Cell"].head(12).to_dict("records"),
     }
 
@@ -517,10 +611,6 @@ def analyze_gse193125() -> dict[str, Any]:
     wb = openpyxl.load_workbook(RAW / "GSE193125_RNAseq_GEO.xlsx", read_only=True, data_only=True)
     ws = wb["All measurements"]
     rows = []
-    # Columns from inspection:
-    # 0=ID, 1=FC(340-1 vs 340-2), 2=FC(654-1 vs 654-2), 3=FC(172-1 vs 172-2), 4=FC(A vs B), 5=P-Value
-    # 7=Symbol, 9=Description, 11..17=Processed Signals (340-1, 654-1, 172-1 [Group A=anhidrotic]; 340-2, 654-2, 448-1, 172-2 [Group B=hidrotic])
-    # Wait: let's verify Group A vs Group B mapping from GSE193125_series_matrix!
     sm = gzip.open(RAW / "GSE193125_series_matrix.txt.gz", "rt", errors="ignore").read()
     titles, types = [], []
     for line in sm.splitlines():
@@ -541,7 +631,6 @@ def analyze_gse193125() -> dict[str, Any]:
         pval = r[5]
         if fc_ab is None or pval is None:
             continue
-        # Note: in Agilent/GeneSpring export, negative fold change = -1/ratio! Convert to signed log2FC cleanly:
         def gs_fc_to_log2(val):
             if val is None or val == 0:
                 return np.nan
@@ -550,13 +639,9 @@ def analyze_gse193125() -> dict[str, Any]:
 
         sig_a = [float(r[c]) for c in (11, 12, 13) if r[c] is not None]
         sig_b = [float(r[c]) for c in (14, 15, 16, 17) if r[c] is not None]
-        # FORENSIC METADATA QA: In Murayama et al. (JID 2023, PMC10392076), RNA was analyzed from
-        # n=3 HIDROTIC lesions (Group A: 340-1, 654-1, 172-1) and n=4 ANHIDROTIC lesions (Group B:
-        # 448-1, 340-2, 654-2, 172-2), with OR51A7 (FPKM 7.40 vs 0.00), OR6C74 (10.50 vs 0.00), and
-        # OR4A15 (3.48 vs 0.00) strictly zero in ALL 4 Group B anhidrotic samples.
-        # Note: The GEO series_matrix text swaps these labels on 172/340/448; we anchor directly
-        # to the raw Excel Group B (anhidrotic, n=4) vs Group A (hidrotic, n=3) contrast so that
-        # positive log2FC ALWAYS means UP in ANHIDROTIC vs HIDROTIC!
+        # FORENSIC METADATA QA: In Murayama et al. (JID Innovations 2023;3(4):100196, PMID 37533582 / PMC10392076),
+        # RNA was analyzed from n=3 HIDROTIC lesions (Group A: 340-1, 654-1, 172-1) and n=4 ANHIDROTIC lesions
+        # (Group B: 448-1, 340-2, 654-2, 172-2), with OR51A7, OR6C74, and OR4A15 strictly zero in ALL 4 Group B samples.
         lfc_ab = -gs_fc_to_log2(fc_ab)
         lfc_340 = -gs_fc_to_log2(r[1])
         lfc_654 = -gs_fc_to_log2(r[2])
@@ -573,18 +658,27 @@ def analyze_gse193125() -> dict[str, Any]:
             "in_panel": sym.strip() in PANEL_GENES,
         })
     wb.close()
-    df = pd.DataFrame(rows).drop_duplicates(subset=["gene"], keep="first")
-    df["fdr"] = multipletests(df["pval"].values, method="fdr_bh")[1]
+    df = pd.DataFrame(rows).drop_duplicates(subset=["gene"], keep="first").reset_index(drop=True)
+    # Fix NaN-poisoning bug: apply BH-FDR strictly over finite p-values!
+    df["fdr"] = np.nan
+    fin_mask = np.isfinite(df["pval"].values)
+    df.loc[fin_mask, "fdr"] = multipletests(df.loc[fin_mask, "pval"].values, method="fdr_bh")[1]
     valid = df.dropna(subset=["mean_sig_anhid", "mean_sig_hid"])
     r_sign = stats.pearsonr(valid["log2fc_anhid_vs_hid"], valid["mean_sig_anhid"] - valid["mean_sig_hid"])[0]
-    or51a7_lfc = float(df.loc[df["gene"] == "OR51A7", "log2fc_anhid_vs_hid"].iloc[0])
+    or51a7_row = df.loc[df["gene"] == "OR51A7"].iloc[0]
+    or51a7_lfc = float(or51a7_row["log2fc_anhid_vs_hid"])
     assert or51a7_lfc < -4.0, f"OR51A7 must be strongly downregulated in anhidrotic lesions (got {or51a7_lfc})"
-    print(f"  GSE193125 loaded {len(df)} unique genes | verified Group B(anhid,n=4) vs Group A(hid,n=3): r={r_sign:+.4f}, OR51A7={or51a7_lfc:+.2f}", flush=True)
+    assert np.isfinite(or51a7_row["fdr"]), "GSE193125 BH-FDR must not be NaN!"
+    print(f"  GSE193125 loaded {len(df)} unique genes ({int(fin_mask.sum())} finite pvals) | verified Group B vs Group A: r={r_sign:+.4f}, OR51A7={or51a7_lfc:+.2f} (p={or51a7_row['pval']:.2e}, FDR={or51a7_row['fdr']:.3f})", flush=True)
     df.to_csv(OUT / "gse193125_anhidrotic_sweat_gland_de.csv", index=False)
 
-    panel_sub = df[df["in_panel"]].sort_values("log2fc_anhid_vs_hid")[["gene", "log2fc_anhid_vs_hid", "log2fc_p340", "log2fc_p654", "log2fc_p172", "pval"]]
+    panel_sub = df[df["in_panel"]].sort_values("log2fc_anhid_vs_hid")[["gene", "log2fc_anhid_vs_hid", "log2fc_p340", "log2fc_p654", "log2fc_p172", "pval", "fdr"]]
     return {
         "n_genes": int(len(df)),
+        "n_finite_pvals": int(fin_mask.sum()),
+        "n_fdr05": int((df["fdr"] < 0.05).sum()),
+        "or51a7_pval": float(or51a7_row["pval"]),
+        "or51a7_fdr": round(float(or51a7_row["fdr"]), 4),
         "sample_map": sample_map,
         "sign_check_r": round(float(r_sign), 4),
         "n_p05_fc1": int(((df["pval"] < 0.05) & (df["log2fc_anhid_vs_hid"].abs() >= 1.0)).sum()),
@@ -787,7 +881,7 @@ def main() -> None:
             "gse193125_vs_csu_all_p": float(r_193_csu[1]),
         },
     }
-    (OUT / "module01_transcriptomics_summary.json").write_text(json.dumps(summary, indent=2))
+    (OUT / "module01_transcriptomics_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
     print("\n=== MODULE 01 COMPLETE ===")
     print(json.dumps({k: summary[k] for k in ["csu_cohorts", "cross_cohort_orthogonality"]}, indent=2))
     print("\nKey Panel Highlights (Eccrine scRNA vs Bulk AIGA vs CSU):")

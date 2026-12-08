@@ -305,27 +305,56 @@ def cross_trait_urticaria_replication(urt_gz: Path, cholu_gz: Path) -> dict[str,
         ch = cholu_hits.get(idx)
         if ch is None:
             continue
-        same_dir = (r["urt_beta"] > 0 and ch["cholu_beta"] > 0) or (r["urt_beta"] < 0 and ch["cholu_beta"] < 0)
         rep_rows.append({
-            "chrom": r["chrom"], "pos": int(r["pos"]), "rsid": r["rsid"], "gene": r["gene"],
+            "chrom": str(r["chrom"]), "pos": int(r["pos"]), "rsid": r["rsid"], "gene": r["gene"],
             "is_gws_5e8": bool(r["urt_pval"] < 5e-8),
             "urt_pval": r["urt_pval"], "urt_beta": round(r["urt_beta"], 4), "urt_se": round(r["urt_se"], 4),
             "cholu_pval": ch["cholu_pval"], "cholu_beta": round(ch["cholu_beta"], 4), "cholu_se": round(ch["cholu_se"], 4),
-            "same_direction": bool(same_dir),
         })
     rep_df = pd.DataFrame(rep_rows)
-    rep_df.to_csv(OUT / "finngen_urticaria_to_cholu_replication.csv", index=False)
+    return _annotate_and_summarize_replication(rep_df, n_gws_raw=int(len(lead_gws)), n_p1e5_raw=int(len(lead_1e5)))
 
-    def summarize_subset(sub: pd.DataFrame) -> dict[str, Any]:
+
+def _annotate_and_summarize_replication(rep_df: pd.DataFrame, n_gws_raw: int | None = None, n_p1e5_raw: int | None = None) -> dict[str, Any]:
+    """Reproducible inverse-variance zero-overlap deconvolution, strict selection-leakage removal, & MHC collapsing."""
+    df = rep_df.copy()
+    # Exact inverse-variance subtraction removing CholU (n=186) information from L12_URTICARIA (N=14,565):
+    # w_u = 1/se_u^2, w_c = 1/se_c^2, w_non = w_u - w_c; beta_non = (w_u*beta_u - w_c*beta_c)/w_non
+    w_u = 1.0 / np.maximum(df["urt_se"].values ** 2, 1e-12)
+    w_c = 1.0 / np.maximum(df["cholu_se"].values ** 2, 1e-12)
+    w_non = np.maximum(w_u - w_c, 1e-12)
+    beta_non = (w_u * df["urt_beta"].values - w_c * df["cholu_beta"].values) / w_non
+    se_non = 1.0 / np.sqrt(w_non)
+    z_non = np.abs(beta_non / se_non)
+    p_non = 2.0 * stats.norm.sf(z_non)
+
+    df["urt_nonoverlap_beta"] = np.round(beta_non, 4)
+    df["urt_nonoverlap_se"] = np.round(se_non, 4)
+    df["urt_nonoverlap_pval"] = p_non
+    df["same_direction"] = (df["urt_beta"] * df["cholu_beta"]) > 0
+    df["same_dir_nonoverlap"] = (df["urt_nonoverlap_beta"] * df["cholu_beta"]) > 0
+    # Strict zero-selection-leakage gate: variant must reach threshold in NON-OVERLAPPING urticaria alone!
+    df["passes_nonoverlap_p1e5"] = df["urt_nonoverlap_pval"] < 1e-5
+    df["passes_nonoverlap_gws"] = df["urt_nonoverlap_pval"] < 5e-8
+    df["in_extended_mhc"] = (df["chrom"].astype(str) == "6") & (df["pos"] >= 25_000_000) & (df["pos"] <= 34_000_000)
+    df["is_common_se05"] = df["urt_se"] < 0.05
+
+    # Collapse extended MHC (chr6:25-34 Mb) to its single strongest non-overlapping lead variant
+    mhc_idx = df[df["in_extended_mhc"] & df["passes_nonoverlap_p1e5"]].sort_values("urt_nonoverlap_pval").index
+    mhc_lead = mhc_idx[0] if len(mhc_idx) > 0 else None
+    df["is_mhc_collapsed_lead"] = (~df["in_extended_mhc"]) | (df.index == mhc_lead)
+
+    df.to_csv(OUT / "finngen_urticaria_to_cholu_replication.csv", index=False)
+
+    def summarize_subset(sub: pd.DataFrame, xcol: str = "urt_nonoverlap_beta", dcol: str = "same_dir_nonoverlap") -> dict[str, Any]:
         if len(sub) < 3:
             return {"n_loci": int(len(sub))}
-        n_same = int(sub["same_direction"].sum())
+        n_same = int(sub[dcol].sum())
         p_binom = float(stats.binomtest(n_same, len(sub), 0.5, alternative="greater").pvalue)
-        rho, p_rho = stats.spearmanr(sub["urt_beta"], sub["cholu_beta"])
-        r_p, p_p = stats.pearsonr(sub["urt_beta"], sub["cholu_beta"])
-        # IVW regression slope (through origin): sum(w * bx * by) / sum(w * bx^2)
+        rho, p_rho = stats.spearmanr(sub[xcol], sub["cholu_beta"])
+        r_p, p_p = stats.pearsonr(sub[xcol], sub["cholu_beta"])
         w = 1.0 / np.maximum(sub["cholu_se"].values ** 2, 1e-8)
-        bx, by = sub["urt_beta"].values, sub["cholu_beta"].values
+        bx, by = sub[xcol].values, sub["cholu_beta"].values
         slope = float(np.sum(w * bx * by) / np.sum(w * bx * bx))
         se_slope = float(math.sqrt(1.0 / np.sum(w * bx * bx)))
         z_slope = slope / se_slope
@@ -341,17 +370,35 @@ def cross_trait_urticaria_replication(urt_gz: Path, cholu_gz: Path) -> dict[str,
             "pearson_p": round(float(p_p), 6),
             "ivw_slope_cholu_on_urt": round(slope, 3),
             "ivw_se": round(se_slope, 3),
-            "ivw_p": round(p_slope, 6),
+            "ivw_z": round(z_slope, 2),
+            "ivw_p": float(f"{p_slope:.4e}"),
             "n_cholu_nominal_p05": int((sub["cholu_pval"] < 0.05).sum()),
         }
 
-    gws_sub = rep_df[rep_df["is_gws_5e8"]] if not rep_df.empty else pd.DataFrame()
+    leaked = df[~df["passes_nonoverlap_p1e5"]]
+    strict_p1e5 = df[df["passes_nonoverlap_p1e5"]]
+    strict_p1e5_mhc = df[df["passes_nonoverlap_p1e5"] & df["is_mhc_collapsed_lead"]]
+    strict_common_mhc = df[df["passes_nonoverlap_p1e5"] & df["is_mhc_collapsed_lead"] & df["is_common_se05"]]
+    strict_common_non_mhc = df[df["passes_nonoverlap_p1e5"] & (~df["in_extended_mhc"]) & df["is_common_se05"]]
+    strict_gws_mhc = df[df["passes_nonoverlap_gws"] & df["is_mhc_collapsed_lead"]]
+    strict_gws_non_mhc = df[df["passes_nonoverlap_gws"] & (~df["in_extended_mhc"])]
+    raw_gws = df[df["is_gws_5e8"]]
+
     return {
-        "n_urt_gws_loci": int(len(lead_gws)),
-        "n_urt_p1e5_loci": int(len(lead_1e5)),
-        "gws_5e8_replication": summarize_subset(gws_sub),
-        "all_p1e5_replication": summarize_subset(rep_df),
-        "gws_loci_table": gws_sub.to_dict("records") if not gws_sub.empty else [],
+        "deconvolution_method": "Inverse-variance subtraction: beta_non = (w_u*beta_u - w_c*beta_c)/(w_u - w_c), se_non = 1/sqrt(w_u - w_c)",
+        "n_urt_gws_loci_raw": int(n_gws_raw if n_gws_raw is not None else len(raw_gws)),
+        "n_urt_p1e5_loci_raw": int(n_p1e5_raw if n_p1e5_raw is not None else len(df)),
+        "n_selection_leaked_loci_removed": int(len(leaked)),
+        "selection_leaked_same_dir_n": int(leaked["same_dir_nonoverlap"].sum()),
+        "strict_gws_mhc_collapsed": summarize_subset(strict_gws_mhc),
+        "strict_gws_non_mhc_only": summarize_subset(strict_gws_non_mhc),
+        "strict_p1e5_zero_selection_leakage": summarize_subset(strict_p1e5),
+        "strict_p1e5_all_mhc_collapsed": summarize_subset(strict_p1e5_mhc),
+        "strict_p1e5_common_mhc_collapsed": summarize_subset(strict_common_mhc),
+        "strict_p1e5_common_non_mhc": summarize_subset(strict_common_non_mhc),
+        "audit_unfiltered_gws_8_incl_mhc_ld": summarize_subset(raw_gws),
+        "audit_unfiltered_p1e5_101_incl_selection_leakage": summarize_subset(df),
+        "gws_loci_table": raw_gws.to_dict("records"),
     }
 
 
@@ -366,8 +413,6 @@ def compute_gwas_power_grid() -> dict[str, Any]:
         for maf in [0.01, 0.05, 0.10, 0.25, 0.40]:
             for odds_r in [1.10, 1.20, 1.30, 1.50, 2.00, 2.50, 3.00]:
                 beta = math.log(odds_r)
-                # Under additive logistic model, var(beta_hat) approx 1 / (N_eff/2 * 2*p*(1-p)) = 1 / (N_eff * p*(1-p))
-                # Specifically: Fisher info per individual = case_frac*(1-case_frac)*2*p*(1-p) => total info = (N_eff/2)*p*(1-p)
                 ncp_z = abs(beta) * math.sqrt(0.5 * n_eff * maf * (1.0 - maf))
                 power = float(stats.norm.sf(z_alpha - ncp_z) + stats.norm.cdf(-z_alpha - ncp_z))
                 rows.append({
@@ -376,7 +421,6 @@ def compute_gwas_power_grid() -> dict[str, Any]:
     pdf = pd.DataFrame(rows)
     pdf.to_csv(OUT / "finngen_cholu_power_grid.csv", index=False)
 
-    # Exact minimum detectable OR at 80% power for MAF=0.25 and MAF=0.05
     z80 = stats.norm.ppf(0.80)
     min_or = {}
     for n_case in [186, 1000, 5000]:
@@ -434,6 +478,7 @@ def fetch_gtex_skin_selectivity() -> dict[str, Any]:
         skin_se = tdict.get("Skin_Sun_Exposed_Lower_leg", 0.0)
         skin_nse = tdict.get("Skin_Not_Sun_Exposed_Suprapubic", 0.0)
         skin_max = max(skin_se, skin_nse)
+        skin_max_site = "Skin_Sun_Exposed" if skin_se >= skin_nse else "Skin_Not_Sun_Exposed"
         brain_ctx = tdict.get("Brain_Cortex", 0.0)
         salivary = tdict.get("Minor_Salivary_Gland", 0.0)
         rank_skin = next((r + 1 for r, (t, _) in enumerate(tlist) if t.startswith("Skin_")), 54)
@@ -443,8 +488,11 @@ def fetch_gtex_skin_selectivity() -> dict[str, Any]:
             "gene": sym, "axis": axis, "gencode_id": gid,
             "skin_sun_exposed_tpm": round(skin_se, 3),
             "skin_not_sun_exposed_tpm": round(skin_nse, 3),
+            "skin_max_tpm": round(skin_max, 3),
+            "skin_max_site": skin_max_site,
             "brain_cortex_tpm": round(brain_ctx, 3),
             "salivary_gland_tpm": round(salivary, 3),
+            # Explicit +0.01 TPM pseudocount to regularize zero-TPM Brain Cortex (e.g. MRGPRX2 = 0.000 TPM -> raw ratio inf)
             "skin_to_brain_ratio": round((skin_max + 0.01) / (brain_ctx + 0.01), 2),
             "skin_rank_of_54": int(rank_skin),
             "top_tissue": top_tissue, "top_tissue_tpm": round(top_tpm, 3),
@@ -454,8 +502,9 @@ def fetch_gtex_skin_selectivity() -> dict[str, Any]:
     print(f"  GTEx v8 fetched {len(gdf)} genes | #1-in-Skin genes: {gdf[gdf['skin_rank_of_54']==1]['gene'].tolist()}", flush=True)
     return {
         "n_genes": int(len(gdf)),
+        "ratio_definition": "(max(Skin_Sun_Exposed, Skin_Not_Sun_Exposed) + 0.01) / (Brain_Cortex + 0.01)",
         "rank1_in_skin": gdf[gdf["skin_rank_of_54"] == 1]["gene"].tolist(),
-        "top5_in_skin": gdf[gdf["skin_rank_of_54"] <= 5][["gene", "skin_rank_of_54", "skin_sun_exposed_tpm", "brain_cortex_tpm", "skin_to_brain_ratio"]].to_dict("records"),
+        "top5_in_skin": gdf[gdf["skin_rank_of_54"] <= 5][["gene", "skin_rank_of_54", "skin_max_site", "skin_max_tpm", "skin_sun_exposed_tpm", "skin_not_sun_exposed_tpm", "brain_cortex_tpm", "skin_to_brain_ratio"]].to_dict("records"),
     }
 
 
@@ -479,33 +528,7 @@ def main() -> None:
             "axis_gene_summary": gdf.groupby("axis")["sidak_gene_p"].agg(["count", "median", "min"]).round(4).to_dict("index"),
         }
         rep_df = pd.read_csv(OUT / "finngen_urticaria_to_cholu_replication.csv")
-        gws_sub = rep_df[rep_df["is_gws_5e8"]]
-        def _summ(sub):
-            n_same = int(sub["same_direction"].sum())
-            p_binom = float(stats.binomtest(n_same, len(sub), 0.5, alternative="greater").pvalue)
-            rho, p_rho = stats.spearmanr(sub["urt_beta"], sub["cholu_beta"])
-            r_p, p_p = stats.pearsonr(sub["urt_beta"], sub["cholu_beta"])
-            w = 1.0 / np.maximum(sub["cholu_se"].values ** 2, 1e-8)
-            bx, by = sub["urt_beta"].values, sub["cholu_beta"].values
-            slope = float(np.sum(w * bx * by) / np.sum(w * bx * bx))
-            se_slope = float(math.sqrt(1.0 / np.sum(w * bx * bx)))
-            p_slope = float(2.0 * stats.norm.sf(abs(slope / se_slope)))
-            return {
-                "n_loci": int(len(sub)), "same_direction_n": n_same,
-                "same_direction_pct": round(100.0 * n_same / len(sub), 1),
-                "binom_p_one_sided": round(p_binom, 6),
-                "spearman_rho": round(float(rho), 4), "spearman_p": round(float(p_rho), 6),
-                "pearson_r": round(float(r_p), 4), "pearson_p": round(float(p_p), 6),
-                "ivw_slope_cholu_on_urt": round(slope, 3), "ivw_se": round(se_slope, 3), "ivw_p": round(p_slope, 6),
-                "n_cholu_nominal_p05": int((sub["cholu_pval"] < 0.05).sum()),
-            }
-        res_rep = {
-            "n_urt_gws_loci": int(len(gws_sub)),
-            "n_urt_p1e5_loci": int(len(rep_df)),
-            "gws_5e8_replication": _summ(gws_sub),
-            "all_p1e5_replication": _summ(rep_df),
-            "gws_loci_table": gws_sub.to_dict("records"),
-        }
+        res_rep = _annotate_and_summarize_replication(rep_df)
         res_pow = compute_gwas_power_grid()
     else:
         res_cholu = scan_finngen_cholu(cholu_gz)
@@ -519,14 +542,13 @@ def main() -> None:
         "gwas_power_audit": res_pow,
         "gtex_v8_skin_selectivity": res_gtex,
     }
-    (OUT / "module02_genetics_summary.json").write_text(json.dumps(summary, indent=2))
+    (OUT / "module02_genetics_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
     print("\n=== MODULE 02 COMPLETE ===")
     print(json.dumps({
         "cholu_lambda_gc": res_cholu["lambda_gc_maf01"],
-        "cholu_n_loci_p1e5_common": res_cholu["n_loci_p1e5_common_maf005"],
-        "urticaria_gws_loci": res_rep["n_urt_gws_loci"],
-        "gws_5e8_replication": res_rep["gws_5e8_replication"],
-        "all_p1e5_replication": res_rep["all_p1e5_replication"],
+        "selection_leaked_removed": res_rep["n_selection_leaked_loci_removed"],
+        "strict_gws_mhc_collapsed": res_rep["strict_gws_mhc_collapsed"],
+        "strict_p1e5_common_mhc_collapsed": res_rep["strict_p1e5_common_mhc_collapsed"],
         "gtex_rank1_skin": res_gtex["rank1_in_skin"],
     }, indent=2))
 

@@ -165,11 +165,13 @@ def resolve_smiles(drug: str, cname: str, chembl_df: pd.DataFrame | None) -> tup
         m = chembl_df[chembl_df["drug"] == drug]
         if not m.empty and pd.notna(m.iloc[0]["smiles"]):
             return str(m.iloc[0]["chembl_id"]), str(m.iloc[0]["smiles"])
-    # PubChem fallback (e.g. EP262, Desloratadine, Ebastine)
+    # PubChem fallback preserving stereochemistry: PubChem REST renamed IsomericSMILES -> SMILES
+    # (Note: the archived v1.0/v1.1 NVIDIA L4 Boltz-2 run co-folded EP262 prior to this key-name fix, using
+    # PubChem ConnectivitySMILES; future re-folds will automatically retrieve stereospecific SMILES.)
     q = urllib.parse.quote(cname)
-    pc = fetch_json(f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{q}/property/CanonicalSMILES,ConnectivitySMILES/JSON")
+    pc = fetch_json(f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{q}/property/SMILES,IsomericSMILES,CanonicalSMILES,ConnectivitySMILES/JSON")
     props = pc["PropertyTable"]["Properties"][0]
-    smi = props.get("CanonicalSMILES") or props.get("ConnectivitySMILES")
+    smi = props.get("SMILES") or props.get("IsomericSMILES") or props.get("CanonicalSMILES") or props.get("ConnectivitySMILES")
     return f"CID_{props['CID']}", str(smi)
 
 
@@ -184,7 +186,6 @@ def main() -> None:
         cut, sig, mat = cleave_after_rr(seq)
         full_seqs[slug] = seq
         mature_seqs[slug] = mat
-        # Cysteine indices in full sequence
         cys_pos = [i + 1 for i, a in enumerate(mat) if a == "C"]
         orth_data.append({
             "slug": slug, "species": sp_name, "uniprot": acc,
@@ -193,10 +194,11 @@ def main() -> None:
             "mature_n_cys": len(cys_pos),
             "charge_sweat_ph45": net_charge(mat, 4.5, disulfide_cys=True),
             "charge_sweat_ph55": net_charge(mat, 5.5, disulfide_cys=True),
+            "charge_sweat_ph62": net_charge(mat, 6.2, disulfide_cys=True),
             "charge_dermis_ph74": net_charge(mat, 7.4, disulfide_cys=True),
             "mature_seq": mat,
         })
-        print(f"  {sp_name:24s} ({acc}): RR@{cut} -> mature {len(mat)} aa ({mw_kda(mat)} kDa, {len(cys_pos)} Cys) | q(pH4.5)={net_charge(mat,4.5):+.1f} -> q(pH7.4)={net_charge(mat,7.4):+.1f}", flush=True)
+        print(f"  {sp_name:24s} ({acc}): RR@{cut} -> mature {len(mat)} aa ({mw_kda(mat)} kDa, {len(cys_pos)} Cys) | q(pH4.5)={net_charge(mat,4.5):+.1f} | q(pH5.5)={net_charge(mat,5.5):+.1f} | q(pH6.2)={net_charge(mat,6.2):+.1f} -> q(pH7.4)={net_charge(mat,7.4):+.1f}", flush=True)
 
     # Pairwise identity matrix on mature 17-kDa domain
     slugs = [o["slug"] for o in orth_data]
@@ -232,12 +234,10 @@ def main() -> None:
             d = float(np.linalg.norm(cys_sg[c_keys[i]] - cys_sg[c_keys[j]]))
             if d < 3.0:
                 disulfides.append({"cys1": c_keys[i], "cys2": c_keys[j], "sg_dist_angstrom": round(d, 3), "seq_sep": c_keys[j] - c_keys[i]})
-    # Surface exposure proxy (lower C-beta/CA neighbor count within 10A = surface-exposed conformational epitope!)
     res_ids = sorted(r for r in ca_coords if r >= 30)
     coords_arr = np.array([ca_coords[r] for r in res_ids])
     dmat = np.linalg.norm(coords_arr[:, None, :] - coords_arr[None, :, :], axis=-1)
     n_nbr10 = (dmat < 10.0).sum(axis=1) - 1
-    # Conservation across all 5 Malassezia species (aligned simply by position on M. globosa mature seq)
     ep_rows = []
     for k, resi in enumerate(res_ids):
         ep_rows.append({
@@ -272,7 +272,7 @@ def main() -> None:
             "uniprot": "P20309",
             "note": "Human CHRM3 7TM core (55-260 + GSGS + 480-565; crystal-style N-term/ICL3 excision matching PDB 4DAJ/8E9Z)",
             "seq": seq_chrm3_full[54:260] + "GSGS" + seq_chrm3_full[479:565],
-            "pocket_residues": [93, 94, 238],  # Asp147->93, Tyr148->94, Asn507->238 in construct
+            "pocket_residues": [94, 95, 239],  # Exact human P20309 (590 aa): Asp148->94 (D3.32), Tyr149->95 (Y3.33), Asn508->239 (N6.52)
         },
         "BTK_KD": {
             "uniprot": "Q06187",
@@ -284,7 +284,7 @@ def main() -> None:
             "uniprot": "Q96LB1",
             "note": "Full-length human MRGPRX2 (1-330; matching cryo-EM PDB 7S8L/7VV0)",
             "seq": seq_mrgprx2,
-            "pocket_residues": [164, 184],  # Glu164, Asp184 acidic subpocket
+            "pocket_residues": [164, 184],  # Glu164, Asp184 acidic subpocket 1
         },
     }
     for rname, rinfo in receptors.items():

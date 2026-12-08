@@ -8,7 +8,7 @@
     "n_loci_p1e5_common_maf005": 8,
     "top_common_loci": [
       {
-        "chrom": 14,
+        "chrom": "14",
         "pos": 106836167,
         "ref": "C",
         "alt": "T",
@@ -24,7 +24,7 @@
         "af_controls": 0.00509
       },
       {
-        "chrom": 5,
+        "chrom": "5",
         "pos": 146327546,
         "ref": "G",
         "alt": "A",
@@ -40,7 +40,7 @@
         "af_controls": 0.02168
       },
       {
-        "chrom": 4,
+        "chrom": "4",
         "pos": 163987603,
         "ref": "A",
         "alt": "G",
@@ -56,7 +56,7 @@
         "af_controls": 0.32875
       },
       {
-        "chrom": 4,
+        "chrom": "4",
         "pos": 91059455,
         "ref": "T",
         "alt": "TTA",
@@ -72,7 +72,7 @@
         "af_controls": 0.0764
       },
       {
-        "chrom": 2,
+        "chrom": "2",
         "pos": 184528107,
         "ref": "T",
         "alt": "A",
@@ -88,7 +88,7 @@
         "af_controls": 0.00614
       },
       {
-        "chrom": 7,
+        "chrom": "7",
         "pos": 140262217,
         "ref": "CAAT",
         "alt": "C",
@@ -104,7 +104,7 @@
         "af_controls": 0.07141
       },
       {
-        "chrom": 6,
+        "chrom": "6",
         "pos": 152166695,
         "ref": "G",
         "alt": "A",
@@ -120,7 +120,7 @@
         "af_controls": 0.58831
       },
       {
-        "chrom": 2,
+        "chrom": "2",
         "pos": 230658453,
         "ref": "G",
         "alt": "A",
@@ -155,39 +155,134 @@
     }
   },
   "finngen_urticaria_to_cholu_replication": {
-    "n_urt_gws_loci": 8,
-    "n_urt_p1e5_loci": 101,
-    "gws_5e8_replication": {
+    "deconvolution_method": "Inverse-variance subtraction: beta_non = (w_u*beta_u - w_c*beta_c)/(w_u - w_c), se_non = 1/sqrt(w_u - w_c)",
+    "n_urt_gws_loci_raw": 8,
+    "n_urt_p1e5_loci_raw": 101,
+    "n_selection_leaked_loci_removed": 14,
+    "selection_leaked_same_dir_n": 14,
+    "strict_gws_mhc_collapsed": {
+      "n_loci": 5,
+      "same_direction_n": 4,
+      "same_direction_pct": 80.0,
+      "binom_p_one_sided": 0.1875,
+      "spearman_rho": 0.7,
+      "spearman_p": 0.18812,
+      "pearson_r": 0.3952,
+      "pearson_p": 0.51023,
+      "ivw_slope_cholu_on_urt": 1.062,
+      "ivw_se": 0.494,
+      "ivw_z": 2.15,
+      "ivw_p": 0.031703,
+      "n_cholu_nominal_p05": 1
+    },
+    "strict_gws_non_mhc_only": {
+      "n_loci": 4,
+      "same_direction_n": 3,
+      "same_direction_pct": 75.0,
+      "binom_p_one_sided": 0.3125,
+      "spearman_rho": 0.4,
+      "spearman_p": 0.6,
+      "pearson_r": 0.1374,
+      "pearson_p": 0.862597,
+      "ivw_slope_cholu_on_urt": 0.545,
+      "ivw_se": 0.591,
+      "ivw_z": 0.92,
+      "ivw_p": 0.35657,
+      "n_cholu_nominal_p05": 0
+    },
+    "strict_p1e5_zero_selection_leakage": {
+      "n_loci": 87,
+      "same_direction_n": 49,
+      "same_direction_pct": 56.3,
+      "binom_p_one_sided": 0.141804,
+      "spearman_rho": -0.0172,
+      "spearman_p": 0.874193,
+      "pearson_r": 0.0993,
+      "pearson_p": 0.360268,
+      "ivw_slope_cholu_on_urt": 0.672,
+      "ivw_se": 0.181,
+      "ivw_z": 3.72,
+      "ivw_p": 0.00019704,
+      "n_cholu_nominal_p05": 6
+    },
+    "strict_p1e5_all_mhc_collapsed": {
+      "n_loci": 84,
+      "same_direction_n": 46,
+      "same_direction_pct": 54.8,
+      "binom_p_one_sided": 0.222602,
+      "spearman_rho": -0.0383,
+      "spearman_p": 0.72921,
+      "pearson_r": 0.0994,
+      "pearson_p": 0.368414,
+      "ivw_slope_cholu_on_urt": 0.603,
+      "ivw_se": 0.186,
+      "ivw_z": 3.24,
+      "ivw_p": 0.0011882,
+      "n_cholu_nominal_p05": 5
+    },
+    "strict_p1e5_common_mhc_collapsed": {
+      "n_loci": 40,
+      "same_direction_n": 24,
+      "same_direction_pct": 60.0,
+      "binom_p_one_sided": 0.134094,
+      "spearman_rho": 0.2462,
+      "spearman_p": 0.125741,
+      "pearson_r": 0.3246,
+      "pearson_p": 0.040999,
+      "ivw_slope_cholu_on_urt": 0.716,
+      "ivw_se": 0.264,
+      "ivw_z": 2.72,
+      "ivw_p": 0.0065962,
+      "n_cholu_nominal_p05": 3
+    },
+    "strict_p1e5_common_non_mhc": {
+      "n_loci": 39,
+      "same_direction_n": 23,
+      "same_direction_pct": 59.0,
+      "binom_p_one_sided": 0.168392,
+      "spearman_rho": 0.2132,
+      "spearman_p": 0.192611,
+      "pearson_r": 0.2952,
+      "pearson_p": 0.068077,
+      "ivw_slope_cholu_on_urt": 0.571,
+      "ivw_se": 0.276,
+      "ivw_z": 2.07,
+      "ivw_p": 0.038194,
+      "n_cholu_nominal_p05": 2
+    },
+    "audit_unfiltered_gws_8_incl_mhc_ld": {
       "n_loci": 8,
       "same_direction_n": 7,
       "same_direction_pct": 87.5,
       "binom_p_one_sided": 0.035156,
       "spearman_rho": 0.7619,
       "spearman_p": 0.028005,
-      "pearson_r": 0.6886,
-      "pearson_p": 0.058982,
-      "ivw_slope_cholu_on_urt": 1.293,
-      "ivw_se": 0.411,
-      "ivw_p": 0.001676,
+      "pearson_r": 0.677,
+      "pearson_p": 0.065183,
+      "ivw_slope_cholu_on_urt": 1.286,
+      "ivw_se": 0.413,
+      "ivw_z": 3.11,
+      "ivw_p": 0.0018547,
       "n_cholu_nominal_p05": 2
     },
-    "all_p1e5_replication": {
+    "audit_unfiltered_p1e5_101_incl_selection_leakage": {
       "n_loci": 101,
       "same_direction_n": 63,
       "same_direction_pct": 62.4,
       "binom_p_one_sided": 0.008253,
-      "spearman_rho": 0.1656,
-      "spearman_p": 0.097824,
-      "pearson_r": 0.3076,
-      "pearson_p": 0.001754,
-      "ivw_slope_cholu_on_urt": 1.047,
-      "ivw_se": 0.162,
-      "ivw_p": 0.0,
+      "spearman_rho": 0.1577,
+      "spearman_p": 0.11535,
+      "pearson_r": 0.285,
+      "pearson_p": 0.003865,
+      "ivw_slope_cholu_on_urt": 1.014,
+      "ivw_se": 0.164,
+      "ivw_z": 6.19,
+      "ivw_p": 6.1878e-10,
       "n_cholu_nominal_p05": 12
     },
     "gws_loci_table": [
       {
-        "chrom": 6,
+        "chrom": "6",
         "pos": 32634888,
         "rsid": "rs139299944",
         "gene": "HLA-DQA1",
@@ -198,10 +293,19 @@
         "cholu_pval": 0.0119421,
         "cholu_beta": -0.2536,
         "cholu_se": 0.1009,
-        "same_direction": true
+        "urt_nonoverlap_beta": -0.1118,
+        "urt_nonoverlap_se": 0.0123,
+        "urt_nonoverlap_pval": 9.123045908608923e-20,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": true,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": true
       },
       {
-        "chrom": 1,
+        "chrom": "1",
         "pos": 247556467,
         "rsid": "rs56043070",
         "gene": "GCSAML",
@@ -212,10 +316,19 @@
         "cholu_pval": 0.613903,
         "cholu_beta": -0.1185,
         "cholu_se": 0.2349,
-        "same_direction": false
+        "urt_nonoverlap_beta": 0.2104,
+        "urt_nonoverlap_se": 0.0254,
+        "urt_nonoverlap_pval": 1.3572228638932622e-16,
+        "same_direction": false,
+        "same_dir_nonoverlap": false,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": false,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": true
       },
       {
-        "chrom": 3,
+        "chrom": "3",
         "pos": 105697772,
         "rsid": "rs6800344",
         "gene": "CBLB",
@@ -226,10 +339,19 @@
         "cholu_pval": 0.546223,
         "cholu_beta": -0.0643,
         "cholu_se": 0.1065,
-        "same_direction": true
+        "urt_nonoverlap_beta": -0.0929,
+        "urt_nonoverlap_se": 0.0123,
+        "urt_nonoverlap_pval": 3.951248500827433e-14,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": false,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": true
       },
       {
-        "chrom": 6,
+        "chrom": "6",
         "pos": 31484193,
         "rsid": "rs35031426,rs9281496",
         "gene": "MICB-DT",
@@ -240,10 +362,19 @@
         "cholu_pval": 0.496865,
         "cholu_beta": 0.1279,
         "cholu_se": 0.1882,
-        "same_direction": true
+        "urt_nonoverlap_beta": 0.149,
+        "urt_nonoverlap_se": 0.0204,
+        "urt_nonoverlap_pval": 2.891997219540459e-13,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": true,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": false
       },
       {
-        "chrom": 1,
+        "chrom": "1",
         "pos": 159321893,
         "rsid": "rs6703348",
         "gene": "OR10J3",
@@ -254,10 +385,19 @@
         "cholu_pval": 0.321563,
         "cholu_beta": -0.1194,
         "cholu_se": 0.1204,
-        "same_direction": true
+        "urt_nonoverlap_beta": -0.0993,
+        "urt_nonoverlap_se": 0.0141,
+        "urt_nonoverlap_pval": 1.8311384542139918e-12,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": false,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": true
       },
       {
-        "chrom": 6,
+        "chrom": "6",
         "pos": 33748444,
         "rsid": "rs181181043",
         "gene": "IP6K3",
@@ -268,10 +408,19 @@
         "cholu_pval": 0.0354136,
         "cholu_beta": 0.6038,
         "cholu_se": 0.287,
-        "same_direction": true
+        "urt_nonoverlap_beta": 0.2119,
+        "urt_nonoverlap_se": 0.0309,
+        "urt_nonoverlap_pval": 6.733763018604192e-12,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": true,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": false
       },
       {
-        "chrom": 6,
+        "chrom": "6",
         "pos": 30108087,
         "rsid": "rs2023472",
         "gene": "TRIM31,TRIM31-AS1",
@@ -282,10 +431,19 @@
         "cholu_pval": 0.155111,
         "cholu_beta": -0.1579,
         "cholu_se": 0.111,
-        "same_direction": true
+        "urt_nonoverlap_beta": -0.0856,
+        "urt_nonoverlap_se": 0.0126,
+        "urt_nonoverlap_pval": 1.0240529150324017e-11,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": true,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": false
       },
       {
-        "chrom": 16,
+        "chrom": "16",
         "pos": 1229622,
         "rsid": "rs72633259",
         "gene": "TPSB2",
@@ -296,39 +454,18 @@
         "cholu_pval": 0.396451,
         "cholu_beta": 0.0917,
         "cholu_se": 0.1082,
-        "same_direction": true
+        "urt_nonoverlap_beta": 0.0852,
+        "urt_nonoverlap_se": 0.0125,
+        "urt_nonoverlap_pval": 8.677788442356435e-12,
+        "same_direction": true,
+        "same_dir_nonoverlap": true,
+        "passes_nonoverlap_p1e5": true,
+        "passes_nonoverlap_gws": true,
+        "in_extended_mhc": false,
+        "is_common_se05": true,
+        "is_mhc_collapsed_lead": true
       }
-    ],
-    "urticaria_r12_total_cases": 14565,
-    "overlap_case_fraction_pct": 1.28,
-    "gws_5e8_zero_overlap_deconvolved": {
-      "n_loci": 8,
-      "same_direction_n": 7,
-      "same_direction_pct": 87.5,
-      "binom_p_one_sided": 0.035156,
-      "spearman_rho": 0.7619,
-      "spearman_p": 0.028005,
-      "pearson_r": 0.677,
-      "pearson_p": 0.065183,
-      "ivw_slope": 1.286,
-      "ivw_se": 0.413,
-      "ivw_z": 3.11,
-      "ivw_p": 0.0018546838580469082
-    },
-    "all_p1e5_zero_overlap_deconvolved": {
-      "n_loci": 101,
-      "same_direction_n": 63,
-      "same_direction_pct": 62.4,
-      "binom_p_one_sided": 0.008253,
-      "spearman_rho": 0.1577,
-      "spearman_p": 0.11535,
-      "pearson_r": 0.285,
-      "pearson_p": 0.003865,
-      "ivw_slope": 1.014,
-      "ivw_se": 0.164,
-      "ivw_z": 6.19,
-      "ivw_p": 6.18777672558186e-10
-    }
+    ]
   },
   "gwas_power_audit": {
     "finngen_r12_cases": 186,
@@ -353,6 +490,7 @@
   },
   "gtex_v8_skin_selectivity": {
     "n_genes": 28,
+    "ratio_definition": "(max(Skin_Sun_Exposed, Skin_Not_Sun_Exposed) + 0.01) / (Brain_Cortex + 0.01)",
     "rank1_in_skin": [
       "DCD",
       "KRT77",
@@ -363,70 +501,100 @@
       {
         "gene": "DCD",
         "skin_rank_of_54": 1,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 1763.35,
         "skin_sun_exposed_tpm": 1763.35,
+        "skin_not_sun_exposed_tpm": 741.533,
         "brain_cortex_tpm": 0.201,
         "skin_to_brain_ratio": 8350.39
       },
       {
         "gene": "KRT77",
         "skin_rank_of_54": 1,
+        "skin_max_site": "Skin_Not_Sun_Exposed",
+        "skin_max_tpm": 431.651,
         "skin_sun_exposed_tpm": 230.024,
+        "skin_not_sun_exposed_tpm": 431.651,
         "brain_cortex_tpm": 0.052,
         "skin_to_brain_ratio": 6933.05
       },
       {
         "gene": "FCER1A",
         "skin_rank_of_54": 1,
+        "skin_max_site": "Skin_Not_Sun_Exposed",
+        "skin_max_tpm": 15.108,
         "skin_sun_exposed_tpm": 14.232,
+        "skin_not_sun_exposed_tpm": 15.108,
         "brain_cortex_tpm": 0.063,
         "skin_to_brain_ratio": 206.66
       },
       {
         "gene": "MRGPRX2",
         "skin_rank_of_54": 1,
+        "skin_max_site": "Skin_Not_Sun_Exposed",
+        "skin_max_tpm": 1.158,
         "skin_sun_exposed_tpm": 1.073,
+        "skin_not_sun_exposed_tpm": 1.158,
         "brain_cortex_tpm": 0.0,
         "skin_to_brain_ratio": 116.76
       },
       {
         "gene": "PIP",
         "skin_rank_of_54": 2,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 160.695,
         "skin_sun_exposed_tpm": 160.695,
+        "skin_not_sun_exposed_tpm": 55.554,
         "brain_cortex_tpm": 0.114,
         "skin_to_brain_ratio": 1295.85
       },
       {
         "gene": "VIPR1",
         "skin_rank_of_54": 2,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 41.414,
         "skin_sun_exposed_tpm": 41.414,
+        "skin_not_sun_exposed_tpm": 34.486,
         "brain_cortex_tpm": 18.947,
         "skin_to_brain_ratio": 2.19
       },
       {
         "gene": "AQP5",
         "skin_rank_of_54": 3,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 164.104,
         "skin_sun_exposed_tpm": 164.104,
+        "skin_not_sun_exposed_tpm": 86.807,
         "brain_cortex_tpm": 1.707,
         "skin_to_brain_ratio": 95.57
       },
       {
         "gene": "OCLN",
         "skin_rank_of_54": 3,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 6.221,
         "skin_sun_exposed_tpm": 6.221,
+        "skin_not_sun_exposed_tpm": 4.96,
         "brain_cortex_tpm": 0.504,
         "skin_to_brain_ratio": 12.13
       },
       {
         "gene": "TPSAB1",
         "skin_rank_of_54": 5,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 71.834,
         "skin_sun_exposed_tpm": 71.834,
+        "skin_not_sun_exposed_tpm": 44.345,
         "brain_cortex_tpm": 0.129,
         "skin_to_brain_ratio": 516.35
       },
       {
         "gene": "HDC",
         "skin_rank_of_54": 5,
+        "skin_max_site": "Skin_Sun_Exposed",
+        "skin_max_tpm": 7.733,
         "skin_sun_exposed_tpm": 7.733,
+        "skin_not_sun_exposed_tpm": 5.655,
         "brain_cortex_tpm": 0.384,
         "skin_to_brain_ratio": 19.65
       }

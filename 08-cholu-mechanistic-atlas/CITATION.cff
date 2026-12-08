@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/estevecastells/science/tree/main/08-cholu-mechanistic-atlas"
 url: "https://estevecastells.github.io/science/cholu-atlas/"
 license: "MIT"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-08"
 keywords:
   - cholinergic urticaria

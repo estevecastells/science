@@ -182,13 +182,16 @@ def markdown_to_html_body(md_text: str) -> tuple[str, str]:
             i += 1
             continue
 
-        # Blockquote
+        # Blockquote (preserve explicit trailing two-space line breaks for multi-line equation blocks)
         if stripped.startswith("> "):
-            bq_lines = []
+            bq_parts: list[str] = []
             while i < len(lines) and lines[i].strip().startswith("> "):
-                bq_lines.append(lines[i].strip()[2:])
+                raw_bq = lines[i].rstrip("\r\n")
+                hard_br = raw_bq.endswith("  ")
+                content_bq = raw_bq.strip()[2:].strip()
+                bq_parts.append(inline_md(content_bq) + ("<br/>" if hard_br else " "))
                 i += 1
-            out.append(f'<blockquote class="callout">{inline_md(" ".join(bq_lines))}</blockquote>')
+            out.append(f'<blockquote class="callout">{"".join(bq_parts).strip()}</blockquote>')
             continue
 
         # Embedded figure block: ![alt](figures/...) optionally followed by caption paragraph (*Figure N...*)
@@ -286,7 +289,7 @@ CSS = """
     color: #64748b;
   }
   @top-right {
-    content: "Open Science Preprint (v1.0)";
+    content: "Open Science Preprint (v1.1)";
     font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
     font-size: 7.5pt;
     color: #64748b;

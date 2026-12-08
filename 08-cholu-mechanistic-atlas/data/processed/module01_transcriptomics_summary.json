@@ -4,14 +4,282 @@
     "eccrine_secretory_pre": 1977,
     "eccrine_secretory_post": 447,
     "eccrine_secretory_tested_genes": 4434,
+    "clear_vs_dark_composition_audit": {
+      "AIGA1_pre": {
+        "n_eccrine_secretory": 530,
+        "n_clear": 473,
+        "pct_clear": 89.2,
+        "n_dark": 46,
+        "pct_dark": 8.7,
+        "clear_to_dark_ratio": 10.283
+      },
+      "AIGA1_post": {
+        "n_eccrine_secretory": 250,
+        "n_clear": 20,
+        "pct_clear": 8.0,
+        "n_dark": 224,
+        "pct_dark": 89.6,
+        "clear_to_dark_ratio": 0.089
+      },
+      "AIGA2_pre": {
+        "n_eccrine_secretory": 1447,
+        "n_clear": 127,
+        "pct_clear": 8.8,
+        "n_dark": 1314,
+        "pct_dark": 90.8,
+        "clear_to_dark_ratio": 0.097
+      },
+      "AIGA2_post": {
+        "n_eccrine_secretory": 197,
+        "n_clear": 55,
+        "pct_clear": 27.9,
+        "n_dark": 139,
+        "pct_dark": 70.6,
+        "clear_to_dark_ratio": 0.396
+      }
+    },
+    "subtype_stratified_de": {
+      "Dark_Secretory": {
+        "n_pre": 1360,
+        "n_post": 363,
+        "n_genes_tested": 3895,
+        "concordant_up_dlog025_n": 61,
+        "concordant_down_dlog025_n": 3,
+        "top_up": [
+          {
+            "gene": "HSPB1",
+            "delta_log_pool": 1.5953,
+            "delta_log_aiga1": 0.5163,
+            "delta_log_aiga2": 1.0803,
+            "log2fc_pool": 1.1502,
+            "fdr_pool": 5.90451248859645e-48
+          },
+          {
+            "gene": "B2M",
+            "delta_log_pool": 1.3929,
+            "delta_log_aiga1": 0.7188,
+            "delta_log_aiga2": 0.8216,
+            "log2fc_pool": 0.8025,
+            "fdr_pool": 1.2194496299800203e-42
+          },
+          {
+            "gene": "HSPA1A",
+            "delta_log_pool": 1.3677,
+            "delta_log_aiga1": 2.3569,
+            "delta_log_aiga2": 1.5287,
+            "log2fc_pool": 0.7419,
+            "fdr_pool": 4.824122536344853e-38
+          },
+          {
+            "gene": "RPS18",
+            "delta_log_pool": 1.3111,
+            "delta_log_aiga1": 0.8344,
+            "delta_log_aiga2": 0.6562,
+            "log2fc_pool": 0.7994,
+            "fdr_pool": 2.2785767061392206e-33
+          },
+          {
+            "gene": "TMSB4X",
+            "delta_log_pool": 1.278,
+            "delta_log_aiga1": 0.8336,
+            "delta_log_aiga2": 0.5683,
+            "log2fc_pool": 0.7304,
+            "fdr_pool": 4.7877830063120537e-32
+          },
+          {
+            "gene": "RPS3A",
+            "delta_log_pool": 1.2646,
+            "delta_log_aiga1": 0.3688,
+            "delta_log_aiga2": 0.6081,
+            "log2fc_pool": 1.29,
+            "fdr_pool": 4.824122536344853e-38
+          },
+          {
+            "gene": "TMSB10",
+            "delta_log_pool": 1.2142,
+            "delta_log_aiga1": 1.3095,
+            "delta_log_aiga2": 0.7143,
+            "log2fc_pool": 0.4858,
+            "fdr_pool": 2.0498699018390657e-25
+          },
+          {
+            "gene": "RPL11",
+            "delta_log_pool": 1.1449,
+            "delta_log_aiga1": 0.7801,
+            "delta_log_aiga2": 0.5112,
+            "log2fc_pool": 0.6603,
+            "fdr_pool": 1.0053249506880175e-23
+          },
+          {
+            "gene": "HSPA1B",
+            "delta_log_pool": 1.1291,
+            "delta_log_aiga1": 2.6156,
+            "delta_log_aiga2": 1.2305,
+            "log2fc_pool": 0.6898,
+            "fdr_pool": 5.014577227439906e-26
+          },
+          {
+            "gene": "RPL13",
+            "delta_log_pool": 1.0865,
+            "delta_log_aiga1": 0.4712,
+            "delta_log_aiga2": 0.3973,
+            "log2fc_pool": 0.8524,
+            "fdr_pool": 1.2724755628974194e-31
+          },
+          {
+            "gene": "TPT1",
+            "delta_log_pool": 1.0277,
+            "delta_log_aiga1": 0.9046,
+            "delta_log_aiga2": 0.7898,
+            "log2fc_pool": 1.1898,
+            "fdr_pool": 3.0365882192762e-41
+          },
+          {
+            "gene": "KRT14",
+            "delta_log_pool": 1.0002,
+            "delta_log_aiga1": 0.5312,
+            "delta_log_aiga2": 0.9246,
+            "log2fc_pool": 2.4303,
+            "fdr_pool": 1.1182759749472408e-32
+          },
+          {
+            "gene": "DNAJB1",
+            "delta_log_pool": 0.9641,
+            "delta_log_aiga1": 2.2498,
+            "delta_log_aiga2": 1.1493,
+            "log2fc_pool": 0.735,
+            "fdr_pool": 1.7465745114965416e-22
+          },
+          {
+            "gene": "RPS27A",
+            "delta_log_pool": 0.9504,
+            "delta_log_aiga1": 0.5758,
+            "delta_log_aiga2": 0.431,
+            "log2fc_pool": 0.5944,
+            "fdr_pool": 1.188990552808315e-19
+          },
+          {
+            "gene": "RPS12",
+            "delta_log_pool": 0.9194,
+            "delta_log_aiga1": 0.8639,
+            "delta_log_aiga2": 0.3996,
+            "log2fc_pool": 0.6087,
+            "fdr_pool": 3.7748949089154673e-25
+          }
+        ],
+        "top_down": [
+          {
+            "gene": "XBP1",
+            "delta_log_pool": -0.6057,
+            "delta_log_aiga1": -0.7953,
+            "delta_log_aiga2": -0.1972,
+            "log2fc_pool": -1.6567,
+            "fdr_pool": 2.3158709916663043e-26
+          },
+          {
+            "gene": "ALOX15B",
+            "delta_log_pool": -0.2639,
+            "delta_log_aiga1": -0.4261,
+            "delta_log_aiga2": -0.0338,
+            "log2fc_pool": -2.692,
+            "fdr_pool": 1.2724755628974194e-31
+          },
+          {
+            "gene": "TTC6",
+            "delta_log_pool": -0.2559,
+            "delta_log_aiga1": -0.3165,
+            "delta_log_aiga2": -0.1386,
+            "log2fc_pool": -1.6426,
+            "fdr_pool": 1.6155291260850084e-16
+          }
+        ]
+      },
+      "Clear_Secretory": {
+        "n_pre": 600,
+        "n_post": 75,
+        "n_genes_tested": 4017,
+        "concordant_up_dlog025_n": 5,
+        "concordant_down_dlog025_n": 3,
+        "top_up": [
+          {
+            "gene": "HSPB1",
+            "delta_log_pool": 1.8688,
+            "delta_log_aiga1": 1.8972,
+            "delta_log_aiga2": 0.9336,
+            "log2fc_pool": 1.8205,
+            "fdr_pool": 1.5967014481784144e-10
+          },
+          {
+            "gene": "HSPA6",
+            "delta_log_pool": 1.1036,
+            "delta_log_aiga1": 0.9769,
+            "delta_log_aiga2": 0.4758,
+            "log2fc_pool": 1.0882,
+            "fdr_pool": 8.420464966005645e-06
+          },
+          {
+            "gene": "TCP1",
+            "delta_log_pool": 0.7018,
+            "delta_log_aiga1": 0.5891,
+            "delta_log_aiga2": 0.3002,
+            "log2fc_pool": 2.0104,
+            "fdr_pool": 2.2464140689230157e-05
+          },
+          {
+            "gene": "AKR1C1",
+            "delta_log_pool": 0.6782,
+            "delta_log_aiga1": 0.5215,
+            "delta_log_aiga2": 0.4881,
+            "log2fc_pool": 1.5481,
+            "fdr_pool": 0.00010701926072892258
+          },
+          {
+            "gene": "TSPAN14",
+            "delta_log_pool": 0.3051,
+            "delta_log_aiga1": 0.3532,
+            "delta_log_aiga2": 0.2097,
+            "log2fc_pool": 2.7546,
+            "fdr_pool": 0.00947329095040413
+          }
+        ],
+        "top_down": [
+          {
+            "gene": "TACSTD2",
+            "delta_log_pool": -0.4754,
+            "delta_log_aiga1": -1.0077,
+            "delta_log_aiga2": -0.3815,
+            "log2fc_pool": -1.1437,
+            "fdr_pool": 0.04559023883225176
+          },
+          {
+            "gene": "HSPA5",
+            "delta_log_pool": -0.4426,
+            "delta_log_aiga1": -0.4715,
+            "delta_log_aiga2": -0.4293,
+            "log2fc_pool": -1.7114,
+            "fdr_pool": 0.0013211534077414966
+          },
+          {
+            "gene": "ANKRD36C",
+            "delta_log_pool": -0.353,
+            "delta_log_aiga1": -0.2265,
+            "delta_log_aiga2": -0.2836,
+            "log2fc_pool": -1.7799,
+            "fdr_pool": 2.5773265071978404e-05
+          }
+        ]
+      }
+    },
     "concordant_up_in_anhidrotic_n": 82,
-    "concordant_down_in_anhidrotic_n": 23,
+    "concordant_down_in_anhidrotic_n": 19,
     "top_concordant_up_in_anhidrotic": [
       {
         "gene": "SAA1",
         "log2fc_pre_vs_post": 2.1302,
         "log2fc_aiga1": 0.7049,
         "log2fc_aiga2": 2.7504,
+        "delta_log_aiga1": 0.1507,
+        "delta_log_aiga2": 0.8637,
         "fdr_pool": 4.8547337422092574e-23
       },
       {
@@ -19,6 +287,8 @@
         "log2fc_pre_vs_post": 1.9635,
         "log2fc_aiga1": 3.3294,
         "log2fc_aiga2": 1.0803,
+        "delta_log_aiga1": 0.623,
+        "delta_log_aiga2": 0.1918,
         "fdr_pool": 2.9038485473779465e-12
       },
       {
@@ -26,6 +296,8 @@
         "log2fc_pre_vs_post": 1.7756,
         "log2fc_aiga1": 2.804,
         "log2fc_aiga2": 1.0909,
+        "delta_log_aiga1": 1.1447,
+        "delta_log_aiga2": 0.2262,
         "fdr_pool": 7.404546306877445e-16
       },
       {
@@ -33,6 +305,8 @@
         "log2fc_pre_vs_post": 1.6131,
         "log2fc_aiga1": 2.6676,
         "log2fc_aiga2": 0.886,
+        "delta_log_aiga1": 1.3384,
+        "delta_log_aiga2": 0.4046,
         "fdr_pool": 1.5730542372028e-22
       },
       {
@@ -40,6 +314,8 @@
         "log2fc_pre_vs_post": 1.5413,
         "log2fc_aiga1": 1.0231,
         "log2fc_aiga2": 1.5738,
+        "delta_log_aiga1": 0.141,
+        "delta_log_aiga2": 0.2435,
         "fdr_pool": 2.2521617705193636e-05
       },
       {
@@ -47,6 +323,8 @@
         "log2fc_pre_vs_post": 1.5358,
         "log2fc_aiga1": 1.3919,
         "log2fc_aiga2": 2.1257,
+        "delta_log_aiga1": 0.142,
+        "delta_log_aiga2": 0.0806,
         "fdr_pool": 6.48814404523516e-05
       },
       {
@@ -54,6 +332,8 @@
         "log2fc_pre_vs_post": 1.4421,
         "log2fc_aiga1": 2.2619,
         "log2fc_aiga2": 1.0319,
+        "delta_log_aiga1": 1.4541,
+        "delta_log_aiga2": 0.572,
         "fdr_pool": 7.40020888764066e-25
       },
       {
@@ -61,6 +341,8 @@
         "log2fc_pre_vs_post": 1.4152,
         "log2fc_aiga1": 2.1378,
         "log2fc_aiga2": 1.0053,
+        "delta_log_aiga1": 0.2775,
+        "delta_log_aiga2": 0.0743,
         "fdr_pool": 7.359234485161398e-05
       },
       {
@@ -68,6 +350,8 @@
         "log2fc_pre_vs_post": 1.408,
         "log2fc_aiga1": 2.4572,
         "log2fc_aiga2": 0.6837,
+        "delta_log_aiga1": 2.1012,
+        "delta_log_aiga2": 1.2153,
         "fdr_pool": 2.664821422063255e-60
       },
       {
@@ -75,6 +359,8 @@
         "log2fc_pre_vs_post": 1.3908,
         "log2fc_aiga1": 2.6212,
         "log2fc_aiga2": 0.4584,
+        "delta_log_aiga1": 1.6049,
+        "delta_log_aiga2": 0.2846,
         "fdr_pool": 1.851349102119055e-16
       },
       {
@@ -82,6 +368,8 @@
         "log2fc_pre_vs_post": 1.3159,
         "log2fc_aiga1": 0.4114,
         "log2fc_aiga2": 1.3238,
+        "delta_log_aiga1": 0.1144,
+        "delta_log_aiga2": 0.2543,
         "fdr_pool": 1.396844003884816e-07
       },
       {
@@ -89,6 +377,8 @@
         "log2fc_pre_vs_post": 1.2559,
         "log2fc_aiga1": 0.9102,
         "log2fc_aiga2": 1.4924,
+        "delta_log_aiga1": 0.1885,
+        "delta_log_aiga2": 0.1667,
         "fdr_pool": 0.00029299038647356547
       },
       {
@@ -96,6 +386,8 @@
         "log2fc_pre_vs_post": 1.2331,
         "log2fc_aiga1": 2.4159,
         "log2fc_aiga2": 0.3225,
+        "delta_log_aiga1": 2.1197,
+        "delta_log_aiga2": 0.6759,
         "fdr_pool": 2.072469480681709e-27
       },
       {
@@ -103,6 +395,8 @@
         "log2fc_pre_vs_post": 1.2067,
         "log2fc_aiga1": 2.402,
         "log2fc_aiga2": 0.2791,
+        "delta_log_aiga1": 2.2318,
+        "delta_log_aiga2": 0.502,
         "fdr_pool": 1.9817071036437372e-26
       },
       {
@@ -110,43 +404,19 @@
         "log2fc_pre_vs_post": 1.1293,
         "log2fc_aiga1": 1.3364,
         "log2fc_aiga2": 0.8708,
+        "delta_log_aiga1": 0.4893,
+        "delta_log_aiga2": 0.2198,
         "fdr_pool": 3.498442863646504e-08
       }
     ],
     "top_concordant_down_in_anhidrotic": [
       {
-        "gene": "MUCL1",
-        "log2fc_pre_vs_post": -3.5662,
-        "log2fc_aiga1": -6.6598,
-        "log2fc_aiga2": -0.6861,
-        "fdr_pool": 1.9591885780886964e-08
-      },
-      {
-        "gene": "PIP",
-        "log2fc_pre_vs_post": -3.1272,
-        "log2fc_aiga1": -6.4331,
-        "log2fc_aiga2": -1.7508,
-        "fdr_pool": 4.001439228572636e-21
-      },
-      {
-        "gene": "DCD",
-        "log2fc_pre_vs_post": -3.0349,
-        "log2fc_aiga1": -10.7675,
-        "log2fc_aiga2": -1.6356,
-        "fdr_pool": 1.420476093486263e-06
-      },
-      {
-        "gene": "SCGB2A2",
-        "log2fc_pre_vs_post": -2.8398,
-        "log2fc_aiga1": -4.8359,
-        "log2fc_aiga2": -1.277,
-        "fdr_pool": 3.5029088836302345e-10
-      },
-      {
         "gene": "TTC6",
         "log2fc_pre_vs_post": -1.7321,
         "log2fc_aiga1": -3.236,
         "log2fc_aiga2": -0.8365,
+        "delta_log_aiga1": -0.362,
+        "delta_log_aiga2": -0.0792,
         "fdr_pool": 4.7260503741112e-20
       },
       {
@@ -154,6 +424,8 @@
         "log2fc_pre_vs_post": -1.6593,
         "log2fc_aiga1": -3.0254,
         "log2fc_aiga2": -1.0537,
+        "delta_log_aiga1": -0.3181,
+        "delta_log_aiga2": -0.0813,
         "fdr_pool": 1.9936134391920514e-18
       },
       {
@@ -161,6 +433,8 @@
         "log2fc_pre_vs_post": -1.5339,
         "log2fc_aiga1": -1.9555,
         "log2fc_aiga2": -0.9874,
+        "delta_log_aiga1": -0.7615,
+        "delta_log_aiga2": -0.2572,
         "fdr_pool": 7.233306058448207e-25
       },
       {
@@ -168,6 +442,8 @@
         "log2fc_pre_vs_post": -1.5031,
         "log2fc_aiga1": -2.0435,
         "log2fc_aiga2": -1.2214,
+        "delta_log_aiga1": -0.168,
+        "delta_log_aiga2": -0.0686,
         "fdr_pool": 6.683464518457688e-10
       },
       {
@@ -175,6 +451,8 @@
         "log2fc_pre_vs_post": -1.2792,
         "log2fc_aiga1": -1.9342,
         "log2fc_aiga2": -0.8722,
+        "delta_log_aiga1": -0.2826,
+        "delta_log_aiga2": -0.0855,
         "fdr_pool": 1.990242456501848e-12
       },
       {
@@ -182,6 +460,8 @@
         "log2fc_pre_vs_post": -1.2253,
         "log2fc_aiga1": -0.9977,
         "log2fc_aiga2": -0.7619,
+        "delta_log_aiga1": -0.4308,
+        "delta_log_aiga2": -0.1512,
         "fdr_pool": 1.0098506181330438e-13
       },
       {
@@ -189,6 +469,8 @@
         "log2fc_pre_vs_post": -1.117,
         "log2fc_aiga1": -1.2268,
         "log2fc_aiga2": -0.6595,
+        "delta_log_aiga1": -0.2038,
+        "delta_log_aiga2": -0.0605,
         "fdr_pool": 3.990274794432765e-10
       },
       {
@@ -196,6 +478,8 @@
         "log2fc_pre_vs_post": -1.0696,
         "log2fc_aiga1": -1.4849,
         "log2fc_aiga2": -0.8208,
+        "delta_log_aiga1": -0.1271,
+        "delta_log_aiga2": -0.0682,
         "fdr_pool": 0.00021834923613831377
       },
       {
@@ -203,6 +487,8 @@
         "log2fc_pre_vs_post": -0.9849,
         "log2fc_aiga1": -0.9109,
         "log2fc_aiga2": -0.6754,
+        "delta_log_aiga1": -0.1503,
+        "delta_log_aiga2": -0.0919,
         "fdr_pool": 9.426286486463886e-06
       },
       {
@@ -210,6 +496,8 @@
         "log2fc_pre_vs_post": -0.9584,
         "log2fc_aiga1": -1.1848,
         "log2fc_aiga2": -0.946,
+        "delta_log_aiga1": -0.1672,
+        "delta_log_aiga2": -0.223,
         "fdr_pool": 0.00021031192466833333
       },
       {
@@ -217,7 +505,45 @@
         "log2fc_pre_vs_post": -0.9341,
         "log2fc_aiga1": -1.3317,
         "log2fc_aiga2": -0.7323,
+        "delta_log_aiga1": -0.2828,
+        "delta_log_aiga2": -0.1837,
         "fdr_pool": 5.4444773823223446e-08
+      },
+      {
+        "gene": "LDLRAD3",
+        "log2fc_pre_vs_post": -0.8886,
+        "log2fc_aiga1": -1.3515,
+        "log2fc_aiga2": -0.6133,
+        "delta_log_aiga1": -0.1188,
+        "delta_log_aiga2": -0.0684,
+        "fdr_pool": 4.549643444770216e-05
+      },
+      {
+        "gene": "ACOT9",
+        "log2fc_pre_vs_post": -0.8714,
+        "log2fc_aiga1": -1.0784,
+        "log2fc_aiga2": -1.2222,
+        "delta_log_aiga1": -0.0544,
+        "delta_log_aiga2": -0.1151,
+        "fdr_pool": 0.0009472930578946257
+      },
+      {
+        "gene": "C5orf46",
+        "log2fc_pre_vs_post": -0.8643,
+        "log2fc_aiga1": -1.6638,
+        "log2fc_aiga2": -0.9332,
+        "delta_log_aiga1": -0.1565,
+        "delta_log_aiga2": -0.1769,
+        "fdr_pool": 0.00033455817779260745
+      },
+      {
+        "gene": "RANBP17",
+        "log2fc_pre_vs_post": -0.7892,
+        "log2fc_aiga1": -1.6425,
+        "log2fc_aiga2": -0.8567,
+        "delta_log_aiga1": -0.0793,
+        "delta_log_aiga2": -0.0786,
+        "fdr_pool": 0.0007546894688831378
       }
     ],
     "duct_recovery_ratio_aiga1": 0.5,
@@ -242,6 +568,7 @@
     "mast_cells": 22,
     "eccrine_secretory": 149,
     "eccrine_duct": 87,
+    "permutation_design": "Sender-only 1,000-draw permutation holding receiver fixed (rec_pct>=10%, lig_pct>=5%) with BH-FDR",
     "top_mast_crosstalk": [
       {
         "sender": "Keratinocyte",
@@ -254,7 +581,8 @@
         "rec_mean": 1.1387,
         "rec_pct": 50.0,
         "lr_score": 1.2962,
-        "p_perm": 0.9055
+        "p_perm": 0.001,
+        "fdr_perm": 0.0033750000000000004
       },
       {
         "sender": "Eccrine_Duct",
@@ -267,7 +595,8 @@
         "rec_mean": 1.1387,
         "rec_pct": 50.0,
         "lr_score": 1.2734,
-        "p_perm": 0.8756
+        "p_perm": 0.033,
+        "fdr_perm": 0.07637142857142858
       },
       {
         "sender": "Eccrine_Secretory",
@@ -280,7 +609,8 @@
         "rec_mean": 1.1387,
         "rec_pct": 50.0,
         "lr_score": 1.2609,
-        "p_perm": 0.9055
+        "p_perm": 0.024,
+        "fdr_perm": 0.05890909090909091
       },
       {
         "sender": "Endothelial",
@@ -293,7 +623,8 @@
         "rec_mean": 1.1387,
         "rec_pct": 50.0,
         "lr_score": 1.2449,
-        "p_perm": 0.9353
+        "p_perm": 0.002,
+        "fdr_perm": 0.0062307692307692316
       },
       {
         "sender": "Fibroblast",
@@ -306,7 +637,8 @@
         "rec_mean": 1.1387,
         "rec_pct": 50.0,
         "lr_score": 1.1255,
-        "p_perm": 0.9851
+        "p_perm": 1.0,
+        "fdr_perm": 1.0
       },
       {
         "sender": "Myeloid",
@@ -319,7 +651,8 @@
         "rec_mean": 1.1387,
         "rec_pct": 50.0,
         "lr_score": 1.0748,
-        "p_perm": 0.995
+        "p_perm": 1.0,
+        "fdr_perm": 1.0
       },
       {
         "sender": "Fibroblast",
@@ -332,20 +665,8 @@
         "rec_mean": 0.2711,
         "rec_pct": 18.2,
         "lr_score": 0.6455,
-        "p_perm": 0.1244
-      },
-      {
-        "sender": "Myeloid",
-        "receiver": "Mast_Cell",
-        "ligand": "HLA-DRA",
-        "receptor": "CD4",
-        "pathway": "Antigen presentation (Axis A)",
-        "lig_mean": 4.7798,
-        "lig_pct": 99.6,
-        "rec_mean": 0.0749,
-        "rec_pct": 4.5,
-        "lr_score": 0.5984,
-        "p_perm": 0.0249
+        "p_perm": 0.001,
+        "fdr_perm": 0.0033750000000000004
       },
       {
         "sender": "Endothelial",
@@ -358,7 +679,8 @@
         "rec_mean": 0.4238,
         "rec_pct": 22.7,
         "lr_score": 0.5222,
-        "p_perm": 0.005
+        "p_perm": 0.001,
+        "fdr_perm": 0.0033750000000000004
       },
       {
         "sender": "Eccrine_Secretory",
@@ -371,20 +693,8 @@
         "rec_mean": 0.2711,
         "rec_pct": 18.2,
         "lr_score": 0.4269,
-        "p_perm": 0.7512
-      },
-      {
-        "sender": "Endothelial",
-        "receiver": "Mast_Cell",
-        "ligand": "HLA-DRA",
-        "receptor": "CD4",
-        "pathway": "Antigen presentation (Axis A)",
-        "lig_mean": 2.1946,
-        "lig_pct": 83.0,
-        "rec_mean": 0.0749,
-        "rec_pct": 4.5,
-        "lr_score": 0.4055,
-        "p_perm": 0.1692
+        "p_perm": 0.9121,
+        "fdr_perm": 1.0
       },
       {
         "sender": "Endothelial",
@@ -397,12 +707,45 @@
         "rec_mean": 0.4772,
         "rec_pct": 27.3,
         "lr_score": 0.3966,
-        "p_perm": 0.0796
+        "p_perm": 0.001,
+        "fdr_perm": 0.0033750000000000004
+      },
+      {
+        "sender": "Endothelial",
+        "receiver": "Mast_Cell",
+        "ligand": "KITLG",
+        "receptor": "KIT",
+        "pathway": "Mast-cell survival & priming",
+        "lig_mean": 0.159,
+        "lig_pct": 14.5,
+        "rec_mean": 0.9065,
+        "rec_pct": 54.5,
+        "lr_score": 0.3796,
+        "p_perm": 0.001,
+        "fdr_perm": 0.0033750000000000004
+      },
+      {
+        "sender": "Fibroblast",
+        "receiver": "Mast_Cell",
+        "ligand": "KITLG",
+        "receptor": "KIT",
+        "pathway": "Mast-cell survival & priming",
+        "lig_mean": 0.1375,
+        "lig_pct": 9.1,
+        "rec_mean": 0.9065,
+        "rec_pct": 54.5,
+        "lr_score": 0.353,
+        "p_perm": 0.001,
+        "fdr_perm": 0.0033750000000000004
       }
     ]
   },
   "gse193125_aiga_bulk_eccrine": {
     "n_genes": 23281,
+    "n_finite_pvals": 21451,
+    "n_fdr05": 37,
+    "or51a7_pval": 0.00013945851,
+    "or51a7_fdr": 0.0712,
     "sample_map": {
       "AIGA anhidrotic lesion [172-1]": "tissue type: anhidrotic lesion/skin",
       "AIGA hidrotic lesion [172-2]": "tissue type: hidrotic lesion/skin",
@@ -421,7 +764,8 @@
         "log2fc_p340": -5.7323,
         "log2fc_p654": -7.1365,
         "log2fc_p172": -4.8142,
-        "pval": 0.00013945851
+        "pval": 0.00013945851,
+        "fdr": 0.07122677376214284
       },
       {
         "gene": "FCER1A",
@@ -429,7 +773,8 @@
         "log2fc_p340": 0.2861,
         "log2fc_p654": -7.0698,
         "log2fc_p172": 1.7068,
-        "pval": 0.28765097
+        "pval": 0.28765097,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "IL6",
@@ -437,7 +782,8 @@
         "log2fc_p340": -0.5213,
         "log2fc_p654": 1.0266,
         "log2fc_p172": -5.9821,
-        "pval": 0.22869344
+        "pval": 0.22869344,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "IL1B",
@@ -445,7 +791,8 @@
         "log2fc_p340": -6.2347,
         "log2fc_p654": 0.2192,
         "log2fc_p172": -0.4631,
-        "pval": 0.313449
+        "pval": 0.313449,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "TNF",
@@ -453,7 +800,8 @@
         "log2fc_p340": -2.8432,
         "log2fc_p654": 0.8201,
         "log2fc_p172": -6.4,
-        "pval": 0.35982773
+        "pval": 0.35982773,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "TPSAB1",
@@ -461,7 +809,8 @@
         "log2fc_p340": -0.0359,
         "log2fc_p654": -5.7048,
         "log2fc_p172": -0.2932,
-        "pval": 0.3472564
+        "pval": 0.3472564,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "CPA3",
@@ -469,7 +818,8 @@
         "log2fc_p340": 0.4787,
         "log2fc_p654": -6.1227,
         "log2fc_p172": -1.6855,
-        "pval": 0.4209521
+        "pval": 0.4209521,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "HLA-DQA1",
@@ -477,7 +827,8 @@
         "log2fc_p340": -2.2217,
         "log2fc_p654": 0.8567,
         "log2fc_p172": -1.4631,
-        "pval": 0.25506958
+        "pval": 0.25506958,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "SYK",
@@ -485,7 +836,8 @@
         "log2fc_p340": -2.214,
         "log2fc_p654": -0.3657,
         "log2fc_p172": -0.8782,
-        "pval": 0.025530756
+        "pval": 0.025530756,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "OR51E2",
@@ -493,7 +845,8 @@
         "log2fc_p340": -1.5213,
         "log2fc_p654": -1.2953,
         "log2fc_p172": -0.8781,
-        "pval": 0.10934707
+        "pval": 0.10934707,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "HRH2",
@@ -501,7 +854,8 @@
         "log2fc_p340": -1.1743,
         "log2fc_p654": -0.1201,
         "log2fc_p172": -1.96,
-        "pval": 0.17205967
+        "pval": 0.17205967,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "PTGS2",
@@ -509,7 +863,8 @@
         "log2fc_p340": -0.5213,
         "log2fc_p654": -4.9069,
         "log2fc_p172": -0.1412,
-        "pval": 0.4763528
+        "pval": 0.4763528,
+        "fdr": 0.9228852764074869
       }
     ],
     "panel_top_up": [
@@ -519,7 +874,8 @@
         "log2fc_p340": 0.88,
         "log2fc_p654": 1.0676,
         "log2fc_p172": 1.0385,
-        "pval": 0.20133221
+        "pval": 0.20133221,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "CEACAM6",
@@ -527,7 +883,8 @@
         "log2fc_p340": 1.2462,
         "log2fc_p654": 1.3927,
         "log2fc_p172": 1.3939,
-        "pval": 0.1706608
+        "pval": 0.1706608,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "DCD",
@@ -535,7 +892,8 @@
         "log2fc_p340": 0.064,
         "log2fc_p654": 1.6802,
         "log2fc_p172": 0.6733,
-        "pval": 0.20170186
+        "pval": 0.20170186,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "SCGB2A2",
@@ -543,7 +901,8 @@
         "log2fc_p340": 1.5922,
         "log2fc_p654": -0.4209,
         "log2fc_p172": 1.8369,
-        "pval": 0.26167578
+        "pval": 0.26167578,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "KRT7",
@@ -551,7 +910,8 @@
         "log2fc_p340": 0.559,
         "log2fc_p654": 0.9891,
         "log2fc_p172": 0.5548,
-        "pval": 0.29114342
+        "pval": 0.29114342,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "HSPB1",
@@ -559,7 +919,8 @@
         "log2fc_p340": 0.0801,
         "log2fc_p654": 2.9441,
         "log2fc_p172": 2.1923,
-        "pval": 0.32729214
+        "pval": 0.32729214,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "BCHE",
@@ -567,7 +928,8 @@
         "log2fc_p340": 4.596,
         "log2fc_p654": -0.5584,
         "log2fc_p172": 1.1219,
-        "pval": 0.33825925
+        "pval": 0.33825925,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "SCGB1D2",
@@ -575,7 +937,8 @@
         "log2fc_p340": 1.6462,
         "log2fc_p654": 0.2006,
         "log2fc_p172": 2.0045,
-        "pval": 0.22906265
+        "pval": 0.22906265,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "MUCL1",
@@ -583,7 +946,8 @@
         "log2fc_p340": 1.6325,
         "log2fc_p654": 3.1046,
         "log2fc_p172": -0.1538,
-        "pval": 0.28719383
+        "pval": 0.28719383,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "PIP",
@@ -591,7 +955,8 @@
         "log2fc_p340": 1.4107,
         "log2fc_p654": 3.512,
         "log2fc_p172": -0.0037,
-        "pval": 0.20205042
+        "pval": 0.20205042,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "RAMP1",
@@ -599,7 +964,8 @@
         "log2fc_p340": -0.0,
         "log2fc_p654": 6.6386,
         "log2fc_p172": -4.8747,
-        "pval": 0.48628956
+        "pval": 0.48628956,
+        "fdr": 0.9228852764074869
       },
       {
         "gene": "TPSB2",
@@ -607,7 +973,8 @@
         "log2fc_p340": -0.1587,
         "log2fc_p654": 5.1879,
         "log2fc_p172": 1.1219,
-        "pval": 0.29078266
+        "pval": 0.29078266,
+        "fdr": 0.9228852764074869
       }
     ]
   },
@@ -621,8 +988,8 @@
     "gse305684_vs_gse193125_all_n": 4081,
     "gse305684_vs_gse193125_all_rho": 0.0264,
     "gse305684_vs_gse193125_all_p": 0.0914255036278082,
-    "gse305684_vs_gse193125_sig_n": 9,
-    "gse305684_vs_gse193125_sig_rho": 0.35,
+    "gse305684_vs_gse193125_sig_n": 8,
+    "gse305684_vs_gse193125_sig_rho": 0.119,
     "gse305684_vs_csu_all_n": 3947,
     "gse305684_vs_csu_all_rho": 0.0551,
     "gse305684_vs_csu_all_p": 0.0005369620325332981,

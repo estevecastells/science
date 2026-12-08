@@ -1,19 +1,37 @@
-drug,drug_class,dose_mult,ki_hrh1_nm,ki_chrm3_nm,m3_occupancy_pct,sweat_loss_pct_hypohid,ach_spill_fold_hypohid,wheal_axis_a,wheal_axis_b_hypohid,wheal_change_pct_axis_b,stinging_axis_b_hypohid,stinging_change_pct_axis_b
-Cetirizine,H1_2nd_Clean,1x,31.6,20000.0,0.6,0.4,1.0,0.3592,0.2881,-44.6,0.1175,2.0
-Cetirizine,H1_2nd_Clean,4x,31.6,20000.0,2.3,1.7,1.02,0.2486,0.206,-60.4,0.1243,7.9
-Fexofenadine,H1_2nd_Clean,1x,77.6,20000.0,1.1,0.8,1.01,0.3899,0.3137,-39.7,0.1193,3.6
-Fexofenadine,H1_2nd_Clean,4x,77.6,20000.0,4.2,3.1,1.03,0.2656,0.2201,-57.7,0.1321,14.7
-Bilastine,H1_2nd_Clean,1x,44.0,20000.0,0.8,0.6,1.01,0.3637,0.292,-43.9,0.1182,2.6
-Bilastine,H1_2nd_Clean,4x,44.0,20000.0,3.1,2.3,1.02,0.2509,0.2083,-60.0,0.1274,10.6
-Desloratadine,H1_2nd_CHRM3Active,1x,1.58,243.0,6.9,5.1,1.05,0.2653,0.2223,-57.3,0.144,25.0
-Desloratadine,H1_2nd_CHRM3Active,4x,1.58,243.0,22.9,17.7,1.2,0.2097,0.1921,-63.1,0.2368,105.6
-Ebastine,H1_2nd_CHRM3Active,1x,9.66,392.0,12.3,9.3,1.1,0.3194,0.2706,-48.0,0.1709,48.4
-Ebastine,H1_2nd_CHRM3Active,4x,9.66,392.0,35.9,28.9,1.35,0.2311,0.2197,-57.8,0.3454,199.8
-Diphenhydramine,H1_1st_Gen,1x,170.0,392.0,41.7,34.0,1.42,0.4509,0.4335,-16.7,0.4017,248.7
-Diphenhydramine,H1_1st_Gen,4x,170.0,392.0,74.1,67.0,2.13,0.3343,0.3312,-36.4,0.7324,535.8
-Cyproheptadine,H1_1st_Gen,1x,1.26,27.8,51.9,43.7,1.59,0.233,0.2308,-55.7,0.5111,343.7
-Cyproheptadine,H1_1st_Gen,4x,1.26,27.8,81.2,75.3,2.38,0.214,0.211,-59.5,0.7861,582.4
-Promethazine,H1_1st_Gen,1x,2.88,12.1,74.3,67.2,2.13,0.2838,0.2812,-46.0,0.7344,537.5
-Promethazine,H1_1st_Gen,4x,2.88,12.1,92.0,88.9,2.92,0.2278,0.2245,-56.9,0.851,638.7
-Olanzapine,CNS_CHRM3_Trigger,1x,2.0,100.0,58.3,50.1,1.72,0.2077,0.2074,-60.2,0.581,404.3
-Olanzapine,CNS_CHRM3_Trigger,4x,2.0,100.0,84.8,79.7,2.54,0.2061,0.2029,-61.0,0.81,603.1
+drug,drug_class,exposure_regime,is_headline_clinical_regime,supratherapeutic_sensitivity_only,ki_hrh1_nm,ki_chrm3_nm,c_free_nm,ppb_pct,pk_provenance,m3_occupancy_pct,sweat_loss_pct_hypohid,ach_spill_fold_hypohid,wheal_axis_a,wheal_axis_b_hypohid,wheal_change_pct_axis_b,stinging_axis_b_hypohid,stinging_change_pct_axis_b
+Cetirizine,H1_2nd_Clean,1x_plasma_Cfree,False,False,31.62,10000.0,54.0,93.0,"ChEMBL HRH1 31.62nM + AC50>10uM; 10mg Cmax~770nM, 93% PPB",0.5,0.4,1.0,0.4432,0.3578,-31.2,0.1172,1.7
+Cetirizine,H1_2nd_Clean,1x_plus_5x_dermal_accum,False,False,31.62,10000.0,270.0,93.0,"ChEMBL HRH1 31.62nM + AC50>10uM; 10mg Cmax~770nM, 93% PPB",2.6,1.9,1.02,0.2854,0.2332,-55.2,0.1255,8.9
+Cetirizine,H1_2nd_Clean,4x_plasma_Cfree,True,False,31.62,10000.0,216.0,93.0,"ChEMBL HRH1 31.62nM + AC50>10uM; 10mg Cmax~770nM, 93% PPB",2.1,1.6,1.02,0.3033,0.2462,-52.7,0.1234,7.1
+Cetirizine,H1_2nd_Clean,4x_plus_5x_dermal_accum,False,False,31.62,10000.0,1080.0,93.0,"ChEMBL HRH1 31.62nM + AC50>10uM; 10mg Cmax~770nM, 93% PPB",9.7,7.3,1.07,0.2165,0.1881,-63.8,0.1577,36.9
+Fexofenadine,H1_2nd_Clean,1x_plasma_Cfree,False,False,77.62,30000.0,295.0,65.0,"ChEMBL HRH1 77.62nM + AC50>30uM; 180mg Cmax~850nM, 65% PPB",1.0,0.7,1.01,0.3588,0.2882,-44.6,0.1189,3.2
+Fexofenadine,H1_2nd_Clean,1x_plus_5x_dermal_accum,False,False,77.62,30000.0,1475.0,65.0,"ChEMBL HRH1 77.62nM + AC50>30uM; 180mg Cmax~850nM, 65% PPB",4.7,3.5,1.03,0.2375,0.1997,-61.6,0.1341,16.4
+Fexofenadine,H1_2nd_Clean,4x_plasma_Cfree,True,False,77.62,30000.0,1180.0,65.0,"ChEMBL HRH1 77.62nM + AC50>30uM; 180mg Cmax~850nM, 65% PPB",3.8,2.8,1.03,0.2483,0.2069,-60.2,0.1302,13.0
+Fexofenadine,H1_2nd_Clean,4x_plus_5x_dermal_accum,False,False,77.62,30000.0,5900.0,65.0,"ChEMBL HRH1 77.62nM + AC50>30uM; 180mg Cmax~850nM, 65% PPB",16.4,12.5,1.13,0.2007,0.1807,-65.3,0.1945,68.8
+Bilastine,H1_2nd_Clean,1x_plasma_Cfree,False,False,44.0,20000.0,62.0,87.0,Published lit HRH1 44nM/M3>20uM (absent in ChEMBL); 20mg 87% PPB,0.3,0.2,1.0,0.4625,0.3744,-28.0,0.1164,1.0
+Bilastine,H1_2nd_Clean,1x_plus_5x_dermal_accum,False,False,44.0,20000.0,310.0,87.0,Published lit HRH1 44nM/M3>20uM (absent in ChEMBL); 20mg 87% PPB,1.5,1.1,1.01,0.3007,0.2437,-53.1,0.1211,5.1
+Bilastine,H1_2nd_Clean,4x_plasma_Cfree,True,False,44.0,20000.0,248.0,87.0,Published lit HRH1 44nM/M3>20uM (absent in ChEMBL); 20mg 87% PPB,1.2,0.9,1.01,0.3203,0.2583,-50.3,0.1199,4.1
+Bilastine,H1_2nd_Clean,4x_plus_5x_dermal_accum,False,False,44.0,20000.0,1240.0,87.0,Published lit HRH1 44nM/M3>20uM (absent in ChEMBL); 20mg 87% PPB,5.8,4.3,1.04,0.2223,0.1896,-63.5,0.1392,20.8
+Carebastine (Ebastine metab.),H1_2nd_Clean,1x_plasma_Cfree,False,False,12.0,10000.0,4.4,98.0,"Active oral metabolite (>95% first-pass from Ebastine); 98% PPB, negligible M3",0.0,0.0,1.0,0.5605,0.4657,-10.5,0.1154,0.2
+Carebastine (Ebastine metab.),H1_2nd_Clean,1x_plus_5x_dermal_accum,False,False,12.0,10000.0,22.0,98.0,"Active oral metabolite (>95% first-pass from Ebastine); 98% PPB, negligible M3",0.2,0.2,1.0,0.4359,0.351,-32.5,0.116,0.7
+Carebastine (Ebastine metab.),H1_2nd_Clean,4x_plasma_Cfree,True,False,12.0,10000.0,17.6,98.0,"Active oral metabolite (>95% first-pass from Ebastine); 98% PPB, negligible M3",0.2,0.1,1.0,0.4586,0.3707,-28.7,0.1159,0.6
+Carebastine (Ebastine metab.),H1_2nd_Clean,4x_plus_5x_dermal_accum,False,False,12.0,10000.0,88.0,98.0,"Active oral metabolite (>95% first-pass from Ebastine); 98% PPB, negligible M3",0.9,0.6,1.01,0.2974,0.2406,-53.7,0.1185,2.9
+Desloratadine,H1_2nd_CHRM3Active,1x_plasma_Cfree,False,False,1.58,245.47,2.0,85.0,"ChEMBL HRH1 1.58nM / CHRM3 245.47nM; 5mg Cmax~13nM, 85% PPB -> Cfree~2nM",0.8,0.6,1.01,0.4728,0.3844,-26.1,0.1183,2.7
+Desloratadine,H1_2nd_CHRM3Active,1x_plus_5x_dermal_accum,False,False,1.58,245.47,10.0,85.0,"ChEMBL HRH1 1.58nM / CHRM3 245.47nM; 5mg Cmax~13nM, 85% PPB -> Cfree~2nM",3.9,2.9,1.03,0.3099,0.2532,-51.3,0.1308,13.5
+Desloratadine,H1_2nd_CHRM3Active,4x_plasma_Cfree,True,False,1.58,245.47,8.0,85.0,"ChEMBL HRH1 1.58nM / CHRM3 245.47nM; 5mg Cmax~13nM, 85% PPB -> Cfree~2nM",3.2,2.3,1.02,0.3303,0.2682,-48.4,0.1276,10.8
+Desloratadine,H1_2nd_CHRM3Active,4x_plus_5x_dermal_accum,False,False,1.58,245.47,40.0,85.0,"ChEMBL HRH1 1.58nM / CHRM3 245.47nM; 5mg Cmax~13nM, 85% PPB -> Cfree~2nM",14.0,10.6,1.11,0.226,0.1983,-61.9,0.1804,56.6
+Olanzapine (Plasma Cfree),CNS_CHRM3_Trigger,1x_plasma_Cfree,True,False,3.47,100.0,7.0,93.0,"ChEMBL HRH1 3.47nM / CHRM3 100.0nM; clinical 10-20mg total~100nM, 93% PPB -> Cfree~7nM",6.5,4.9,1.05,0.4257,0.3517,-32.4,0.1423,23.5
+Olanzapine (Plasma Cfree),CNS_CHRM3_Trigger,1x_plus_5x_dermal_accum,False,False,3.47,100.0,35.0,93.0,"ChEMBL HRH1 3.47nM / CHRM3 100.0nM; clinical 10-20mg total~100nM, 93% PPB -> Cfree~7nM",25.9,20.3,1.23,0.2734,0.2478,-52.4,0.2595,125.3
+Olanzapine (Plasma Cfree),CNS_CHRM3_Trigger,4x_plasma_Cfree,False,True,3.47,100.0,28.0,93.0,"ChEMBL HRH1 3.47nM / CHRM3 100.0nM; clinical 10-20mg total~100nM, 93% PPB -> Cfree~7nM",21.9,16.9,1.19,0.2896,0.2572,-50.5,0.2298,99.5
+Olanzapine (Plasma Cfree),CNS_CHRM3_Trigger,4x_plus_5x_dermal_accum,False,True,3.47,100.0,140.0,93.0,"ChEMBL HRH1 3.47nM / CHRM3 100.0nM; clinical 10-20mg total~100nM, 93% PPB -> Cfree~7nM",58.3,50.1,1.72,0.2186,0.2183,-58.0,0.581,404.3
+Diphenhydramine,H1_1st_Gen,1x_plasma_Cfree,True,False,169.82,298.54,52.0,80.0,"ChEMBL HRH1 169.82nM / CHRM3 298.54nM; clinical 50mg Cmax~260nM, 80% PPB",14.8,11.3,1.12,0.5681,0.5002,-3.8,0.1851,60.7
+Diphenhydramine,H1_1st_Gen,1x_plus_5x_dermal_accum,False,False,169.82,298.54,260.0,80.0,"ChEMBL HRH1 169.82nM / CHRM3 298.54nM; clinical 50mg Cmax~260nM, 80% PPB",46.5,38.6,1.5,0.4604,0.4492,-13.6,0.453,293.2
+Diphenhydramine,H1_1st_Gen,4x_plasma_Cfree,False,True,169.82,298.54,208.0,80.0,"ChEMBL HRH1 169.82nM / CHRM3 298.54nM; clinical 50mg Cmax~260nM, 80% PPB",41.1,33.5,1.42,0.4795,0.4605,-11.5,0.3956,243.4
+Diphenhydramine,H1_1st_Gen,4x_plus_5x_dermal_accum,False,True,169.82,298.54,1040.0,80.0,"ChEMBL HRH1 169.82nM / CHRM3 298.54nM; clinical 50mg Cmax~260nM, 80% PPB",77.7,71.1,2.25,0.3455,0.3403,-34.6,0.761,560.6
+Cyproheptadine,H1_1st_Gen,1x_plasma_Cfree,True,False,1.26,20.89,5.0,95.0,"ChEMBL HRH1 1.26nM / CHRM3 20.89nM; clinical 4mg total~100nM, 95% PPB",19.3,14.8,1.16,0.3542,0.3091,-40.6,0.2126,84.5
+Cyproheptadine,H1_1st_Gen,1x_plus_5x_dermal_accum,False,False,1.26,20.89,25.0,95.0,"ChEMBL HRH1 1.26nM / CHRM3 20.89nM; clinical 4mg total~100nM, 95% PPB",54.5,46.2,1.64,0.2415,0.24,-53.9,0.5393,368.1
+Cyproheptadine,H1_1st_Gen,4x_plasma_Cfree,False,True,1.26,20.89,20.0,95.0,"ChEMBL HRH1 1.26nM / CHRM3 20.89nM; clinical 4mg total~100nM, 95% PPB",48.9,40.8,1.54,0.2502,0.2461,-52.7,0.4785,315.4
+Cyproheptadine,H1_1st_Gen,4x_plus_5x_dermal_accum,False,True,1.26,20.89,100.0,95.0,"ChEMBL HRH1 1.26nM / CHRM3 20.89nM; clinical 4mg total~100nM, 95% PPB",82.7,77.1,2.45,0.2171,0.2137,-58.9,0.7964,591.3
+Promethazine,H1_1st_Gen,1x_plasma_Cfree,True,False,2.88,9.12,6.0,93.0,"ChEMBL HRH1 2.88nM / CHRM3 9.12nM; clinical 25mg total~85nM, 93% PPB",39.7,32.2,1.4,0.4254,0.4057,-22.0,0.3817,231.3
+Promethazine,H1_1st_Gen,1x_plus_5x_dermal_accum,False,False,2.88,9.12,30.0,93.0,"ChEMBL HRH1 2.88nM / CHRM3 9.12nM; clinical 25mg total~85nM, 93% PPB",76.7,70.0,2.21,0.2972,0.2933,-43.6,0.7533,553.9
+Promethazine,H1_1st_Gen,4x_plasma_Cfree,False,True,2.88,9.12,24.0,93.0,"ChEMBL HRH1 2.88nM / CHRM3 9.12nM; clinical 25mg total~85nM, 93% PPB",72.5,65.1,2.07,0.3109,0.3088,-40.6,0.7189,524.0
+Promethazine,H1_1st_Gen,4x_plus_5x_dermal_accum,False,True,2.88,9.12,120.0,93.0,"ChEMBL HRH1 2.88nM / CHRM3 9.12nM; clinical 25mg total~85nM, 93% PPB",92.9,90.1,2.97,0.2315,0.2285,-56.1,0.8556,642.7

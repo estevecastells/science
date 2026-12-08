@@ -445,53 +445,53 @@
   <main class="container">
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="panel-view active">
-      <h2>Unified Two-Axis Mechanistic Resolution</h2>
+      <h2>Unified Two-Axis Mechanistic Resolution (v1.1 Peer-Review Hardened)</h2>
       <p class="lead-copy">
-        Integrating five human transcriptomic cohorts (<code>48,055</code> single cells + <code>56</code> biopsies), full-genome FinnGen R12 summary statistics (<code>21.3M</code> variants), GTEx v8 54-tissue selectivity, <code>21.05M</code> openFDA FAERS reports joined to human ChEMBL receptor affinities, <code>114</code> GPU Boltz-2 3D complexes, and a coupled peri-eccrine biophysical ODE explains why single-axis BTK inhibition hits a 58–70% response ceiling in Phase III cholinergic urticaria trials.
+        Integrating <strong>six</strong> human transcriptomic cohorts (<code>48,055</code> single cells + <code>56</code> biopsies), full-genome FinnGen R12 summary statistics (<code>21.3M</code> variants), GTEx v8 54-tissue selectivity, <code>21.05M</code> openFDA FAERS reports joined to <code>Ki</code>-prioritized human ChEMBL affinities, <code>114</code> GPU Boltz-2 3D complexes, and a unified 5-ODE peri-eccrine biophysical model resolves the mechanistic dichotomy of cholinergic urticaria—openly auditing compositional confounding, selection leakage, class confounding, and 3D membrane topology.
       </p>
 
       <div class="kpi-grid" id="kpiStrip">
-        <div class="kpi"><div class="kpi-label">Human Single Cells</div><div class="kpi-val" id="kCells">48,055</div><div class="kpi-sub">GSE305684 + GSE221927 + GSE130973 (+ 56 bulk biopsies)</div></div>
-        <div class="kpi"><div class="kpi-label">FinnGen R12 GWAS</div><div class="kpi-val axis-a" id="kGwas">7/8 (87.5%)</div><div class="kpi-sub">Zero-overlap urticaria GWS replication (IVW slope 1.29, p=1.9e-3)</div></div>
-        <div class="kpi"><div class="kpi-label">openFDA FAERS Audit</div><div class="kpi-val axis-b" id="kFaers">21.05M</div><div class="kpi-sub">CHRM3 pKi predicts sweat shutdown (&rho;=+0.486, p=0.030; hyperhidrosis null)</div></div>
-        <div class="kpi"><div class="kpi-label">Boltz-2 3D GPU Suite</div><div class="kpi-val" id="kBoltz">114</div><div class="kpi-sub" id="kBoltzSub">MGL_1304 5-disulfide fold, 5 PPIs &amp; 96 drug-receptor co-folds</div></div>
-        <div class="kpi"><div class="kpi-label">Virtual N=1,000 Rescue</div><div class="kpi-val emerald" id="kSim">54.4% &rarr; 92.5%</div><div class="kpi-sub">BTK monotherapy ceiling vs Dual BTK + MRGPRX2 (LHS 91.4% robust)</div></div>
+        <div class="kpi"><div class="kpi-label">Human Single Cells</div><div class="kpi-val" id="kCells">48,055</div><div class="kpi-sub">6 GEO cohorts (GSE305684/221927/130973 + 56 bulk biopsies)</div></div>
+        <div class="kpi"><div class="kpi-label">FinnGen Strict Replication</div><div class="kpi-val axis-a" id="kGwas">IVW 0.72 (p=0.0066)</div><div class="kpi-sub">Selection- &amp; MHC-audited (n=40 common; GWS n=5 p=0.032)</div></div>
+        <div class="kpi"><div class="kpi-label">openFDA FAERS Audit</div><div class="kpi-val axis-b" id="kFaers">21.05M</div><div class="kpi-sub">Non-urt. CHRM3 &rho;=+0.414 (p=0.036); hyperhidrosis null (p=0.78)</div></div>
+        <div class="kpi"><div class="kpi-label">Boltz-2 3D GPU Suite</div><div class="kpi-val" id="kBoltz">114</div><div class="kpi-sub" id="kBoltzSub">MGL_1304 vs AFDB 0.416 &Aring; &middot; ChEMBL exact &rho;=+0.799 (all +0.845)</div></div>
+        <div class="kpi"><div class="kpi-label">Exploratory Dual Rescue</div><div class="kpi-val emerald" id="kSim">54.4% &rarr; 92.0%</div><div class="kpi-sub">Unrestricted BTK vs Dual (RemIND-elig. 68.9% &rarr; 100%; LHS 100%)</div></div>
       </div>
 
       <div class="grid-2">
         <div class="axis-card-a">
-          <h3>Axis A: Sweat-Allergy / IgE&ndash;BTK Endotype (~58%)</h3>
+          <h3>Axis A: Sweat-Allergy / IgE&ndash;BTK Endotype</h3>
           <ul class="clean-list">
             <li><strong>Sweat &amp; Barrier State:</strong> Preserved thermal eccrine sweating paired with micro-leakage across ductal tight junctions (<code>CLDN3</code>, <code>OCLN</code> mapped to eccrine secretory/duct compartments in <code>GSE221927</code>).</li>
-            <li><strong>Atomic Allergen Discovery:</strong> Fungal sweat allergen <code>MGL_1304</code> (<code>Pfam PF38094 / ROW1</code>) is cleaved at a conserved Kex2 <code>RR</code> motif across all <strong>5 human-skin <em>Malassezia</em> species</strong> (including #1 skin fungus <em>M. restricta</em>, 80.0% identity), locking all 10/10 cysteines into a <strong>5-disulfide staple fold</strong> (<code>Cys101&ndash;Cys183</code> C-terminal lock + cystine knot).</li>
-            <li><strong>pH Polarity Switch:</strong> Shifts from cationic in acidic sweat (pH 4.5, <code>+1.4</code> to <code>+2.4</code>) to strongly anionic in dermal interstitium (pH 7.4, <code>&minus;6.1</code> to <code>&minus;7.1</code>), electrostatically repelling anionic <code>MRGPRX2</code> and requiring IgE-Fab crosslinking.</li>
-            <li><strong>Genetic &amp; Therapeutic Axis:</strong> Shared adaptive-immune/mast-cell genetics (<code>HLA-DQA1</code>, <code>IP6K3</code>, <code>TPSB2</code>, <code>CBLB</code>, <code>FCER1A/OR10J3</code>) and high sensitivity to BTK inhibition (<code>99.1%</code> virtual response), anti-IgE, and CHRM3-sparing H1 antagonists.</li>
+            <li><strong>Atomic Allergen Discovery:</strong> Fungal sweat allergen <code>MGL_1304</code> (<code>Pfam PF38094 / ROW1</code>) is cleaved at a conserved Kex2 <code>RR</code> motif across all <strong>5 human-skin <em>Malassezia</em> species</strong> (including #1 skin fungus <em>M. restricta</em>, 80.0% identity; all 4 orthologs NW-aligned <code>RMSD &le; 0.64 &Aring;</code>), locking all 10/10 cysteines into a <strong>5-disulfide staple fold</strong>.</li>
+            <li><strong>Acid-Mantle to Dermis Charge Shift:</strong> Shifts from cationic in acid-mantle sweat (pH 4.5, <code>+1.4</code> to <code>+2.4</code>) through active sweat (pH 6.2) to strongly anionic in dermal interstitium (pH 7.4, <code>&minus;6.1</code> to <code>&minus;7.1</code> in 3/5 dominant human-skin species; <em>M. pachydermatis</em> reaches <code>&minus;4.02</code> while <em>M. furfur</em> remains near-neutral at <code>&minus;0.06</code>), electrostatically repelling anionic <code>MRGPRX2</code>.</li>
+            <li><strong>Genetic &amp; Therapeutic Axis:</strong> Strict selection- and MHC-audited shared urticaria genetics (<code>HLA-DQA1</code>, <code>TPSB2</code>, <code>CBLB</code>, <code>OR10J3</code>; common <code>n=40</code> IVW <code>p=0.0066</code>; non-MHC <code>n=39</code> <code>p=0.038</code>) and high sensitivity to BTK inhibition, anti-IgE, and CHRM3-sparing H1 antagonists.</li>
           </ul>
         </div>
         <div class="axis-card-b">
-          <h3>Axis B: Hypohidrotic / ACh-Spillover Endotype (~20% + 22% Mixed)</h3>
+          <h3>Axis B: Hypohidrotic / ACh-Spillover Endotype</h3>
           <ul class="clean-list">
-            <li><strong>Single-Cell Eccrine Pathology:</strong> Paired pre/post steroid-pulse AIGA scRNA-seq (<code>GSE305684</code>, 18,409 cells) reveals patient-concordant collapse of master eccrine secretory identity (<code>FOXA1 &minus;1.50</code>, <code>DCD &minus;3.03</code>, <code>PIP &minus;3.13</code>, <code>MUCL1 &minus;3.57</code>, <code>SCGB2A2 &minus;2.84</code>) alongside proteotoxic chaperone/inflammatory induction (<code>SAA1 +2.13</code>, <code>BHLHE40 +1.78</code>, <code>HSPA6 +1.44</code>, <code>HSPB1 +1.41</code>, <code>BAG3 +1.39</code>).</li>
-            <li><strong>Cross-Cohort Confirmation:</strong> Forensic audit of laser-microdissected <code>GSE193125</code> confirms dramatic <code>OR51A7</code> collapse (<code>&minus;5.89 log2FC</code>, <code>p=1.39e-4</code>) and orthogonal separation from CSU wheals (<code>&rho;=+0.055</code> / <code>&minus;0.066</code>).</li>
-            <li><strong>Pharmacovigilance Proof:</strong> Across 21.05M FAERS reports, human <code>CHRM3 pKi</code> predicts sweat shutdown (<code>&rho;=+0.486, p=0.030</code>) while zero-urticaria-indication <code>CHRM3</code>-active antipsychotics trigger CholU (<strong>Olanzapine ROR 18.6&times;</strong>, <strong>Clozapine ROR 13.1&times;</strong>).</li>
-            <li><strong>Therapeutic Gap:</strong> Synaptic ACh overflow + neuropeptide/MRGPRX2 bypass render Axis B refractory to pure BTK blockade (<code>0.0%</code> virtual monotherapy response), yet <strong>0</strong> dedicated Phase 2/3 MRGPRX2 or eccrine-restoration CholU trials exist on ClinicalTrials.gov.</li>
+            <li><strong>Composition-Adjusted Eccrine Pathology:</strong> Subtype-stratifying <code>GSE305684</code> (eliminating <code>AIGA1</code>&rsquo;s 115-fold Clear&rarr;Dark biopsy flip) isolates genuine cell-intrinsic cytosolic proteotoxic stress inside pure Dark Secretory cells (<strong>61 concordant UP</strong>: <code>HSPB1 +1.60</code>, <code>HSPA1A +1.37</code>, <code>HSPA1B +1.13</code>, <code>DNAJB1 +0.96</code>, <code>SAA1 +0.77</code>, <code>HSPA6 +0.57</code>) paired with ER/UPR collapse (<code>XBP1 &minus;0.61</code> in Dark; <code>HSPA5 &minus;0.44</code> in Clear, reconciling <code>GSE193125</code>!).</li>
+            <li><strong>Cross-Cohort Confirmation:</strong> Forensic audit of laser-microdissected <code>GSE193125</code> confirms dramatic <code>OR51A7</code> silencing (<code>&minus;5.89 log2FC</code>, <code>p=1.39e-4, FDR=0.071</code>) and orthogonal separation from CSU wheals (<code>&rho;=+0.055</code> / <code>&minus;0.066</code>).</li>
+            <li><strong>Pharmacovigilance Signal:</strong> Across 21.05M FAERS reports, human <code>CHRM3 pKi</code> correlates with sweat shutdown in non-urticaria drugs (<code>n=26, &rho;=+0.414, p=0.036</code>; class-driven when muscarinics are removed, openly disclosed) with a null hyperhidrosis control (<code>p=0.775</code>), while matched-denominator zero-urticaria CNS antipsychotics trigger CholU (<strong>Olanzapine ROR 18.6&times;</strong>, <strong>Clozapine ROR 13.1&times;</strong>).</li>
+            <li><strong>Unmet Clinical Trial Gap:</strong> Phase III <code>RemIND</code> (<code>NCT05976243</code> Inclusion Criterion #5) explicitly excluded anhidrosis yet still left a 30&ndash;42% BTK gap; across <strong>10 verified CholU trials</strong> on ClinicalTrials.gov v2 (excluding false-match <code>NCT01916967</code>), <strong>0</strong> dedicated Phase 2/3 MRGPRX2 or eccrine-restoration CholU trials exist.</li>
           </ul>
         </div>
       </div>
 
       <div class="card">
-        <h3>Five Convergent Evidence Modules</h3>
+        <h3>Five Convergent Evidence Modules (v1.1 Audited)</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Module</th><th>Real Public Data Source</th><th>Scale</th><th>Primary Verified Finding</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>01 Transcriptomics</strong></td><td>NCBI GEO <code>GSE305684</code>, <code>GSE221927</code>, <code>GSE130973</code>, <code>GSE193125</code>, <code>GSE72540</code>, <code>GSE57178</code></td><td>48,055 cells + 56 biopsies</td><td>82 concordant UP proteotoxic/stress &amp; 23 DOWN eccrine-identity DEGs; vascular <code>IL33:IL1RL1</code> &amp; <code>KITLG:KIT</code> mast crosstalk (<code>p=0.005</code>); CSU orthogonality.</td></tr>
-              <tr><td><strong>02 Population Genetics</strong></td><td>FinnGen R12 <code>L12_URTICA_CHOLINERG</code> &amp; <code>L12_URTICARIA</code> + GTEx v8</td><td>21.3M variants &times; 54 tissues</td><td>Zero-overlap GWS replication 7/8 (<code>&rho;=+0.762, p=0.028</code>; All-101 IVW <code>p=6.2e-10</code>); 110&ndash;310&times; ascertainment gap; 4 genes #1 in Human Skin.</td></tr>
-              <tr><td><strong>03 Pharmacovigilance</strong></td><td>openFDA FAERS + ChEMBL human receptor Ki + ClinicalTrials.gov v2</td><td>21.05M reports &times; 59 drugs</td><td><code>CHRM3 pKi</code> predicts sweat shutdown (<code>p=0.030</code>) vs null hyperhidrosis (<code>p=0.772</code>); Olanzapine/Clozapine CholU signals; 0 Axis B trials.</td></tr>
-              <tr><td><strong>04&ndash;05 3D Structural GPU</strong></td><td>UniProt, AlphaFoldDB + Colab GPU <code>Boltz-2</code> v2.2.1</td><td>114 3D complexes</td><td>5-disulfide <code>MGL_1304</code> pan-<em>Malassezia</em> fold; direct PPI screen vs <code>IL33:IL1RL1</code>; 24-drug &times; 4-receptor flexible affinity benchmark vs ChEMBL.</td></tr>
-              <tr><td><strong>06 Biophysical ODE</strong></td><td>Coupled peri-eccrine 6-state ODE calibrated to ChEMBL Ki &amp; RemIND</td><td>N=1,000 trial + N=2,000 LHS</td><td>Reproduces RemIND BTK ceiling (54.4%), quantifies 4&times; anticholinergic stinging paradox (+106% to +639%), predicts Dual BTK+MRGPRX2 rescue (92.5%).</td></tr>
+              <tr><td><strong>01 Transcriptomics</strong></td><td>NCBI GEO <code>GSE305684</code>, <code>GSE221927</code>, <code>GSE130973</code>, <code>GSE193125</code>, <code>GSE72540</code>, <code>GSE57178</code></td><td>48,055 cells + 56 biopsies</td><td>Within-Dark 61 concordant UP proteotoxic/chaperone DEGs (<code>HSPB1/HSPA1A/HSPA6/SAA1</code>) &amp; <code>XBP1/HSPA5</code> ER collapse; sender-only 1,000-perm vascular&rarr;mast crosstalk (<code>FDR=0.0034</code>); forensic <code>GSE193125</code> audit.</td></tr>
+              <tr><td><strong>02 Population Genetics</strong></td><td>FinnGen R12 <code>L12_URTICA_CHOLINERG</code> &amp; <code>L12_URTICARIA</code> + GTEx v8</td><td>21.3M variants &times; 54 tissues</td><td>Strict selection- &amp; MHC-audited replication (<code>14</code> leaked loci removed; common <code>n=40</code> IVW <code>0.72, p=0.0066</code>; non-MHC <code>n=39 p=0.038</code>; GWS <code>n=5</code> IVW <code>p=0.032</code>); 110&ndash;310&times; coding gap; 4 genes #1 in Skin.</td></tr>
+              <tr><td><strong>03 Pharmacovigilance</strong></td><td>openFDA FAERS + Ki-prioritized ChEMBL + ClinicalTrials.gov v2</td><td>21.05M reports &times; 59/59 drugs</td><td>Exact <code>CHRM3</code> sweat shutdown (<code>n=29, p=0.047</code>; non-urt. <code>n=26, p=0.036</code>; non-muscarinic NS) vs null hyperhidrosis (<code>p=0.775</code>); matched-denominator Olanzapine/Clozapine; 10 verified trials (0 Axis B).</td></tr>
+              <tr><td><strong>04&ndash;05 3D Structural GPU</strong></td><td>UniProt, AlphaFoldDB + Colab GPU <code>Boltz-2</code> v2.2.1</td><td>114 3D complexes</td><td>NW-aligned 5-species <code>MGL_1304</code> fold (all orthologs <code>&le;0.64 &Aring;</code>); Suite B topology audit flags <code>CHRM3</code> IC/GSGS artifact; Suite C vs ChEMBL <code>n=37 &rho;=+0.845</code> (exact <code>n=32 &rho;=+0.799</code>).</td></tr>
+              <tr><td><strong>06 Biophysical 5-ODE</strong></td><td>Unified 5-ODE + 2-readout model with PPB-corrected <code>C<sub>free</sub></code></td><td>Dual N=1,000 + 14-param LHS</td><td>Explores RemIND-eligible (68.9%&rarr;100%) &amp; unrestricted (54.4%&rarr;92.0%) scenarios; PPB-corrected <code>Carebastine</code> clean vs 1st-gen/CNS stinging; unified <code>&tau;=36h</code> desensitization; 100% LHS directionality.</td></tr>
             </tbody>
           </table>
         </div>
@@ -502,32 +502,32 @@
     <section id="tab-transcriptomics" class="panel-view">
       <h2>Human Eccrine Sweat-Gland &amp; Cutaneous Mast-Cell Transcriptomics</h2>
       <p class="lead-copy">
-        First unified single-cell and bulk transcriptomic synthesis connecting paired steroid-responsive acquired idiopathic generalized anhidrosis (<code>GSE305684</code>, March 2026), healthy isolated eccrine compartments (<code>GSE221927</code>), full-thickness skin mast-cell crosstalk (<code>GSE130973</code>), laser-microdissected anhidrotic glands (<code>GSE193125</code>), and chronic spontaneous urticaria wheals (<code>GSE72540</code>/<code>GSE57178</code>).
+        Unified <strong>six-cohort</strong> single-cell and bulk transcriptomic synthesis connecting paired steroid-responsive acquired idiopathic generalized anhidrosis (<code>GSE305684</code>, Kageyama et al. <em>JID</em> 2026), healthy isolated eccrine compartments (<code>GSE221927</code>, Tie et al. <em>JID</em> 2024), full-thickness skin mast-cell crosstalk (<code>GSE130973</code>), laser-microdissected anhidrotic glands (<code>GSE193125</code>, Murayama et al. <em>JID Innovations</em> 2023), and chronic spontaneous urticaria wheals (<code>GSE72540</code>/<code>GSE57178</code>).
       </p>
 
       <div class="audit-box">
-        <strong>Forensic Metadata Audit Catch (<code>GSE193125</code>):</strong> Auditing raw FPKM matrices against Murayama et al. (<em>JID</em> 2023) revealed that <code>GSE193125_series_matrix.txt.gz</code> swapped <code>anhidrotic</code>/<code>hidrotic</code> labels on patients <code>172</code>, <code>340</code>, and <code>448</code>: canonical anhidrosis-silenced olfactory receptors (<code>OR51A7</code>, <code>OR6C74</code>, <code>OR4A15</code>) are strictly <code>0.00 FPKM</code> across all 4 Group B samples (<code>448-1, 340-2, 654-2, 172-2</code>) vs high expression in all 3 Group A hidrotic samples (<code>340-1, 654-1, 172-1</code>). Anchoring to verified Group B vs Group A restores exact concordance (<code>OR51A7 &minus;5.89 log2FC, p=1.39e-4</code>; <code>HSPB1 +1.15</code>) and is guarded by an automated regression assertion.
+        <strong>Two Forensic Data-Quality Catches:</strong> (1) In <code>GSE305684</code>, biopsy Clear/Dark secretory ratios flipped 115-fold in <code>AIGA1</code> (<code>89.2% &rarr; 8.0%</code> Clear), artificially suppressing Dark-cell peptides (<code>DCD/PIP/MUCL1</code>) in naive pooled DE; stratifying within pure Dark Secretory (<code>1,360</code> pre vs <code>363</code> post) and Clear Secretory cells isolates genuine cell-intrinsic proteotoxic stress (<strong><code>HSPB1</code> #1 UP in BOTH subtypes!</strong>) and ER collapse (<code>XBP1/HSPA5</code>), reconciling <code>GSE193125</code>. (2) In <code>GSE193125</code> (Murayama et al., <em>JID Innovations</em> 2023), <code>series_matrix.txt.gz</code> swapped anhidrotic/hidrotic labels on patients <code>172/340/448</code>; anchoring to verified Group B vs Group A restores exact <code>OR51A7</code> silencing (<code>&minus;5.89 log2FC, p=1.39e-4, FDR=0.071</code>).
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h3>GSE305684 Patient-Concordant Eccrine Secretory DEGs (Pre-Pulse Anhidrotic vs Post-Pulse)</h3>
-            <p class="card-sub">Genes significant at pooled BH-FDR &lt; 0.05 AND concordant nominal p &lt; 0.05 in BOTH independent patients (AIGA1 &amp; AIGA2; 1,977 pre vs 447 post eccrine secretory cells).</p>
+            <h3>GSE305684 Within-Dark Eccrine Secretory Patient-Concordant DEGs (Pre vs Post Pulse)</h3>
+            <p class="card-sub">Composition-adjusted within pure Dark Secretory cells (<code>1,360</code> pre vs <code>363</code> post): pooled BH-FDR &lt; 0.05, concordant <code>|&Delta;log1p(CP10K)| &gt; 0.25</code>, and identical sign on both log and linear scales with <code>p &lt; 0.05</code> in BOTH <code>AIGA1</code> &amp; <code>AIGA2</code> (61 UP, 3 DOWN).</p>
           </div>
           <div class="toolbar" style="margin:0;">
-            <input type="search" id="deSearch" placeholder="Search gene (e.g. DCD, FOXA1, HSPB1)..." />
+            <input type="search" id="deSearch" placeholder="Search gene (e.g. HSPB1, HSPA1A, XBP1)..." />
             <select id="deFilter">
-              <option value="all">All Concordant</option>
+              <option value="all">All Within-Dark Concordant</option>
               <option value="up">UP in Anhidrotic (Proteotoxic/Stress)</option>
-              <option value="down">DOWN in Anhidrotic (Identity Collapse)</option>
+              <option value="down">DOWN in Anhidrotic (ER/UPR Collapse)</option>
             </select>
           </div>
         </div>
         <div class="table-wrap" style="max-height:380px; overflow-y:auto;">
           <table>
             <thead>
-              <tr><th>Gene</th><th>Direction</th><th style="text-align:right">Pooled log2FC</th><th style="text-align:right">AIGA1 log2FC</th><th style="text-align:right">AIGA2 log2FC</th><th style="text-align:right">Pooled BH-FDR</th></tr>
+              <tr><th>Gene</th><th>Direction</th><th style="text-align:right">Pooled &Delta;log1p</th><th style="text-align:right">AIGA1 &Delta;log1p</th><th style="text-align:right">AIGA2 &Delta;log1p</th><th style="text-align:right">Pooled BH-FDR</th></tr>
             </thead>
             <tbody id="deTbody"></tbody>
           </table>
@@ -542,7 +542,7 @@
         </div>
         <div class="card">
           <h3>GSE130973 Dermal Mast-Cell Niche Crosstalk (16,062 Cells)</h3>
-          <p class="card-sub">Permutation-tested ligand&ndash;receptor signaling into cutaneous mast cells (red = permutation <code>p &lt; 0.05</code>).</p>
+          <p class="card-sub">Sender-only 1,000-permutation test holding mast-cell receiver fixed (<code>rec &ge; 10%</code>, <code>lig &ge; 5%</code>; red = BH-FDR <code>&lt; 0.05</code>; 1/22 <code>CD4</code> doublet eliminated).</p>
           <div class="svg-box" id="crosstalkChartBox"></div>
         </div>
       </div>
@@ -552,13 +552,13 @@
     <section id="tab-genetics" class="panel-view">
       <h2>FinnGen R12 Population Genetics &amp; GTEx v8 54-Tissue Selectivity</h2>
       <p class="lead-copy">
-        First genome-wide audit of ICD-10 <code>L50.5</code> Cholinergic Urticaria (<code>21,326,875</code> variants; <code>&lambda;_GC = 1.0094</code>), quantifying the 110&ndash;310&times; hospital-coding ascertainment gap and proving zero-overlap genetic sharing with non-overlapping urticaria (<code>N&approx;14,379</code> cases).
+        First genome-wide audit of ICD-10 <code>L50.5</code> Cholinergic Urticaria (<code>21,326,875</code> variants; <code>&lambda;_GC = 1.0094</code>), quantifying the 110&ndash;310&times; hospital-coding ascertainment gap and performing inverse-variance zero-overlap deconvolution with strict selection-leakage removal and extended-MHC LD collapsing.
       </p>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Zero-Overlap Urticaria &rarr; CholU Effect-Size Replication</h3>
-          <p class="card-sub">Analytically deconvolving the 186 overlapping CholU cases out of FinnGen R12 <code>L12_URTICARIA</code> (<code>N=14,565</code>) confirms <strong>7/8 GWS loci</strong> share exact effect direction (<code>&rho;=+0.762, p=0.028</code>; IVW slope <code>1.29 &plusmn; 0.41, p=1.85e-3</code>) and <strong>63/101 suggestive loci</strong> align (IVW slope <code>1.01, p=6.19e-10</code>).</p>
+          <h3>Strict Zero-Overlap Urticaria &rarr; CholU Effect-Size Replication</h3>
+          <p class="card-sub">Removing <code>14</code> selection-leaked loci (<code>p<sub>non-overlap</sub> &ge; 10<sup>&minus;5</sup></code>) and collapsing extended MHC (<code>chr6:25&ndash;34 Mb</code>) to 1 lead SNP yields <strong>strict common <code>n=40</code> IVW slope <code>0.72 &plusmn; 0.26 (p=0.0066)</code></strong>, Pearson <code>r=+0.325 (p=0.041)</code>, and <strong>strict GWS <code>n=5</code> IVW slope <code>1.06 (p=0.032)</code></strong> (4/5 same dir; non-MHC <code>n=4</code> alone NS <code>p=0.357</code>).</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -570,7 +570,7 @@
         </div>
         <div class="card">
           <h3>GTEx v8 54-Tissue Skin Selectivity (Top 12 Axis Genes)</h3>
-          <p class="card-sub">Four core two-axis genes—<code>DCD</code> (8,350&times;), <code>KRT77</code> (6,933&times;), <code>FCER1A</code> (207&times;), and <code>MRGPRX2</code> (117&times;, <code>0.000 TPM</code> Brain Cortex)—rank <strong>#1 out of 54 human tissues</strong> in Skin.</p>
+          <p class="card-sub">Four core two-axis genes—<code>DCD</code> (1,763 TPM Sun-Exp, 8,350&times;), <code>KRT77</code> (432 TPM Not-Sun-Exp, 6,933&times;), <code>FCER1A</code> (15.1 TPM, 207&times;), and <code>MRGPRX2</code> (1.16 TPM vs <code>0.000 TPM</code> Brain Cortex; 117&times; with <code>+0.01</code> pseudocount)—rank <strong>#1 / 54 human tissues</strong> in Skin.</p>
           <div class="svg-box" id="gtexChartBox"></div>
         </div>
       </div>
@@ -593,15 +593,15 @@
     <section id="tab-faers" class="panel-view">
       <h2>21.05-Million-Report openFDA FAERS &times; Human ChEMBL Receptor Audit</h2>
       <p class="lead-copy">
-        Joining live openFDA FAERS adverse-event disproportionality (<code>21,053,771</code> total reports) to experimental human ChEMBL receptor binding affinities demonstrates that <code>CHRM3</code> muscarinic potency quantitatively predicts human sweat shutdown (anhidrosis/hypohidrosis) while remaining strictly null for the opposite-sign specificity control (hyperhidrosis, <code>n=128,935</code>).
+        Joining live openFDA FAERS adverse-event disproportionality (<code>21,053,771</code> total reports; matched <code>20,981,402</code> non-urticaria/pruritus denominator) to <code>Ki</code>-prioritized human ChEMBL affinities (with <code>AC50</code> fallback capturing <code>Cetirizine &gt;10,000 nM</code> &amp; <code>Fexofenadine &gt;30,000 nM</code>) tests whether <code>CHRM3</code> potency predicts human sweat shutdown versus the opposite-sign hyperhidrosis specificity control (<code>n=128,935</code>).
       </p>
 
       <div class="grid-asymm">
         <div class="card">
           <div class="card-header">
             <div>
-              <h3 id="faersPlotTitle">Human CHRM3 pKi vs Real-World Sweat-Shutdown ROR</h3>
-              <p class="card-sub" id="faersPlotSub">Non-urticaria drugs (n=20): Spearman &rho; = +0.486 (p = 0.030). Toggle to inspect the opposite-sign Hyperhidrosis null control (&rho; = &minus;0.059, p = 0.772).</p>
+              <h3 id="faersPlotTitle">Human CHRM3 pChEMBL vs Real-World Sweat-Shutdown ROR</h3>
+              <p class="card-sub" id="faersPlotSub">Non-urticaria (n=26): &rho;=+0.414 (p=0.036); Exact (n=29): &rho;=+0.372 (p=0.047); All incl. AC50 bounds (n=39): &rho;=+0.261 (p=0.108); Excl. Muscarinics (n=29): &rho;=&minus;0.059 (NS, class-driven). Toggle Hyperhidrosis null control (&rho;=&minus;0.047, p=0.775).</p>
             </div>
             <div class="toolbar" style="margin:0;">
               <button class="btn active-btn" id="btnPlotShut">Sweat Shutdown</button>
@@ -611,8 +611,8 @@
           <div class="svg-box" id="faersScatterBox"></div>
         </div>
         <div class="card">
-          <h3>ClinicalTrials.gov v2 CholU Pipeline Audit (<span id="ctCount">11</span> Studies)</h3>
-          <p class="card-sub">6 Axis A studies (3 anti-IgE, 2 BTK, 1 IL-4R&alpha;), 1 broad anti-KIT study, and <strong>0 dedicated Axis B MRGPRX2 or eccrine-restoration Phase 2/3 trials</strong>.</p>
+          <h3>ClinicalTrials.gov v2 CholU Pipeline Audit (<span id="ctCount">10</span> Verified Studies)</h3>
+          <p class="card-sub">6 Axis A studies (3 anti-IgE, 2 BTK, 1 IL-4R&alpha;), 1 H4R (<code>LEO 152020</code>), 2 interventional diagnostic, 1 broad anti-KIT, and <strong>0 dedicated Axis B MRGPRX2/eccrine trials</strong>. Excludes false-match <code>NCT01916967</code>; red badge marks Phase III protocols excluding anhidrosis.</p>
           <div class="table-wrap" style="max-height:340px; overflow-y:auto;">
             <table>
               <thead>
@@ -628,7 +628,7 @@
         <div class="card-header">
           <div>
             <h3>Complete 59-Drug Human Receptor &amp; FAERS Pharmacovigilance Table</h3>
-            <p class="card-sub">Highlights 2nd-gen H1 off-target dichotomy (<code>Desloratadine</code> 243 nM &amp; <code>Ebastine</code> 392 nM match <code>Diphenhydramine</code> 392 nM on <code>CHRM3</code>) and zero-urticaria-indication <code>Olanzapine</code> (ROR 18.6&times;) &amp; <code>Clozapine</code> (ROR 13.1&times;) CholU triggers.</p>
+            <p class="card-sub">Highlights 2nd-gen H1 parent-drug <code>CHRM3</code> off-targets (<code>Desloratadine</code> 245.5 nM &amp; parent <code>Ebastine</code> 298.5 nM [metabolized &gt;95% to <code>Carebastine</code> in vivo] vs <code>Cetirizine &gt;10,000 nM</code> &amp; <code>Fexofenadine &gt;30,000 nM</code>) and matched-denominator CNS triggers <code>Olanzapine</code> (ROR 18.6&times;) &amp; <code>Clozapine</code> (13.1&times;).</p>
           </div>
           <div class="toolbar" style="margin:0;">
             <input type="search" id="drugSearch" placeholder="Filter drug name..." />
@@ -639,6 +639,7 @@
               <option value="Muscarinic_Antag">Muscarinic Antagonists</option>
               <option value="CNS_Psych">CNS Psych (Zero Urticaria Ind.)</option>
               <option value="CAI_SweatBlock">Carbonic Anhydrase Inhibitors</option>
+              <option value="Cholinergic_Agonist">Cholinergic Agonists (Sweat Control)</option>
               <option value="BTK_Inhibitor">BTK Inhibitors</option>
               <option value="Urticaria_Immuno">Urticaria Biologics / Immuno</option>
             </select>
@@ -648,7 +649,7 @@
           <table>
             <thead>
               <tr>
-                <th>Drug</th><th>Class</th><th style="text-align:right">HRH1 pKi</th><th style="text-align:right">CHRM3 pKi (nM)</th>
+                <th>Drug</th><th>Class</th><th style="text-align:right">HRH1 pKi</th><th style="text-align:right">CHRM3 pChEMBL (nM)</th>
                 <th style="text-align:right">Sweat Shut. n</th><th style="text-align:right">Shut. ROR</th>
                 <th style="text-align:right">Clean CholU n</th><th style="text-align:right">Clean CholU ROR</th>
               </tr>
@@ -663,7 +664,7 @@
     <section id="tab-3d" class="panel-view">
       <h2>Interactive 3D Molecular Atlas (GPU Boltz-2 Structural Suite)</h2>
       <p class="lead-copy">
-        Explore live WebGL 3D atomic coordinates generated by <code>Boltz-2</code> directly in your browser. Inspect the <strong>5-disulfide staple architecture</strong> of mature 17-kDa fungal sweat allergen <code>MGL_1304</code>, its <em>M. restricta</em> ortholog, disulfide-knockout collapse, and key Axis A / Axis B drug&ndash;receptor co-folds.
+        Explore live WebGL 3D atomic coordinates generated by <code>Boltz-2</code> directly in your browser. Inspect the <strong>5-disulfide staple architecture</strong> of mature 17-kDa fungal sweat allergen <code>MGL_1304</code>, its <em>M. restricta</em> ortholog, the all-10-Cys knockout (illustrating MSA backbone retention despite 0/5 covalent bonds), and key Axis A / Axis B drug&ndash;receptor co-folds.
       </p>
 
       <div class="card">
@@ -688,7 +689,7 @@
             </div>
             <div id="molViewer" class="mol-canvas"></div>
             <div style="font-size:12px;color:var(--muted);margin-top:8px;">
-              Drag to rotate &middot; Scroll to zoom &middot; Right-drag to pan. Gold sticks = cysteine disulfide bridges (S&ndash;S &lt; 2.6 &Aring;); magenta/cyan sticks = co-folded small-molecule ligand inside receptor pocket.
+              Drag to rotate &middot; Scroll to zoom &middot; Right-drag to pan. Gold sticks = cysteine disulfide bridges (S&ndash;S &lt; 2.6 &Aring;); magenta sticks = co-folded small-molecule ligand inside receptor pocket.
             </div>
           </div>
         </div>
@@ -697,20 +698,20 @@
       <div class="grid-2">
         <div class="card">
           <h3>Suite A: MGL_1304 Disulfide Ablation &amp; 5-Species Orthologs</h3>
-          <p class="card-sub">Cross-validated against AlphaFoldDB (<code>AF-A8PX28-F1</code>) with Kabsch C&alpha; RMSD, TM-score, and exact S&ndash;S bridge counts.</p>
+          <p class="card-sub">Needleman&ndash;Wunsch sequence-aligned Kabsch C&alpha; RMSD, TM-score, and exact <strong>native vs. misfolded</strong> S&ndash;S bridge counts (all 4 orthologs RMSD &le; 0.64 &Aring;; <code>core_65_145</code> = 0/5 native + 1 misfolded).</p>
           <div class="table-wrap" style="max-height:330px; overflow-y:auto;">
             <table>
-              <thead><tr><th>Construct / Species</th><th>Group</th><th style="text-align:right">pTM</th><th style="text-align:right">S&ndash;S</th><th style="text-align:right">RMSD (&Aring;)</th><th style="text-align:right">TM vs WT</th></tr></thead>
+              <thead><tr><th>Construct / Species</th><th>Group</th><th style="text-align:right">pTM</th><th style="text-align:right">Native S&ndash;S</th><th style="text-align:right">RMSD (&Aring;)</th><th style="text-align:right">TM vs WT</th></tr></thead>
               <tbody id="suiteATbody"></tbody>
             </table>
           </div>
         </div>
         <div class="card">
-          <h3>Suite B: Direct Receptor PPI Screen vs IL-33:IL1RL1 Control</h3>
-          <p class="card-sub">Tests whether mature 17-kDa <code>MGL_1304</code> binds mast-cell or eccrine receptors directly vs requiring IgE-Fab mediation.</p>
+          <h3>Suite B: Direct Receptor PPI Screen &amp; 3D Topology Audit</h3>
+          <p class="card-sub">Calibrated against <code>IL-33:IL1RL1</code> (<code>PDB 4KC3</code>) with explicit 3D GPCR membrane-topology QA flagging <code>MGL_1304:CHRM3</code> as an impossible intracellular/GSGS-linker artifact (<code>&minus;21.2 &Aring;</code>).</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Complex</th><th style="text-align:right">ipTM</th><th style="text-align:right">pTM</th><th style="text-align:right">Contacts (&lt;4.5&Aring;)</th><th style="text-align:right">Min Dist (&Aring;)</th></tr></thead>
+              <thead><tr><th>Complex &amp; 3D Topology Audit</th><th style="text-align:right">ipTM</th><th style="text-align:right">Contacts</th><th>Audit</th></tr></thead>
               <tbody id="suiteBTbody"></tbody>
             </table>
           </div>
@@ -719,7 +720,7 @@
 
       <div class="card">
         <h3>Suite C: 24-Drug &times; 4-Receptor Boltz-2 3D Affinity Matrix (96 Co-Folds)</h3>
-        <p class="card-sub" id="suiteCSub">Each cell shows Boltz-2 binding probability <code>P(bind)</code> and predicted <code>pIC50</code> across <code>HRH1</code>, <code>CHRM3</code>, <code>BTK</code>, and <code>MRGPRX2</code>.</p>
+        <p class="card-sub" id="suiteCSub">Head-to-head vs real human ChEMBL: Exact (n=32): &rho;=+0.799 (p=4.14e-8), MAE=0.68; All incl. AC50-censored (n=37): &rho;=+0.845 (p=5.07e-11), AUROC=0.926 (Fexofenadine@M3 FP &amp; EP262 Subpocket 2 disclosed).</p>
         <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
           <table>
             <thead>
@@ -741,23 +742,23 @@
     <section id="tab-simulator" class="panel-view">
       <h2>Live Peri-Eccrine Two-Axis Biophysical Endotype Simulator</h2>
       <p class="lead-copy">
-        Interactive browser implementation of the exact 6-state coupled peri-eccrine ODE from Module 06 (<code>06_biophysical_perieccrine_model.py</code>). Adjust Axis A sensitization, Axis B eccrine <code>CHRM3</code> integrity, BTK/MRGPRX2 inhibition, and real ChEMBL-parameterized antihistamines to inspect the anticholinergic stinging paradox and dual-axis rescue in real time.
+        Interactive browser implementation of the exact <strong>5-ODE + 2-readout</strong> coupled peri-eccrine biophysical model from Module 06 (<code>06_biophysical_perieccrine_model.py</code>, unified verbatim with Methods 2.5). Adjust Axis A sensitization, Axis B eccrine <code>CHRM3</code> integrity, BTK/MRGPRX2 inhibition, and PPB-corrected unbound plasma (<code>C<sub>free</sub></code>) vs. dermal-accumulation antihistamine exposures to inspect the anticholinergic stinging paradox and dual-axis rescue in real time.
       </p>
 
       <div class="card">
         <div class="toolbar">
           <span style="font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;">Patient Endotype Presets:</span>
           <button class="btn active-btn" id="preAxisA">Axis A: Sweat-Allergy</button>
-          <button class="btn" id="preMixed">Mixed Endotype</button>
-          <button class="btn" id="preAxisB">Axis B: Hypohidrotic</button>
-          <button class="btn" id="preHealthy">Healthy Control</button>
+          <button class="btn" id="preMixed">Mixed (Partial Hypohid.)</button>
+          <button class="btn" id="preAxisB">Axis B: Anhidrotic</button>
+          <button class="btn" id="preHealthy">Healthy Control (0, 1)</button>
         </div>
 
         <div class="sim-grid">
           <div>
             <div class="slider-row">
-              <label><span>Axis A: Anti-MGL_1304 IgE &amp; Duct Leak (&sigma;<sub>IgE</sub>)</span><span class="mono" id="valSigma">0.85</span></label>
-              <input type="range" id="slSigma" min="0" max="1" step="0.02" value="0.85" />
+              <label><span>Axis A: Anti-MGL_1304 IgE &amp; Duct Leak (&sigma;<sub>IgE</sub>)</span><span class="mono" id="valSigma">0.80</span></label>
+              <input type="range" id="slSigma" min="0" max="1" step="0.02" value="0.80" />
             </div>
             <div class="slider-row">
               <label><span>Axis B: Eccrine CHRM3 / Sweat Integrity (R<sub>M3</sub>)</span><span class="mono" id="valRm3">0.90</span></label>
@@ -772,21 +773,31 @@
               <input type="range" id="slMrg" min="0" max="95" step="5" value="0" />
             </div>
             <div class="slider-row">
-              <label for="selH1Drug"><span>Concomitant H1 / CNS Drug (4&times; Dose, Real ChEMBL Ki)</span></label>
+              <label for="selH1Drug"><span>Concomitant H1 / CNS Drug (Exact ChEMBL Geometric Ki, PPB-Corrected)</span></label>
               <select id="selH1Drug" style="width:100%;">
                 <option value="none">None (Untreated Baseline)</option>
-                <option value="cetirizine">Cetirizine 4&times; (HRH1 31.6 nM | CHRM3 &gt;20,000 nM — Clean)</option>
-                <option value="bilastine">Bilastine 4&times; (HRH1 44 nM | CHRM3 &gt;20,000 nM — Clean)</option>
-                <option value="fexofenadine">Fexofenadine 4&times; (HRH1 77.6 nM | CHRM3 &gt;20,000 nM — Clean)</option>
-                <option value="desloratadine">Desloratadine 4&times; (HRH1 1.6 nM | CHRM3 243 nM — M3-Active)</option>
-                <option value="ebastine">Ebastine 4&times; (HRH1 9.7 nM | CHRM3 392 nM — M3-Active)</option>
-                <option value="diphenhydramine">Diphenhydramine 4&times; (HRH1 170 nM | CHRM3 392 nM — 1st-Gen)</option>
-                <option value="promethazine">Promethazine 4&times; (HRH1 2.9 nM | CHRM3 12.1 nM — 1st-Gen)</option>
-                <option value="olanzapine">Olanzapine (HRH1 2.0 nM | CHRM3 100 nM — CNS Trigger)</option>
+                <option value="cetirizine">Cetirizine (HRH1 31.6 nM | CHRM3 &gt;10,000 nM — Clean 2nd-Gen)</option>
+                <option value="bilastine">Bilastine (HRH1 44 nM | CHRM3 &gt;20,000 nM — Clean 2nd-Gen)</option>
+                <option value="fexofenadine">Fexofenadine (HRH1 77.6 nM | CHRM3 &gt;30,000 nM — Clean 2nd-Gen)</option>
+                <option value="carebastine">Carebastine [Ebastine active metab.] (HRH1 12 nM | CHRM3 &gt;10,000 nM — Clean)</option>
+                <option value="desloratadine">Desloratadine (HRH1 1.58 nM | CHRM3 245.5 nM — M3-Active 2nd-Gen)</option>
+                <option value="olanzapine">Olanzapine (HRH1 3.47 nM | CHRM3 100 nM — CNS Trigger; use 1&times; clinical)</option>
+                <option value="diphenhydramine">Diphenhydramine (HRH1 169.8 nM | CHRM3 298.5 nM — 1st-Gen; use 1&times; clinical)</option>
+                <option value="cyproheptadine">Cyproheptadine (HRH1 1.26 nM | CHRM3 20.9 nM — 1st-Gen; use 1&times; clinical)</option>
+                <option value="promethazine">Promethazine (HRH1 2.88 nM | CHRM3 9.12 nM — 1st-Gen; use 1&times; clinical)</option>
+              </select>
+            </div>
+            <div class="slider-row">
+              <label for="selPkRegime"><span>Pharmacokinetic Exposure Regime</span></label>
+              <select id="selPkRegime" style="width:100%;">
+                <option value="1">1&times; Clinical Unbound Plasma Cfree (Standard / 1st-Gen &amp; CNS)</option>
+                <option value="4" selected>4&times; Unbound Plasma Cfree (Guideline Up-Dosing for 2nd-Gen H1 Only)</option>
+                <option value="5">1&times; Clinical + 5&times; Dermal Tissue Partitioning (Lipophilic Sensitivity)</option>
+                <option value="20">4&times; Up-Dosed + 5&times; Dermal Accumulation (2nd-Gen H1 Sensitivity)</option>
               </select>
             </div>
             <div class="scope-note" style="margin:12px 0 0;">
-              <strong>Simulator Interpretation:</strong> Watch how <code>CHRM3</code>-active drugs reduce sweat flux and spike synaptic ACh + stinging pain in hypohidrotic states (low R<sub>M3</sub>), whereas clean 2nd-gen H1 agents preserve sweat cooling. Educational biophysical model only.
+              <strong>Simulator Interpretation:</strong> Guideline 4&times; up-dosing applies only to 2nd-generation H1 antihistamines (where <code>Carebastine</code>, <code>Bilastine</code>, <code>Cetirizine</code>, and <code>Fexofenadine</code> preserve sweating cleanly). Even at strictly clinical <strong>1&times; unbound plasma <code>C<sub>free</sub></code></strong>, 1st-gen H1s (<code>Promethazine</code>, <code>Cyproheptadine</code>, <code>Diphenhydramine</code>) and <code>Olanzapine</code> (amplifying sharply under 5&times; dermal partitioning) suppress sweating and elevate ACh-spillover stinging in borderline hypohidrosis (<code>R<sub>M3</sub> = 0.48</code>). Educational biophysical model only.
             </div>
           </div>
 
@@ -850,36 +861,56 @@
     let FAERS_MODE = "shut";
 
     const STRUCTURES = [
-      { id: "mgl_wt", file: "cifs/mgl1304_mature_wt.cif", type: "mgl", title: "MGL_1304 Mature 17-kDa WT (M. globosa)", meta: "PF38094/ROW1 fold · 5 canonical disulfides · Cys101–Cys183 C-term staple" },
-      { id: "mgl_res", file: "cifs/mgl1304_m_restricta.cif", type: "mgl", title: "M. restricta Ortholog (A0A3G2S4X5)", meta: "80.0% identity · #1 human skin fungus · 5/5 disulfides conserved" },
-      { id: "mgl_ko", file: "cifs/mgl1304_ko_all10cys.cif", type: "mgl", title: "MGL_1304 All-10-Cys→Ala Knockout", meta: "Disulfide ablation control · structural core destabilization" },
-      { id: "btk_rem", file: "cifs/btk_remibrutinib.cif", type: "drug", title: "Remibrutinib @ Human BTK Kinase", meta: "Axis A Phase III oral BTK inhibitor (RemIND) co-folded in ATP cleft" },
-      { id: "mrg_ep", file: "cifs/mrgprx2_ep262.cif", type: "drug", title: "EP262 @ Human MRGPRX2", meta: "Axis B mast-cell bypass antagonist · 0.000 TPM Brain Cortex selectivity" },
-      { id: "m3_des", file: "cifs/chrm3_desloratadine.cif", type: "drug", title: "Desloratadine @ Human CHRM3", meta: "2nd-gen H1 with potent M3 off-target (ChEMBL 243 nM)" },
+      { id: "mgl_wt", file: "cifs/mgl1304_mature_wt.cif", type: "mgl", title: "MGL_1304 Mature 17-kDa WT (M. globosa)", meta: "PF38094/ROW1 fold · 5/5 native disulfides · Cys101–Cys183 C-term staple" },
+      { id: "mgl_res", file: "cifs/mgl1304_m_restricta.cif", type: "mgl", title: "M. restricta Ortholog (A0A3G2S4X5)", meta: "80.0% identity · #1 human skin fungus · 5/5 native disulfides conserved" },
+      { id: "mgl_ko", file: "cifs/mgl1304_ko_all10cys.cif", type: "mgl", title: "MGL_1304 All-10-Cys→Ala Knockout", meta: "0/5 disulfides formed · MSA-driven static backbone retention (pTM 0.959)" },
+      { id: "btk_rem", file: "cifs/btk_remibrutinib.cif", type: "drug", title: "Remibrutinib @ Human BTK Kinase", meta: "Axis A Phase III oral BTK inhibitor (RemIND) in ATP cleft (non-covalent Cys481 pose)" },
+      { id: "mrg_ep", file: "cifs/mrgprx2_ep262.cif", type: "drug", title: "EP262 @ Human MRGPRX2", meta: "Axis B Subpocket 2 (Phe239/Phe257, 2.21 Å unminimized sub-vdW contact; connectivity SMILES) · 0.000 TPM Brain" },
+      { id: "m3_des", file: "cifs/chrm3_desloratadine.cif", type: "drug", title: "Desloratadine @ Human CHRM3", meta: "2nd-gen H1 with sub-micromolar M3 off-target (ChEMBL 245.5 nM)" },
       { id: "m3_ola", file: "cifs/chrm3_olanzapine.cif", type: "drug", title: "Olanzapine @ Human CHRM3", meta: "Zero-urticaria-indication CNS CholU trigger (FAERS ROR 18.6×)" },
-      { id: "h1_cet", file: "cifs/hrh1_cetirizine.cif", type: "drug", title: "Cetirizine @ Human HRH1", meta: "CHRM3-sparing 2nd-gen H1 benchmark (>20,000 nM at CHRM3)" },
+      { id: "h1_cet", file: "cifs/hrh1_cetirizine.cif", type: "drug", title: "Cetirizine @ Human HRH1", meta: "CHRM3-sparing 2nd-gen H1 benchmark (ChEMBL AC50 >10,000 nM at CHRM3)" },
     ];
 
     const FIGURES = [
-      { file: "figures/fig01_eccrine_singlecell_landscape.png", title: "Figure 1 | Multi-Cohort Human Eccrine Sweat-Gland & Cutaneous Mast-Cell Transcriptomics Atlas (48,055 Single Cells + 56 Biopsies)" },
+      { file: "figures/fig01_eccrine_singlecell_landscape.png", title: "Figure 1 | Multi-Cohort Human Eccrine Sweat-Gland & Cutaneous Mast-Cell Transcriptomics Atlas (6 GEO Cohorts: 48,055 Cells + 56 Biopsies)" },
       { file: "figures/fig02_finngen_gwas_genetics_gtex.png", title: "Figure 2 | First Full-Genome Population-Genetic Audit of Cholinergic Urticaria (FinnGen R12 L50.5) & GTEx v8 54-Tissue Architecture" },
       { file: "figures/fig03_faers_chrm3_pharmacovigilance.png", title: "Figure 3 | 21.05-Million-Report openFDA FAERS × ChEMBL Pharmacovigilance Audit of Sweat Shutdown & Drug-Induced CholU" },
       { file: "figures/fig04_mgl1304_evolution_disulfide_boltz2.png", title: "Figure 4 | First Atomic 3D & Evolutionary Dissection of Fungal Sweat Allergen MGL_1304 (Boltz-2 GPU Suite A)" },
       { file: "figures/fig05_mgl1304_ppi_and_4receptor_boltz2.png", title: "Figure 5 | GPU Boltz-2 Protein–Protein & 4-Receptor 3D Structural Pharmacology Atlas (101 Complexes)" },
-      { file: "figures/fig06_biophysical_bifurcation_paradox.png", title: "Figure 6 | Coupled Peri-Eccrine Biophysical Model Resolves BTK Ceiling, Anticholinergic Paradox & Sweat Desensitization" },
+      { file: "figures/fig06_biophysical_bifurcation_paradox.png", title: "Figure 6 | Coupled Peri-Eccrine Biophysical Model Explores Endotype Scenarios, PPB-Corrected Anticholinergic Paradox & Sweat Desensitization" },
       { file: "figures/fig07_clinical_trials_endotype_framework.png", title: "Figure 7 | Clinical Trial Gap & Unified Two-Axis Mechanistic Framework for Precision Cholinergic Urticaria Research" },
     ];
 
+    // Exact PPB-corrected unbound plasma C_free_1x (nM) & geometric-median ChEMBL Ki matching 06_biophysical_perieccrine_model.py
     const SIM_DRUGS = {
-      none: { name: "None", kiH1: 1e9, kiM3: 1e9, c4x: 0 },
-      cetirizine: { name: "Cetirizine 4x", kiH1: 31.6, kiM3: 20000, c4x: 470 },
-      bilastine: { name: "Bilastine 4x", kiH1: 44.0, kiM3: 20000, c4x: 640 },
-      fexofenadine: { name: "Fexofenadine 4x", kiH1: 77.6, kiM3: 20000, c4x: 880 },
-      desloratadine: { name: "Desloratadine 4x", kiH1: 1.58, kiM3: 243, c4x: 72 },
-      ebastine: { name: "Ebastine 4x", kiH1: 9.66, kiM3: 392, c4x: 220 },
-      diphenhydramine: { name: "Diphenhydramine 4x", kiH1: 170, kiM3: 392, c4x: 1120 },
-      promethazine: { name: "Promethazine 4x", kiH1: 2.88, kiM3: 12.1, c4x: 140 },
-      olanzapine: { name: "Olanzapine", kiH1: 2.0, kiM3: 100, c4x: 560 },
+      none:            { name: "None", kiH1: 1e9, kiM3: 1e9, cFree1x: 0 },
+      cetirizine:      { name: "Cetirizine", kiH1: 31.62, kiM3: 10000.0, cFree1x: 54.0 },
+      bilastine:       { name: "Bilastine", kiH1: 44.00, kiM3: 20000.0, cFree1x: 62.0 },
+      fexofenadine:    { name: "Fexofenadine", kiH1: 77.62, kiM3: 30000.0, cFree1x: 295.0 },
+      carebastine:     { name: "Carebastine", kiH1: 12.00, kiM3: 10000.0, cFree1x: 4.4 },
+      desloratadine:   { name: "Desloratadine", kiH1: 1.58, kiM3: 245.47, cFree1x: 2.0 },
+      olanzapine:      { name: "Olanzapine", kiH1: 3.47, kiM3: 100.00, cFree1x: 7.0 },
+      diphenhydramine: { name: "Diphenhydramine", kiH1: 169.82, kiM3: 298.54, cFree1x: 52.0 },
+      cyproheptadine:  { name: "Cyproheptadine", kiH1: 1.26, kiM3: 20.89, cFree1x: 5.0 },
+      promethazine:    { name: "Promethazine", kiH1: 2.88, kiM3: 9.12, cFree1x: 6.0 },
+    };
+
+    const ODE_PARAMS = {
+      j_ach_max: 3.2,
+      j_pep_max: 1.2,
+      k_ache: 0.45,
+      k_m3_sink: 2.4,
+      km_m3: 0.6,
+      s_max: 1.0,
+      k_mgl_clear: 0.14,
+      k_deg_a: 0.16,
+      k_deg_b: 0.16,
+      k_m_half: 0.40,
+      k_a_spill_half: 2.75,
+      hill_n: 5.0,
+      k_h_clear: 0.11,
+      k_g_resyn: 1.0 / (36.0 * 60.0),
+      w_non_h1: 0.30,
     };
 
     function esc(s) {
@@ -889,6 +920,13 @@
       if (p == null || Number.isNaN(Number(p))) return "—";
       const v = Number(p);
       return v < 0.001 ? v.toExponential(2) : v.toFixed(4);
+    }
+    function fmtNm(v) {
+      if (v == null || Number.isNaN(Number(v))) return "—";
+      const n = Number(v);
+      if (n < 10) return n.toFixed(2) + " nM";
+      if (n < 100) return n.toFixed(1) + " nM";
+      return Math.round(n).toLocaleString() + " nM";
     }
 
     // Tabs
@@ -916,7 +954,7 @@
 
     function renderFigures() {
       const box = document.getElementById("figGallery");
-      box.innerHTML = FIGURES.map((f, idx) => `
+      box.innerHTML = FIGURES.map((f) => `
         <div class="fig-card">
           <img src="${f.file}" alt="${esc(f.title)}" loading="lazy" data-src="${f.file}" />
           <div class="fig-caption"><strong>${esc(f.title)}</strong></div>
@@ -930,28 +968,35 @@
       });
     }
 
-    // Tab 2: DE Table + Heatmaps
+    // Tab 2: DE Table + Heatmaps (Subtype-stratified Within-Dark Secretory primary!)
     function renderDETable() {
       if (!ATLAS) return;
       const q = document.getElementById("deSearch").value.trim().toLowerCase();
       const mode = document.getElementById("deFilter").value;
-      const rows = (ATLAS.transcriptomics.top_concordant_de || []).filter(r => {
+      const src = (ATLAS.transcriptomics.top_concordant_dark_de && ATLAS.transcriptomics.top_concordant_dark_de.length)
+        ? ATLAS.transcriptomics.top_concordant_dark_de
+        : (ATLAS.transcriptomics.top_concordant_de || []);
+      const rows = src.filter(r => {
+        const val = r.delta_log_pool != null ? Number(r.delta_log_pool) : Number(r.log2fc_pre_vs_post);
         if (q && !String(r.gene).toLowerCase().includes(q)) return false;
-        if (mode === "up" && r.log2fc_pre_vs_post <= 0) return false;
-        if (mode === "down" && r.log2fc_pre_vs_post >= 0) return false;
+        if (mode === "up" && val <= 0) return false;
+        if (mode === "down" && val >= 0) return false;
         return true;
       });
       document.getElementById("deTbody").innerHTML = rows.map(r => {
-        const isUp = r.log2fc_pre_vs_post > 0;
+        const vPool = r.delta_log_pool != null ? Number(r.delta_log_pool) : Number(r.log2fc_pre_vs_post);
+        const v1 = r.delta_log_aiga1 != null ? Number(r.delta_log_aiga1) : Number(r.log2fc_aiga1);
+        const v2 = r.delta_log_aiga2 != null ? Number(r.delta_log_aiga2) : Number(r.log2fc_aiga2);
+        const isUp = vPool > 0;
         const badge = isUp
           ? '<span class="badge b-red">UP Anhidrotic</span>'
           : '<span class="badge b-blue">DOWN Anhidrotic</span>';
         return `<tr>
           <td><strong>${esc(r.gene)}</strong></td>
           <td>${badge}</td>
-          <td class="num">${r.log2fc_pre_vs_post >= 0 ? "+" : ""}${Number(r.log2fc_pre_vs_post).toFixed(2)}</td>
-          <td class="num">${r.log2fc_aiga1 >= 0 ? "+" : ""}${Number(r.log2fc_aiga1).toFixed(2)}</td>
-          <td class="num">${r.log2fc_aiga2 >= 0 ? "+" : ""}${Number(r.log2fc_aiga2).toFixed(2)}</td>
+          <td class="num">${vPool >= 0 ? "+" : ""}${vPool.toFixed(2)}</td>
+          <td class="num">${v1 >= 0 ? "+" : ""}${v1.toFixed(2)}</td>
+          <td class="num">${v2 >= 0 ? "+" : ""}${v2.toFixed(2)}</td>
           <td class="num">${fmtP(r.fdr_pool)}</td>
         </tr>`;
       }).join("");
@@ -995,19 +1040,20 @@
       const raw = (ATLAS.transcriptomics.mast_crosstalk || [])
         .filter(r => !(r.ligand === "MIF" && ["Fibroblast", "Myeloid", "Keratinocyte"].includes(r.sender)))
         .slice(0, 10);
-      const left = 195, barW = 240, rowH = 27, top = 12;
-      const W = left + barW + 95, H = top + raw.length * rowH + 18;
+      const left = 195, barW = 225, rowH = 27, top = 12;
+      const W = left + barW + 115, H = top + raw.length * rowH + 18;
       const maxS = Math.max(...raw.map(r => r.lr_score), 1.3);
       let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
       raw.forEach((r, i) => {
         const y = top + i * rowH;
         const w = (r.lr_score / maxS) * barW;
-        const sig = r.p_perm < 0.05;
+        const fdr = r.fdr_perm != null ? Number(r.fdr_perm) : Number(r.p_perm);
+        const sig = fdr < 0.05;
         const col = sig ? "#b91c1c" : (String(r.sender).includes("Eccrine") ? "#1d4ed8" : "#64748b");
-        const sender = String(r.sender).replace("Eccrine_Secretory", "Ecc. Sec.").replace("Eccrine_Duct", "Ecc. Duct").replace("_", " ");
+        const sender = String(r.sender).replace("Eccrine_Secretory", "Ecc. Sec.").replace("Eccrine_Duct", "Ecc. Duct").replace("Myoepithelial_SMC", "Myoepith.").replace("_", " ");
         svg += `<text x="${left - 8}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${sig ? 700 : 500}" fill="#111827">${esc(sender)} &rarr; ${esc(r.ligand)}:${esc(r.receptor)}</text>`;
         svg += `<rect x="${left}" y="${y + 4}" width="${w.toFixed(1)}" height="17" rx="3" fill="${col}" />`;
-        svg += `<text x="${left + w + 6}" y="${y + 16}" font-size="10.5" font-family="JetBrains Mono" font-weight="${sig ? 700 : 400}" fill="${sig ? "#b91c1c" : "#374151"}">${r.lr_score.toFixed(2)} ${sig ? "★ p=" + r.p_perm.toFixed(3) : "(p=" + r.p_perm.toFixed(2) + ")"}</text>`;
+        svg += `<text x="${left + w + 6}" y="${y + 16}" font-size="10.2" font-family="JetBrains Mono" font-weight="${sig ? 700 : 400}" fill="${sig ? "#b91c1c" : "#374151"}">${r.lr_score.toFixed(2)} ${sig ? "★ FDR=" + fdr.toFixed(3) : "(FDR=" + fdr.toFixed(2) + ")"}</text>`;
       });
       svg += "</svg>";
       document.getElementById("crosstalkChartBox").innerHTML = svg;
@@ -1016,16 +1062,20 @@
     // Tab 3: Genetics & GTEx
     function renderGenetics() {
       const gws = ATLAS.genetics.gws_replication || [];
-      document.getElementById("gwsRepTbody").innerHTML = gws.map(r => `
-        <tr>
-          <td><strong>${esc(String(r.gene).split(",")[0])}</strong></td>
+      document.getElementById("gwsRepTbody").innerHTML = gws.map(r => {
+        const same = r.same_dir_nonoverlap != null ? r.same_dir_nonoverlap : r.same_direction;
+        const mhcTag = r.in_extended_mhc
+          ? (r.is_mhc_collapsed_lead ? ' <span class="badge b-blue">MHC Lead</span>' : ' <span class="badge b-amber">MHC LD</span>')
+          : "";
+        return `<tr>
+          <td><strong>${esc(String(r.gene).split(",")[0])}</strong>${mhcTag}</td>
           <td class="mono">${esc(String(r.rsid).split(",")[0])}</td>
           <td class="num">${Number(r.urt_nonoverlap_beta) >= 0 ? "+" : ""}${Number(r.urt_nonoverlap_beta).toFixed(3)}</td>
           <td class="num">${Number(r.cholu_beta) >= 0 ? "+" : ""}${Number(r.cholu_beta).toFixed(3)} (${Number(r.cholu_se).toFixed(2)})</td>
           <td class="num">${fmtP(r.cholu_pval)}</td>
-          <td>${r.same_direction ? '<span class="badge b-green">Same Dir</span>' : '<span class="badge b-slate">Opposite</span>'}</td>
-        </tr>
-      `).join("");
+          <td>${same ? '<span class="badge b-green">Same Dir</span>' : '<span class="badge b-slate">Opposite</span>'}</td>
+        </tr>`;
+      }).join("");
 
       const loci = ATLAS.genetics.top_cholu_loci || [];
       document.getElementById("choluLociTbody").innerHTML = loci.map(r => `
@@ -1071,6 +1121,7 @@
       const isShut = FAERS_MODE === "shut";
       const vals = drugs.map(d => ({
         drug: d.drug, cls: d.drug_class, x: Number(d.CHRM3_pchembl),
+        cens: Boolean(d.CHRM3_censored_low),
         y: Math.log2(Number(isShut ? d.ror_sweat_shutdown : d.ror_hyperhidrosis) + 0.1),
         ror: Number(isShut ? d.ror_sweat_shutdown : d.ror_hyperhidrosis),
       }));
@@ -1081,10 +1132,9 @@
       const sx = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
       const sy = y => H - padB - ((y - yMin) / (yMax - yMin)) * (H - padT - padB);
       const cMap = { Muscarinic_Antag: "#b91c1c", CNS_Psych: "#7c3aed", H1_1st_Gen: "#d97706", H1_2nd_Gen: "#1d4ed8" };
-      const highlight = new Set(["Glycopyrrolate", "Benztropine", "Oxybutynin", "Amitriptyline", "Desloratadine", "Olanzapine", "Diphenhydramine", "Clozapine", "Paroxetine"]);
+      const highlight = new Set(["Glycopyrrolate", "Benztropine", "Oxybutynin", "Amitriptyline", "Desloratadine", "Olanzapine", "Diphenhydramine", "Clozapine", "Paroxetine", "Cetirizine", "Fexofenadine"]);
 
       let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
-      // Axes
       svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#374151" stroke-width="1" />`;
       svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#374151" stroke-width="1" />`;
       const yNull = sy(Math.log2(1.1));
@@ -1093,16 +1143,20 @@
         const px = sx(t);
         svg += `<text x="${px.toFixed(1)}" y="${H - padB + 15}" text-anchor="middle" font-size="10.5" fill="#4b5563">${t}</text>`;
       }
-      svg += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">Experimental Human ChEMBL CHRM3 pKi (-log10 Ki)</text>`;
+      svg += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">Experimental Human ChEMBL CHRM3 pChEMBL (hollow = right-censored &gt;bound)</text>`;
       svg += `<text x="14" y="${(padT + H - padB) / 2}" transform="rotate(-90 14 ${(padT + H - padB) / 2})" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">log2(${isShut ? "Sweat-Shutdown" : "Hyperhidrosis"} ROR + 0.1)</text>`;
 
       vals.forEach(v => {
         const cx = sx(v.x), cy = sy(v.y), col = cMap[v.cls] || "#475569";
-        svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${esc(v.drug)}: CHRM3 pKi=${v.x.toFixed(2)}, ROR=${v.ror.toFixed(2)}</title></circle>`;
+        if (v.cens) {
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#ffffff" stroke="${col}" stroke-width="2"><title>${esc(v.drug)}: CHRM3 pChEMBL <${v.x.toFixed(2)} (censored), ROR=${v.ror.toFixed(2)}</title></circle>`;
+        } else {
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${esc(v.drug)}: CHRM3 pChEMBL=${v.x.toFixed(2)}, ROR=${v.ror.toFixed(2)}</title></circle>`;
+        }
         if (highlight.has(v.drug)) {
           const dx = v.x > 9.3 ? -8 : 8;
           const anc = v.x > 9.3 ? "end" : "start";
-          svg += `<text x="${(cx + dx).toFixed(1)}" y="${(cy - 6).toFixed(1)}" text-anchor="${anc}" font-size="10" font-weight="600" fill="#111827">${esc(v.drug)}</text>`;
+          svg += `<text x="${(cx + dx).toFixed(1)}" y="${(cy - 6).toFixed(1)}" text-anchor="${anc}" font-size="9.6" font-weight="600" fill="#111827">${esc(v.drug)}</text>`;
         }
       });
       svg += "</svg>";
@@ -1120,7 +1174,7 @@
 
       document.getElementById("drugTbody").innerHTML = rows.map(r => {
         const m3Str = r.CHRM3_pchembl != null
-          ? `${r.CHRM3_censored_low ? "<" : ""}${Number(r.CHRM3_pchembl).toFixed(2)} (${r.CHRM3_nm != null ? Math.round(r.CHRM3_nm) + " nM" : "—"})`
+          ? `${r.CHRM3_censored_low ? "<" : ""}${Number(r.CHRM3_pchembl).toFixed(2)} (${r.CHRM3_censored_low ? ">" : ""}${fmtNm(r.CHRM3_nm)})`
           : "—";
         const h1Str = r.HRH1_pchembl != null ? Number(r.HRH1_pchembl).toFixed(2) : "—";
         const clsTag = r.drug_class === "CNS_Psych" && r.ror_cholu_clean >= 10
@@ -1145,10 +1199,11 @@
       document.getElementById("ctTbody").innerHTML = trials.map(t => {
         const ax = String(t.mechanistic_axis || "");
         const bCls = ax.startsWith("Axis_A") ? "b-blue" : (ax.startsWith("Axis_B") ? "b-amber" : "b-slate");
+        const exclBadge = t.excludes_anhidrosis ? ' <span class="badge b-red" title="Protocol excludes anhidrosis">Excl. Anhid.</span>' : "";
         return `<tr>
           <td class="mono"><a href="https://clinicaltrials.gov/study/${esc(t.nct_id)}" target="_blank" rel="noopener">${esc(t.nct_id)}</a></td>
           <td><span class="mono" style="font-size:11.5px;">${esc(t.phases || "N/A")}</span><br/><span style="font-size:11px;color:var(--muted);">${esc(t.status)}</span></td>
-          <td><span class="badge ${bCls}">${esc(ax.replace(/_/g, " "))}</span></td>
+          <td><span class="badge ${bCls}">${esc(ax.replace(/_/g, " "))}</span>${exclBadge}</td>
           <td style="font-size:12.2px;">${esc(t.title)}</td>
         </tr>`;
       }).join("");
@@ -1192,7 +1247,6 @@
           VIEWER.setStyle({ resn: "CYS" }, { stick: { color: "#f59e0b", radius: 0.28 }, sphere: { color: "#fbbf24", radius: 0.42 } });
         }
       } else {
-        // Drug-receptor complex
         if (VIEW_STYLE === "surface") {
           VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "#64748b", opacity: 0.6 } });
           VIEWER.addSurface($3Dmol.SurfaceType.SES, { opacity: 0.55, color: "#cbd5e1" }, { chain: "A" });
@@ -1238,25 +1292,31 @@
     function renderBoltzTables() {
       const st = ATLAS.structural_boltz2;
       if (!st) return;
-      document.getElementById("suiteATbody").innerHTML = (st.suite_a || []).map(r => `
-        <tr>
+      document.getElementById("suiteATbody").innerHTML = (st.suite_a || []).map(r => {
+        const nat = r.n_native_disulfides != null ? Number(r.n_native_disulfides) : Number(r.n_disulfides_formed);
+        const nonNat = r.n_non_native_disulfides != null ? Number(r.n_non_native_disulfides) : 0;
+        const ssTxt = nonNat > 0 ? `${nat}/5 (+${nonNat} misfold)` : `${nat}/5`;
+        return `<tr>
           <td><strong>${esc(r.job_id.replace(/^MGL_\d+_/, "").replace(/_/g, " "))}</strong></td>
           <td><span class="badge ${r.group === "MGL_WT" ? "b-green" : r.group === "Malassezia_Orth" ? "b-blue" : "b-amber"}">${esc(r.group)}</span></td>
           <td class="num">${Number(r.ptm).toFixed(3)}</td>
-          <td class="num">${Number(r.n_disulfides_formed)}/5</td>
+          <td class="num">${ssTxt}</td>
           <td class="num">${r.ca_rmsd_vs_wt_a != null ? Number(r.ca_rmsd_vs_wt_a).toFixed(2) : "—"}</td>
           <td class="num">${r.tm_score_vs_wt != null ? Number(r.tm_score_vs_wt).toFixed(3) : "—"}</td>
-        </tr>
-      `).join("");
+        </tr>`;
+      }).join("");
 
       document.getElementById("suiteBTbody").innerHTML = (st.suite_b || []).map(r => {
         const isPos = String(r.job_id).includes("POSCTRL");
+        let topoBadge = '<span class="badge b-slate">Negative</span>';
+        if (isPos) topoBadge = '<span class="badge b-green">Pos Ctrl (4KC3)</span>';
+        else if (r.topology_valid === false && String(r.job_id).includes("CHRM3")) topoBadge = '<span class="badge b-red">IC/GSGS Artifact</span>';
+        else if (r.topology_valid === false && String(r.job_id).includes("FCER1A")) topoBadge = '<span class="badge b-amber">IgE-Occluded D2</span>';
         return `<tr>
-          <td><strong>${esc(r.chain_a)} + ${esc(r.chain_b)}</strong> ${isPos ? '<span class="badge b-green">Pos Ctrl</span>' : ""}</td>
+          <td><strong>${esc(r.chain_a)} + ${esc(r.chain_b)}</strong><br/><span style="font-size:11px;color:var(--muted);">${esc(r.topology_audit_note || "")}</span></td>
           <td class="num"><strong>${Number(r.iptm).toFixed(3)}</strong></td>
-          <td class="num">${Number(r.ptm).toFixed(3)}</td>
           <td class="num">${Number(r.n_heavy_contacts_4p5a)}</td>
-          <td class="num">${Number(r.min_interchain_dist_a).toFixed(2)}</td>
+          <td>${topoBadge}</td>
         </tr>`;
       }).join("");
 
@@ -1278,50 +1338,79 @@
       }).join("");
     }
 
-    // Tab 6: Live Peri-Eccrine ODE Solver (exact Module 06 biophysical equations!)
-    function solveODE(sigma, rM3, btkFrac, mrgFrac, h1Frac, m3Occ) {
-      const rEff = Math.max(0.05, rM3 * (1.0 - m3Occ));
-      const dt = 0.25, nSteps = 180; // 45 min
-      let A = 0, M = 0, G = 1.0, H = 0, W = 0, S = 0;
-      const ts = [], ws = [], ss = [], achs = [], sws = [];
-      let peakW = 0, peakS = 0, peakA = 0, cumSw = 0;
-      for (let i = 0; i <= nSteps; i++) {
-        const t = i * dt;
-        const drive = (t >= 3 && t <= 23) ? Math.sin(Math.PI * (t - 3) / 20) : 0;
-        const jAch = 3.2 * drive;
-        const swFlux = (1.65 * rEff * A) / (0.85 + A);
-        const mglLeak = 1.4 * sigma * (0.20 + 0.80 * swFlux);
-        const aSpill = Math.pow(Math.max(A, 0), 5) / (Math.pow(2.75, 5) + Math.pow(Math.max(A, 0), 5));
-        const degA = 0.34 * (1 - btkFrac) * (Math.pow(M, 3) / (Math.pow(0.45, 3) + Math.pow(M, 3)));
-        const degB = 0.42 * (1 - mrgFrac) * aSpill;
-        const degTot = (degA + degB) * G;
-        const heatTrap = Math.max(0, 1.0 - rEff) * drive;
-        const dA = jAch - 0.65 * A - (1.65 * rEff * A) / (0.85 + A);
-        const dM = mglLeak - 0.35 * M;
-        const dG = -0.30 * degTot + 0.004 * (1.0 - G);
-        const dH = 1.45 * degTot - 0.16 * H;
-        const h1Eff = (1 - h1Frac) * H;
-        const whealDrive = 0.72 * h1Eff + 0.28 * (degA + degB);
-        const dW = 0.45 * (whealDrive / (0.35 + whealDrive) - W);
-        const stingDrive = 0.55 * aSpill + 0.45 * heatTrap + 0.15 * h1Eff;
-        const dS = 0.55 * (stingDrive / (0.40 + stingDrive) - S);
+    // Tab 6: Live Peri-Eccrine ODE Solver — EXACT verbatim port of 06_biophysical_perieccrine_model.py (v1.1)
+    function solveODE(sigma, rM3, etaBtk, etaMrg, h1BlockRatio, m3BlockRatio) {
+      const p = ODE_PARAMS;
+      const dt = 0.25, tEnd = 60.0, nSteps = Math.round(tEnd / dt);
+      const dtPeakC = 0.85;
+      const rEff = rM3 / (1.0 + m3BlockRatio);
 
-        if (i % 2 === 0) {
-          ts.push(t); ws.push(W); ss.push(S); achs.push(A); sws.push(swFlux);
-        }
+      let A = 0.0, M = 0.0, G = 1.0, H = 0.0, HNon = 0.0;
+      const ts = [0.0], ws = [0.0], ss = [0.0], achs = [0.0], sws = [0.0];
+      let peakW = 0.0, peakS = 0.0, peakA = 0.0, cumSw = 0.0;
+      let rACum = 0.0, rBCum = 0.0;
+
+      for (let k = 0; k < nSteps; k++) {
+        const t = k * dt;
+        const dT = t <= 20.0
+          ? dtPeakC * (1.0 - Math.exp(-t / 6.0))
+          : dtPeakC * (1.0 - Math.exp(-20.0 / 6.0)) * Math.exp(-(t - 20.0) / 12.0);
+        const drive = Math.max(0.0, (dT - 0.12) / 0.73);
+        const jAch = p.j_ach_max * drive;
+        const heatRet = 1.0 + 1.2 * Math.max(0.0, 0.85 - rEff);
+        const pep = p.j_pep_max * drive * heatRet;
+
+        // 1. Cleft ACh dynamics (linear eccrine CHRM3 sink + AChE)
+        const dA = jAch - (p.k_m3_sink * rEff + p.k_ache) * A;
+        A = Math.max(0.0, A + dt * dA);
+
+        // 2. Eccrine sweat production S(t)
+        const sw = p.s_max * rEff * (A / (p.km_m3 + A));
+
+        // 3. Dermal MGL_1304 micro-leakage
+        const dM = 0.95 * sw - p.k_mgl_clear * M;
+        M = Math.max(0.0, M + dt * dM);
+
+        // 4. Dual-axis mast-cell degranulation
+        const rA = p.k_deg_a * (1.0 - etaBtk) * sigma * (M * M) / (p.k_m_half * p.k_m_half + M * M);
+        const achAct = Math.pow(A, p.hill_n) / (Math.pow(p.k_a_spill_half, p.hill_n) + Math.pow(A, p.hill_n));
+        const hypoPen = Math.pow(Math.max(0.0, (0.75 - rEff) / 0.75), 2);
+        const pepAct = 0.55 * (pep * pep) / (1.5 * 1.5 + pep * pep) * hypoPen;
+        const rB = p.k_deg_b * (1.0 - etaMrg) * (achAct + pepAct);
+
+        const deg = (rA + rB) * G;
+        rACum += rA * G * dt;
+        rBCum += rB * G * dt;
+        const dG = -deg + p.k_g_resyn * (1.0 - G);
+        G = Math.min(1.0, Math.max(0.0, G + dt * dG));
+
+        // 5. Dermal histamine & non-H1 mediators
+        const dH = 2.0 * deg - p.k_h_clear * H;
+        H = Math.max(0.0, H + dt * dH);
+        const dHNon = 2.0 * deg - 0.08 * HNon;
+        HNon = Math.max(0.0, HNon + dt * dHNon);
+
+        // 6. Algebraic clinical readouts
+        const h1Sig = (H / 0.50) / (1.0 + (H / 0.50) + h1BlockRatio);
+        const nonH1Sig = (HNon / 0.55) / (1.0 + (HNon / 0.55));
+        const W = (1.0 - p.w_non_h1) * h1Sig + p.w_non_h1 * nonH1Sig;
+        const sPain = 0.65 * achAct + 0.35 * (pep * pep) / (1.5 * 1.5 + pep * pep) * hypoPen;
+
+        cumSw += sw * dt;
         if (W > peakW) peakW = W;
-        if (S > peakS) peakS = S;
+        if (sPain > peakS) peakS = sPain;
         if (A > peakA) peakA = A;
-        cumSw += swFlux * dt;
 
-        A = Math.max(0, A + dA * dt);
-        M = Math.max(0, M + dM * dt);
-        G = Math.min(1, Math.max(0.05, G + dG * dt));
-        H = Math.max(0, H + dH * dt);
-        W = Math.max(0, W + dW * dt);
-        S = Math.max(0, S + dS * dt);
+        if ((k + 1) % 2 === 0) {
+          ts.push((k + 1) * dt);
+          ws.push(W);
+          ss.push(sPain);
+          achs.push(A);
+          sws.push(sw);
+        }
       }
-      return { ts, ws, ss, achs, sws, peakW, peakS, peakA, cumSw };
+      const totDeg = Math.max(rACum + rBCum, 1e-9);
+      return { ts, ws, ss, achs, sws, peakW, peakS, peakA, cumSw, axisAFrac: rACum / totDeg, axisBFrac: rBCum / totDeg };
     }
 
     function updateSimulator() {
@@ -1330,8 +1419,12 @@
       const btk = Number(document.getElementById("slBtk").value) / 100;
       const mrg = Number(document.getElementById("slMrg").value) / 100;
       const dObj = SIM_DRUGS[document.getElementById("selH1Drug").value] || SIM_DRUGS.none;
-      const h1Occ = dObj.c4x > 0 ? dObj.c4x / (dObj.c4x + dObj.kiH1) : 0;
-      const m3Occ = dObj.c4x > 0 ? dObj.c4x / (dObj.c4x + dObj.kiM3) : 0;
+      const mult = Number(document.getElementById("selPkRegime").value || 4);
+      const cFree = dObj.cFree1x * mult;
+      const h1Ratio = cFree > 0 ? cFree / dObj.kiH1 : 0.0;
+      const m3Ratio = cFree > 0 ? cFree / dObj.kiM3 : 0.0;
+      const h1Occ = h1Ratio / (1.0 + h1Ratio);
+      const m3Occ = m3Ratio / (1.0 + m3Ratio);
 
       document.getElementById("valSigma").textContent = sigma.toFixed(2);
       document.getElementById("valRm3").textContent = rM3.toFixed(2);
@@ -1339,10 +1432,10 @@
       document.getElementById("valMrg").textContent = Math.round(mrg * 100) + "%";
 
       const base = solveODE(sigma, rM3, 0, 0, 0, 0);
-      const cur = solveODE(sigma, rM3, btk, mrg, h1Occ * 0.85, m3Occ);
+      const cur = solveODE(sigma, rM3, btk, mrg, h1Ratio, m3Ratio);
 
       const dW = base.peakW > 0.01 ? ((cur.peakW - base.peakW) / base.peakW) * 100 : 0;
-      const dS = base.peakS > 0.01 ? ((cur.peakS - base.peakS) / base.peakS) * 100 : 0;
+      const dS = base.peakS > 0.005 ? ((cur.peakS - base.peakS) / base.peakS) * 100 : 0;
       const swLoss = base.cumSw > 0.01 ? ((base.cumSw - cur.cumSw) / base.cumSw) * 100 : 0;
 
       document.getElementById("simWheal").textContent = cur.peakW.toFixed(2);
@@ -1350,47 +1443,46 @@
       document.getElementById("simSting").textContent = cur.peakS.toFixed(2);
       document.getElementById("simStingDelta").textContent = (dS >= 0 ? "+" : "") + dS.toFixed(0) + "% vs untreated";
       document.getElementById("simAch").textContent = cur.peakA.toFixed(2) + " μM";
-      document.getElementById("simSweat").textContent = swLoss > 1 ? `-${swLoss.toFixed(0)}% sweat output` : "Sweat preserved";
-      document.getElementById("simM3Occ").textContent = `CHRM3 occ: ${(m3Occ * 100).toFixed(0)}% | H1 occ: ${(h1Occ * 100).toFixed(0)}%`;
+      document.getElementById("simSweat").textContent = swLoss > 1 ? `-${swLoss.toFixed(1)}% sweat output` : "Sweat preserved";
+      document.getElementById("simM3Occ").textContent = `CHRM3 occ: ${(m3Occ * 100).toFixed(1)}% | H1 occ: ${(h1Occ * 100).toFixed(0)}%`;
 
       let drv = "Healthy Quiescent";
-      if (sigma >= 0.45 && rM3 >= 0.62) drv = "Axis A (IgE/BTK)";
-      else if (rM3 < 0.48 && sigma < 0.45) drv = "Axis B (ACh/MRGPRX2)";
-      else if (sigma >= 0.45 && rM3 < 0.62) drv = "Mixed (Dual Axis)";
+      if (base.peakW >= 0.05 || base.peakS >= 0.05) {
+        if (base.axisAFrac >= 0.70) drv = "Axis A (IgE/BTK)";
+        else if (base.axisBFrac >= 0.70) drv = "Axis B (ACh/MRGPRX2)";
+        else drv = "Mixed (Dual Axis)";
+      }
       document.getElementById("simDriver").textContent = drv;
 
-      // Render SVG time course
+      // Render SVG time course (0–60 min; 0–20 min active warming phase shaded)
       const W = 640, H = 290, padL = 48, padR = 20, padT = 24, padB = 38;
-      const sx = t => padL + (t / 45) * (W - padL - padR);
+      const sx = t => padL + (t / 60.0) * (W - padL - padR);
       const sy = v => H - padB - Math.min(1.0, Math.max(0, v)) * (H - padT - padB);
       const mkPath = (arr, scale = 1) => cur.ts.map((t, i) => `${i === 0 ? "M" : "L"}${sx(t).toFixed(1)},${sy(arr[i] / scale).toFixed(1)}`).join(" ");
 
       let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
-      // Thermal provocation shade (3-23 min)
-      svg += `<rect x="${sx(3).toFixed(1)}" y="${padT}" width="${(sx(23) - sx(3)).toFixed(1)}" height="${H - padT - padB}" fill="#fef3c7" opacity="0.45" />`;
-      svg += `<text x="${sx(13).toFixed(1)}" y="${padT + 13}" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Thermal Provocation (3–23 min)</text>`;
+      svg += `<rect x="${sx(0).toFixed(1)}" y="${padT}" width="${(sx(20) - sx(0)).toFixed(1)}" height="${H - padT - padB}" fill="#fef3c7" opacity="0.45" />`;
+      svg += `<text x="${sx(10).toFixed(1)}" y="${padT + 13}" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Active Warming (0–20 min)</text>`;
       svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#374151" />`;
       svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#374151" />`;
-      [0, 10, 20, 30, 40].forEach(t => {
+      [0, 10, 20, 30, 40, 50, 60].forEach(t => {
         svg += `<text x="${sx(t).toFixed(1)}" y="${H - padB + 15}" text-anchor="middle" font-size="10.5" fill="#4b5563">${t}m</text>`;
       });
       [0, 0.5, 1.0].forEach(v => {
         svg += `<text x="${padL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#4b5563">${v.toFixed(1)}</text>`;
       });
-      // Untreated baseline wheal dashed
       const basePath = base.ts.map((t, i) => `${i === 0 ? "M" : "L"}${sx(t).toFixed(1)},${sy(base.ws[i]).toFixed(1)}`).join(" ");
       svg += `<path d="${basePath}" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3" />`;
       svg += `<path d="${mkPath(cur.ws, 1)}" fill="none" stroke="#1d4ed8" stroke-width="2.6" />`;
       svg += `<path d="${mkPath(cur.ss, 1)}" fill="none" stroke="#b91c1c" stroke-width="2.2" />`;
       svg += `<path d="${mkPath(cur.achs, 4.5)}" fill="none" stroke="#047857" stroke-width="1.9" stroke-dasharray="6 2" />`;
-      // Legend
       svg += `<g font-size="10.5" font-weight="600">
         <rect x="${padL + 8}" y="5" width="10" height="4" fill="#1d4ed8"/><text x="${padL + 22}" y="11" fill="#1d4ed8">Wheal Severity</text>
         <rect x="${padL + 125}" y="5" width="10" height="4" fill="#b91c1c"/><text x="${padL + 139}" y="11" fill="#b91c1c">Stinging Pain</text>
         <rect x="${padL + 235}" y="5" width="10" height="4" fill="#047857"/><text x="${padL + 249}" y="11" fill="#047857">Synaptic ACh (/4.5 μM)</text>
         <rect x="${padL + 395}" y="5" width="10" height="4" fill="#9ca3af"/><text x="${padL + 409}" y="11" fill="#6b7280">Untreated Wheal</text>
       </g>`;
-      svg += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">Time During Thermal Challenge (minutes)</text>`;
+      svg += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">Time During Thermal Provocation &amp; Recovery (minutes)</text>`;
       svg += "</svg>";
       document.getElementById("simPlotBox").innerHTML = svg;
     }
@@ -1413,14 +1505,14 @@
       FAERS_MODE = "shut";
       document.getElementById("btnPlotShut").classList.add("active-btn");
       document.getElementById("btnPlotHyper").classList.remove("active-btn");
-      document.getElementById("faersPlotTitle").textContent = "Human CHRM3 pKi vs Real-World Sweat-Shutdown ROR";
+      document.getElementById("faersPlotTitle").textContent = "Human CHRM3 pChEMBL vs Real-World Sweat-Shutdown ROR";
       renderFaersScatter();
     });
     document.getElementById("btnPlotHyper").addEventListener("click", () => {
       FAERS_MODE = "hyper";
       document.getElementById("btnPlotHyper").classList.add("active-btn");
       document.getElementById("btnPlotShut").classList.remove("active-btn");
-      document.getElementById("faersPlotTitle").textContent = "Opposite-Sign Specificity Control: CHRM3 pKi vs Hyperhidrosis ROR (NULL)";
+      document.getElementById("faersPlotTitle").textContent = "Opposite-Sign Specificity Control: CHRM3 pChEMBL vs Hyperhidrosis ROR (NULL)";
       renderFaersScatter();
     });
     document.getElementById("btnStyleCartoon").addEventListener("click", () => {
@@ -1447,13 +1539,14 @@
       if (VIEWER) { VIEWER.zoomTo(); VIEWER.render(); }
     });
 
-    ["slSigma", "slRm3", "slBtk", "slMrg", "selH1Drug"].forEach(id => {
+    ["slSigma", "slRm3", "slBtk", "slMrg", "selH1Drug", "selPkRegime"].forEach(id => {
       document.getElementById(id).addEventListener("input", updateSimulator);
+      document.getElementById(id).addEventListener("change", updateSimulator);
     });
-    document.getElementById("preAxisA").addEventListener("click", () => setSimPreset(0.85, 0.90, "preAxisA"));
-    document.getElementById("preMixed").addEventListener("click", () => setSimPreset(0.60, 0.45, "preMixed"));
-    document.getElementById("preAxisB").addEventListener("click", () => setSimPreset(0.10, 0.28, "preAxisB"));
-    document.getElementById("preHealthy").addEventListener("click", () => setSimPreset(0.02, 0.95, "preHealthy"));
+    document.getElementById("preAxisA").addEventListener("click", () => setSimPreset(0.80, 0.90, "preAxisA"));
+    document.getElementById("preMixed").addEventListener("click", () => setSimPreset(0.25, 0.48, "preMixed"));
+    document.getElementById("preAxisB").addEventListener("click", () => setSimPreset(0.10, 0.22, "preAxisB"));
+    document.getElementById("preHealthy").addEventListener("click", () => setSimPreset(0.0, 1.0, "preHealthy"));
 
     // Boot
     renderFigures();
@@ -1468,12 +1561,19 @@
         if (h.total_human_single_cells) document.getElementById("kCells").textContent = Number(h.total_human_single_cells).toLocaleString();
         if (h.boltz2_gpu_complexes) document.getElementById("kBoltz").textContent = h.boltz2_gpu_complexes;
         if (h.boltz2_afdb_rmsd_a != null) {
-          document.getElementById("kBoltzSub").textContent = `MGL_1304 vs AFDB RMSD ${h.boltz2_afdb_rmsd_a} Å · ChEMBL ρ=${h.boltz2_chembl_spearman ?? "—"}`;
+          document.getElementById("kBoltzSub").textContent = `MGL_1304 vs AFDB RMSD ${h.boltz2_afdb_rmsd_a} Å · ChEMBL exact ρ=${h.boltz2_chembl_exact_spearman ?? "—"} (all ρ=${h.boltz2_chembl_all_spearman ?? "—"})`;
         }
-        const vm = data.structural_boltz2?.summary?.suite_c_chembl_validation?.all_chembl_incl_censored;
-        if (vm) {
+        if (h.finngen_strict_common_mhc_n) {
+          document.getElementById("kGwas").textContent = `IVW ${Number(h.finngen_strict_common_mhc_ivw_slope).toFixed(2)} (p=${fmtP(h.finngen_strict_common_mhc_ivw_p)})`;
+        }
+        if (h.scenario_unrestricted_btk_pct != null && h.scenario_unrestricted_dual_pct != null) {
+          document.getElementById("kSim").textContent = `${h.scenario_unrestricted_btk_pct}% → ${h.scenario_unrestricted_dual_pct}%`;
+        }
+        const vmAll = data.structural_boltz2?.summary?.suite_c_chembl_validation?.all_chembl_incl_censored;
+        const vmEx = data.structural_boltz2?.summary?.suite_c_chembl_validation?.exact_chembl_only;
+        if (vmAll && vmEx) {
           document.getElementById("suiteCSub").textContent =
-            `Head-to-head validation vs real human ChEMBL (n=${vm.n_pairs} pairs): Spearman ρ = ${vm.spearman_rho >= 0 ? "+" : ""}${vm.spearman_rho} (p = ${fmtP(vm.spearman_p)}), MAE = ${vm.mae_log_units} log units, Potent (p≥7) AUROC = ${vm.auroc_potent_p7_pic50}.`;
+            `Head-to-head vs real human ChEMBL: Exact (n=${vmEx.n_pairs}): ρ = ${vmEx.spearman_rho >= 0 ? "+" : ""}${vmEx.spearman_rho} (p = ${fmtP(vmEx.spearman_p)}), MAE = ${vmEx.mae_log_units}; All incl. AC50-censored (n=${vmAll.n_pairs}): ρ = ${vmAll.spearman_rho >= 0 ? "+" : ""}${vmAll.spearman_rho}, AUROC = ${vmAll.auroc_potent_p7_pic50}.`;
         }
         renderDETable();
         renderEccrineHeatmap();

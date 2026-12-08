@@ -2,8 +2,8 @@
 """Module 03 — 21M-Report openFDA FAERS × ChEMBL Quantitative Receptor Pharmacology
 ("The Anticholinergic Sweat-Shutdown & Cholinergic Urticaria Paradox") + ClinicalTrials.gov v2 Audit.
 
-Fast parallelized live-API pipeline testing across 58 approved/clinical drugs spanning 7 classes:
-  1. Experimental human ChEMBL bioactivity (exact '=' pChEMBL/Ki/IC50 AND '>' low-affinity
+Fast parallelized live-API pipeline testing across 59 approved/clinical drugs spanning 8 classes:
+  1. Experimental human ChEMBL bioactivity (exact '=' Ki/IC50/Kb/EC50/AC50 AND '>' low-affinity
      censored bounds, e.g. >10,000 nM for clean 2nd-gen antihistamines!) across
      HRH1 (CHEMBL231), CHRM3 (CHEMBL245), BTK (CHEMBL5251), MRGPRX2 (CHEMBL2007625), ACHE (CHEMBL220).
   2. Live openFDA FAERS 2x2 Reporting Odds Ratios (ROR, 95% CI, Fisher p, BH-FDR) for:
@@ -22,6 +22,7 @@ from __future__ import annotations
 import concurrent.futures
 import json
 import math
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -168,19 +169,21 @@ def fetch_one_drug_chembl(item: tuple[str, str, list[str], str]) -> dict[str, An
 
     if mol_id:
         tids = ",".join(TARGETS.values())
-        # Single batched query across all 5 targets capturing BOTH exact '=' and '>' low-affinity bounds!
+        # Single batched query across all 5 targets capturing BOTH exact '=' and '>' low-affinity bounds (incl. AC50!)
         url = (
             f"https://www.ebi.ac.uk/chembl/api/data/activity.json?"
             f"molecule_chembl_id={mol_id}&target_chembl_id__in={tids}"
-            f"&standard_type__in=Ki,IC50,Kb,EC50&limit=500"
+            f"&standard_type__in=Ki,IC50,Kb,EC50,AC50&limit=500"
         )
         act = fetch_json(url)
-        by_t_exact: dict[str, list[tuple[float, float]]] = {t: [] for t in TARGETS}
+        by_t_exact_primary: dict[str, list[tuple[float, float]]] = {t: [] for t in TARGETS}
+        by_t_exact_ac50: dict[str, list[tuple[float, float]]] = {t: [] for t in TARGETS}
         by_t_cens: dict[str, list[float]] = {t: [] for t in TARGETS}
         for a in (act or {}).get("activities", []):
             tname = TARGET_ID_TO_NAME.get(a.get("target_chembl_id", ""))
             if not tname:
                 continue
+            stype = (a.get("standard_type") or "").strip()
             rel = (a.get("standard_relation") or "").strip()
             su = a.get("standard_units")
             sv = a.get("standard_value")
@@ -189,7 +192,11 @@ def fetch_one_drug_chembl(item: tuple[str, str, list[str], str]) -> dict[str, An
                 nm = float(sv) if (sv is not None and su == "nM" and float(sv) > 0) else None
                 p = float(pv) if pv is not None else (9.0 - math.log10(nm) if nm is not None else None)
                 if p is not None:
-                    by_t_exact[tname].append((p, nm if nm is not None else 10.0 ** (9.0 - p)))
+                    pair = (p, nm if nm is not None else 10.0 ** (9.0 - p))
+                    if stype == "AC50":
+                        by_t_exact_ac50[tname].append(pair)
+                    else:
+                        by_t_exact_primary[tname].append(pair)
             elif rel in (">", ">=") and sv is not None and su == "nM":
                 try:
                     nm = float(sv)
@@ -199,11 +206,15 @@ def fetch_one_drug_chembl(item: tuple[str, str, list[str], str]) -> dict[str, An
                     pass
 
         for tname in TARGETS:
-            if by_t_exact[tname]:
-                ps = [x[0] for x in by_t_exact[tname]]
-                nms = [x[1] for x in by_t_exact[tname]]
-                row[f"{tname}_pchembl"] = round(float(np.median(ps)), 3)
-                row[f"{tname}_nm"] = round(float(np.median(nms)), 2)
+            # Strict pharmacological hierarchy: primary binding/functional Ki/IC50/Kb/EC50 supersedes qHTS AC50;
+            # AC50 exact/censored bounds are used only when primary binding measurements are absent.
+            chosen_exact = by_t_exact_primary[tname] or by_t_exact_ac50[tname]
+            if chosen_exact:
+                ps = [x[0] for x in chosen_exact]
+                med_p = float(np.median(ps))
+                row[f"{tname}_pchembl"] = round(med_p, 3)
+                # Geometric median in nM derived directly from median pChEMBL so pChEMBL = 9 - log10(Ki_nM) holds exactly
+                row[f"{tname}_nm"] = round(float(10.0 ** (9.0 - med_p)), 2)
                 row[f"{tname}_n"] = len(ps)
             elif by_t_cens[tname]:
                 max_nm = float(np.max(by_t_cens[tname]))
@@ -241,20 +252,37 @@ def calc_ror(a: int, b: int, c: int, d: int) -> tuple[float, float, float, float
 
 
 def fetch_clinical_trials() -> dict[str, Any]:
-    print("[3/3] Querying live ClinicalTrials.gov v2 Cholinergic Urticaria landscape...", flush=True)
+    print("[3/3] Querying live ClinicalTrials.gov v2 Cholinergic Urticaria landscape (with exclusion screening)...", flush=True)
     url = "https://clinicaltrials.gov/api/v2/studies?query.cond=cholinergic+urticaria&pageSize=100"
     d = fetch_json(url) or {}
     studies = d.get("studies", [])
     rows = []
+    excluded_rows = []
     for s in studies:
         ps = s.get("protocolSection", {})
         idm = ps.get("identificationModule", {})
         stm = ps.get("statusModule", {})
         des = ps.get("designModule", {})
         arms = ps.get("armsInterventionsModule", {})
+        conds = [c.lower() for c in (ps.get("conditionsModule", {}).get("conditions", []) or [])]
+        elig = (ps.get("eligibilityModule", {}).get("eligibilityCriteria", "") or "")
+        elig_low = elig.lower()
+        title = idm.get("briefTitle", "")
+        nct = idm.get("nctId", "")
+
+        # Guard against trials matched ONLY because 'cholinergic urticaria' appears in Exclusion Criteria (e.g. NCT01916967!)
+        has_cholu_cond = any(("cholinergic" in c) or ("inducible" in c) for c in conds) or ("cholinergic" in title.lower())
+        excl_part = elig_low.split("exclusion criteria", 1)[1] if "exclusion criteria" in elig_low else ""
+        if (not has_cholu_cond) and ("cholinergic urticaria" in excl_part):
+            excluded_rows.append({"nct_id": nct, "title": title, "reason": "Explicitly excludes cholinergic urticaria in eligibility criteria"})
+            continue
+
+        excludes_anhidrosis = ("anhidrosis" in elig_low) and ("must not be included" in elig_low or "exclu" in elig_low)
+        study_type = des.get("studyType", "")
+        primary_purpose = (des.get("designInfo") or {}).get("primaryPurpose", "")
         intervs = [iv.get("name", "") for iv in arms.get("interventions", [])]
         intervs_str = "; ".join(intervs)
-        il = (intervs_str + " " + idm.get("briefTitle", "")).lower()
+        il = (intervs_str + " " + title).lower()
         if any(k in il for k in ["remibrutinib", "lou064", "fenebrutinib", "rilzabrutinib"]):
             axis = "Axis_A_BTK"
         elif any(k in il for k in ["omalizumab", "ligelizumab", "qge031"]):
@@ -266,25 +294,51 @@ def fetch_clinical_trials() -> dict[str, Any]:
         elif any(k in il for k in ["leo 152020", "desloratadine", "bilastine", "cetirizine", "danazol", "scopolamine"]):
             axis = "Downstream_Histamine_Other"
         else:
-            axis = "Diagnostic_or_Other"
+            axis = "Interventional_Diagnostic" if study_type == "INTERVENTIONAL" else "Observational_Diagnostic"
         rows.append({
-            "nct_id": idm.get("nctId", ""),
-            "title": idm.get("briefTitle", ""),
+            "nct_id": nct,
+            "title": title,
+            "study_type": study_type,
+            "primary_purpose": primary_purpose,
             "status": stm.get("overallStatus", ""),
             "phases": ",".join(des.get("phases", [])),
             "enrollment": des.get("enrollmentInfo", {}).get("count"),
             "start_date": stm.get("startDateStruct", {}).get("date", ""),
             "interventions": intervs_str[:160],
+            "excludes_anhidrosis": bool(excludes_anhidrosis),
             "mechanistic_axis": axis,
         })
+
+    # Audit adjacent MRGPRX2 CIndU/CSU trials (EP262 & EVO756) to document exact translational landscape
+    mrg_audit = []
+    for nct_m in ["NCT06050928", "NCT06077773", "NCT06603220"]:
+        ms = fetch_json(f"https://clinicaltrials.gov/api/v2/studies/{nct_m}")
+        if ms and "protocolSection" in ms:
+            ps = ms["protocolSection"]
+            mrg_audit.append({
+                "nct_id": nct_m,
+                "title": ps.get("identificationModule", {}).get("briefTitle", ""),
+                "status": ps.get("statusModule", {}).get("overallStatus", ""),
+                "why_stopped": ps.get("statusModule", {}).get("whyStopped", ""),
+                "conditions": ps.get("conditionsModule", {}).get("conditions", []),
+                "phases": ps.get("designModule", {}).get("phases", []),
+            })
+
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "clinicaltrials_cholu_landscape.csv", index=False)
-    print(f"  Found {len(df)} CholU trials | Axis breakdown: {df['mechanistic_axis'].value_counts().to_dict() if not df.empty else {}}", flush=True)
-    return {"n_trials": int(len(df)), "axis_counts": df["mechanistic_axis"].value_counts().to_dict() if not df.empty else {}, "trials": rows}
+    print(f"  Found {len(df)} valid CholU trials (excluded {len(excluded_rows)} false-match) | Axis: {df['mechanistic_axis'].value_counts().to_dict() if not df.empty else {}}", flush=True)
+    return {
+        "n_trials": int(len(df)),
+        "excluded_false_matches": excluded_rows,
+        "axis_counts": df["mechanistic_axis"].value_counts().to_dict() if not df.empty else {},
+        "trials_excluding_anhidrosis": df[df["excludes_anhidrosis"]]["nct_id"].tolist() if not df.empty else [],
+        "mrgprx2_adjacent_cindu_csu_audit": mrg_audit,
+        "trials": rows,
+    }
 
 
 def main() -> None:
-    print(f"[1/3] Parallel ChEMBL human receptor bioactivity fetch ({len(DRUG_PANEL)} drugs x 5 targets, exact '=' + '>' bounds)...", flush=True)
+    print(f"[1/3] Parallel ChEMBL human receptor bioactivity fetch ({len(DRUG_PANEL)} drugs x 5 targets, Ki/IC50/Kb/EC50/AC50, exact '=' + '>' bounds)...", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         c_rows = list(ex.map(fetch_one_drug_chembl, DRUG_PANEL))
     cdf = pd.DataFrame(c_rows)
@@ -293,56 +347,80 @@ def main() -> None:
     n_chrm3_cens = int((cdf["CHRM3_pchembl"].notna() & (cdf["CHRM3_censored_low"])).sum())
     print(f"  ChEMBL done: {n_chrm3_exact} exact CHRM3 + {n_chrm3_cens} '>' censored low-affinity CHRM3 drugs!", flush=True)
 
-    print("\n[2/3] Parallel openFDA FAERS (>21M reports) across 59 drugs x 5 sweat/CholU endpoints...", flush=True)
-    n_total = faers_count("receivedate:[20040101+TO+20261231]")
-    n_anhid = faers_count('patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"')
-    n_hypoh = faers_count('patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS"')
-    n_shut = faers_count('(patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"+OR+patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS")')
-    n_cholu = faers_count('patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"')
-    n_hyper = faers_count('patient.reaction.reactionmeddrapt.exact:"HYPERHIDROSIS"')
-    no_urt_filter = 'NOT+patient.drug.drugindication:URTICARIA+AND+NOT+patient.drug.drugindication:PRURITUS'
-    n_cholu_clean = faers_count(f'patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"+AND+{no_urt_filter}')
-    print(f"  FAERS totals: N={n_total:,} | SweatShutdown={n_shut:,} (Anhid={n_anhid}, Hypoh={n_hypoh}) | CholU={n_cholu} (IndClean={n_cholu_clean}) | Hyperhid={n_hyper:,}", flush=True)
+    reuse_faers = "--reuse-faers" in sys.argv and (OUT / "faers_chembl_chrm3_audit.csv").exists() and (OUT / "module03_faers_chembl_summary.json").exists()
+    if reuse_faers:
+        print("\n[2/3] Reusing live openFDA FAERS counts fetched earlier in this session (--reuse-faers)...", flush=True)
+        prev_m3 = json.loads((OUT / "module03_faers_chembl_summary.json").read_text())["faers_denominators"]
+        n_total = int(prev_m3["total_reports"])
+        n_total_clean = int(prev_m3["total_reports_indication_clean"])
+        n_shut = int(prev_m3["sweat_shutdown_total"])
+        n_anhid = int(prev_m3["anhidrosis_total"])
+        n_hypoh = int(prev_m3["hypohidrosis_total"])
+        n_cholu = int(prev_m3["cholu_total"])
+        n_cholu_clean = int(prev_m3["cholu_indication_clean_total"])
+        n_hyper = int(prev_m3["hyperhidrosis_total"])
+        faers_cols = [
+            "drug", "drug_class", "faers_n_total", "faers_n_clean",
+            "a_sweat_shutdown", "a_anhidrosis", "a_hypohidrosis",
+            "ror_sweat_shutdown", "ci_lo_shut", "ci_hi_shut", "p_shut",
+            "a_cholu", "ror_cholu", "ci_lo_cholu", "ci_hi_cholu", "p_cholu",
+            "a_cholu_ind_clean", "ror_cholu_clean", "ci_lo_clean", "ci_hi_clean", "p_cholu_clean",
+            "a_hyperhidrosis", "ror_hyperhidrosis", "p_hyper", "fdr_shut", "fdr_cholu_clean",
+        ]
+        fdf = pd.read_csv(OUT / "faers_chembl_chrm3_audit.csv")[faers_cols]
+    else:
+        print("\n[2/3] Parallel openFDA FAERS (>21M reports) across 59 drugs x 5 sweat/CholU endpoints (matched clean denominators)...", flush=True)
+        n_total = faers_count("receivedate:[20040101+TO+20261231]")
+        n_anhid = faers_count('patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"')
+        n_hypoh = faers_count('patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS"')
+        n_shut = faers_count('(patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"+OR+patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS")')
+        n_cholu = faers_count('patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"')
+        n_hyper = faers_count('patient.reaction.reactionmeddrapt.exact:"HYPERHIDROSIS"')
+        no_urt_filter = 'NOT+patient.drug.drugindication:URTICARIA+AND+NOT+patient.drug.drugindication:PRURITUS'
+        n_total_clean = faers_count(f"receivedate:[20040101+TO+20261231]+AND+{no_urt_filter}")
+        n_cholu_clean = faers_count(f'patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"+AND+{no_urt_filter}')
+        print(f"  FAERS totals: N={n_total:,} (CleanN={n_total_clean:,}) | SweatShutdown={n_shut:,} (Anhid={n_anhid}, Hypoh={n_hypoh}) | CholU={n_cholu} (IndClean={n_cholu_clean}) | Hyperhid={n_hyper:,}", flush=True)
 
-    def fetch_one_faers(item: tuple[str, str, list[str], str]) -> dict[str, Any]:
-        drug, dclass, qterms, _ = item
-        or_clause = "+OR+".join([f'patient.drug.openfda.generic_name.exact:"{t}"' for t in qterms])
-        dq = f"({or_clause})"
-        n_drug = faers_count(dq)
-        if n_drug == 0:
-            or_mp = "+OR+".join([f'patient.drug.medicinalproduct.exact:"{t}"' for t in qterms])
-            dq = f"({or_mp})"
+        def fetch_one_faers(item: tuple[str, str, list[str], str]) -> dict[str, Any]:
+            drug, dclass, qterms, _ = item
+            or_clause = "+OR+".join([f'patient.drug.openfda.generic_name.exact:"{t}"' for t in qterms])
+            dq = f"({or_clause})"
             n_drug = faers_count(dq)
-        a_shut = faers_count(f'{dq}+AND+(patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"+OR+patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS")') if n_drug > 0 else 0
-        a_anhid = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"') if a_shut > 0 else 0
-        a_hypoh = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS"') if a_shut > 0 else 0
-        a_cholu = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"') if n_drug > 0 else 0
-        a_cholu_clean = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"+AND+{no_urt_filter}') if a_cholu > 0 else 0
-        a_hyper = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"HYPERHIDROSIS"') if n_drug > 0 else 0
+            if n_drug == 0:
+                or_mp = "+OR+".join([f'patient.drug.medicinalproduct.exact:"{t}"' for t in qterms])
+                dq = f"({or_mp})"
+                n_drug = faers_count(dq)
+            n_drug_clean = faers_count(f"{dq}+AND+{no_urt_filter}") if n_drug > 0 else 0
+            a_shut = faers_count(f'{dq}+AND+(patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"+OR+patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS")') if n_drug > 0 else 0
+            a_anhid = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"ANHIDROSIS"') if a_shut > 0 else 0
+            a_hypoh = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"HYPOHIDROSIS"') if a_shut > 0 else 0
+            a_cholu = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"') if n_drug > 0 else 0
+            a_cholu_clean = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"URTICARIA CHOLINERGIC"+AND+{no_urt_filter}') if a_cholu > 0 else 0
+            a_hyper = faers_count(f'{dq}+AND+patient.reaction.reactionmeddrapt.exact:"HYPERHIDROSIS"') if n_drug > 0 else 0
 
-        ror_shut, lo_shut, hi_shut, p_shut = calc_ror(a_shut, n_drug - a_shut, n_shut - a_shut, n_total - n_drug - n_shut + a_shut)
-        ror_cholu, lo_cholu, hi_cholu, p_cholu = calc_ror(a_cholu, n_drug - a_cholu, n_cholu - a_cholu, n_total - n_drug - n_cholu + a_cholu)
-        ror_clean, lo_clean, hi_clean, p_clean = calc_ror(a_cholu_clean, n_drug - a_cholu_clean, n_cholu_clean - a_cholu_clean, n_total - n_drug - n_cholu_clean + a_cholu_clean)
-        ror_hyper, lo_hyper, hi_hyper, p_hyper = calc_ror(a_hyper, n_drug - a_hyper, n_hyper - a_hyper, n_total - n_drug - n_hyper + a_hyper)
-        return {
-            "drug": drug, "drug_class": dclass, "faers_n_total": n_drug,
-            "a_sweat_shutdown": a_shut, "a_anhidrosis": a_anhid, "a_hypohidrosis": a_hypoh,
-            "ror_sweat_shutdown": ror_shut, "ci_lo_shut": lo_shut, "ci_hi_shut": hi_shut, "p_shut": p_shut,
-            "a_cholu": a_cholu, "ror_cholu": ror_cholu, "ci_lo_cholu": lo_cholu, "ci_hi_cholu": hi_cholu, "p_cholu": p_cholu,
-            "a_cholu_ind_clean": a_cholu_clean, "ror_cholu_clean": ror_clean, "ci_lo_clean": lo_clean, "ci_hi_clean": hi_clean, "p_cholu_clean": p_clean,
-            "a_hyperhidrosis": a_hyper, "ror_hyperhidrosis": ror_hyper, "p_hyper": p_hyper,
-        }
+            ror_shut, lo_shut, hi_shut, p_shut = calc_ror(a_shut, n_drug - a_shut, n_shut - a_shut, n_total - n_drug - n_shut + a_shut)
+            ror_cholu, lo_cholu, hi_cholu, p_cholu = calc_ror(a_cholu, n_drug - a_cholu, n_cholu - a_cholu, n_total - n_drug - n_cholu + a_cholu)
+            ror_clean, lo_clean, hi_clean, p_clean = calc_ror(a_cholu_clean, n_drug_clean - a_cholu_clean, n_cholu_clean - a_cholu_clean, n_total_clean - n_drug_clean - n_cholu_clean + a_cholu_clean)
+            ror_hyper, lo_hyper, hi_hyper, p_hyper = calc_ror(a_hyper, n_drug - a_hyper, n_hyper - a_hyper, n_total - n_drug - n_hyper + a_hyper)
+            return {
+                "drug": drug, "drug_class": dclass, "faers_n_total": n_drug, "faers_n_clean": n_drug_clean,
+                "a_sweat_shutdown": a_shut, "a_anhidrosis": a_anhid, "a_hypohidrosis": a_hypoh,
+                "ror_sweat_shutdown": ror_shut, "ci_lo_shut": lo_shut, "ci_hi_shut": hi_shut, "p_shut": p_shut,
+                "a_cholu": a_cholu, "ror_cholu": ror_cholu, "ci_lo_cholu": lo_cholu, "ci_hi_cholu": hi_cholu, "p_cholu": p_cholu,
+                "a_cholu_ind_clean": a_cholu_clean, "ror_cholu_clean": ror_clean, "ci_lo_clean": lo_clean, "ci_hi_clean": hi_clean, "p_cholu_clean": p_clean,
+                "a_hyperhidrosis": a_hyper, "ror_hyperhidrosis": ror_hyper, "p_hyper": p_hyper,
+            }
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        f_rows = list(ex.map(fetch_one_faers, DRUG_PANEL))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            f_rows = list(ex.map(fetch_one_faers, DRUG_PANEL))
 
-    fdf = pd.DataFrame(f_rows)
-    fdf["fdr_shut"] = multipletests(fdf["p_shut"].values, method="fdr_bh")[1]
-    fdf["fdr_cholu_clean"] = multipletests(fdf["p_cholu_clean"].values, method="fdr_bh")[1]
+        fdf = pd.DataFrame(f_rows)
+        fdf["fdr_shut"] = multipletests(fdf["p_shut"].values, method="fdr_bh")[1]
+        fdf["fdr_cholu_clean"] = multipletests(fdf["p_cholu_clean"].values, method="fdr_bh")[1]
     merged = cdf.merge(fdf, on=["drug", "drug_class"], how="inner")
     merged.to_csv(OUT / "faers_chembl_chrm3_audit.csv", index=False)
 
-    # Quantitative Dose-Response Hypothesis Tests (BOTH all CHRM3 incl. '>' bounds AND exact '=' only!)
+    # Quantitative Dose-Response & Stratified Sensitivity Tests (transparent reporting of class confounding!)
     sub_all = merged[
         merged["CHRM3_pchembl"].notna()
         & (~merged["drug_class"].isin(["CAI_SweatBlock", "Cholinergic_Agonist", "Urticaria_Immuno", "BTK_Inhibitor"]))
@@ -358,12 +436,18 @@ def main() -> None:
     r_ex, pr_ex = stats.pearsonr(sub_exact["CHRM3_pchembl"], sub_exact["log2_ror_shut"])
     rho_hyp, p_hyp = stats.spearmanr(sub_all["CHRM3_pchembl"], sub_all["ror_hyperhidrosis"])
 
-    # Non-urticaria CNS_Psych + Muscarinic drugs: CHRM3 pKi vs Indication-Clean CholU & Sweat Shutdown!
     sub_nonurt = sub_all[sub_all["drug_class"].isin(["CNS_Psych", "Muscarinic_Antag"])]
     rho_nonurt_shut, p_nonurt_shut = stats.spearmanr(sub_nonurt["CHRM3_pchembl"], sub_nonurt["ror_sweat_shutdown"])
     rho_cholu_c, p_cholu_c = stats.spearmanr(sub_nonurt["CHRM3_pchembl"], sub_nonurt["ror_cholu_clean"])
 
-    # H1 antihistamines comparison: CHRM3-potent (pKi >= 6.0) vs CHRM3-sparing (pKi < 5.5 or censored)
+    # Stratified sensitivity excluding explicit Muscarinic_Antag (testing class confounding openly!)
+    sub_nonmusc = sub_all[sub_all["drug_class"] != "Muscarinic_Antag"]
+    rho_nonmusc, p_nonmusc = stats.spearmanr(sub_nonmusc["CHRM3_pchembl"], sub_nonmusc["ror_sweat_shutdown"])
+    sub_cns = sub_all[sub_all["drug_class"] == "CNS_Psych"]
+    rho_cns, p_cns = stats.spearmanr(sub_cns["CHRM3_pchembl"], sub_cns["ror_sweat_shutdown"])
+    sub_h1 = sub_all[sub_all["drug_class"].isin(["H1_1st_Gen", "H1_2nd_Gen"])]
+    rho_h1, p_h1 = stats.spearmanr(sub_h1["CHRM3_pchembl"], sub_h1["ror_sweat_shutdown"])
+
     h1_all = merged[merged["drug_class"].isin(["H1_1st_Gen", "H1_2nd_Gen"])].copy()
     h1_summary = h1_all[
         ["drug", "drug_class", "HRH1_pchembl", "CHRM3_pchembl", "CHRM3_nm", "CHRM3_censored_low", "HRH1_minus_CHRM3_log10", "faers_n_total", "a_sweat_shutdown", "ror_sweat_shutdown", "a_cholu"]
@@ -374,6 +458,7 @@ def main() -> None:
     summary = {
         "faers_denominators": {
             "total_reports": n_total,
+            "total_reports_indication_clean": n_total_clean,
             "sweat_shutdown_total": n_shut,
             "anhidrosis_total": n_anhid,
             "hypohidrosis_total": n_hypoh,
@@ -395,6 +480,15 @@ def main() -> None:
             "non_urticaria_n": int(len(sub_nonurt)),
             "non_urticaria_chrm3_vs_sweat_shutdown_rho": round(float(rho_nonurt_shut), 4),
             "non_urticaria_chrm3_vs_sweat_shutdown_p": float(p_nonurt_shut),
+            "non_muscarinic_sensitivity_n": int(len(sub_nonmusc)),
+            "non_muscarinic_chrm3_vs_sweat_shutdown_rho": round(float(rho_nonmusc), 4),
+            "non_muscarinic_chrm3_vs_sweat_shutdown_p": float(p_nonmusc),
+            "within_cns_psych_n": int(len(sub_cns)),
+            "within_cns_psych_rho": round(float(rho_cns), 4),
+            "within_cns_psych_p": float(p_cns),
+            "within_h1_n": int(len(sub_h1)),
+            "within_h1_rho": round(float(rho_h1), 4),
+            "within_h1_p": float(p_h1),
             "specificity_ctrl_chrm3_vs_hyperhidrosis_rho": round(float(rho_hyp), 4),
             "specificity_ctrl_hyperhidrosis_p": float(p_hyp),
             "non_urticaria_chrm3_vs_clean_cholu_rho": round(float(rho_cholu_c), 4),
@@ -404,12 +498,27 @@ def main() -> None:
             ["drug", "drug_class", "CHRM3_pchembl", "CHRM3_nm", "faers_n_total", "a_sweat_shutdown", "ror_sweat_shutdown", "ci_lo_shut", "ci_hi_shut", "fdr_shut"]
         ].to_dict("records"),
         "top_indication_clean_cholu_signals": merged[merged["a_cholu_ind_clean"] >= 2].sort_values("ror_cholu_clean", ascending=False).head(15)[
-            ["drug", "drug_class", "CHRM3_pchembl", "faers_n_total", "a_cholu_ind_clean", "ror_cholu_clean", "ci_lo_clean", "ci_hi_clean", "fdr_cholu_clean"]
+            ["drug", "drug_class", "CHRM3_pchembl", "faers_n_total", "faers_n_clean", "a_cholu_ind_clean", "ror_cholu_clean", "ci_lo_clean", "ci_hi_clean", "fdr_cholu_clean"]
         ].to_dict("records"),
         "h1_antihistamine_selectivity_audit": h1_summary,
         "clinical_trials": ct_res,
     }
-    (OUT / "module03_faers_chembl_summary.json").write_text(json.dumps(summary, indent=2))
+    def sanitize_json(obj: Any) -> Any:
+        if isinstance(obj, dict):
+            return {k: sanitize_json(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [sanitize_json(v) for v in obj]
+        if isinstance(obj, (float, np.floating)):
+            fv = float(obj)
+            return None if (math.isnan(fv) or math.isinf(fv)) else fv
+        if isinstance(obj, (np.integer,)):
+            return int(obj)
+        if isinstance(obj, (np.bool_,)):
+            return bool(obj)
+        return obj
+
+    summary = sanitize_json(summary)
+    (OUT / "module03_faers_chembl_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
     print("\n=== MODULE 03 COMPLETE ===")
     print(json.dumps(summary["chrm3_dose_response_tests"], indent=2))
     print("\nTop 10 Sweat-Shutdown Signals:")

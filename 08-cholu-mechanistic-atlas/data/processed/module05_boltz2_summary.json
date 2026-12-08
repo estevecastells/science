@@ -9,6 +9,7 @@
     "pytorch_version": "2.14.1+cu130"
   },
   "total_complexes_completed": 114,
+  "suite_c_archived_cifs_n": 11,
   "afdb_vs_boltz2_mgl1304_validation": {
     "n_aligned_ca": 154,
     "ca_rmsd_vs_afdb_a": 0.416,
@@ -22,9 +23,13 @@
       "ptm": 0.8412,
       "complex_plddt": 0.879,
       "n_disulfides_formed": 5,
+      "n_native_disulfides": 5,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 14.56,
       "ca_rmsd_vs_wt_a": 0.143,
-      "tm_score_vs_wt": 0.999
+      "tm_score_vs_wt": 0.999,
+      "tm_score_construct_len": 0.999,
+      "disulfide_audit": "C45-C68(2.04A,native); C101-C183(2.15A,native); C136-C157(2.14A,native); C154-C173(2.25A,native); C158-C164(2.07A,native)"
     },
     {
       "job_id": "MGL_02_mature_WT",
@@ -33,9 +38,13 @@
       "ptm": 0.9648,
       "complex_plddt": 0.9605,
       "n_disulfides_formed": 5,
+      "n_native_disulfides": 5,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.46,
       "ca_rmsd_vs_wt_a": 0.0,
-      "tm_score_vs_wt": 1.0
+      "tm_score_vs_wt": 1.0,
+      "tm_score_construct_len": 1.0,
+      "disulfide_audit": "C45-C68(2.01A,native); C101-C183(2.13A,native); C136-C157(2.14A,native); C154-C173(2.26A,native); C158-C164(2.06A,native)"
     },
     {
       "job_id": "MGL_03_delN_69_183",
@@ -44,9 +53,13 @@
       "ptm": 0.891,
       "complex_plddt": 0.913,
       "n_disulfides_formed": 4,
+      "n_native_disulfides": 4,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.2,
       "ca_rmsd_vs_wt_a": 2.107,
-      "tm_score_vs_wt": 0.6879
+      "tm_score_vs_wt": 0.6879,
+      "tm_score_construct_len": 0.9048,
+      "disulfide_audit": "C101-C183(2.09A,native); C136-C157(2.12A,native); C154-C173(2.25A,native); C158-C164(2.05A,native)"
     },
     {
       "job_id": "MGL_04_delC_30_145",
@@ -55,9 +68,13 @@
       "ptm": 0.7783,
       "complex_plddt": 0.8096,
       "n_disulfides_formed": 1,
+      "n_native_disulfides": 1,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 12.56,
       "ca_rmsd_vs_wt_a": 1.857,
-      "tm_score_vs_wt": 0.6638
+      "tm_score_vs_wt": 0.6638,
+      "tm_score_construct_len": 0.8517,
+      "disulfide_audit": "C45-C68(2.08A,native)"
     },
     {
       "job_id": "MGL_05_core_65_145",
@@ -66,9 +83,13 @@
       "ptm": 0.4519,
       "complex_plddt": 0.6337,
       "n_disulfides_formed": 1,
+      "n_native_disulfides": 0,
+      "n_non_native_disulfides": 1,
       "radius_gyration_a": 12.17,
       "ca_rmsd_vs_wt_a": 7.099,
-      "tm_score_vs_wt": 0.2297
+      "tm_score_vs_wt": 0.2297,
+      "tm_score_construct_len": 0.305,
+      "disulfide_audit": "C68-C136(2.28A,NON-NATIVE)"
     },
     {
       "job_id": "MGL_06_KO_C45A_C68A",
@@ -77,9 +98,13 @@
       "ptm": 0.9657,
       "complex_plddt": 0.9597,
       "n_disulfides_formed": 4,
+      "n_native_disulfides": 4,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.44,
       "ca_rmsd_vs_wt_a": 0.224,
-      "tm_score_vs_wt": 0.9977
+      "tm_score_vs_wt": 0.9977,
+      "tm_score_construct_len": 0.9977,
+      "disulfide_audit": "C101-C183(2.09A,native); C136-C157(2.15A,native); C154-C173(2.30A,native); C158-C164(2.09A,native)"
     },
     {
       "job_id": "MGL_07_KO_C101A_C183A",
@@ -88,9 +113,13 @@
       "ptm": 0.9634,
       "complex_plddt": 0.9567,
       "n_disulfides_formed": 4,
+      "n_native_disulfides": 4,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.43,
       "ca_rmsd_vs_wt_a": 0.235,
-      "tm_score_vs_wt": 0.9975
+      "tm_score_vs_wt": 0.9975,
+      "tm_score_construct_len": 0.9975,
+      "disulfide_audit": "C45-C68(2.02A,native); C136-C157(2.16A,native); C154-C173(2.30A,native); C158-C164(2.05A,native)"
     },
     {
       "job_id": "MGL_08_KO_Cknot_4x",
@@ -99,9 +128,13 @@
       "ptm": 0.9597,
       "complex_plddt": 0.9564,
       "n_disulfides_formed": 3,
+      "n_native_disulfides": 3,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.46,
       "ca_rmsd_vs_wt_a": 0.257,
-      "tm_score_vs_wt": 0.997
+      "tm_score_vs_wt": 0.997,
+      "tm_score_construct_len": 0.997,
+      "disulfide_audit": "C45-C68(2.07A,native); C101-C183(2.12A,native); C136-C157(2.16A,native)"
     },
     {
       "job_id": "MGL_09_KO_all10Cys",
@@ -110,9 +143,13 @@
       "ptm": 0.9593,
       "complex_plddt": 0.9517,
       "n_disulfides_formed": 0,
+      "n_native_disulfides": 0,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.39,
       "ca_rmsd_vs_wt_a": 0.33,
-      "tm_score_vs_wt": 0.9953
+      "tm_score_vs_wt": 0.9953,
+      "tm_score_construct_len": 0.9953,
+      "disulfide_audit": ""
     },
     {
       "job_id": "MGL_10_M_restricta",
@@ -121,9 +158,13 @@
       "ptm": 0.9564,
       "complex_plddt": 0.9412,
       "n_disulfides_formed": 5,
+      "n_native_disulfides": 5,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.53,
       "ca_rmsd_vs_wt_a": 0.642,
-      "tm_score_vs_wt": 0.9832
+      "tm_score_vs_wt": 0.9832,
+      "tm_score_construct_len": 0.9832,
+      "disulfide_audit": "C45-C68(1.94A,native); C101-C183(2.06A,native); C136-C157(2.14A,native); C154-C173(2.27A,native); C158-C164(2.09A,native)"
     },
     {
       "job_id": "MGL_11_M_sympodialis",
@@ -132,9 +173,13 @@
       "ptm": 0.9629,
       "complex_plddt": 0.9467,
       "n_disulfides_formed": 5,
+      "n_native_disulfides": 5,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.44,
-      "ca_rmsd_vs_wt_a": 2.359,
-      "tm_score_vs_wt": 0.8312
+      "ca_rmsd_vs_wt_a": 0.619,
+      "tm_score_vs_wt": 0.9724,
+      "tm_score_construct_len": 0.985,
+      "disulfide_audit": "C45-C68(1.99A,native); C101-C183(2.41A,native); C136-C157(2.15A,native); C154-C173(2.33A,native); C158-C164(2.04A,native)"
     },
     {
       "job_id": "MGL_12_M_furfur",
@@ -143,9 +188,13 @@
       "ptm": 0.9637,
       "complex_plddt": 0.952,
       "n_disulfides_formed": 5,
+      "n_native_disulfides": 5,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.4,
-      "ca_rmsd_vs_wt_a": 0.387,
-      "tm_score_vs_wt": 0.987
+      "ca_rmsd_vs_wt_a": 0.358,
+      "tm_score_vs_wt": 0.9877,
+      "tm_score_construct_len": 0.9942,
+      "disulfide_audit": "C45-C68(1.95A,native); C101-C183(2.35A,native); C136-C157(2.11A,native); C154-C173(2.28A,native); C158-C164(2.06A,native)"
     },
     {
       "job_id": "MGL_13_M_pachydermatis",
@@ -154,9 +203,13 @@
       "ptm": 0.9597,
       "complex_plddt": 0.9525,
       "n_disulfides_formed": 5,
+      "n_native_disulfides": 5,
+      "n_non_native_disulfides": 0,
       "radius_gyration_a": 13.46,
-      "ca_rmsd_vs_wt_a": 0.386,
-      "tm_score_vs_wt": 0.9873
+      "ca_rmsd_vs_wt_a": 0.346,
+      "tm_score_vs_wt": 0.9882,
+      "tm_score_construct_len": 0.9946,
+      "disulfide_audit": "C45-C68(2.06A,native); C101-C183(2.33A,native); C136-C157(2.18A,native); C154-C173(2.32A,native); C158-C164(2.08A,native)"
     }
   ],
   "suite_b_ppi": [
@@ -168,7 +221,12 @@
       "ptm": 0.9121,
       "min_interchain_dist_a": 2.061,
       "n_heavy_contacts_4p5a": 670,
-      "n_chain_b_interface_res": 51
+      "n_chain_b_interface_res": 51,
+      "topology_valid": true,
+      "z_proj_ic_to_ec_a": null,
+      "min_dist_to_ec_loops_a": null,
+      "gsgs_linker_contacts_4p5a": 0,
+      "topology_audit_note": "Crystallographic positive control (PDB 4KC3; canonical D1-D3 cytokine cradle)"
     },
     {
       "job_id": "PPI_02_MGL1304_x_FCER1A",
@@ -178,7 +236,12 @@
       "ptm": 0.7721,
       "min_interchain_dist_a": 2.38,
       "n_heavy_contacts_4p5a": 143,
-      "n_chain_b_interface_res": 8
+      "n_chain_b_interface_res": 8,
+      "topology_valid": false,
+      "z_proj_ic_to_ec_a": null,
+      "min_dist_to_ec_loops_a": null,
+      "gsgs_linker_contacts_4p5a": 0,
+      "topology_audit_note": "Sub-control IgE-control docking (11 D2 residues) sterically occluded by high-affinity IgE-Fc in vivo"
     },
     {
       "job_id": "PPI_03_MGL1304_x_CHRM3",
@@ -188,7 +251,12 @@
       "ptm": 0.7802,
       "min_interchain_dist_a": 2.245,
       "n_heavy_contacts_4p5a": 288,
-      "n_chain_b_interface_res": 23
+      "n_chain_b_interface_res": 23,
+      "topology_valid": false,
+      "z_proj_ic_to_ec_a": -21.17,
+      "min_dist_to_ec_loops_a": 28.7,
+      "gsgs_linker_contacts_4p5a": 73,
+      "topology_audit_note": "IMPOSSIBLE CYTOPLASMIC/LINKER ARTIFACT: MGL_1304 sits -21.2 A intracellular (28.7 A from EC loops) with 73 contacts on synthetic GSGS linker"
     },
     {
       "job_id": "PPI_01_MGL1304_x_MRGPRX2",
@@ -198,7 +266,12 @@
       "ptm": 0.6549,
       "min_interchain_dist_a": 2.012,
       "n_heavy_contacts_4p5a": 591,
-      "n_chain_b_interface_res": 40
+      "n_chain_b_interface_res": 40,
+      "topology_valid": true,
+      "z_proj_ic_to_ec_a": null,
+      "min_dist_to_ec_loops_a": null,
+      "gsgs_linker_contacts_4p5a": 0,
+      "topology_audit_note": "Negative ipTM (0.270); 354/591 (59.9%) contacts driven by disordered N-terminal tail (aa 1-25)"
     },
     {
       "job_id": "PPI_04_MGL1304_x_TLR2",
@@ -208,53 +281,66 @@
       "ptm": 0.7158,
       "min_interchain_dist_a": 2.445,
       "n_heavy_contacts_4p5a": 181,
-      "n_chain_b_interface_res": 16
+      "n_chain_b_interface_res": 16,
+      "topology_valid": true,
+      "z_proj_ic_to_ec_a": null,
+      "min_dist_to_ec_loops_a": null,
+      "gsgs_linker_contacts_4p5a": 0,
+      "topology_audit_note": "Negative ipTM non-binder"
     }
   ],
   "suite_c_chembl_validation": {
     "all_chembl_incl_censored": {
-      "n_pairs": 31,
-      "spearman_rho": 0.8005,
-      "spearman_p": 6.423146624331138e-08,
-      "pearson_r": 0.7708,
-      "pearson_p": 3.9238411098109354e-07,
-      "mae_log_units": 0.636,
-      "auroc_potent_p7_pic50": 0.8988,
-      "auroc_potent_p7_prob": 0.875
+      "n_pairs": 37,
+      "n_censored_low": 5,
+      "spearman_rho": 0.8445,
+      "spearman_p": 5.073446686855098e-11,
+      "pearson_r": 0.8259,
+      "pearson_p": 3.109292563752417e-10,
+      "mae_log_units": 0.736,
+      "auroc_potent_p7_pic50": 0.9263,
+      "auroc_potent_p7_prob": 0.9295
     },
     "exact_chembl_only": {
-      "n_pairs": 31,
-      "spearman_rho": 0.8005,
-      "spearman_p": 6.423146624331138e-08,
-      "pearson_r": 0.7708,
-      "pearson_p": 3.9238411098109354e-07,
-      "mae_log_units": 0.636
+      "n_pairs": 32,
+      "n_censored_low": 0,
+      "spearman_rho": 0.7992,
+      "spearman_p": 4.135182745830068e-08,
+      "pearson_r": 0.7462,
+      "pearson_p": 9.44633462149041e-07,
+      "mae_log_units": 0.68,
+      "auroc_potent_p7_pic50": 0.8958,
+      "auroc_potent_p7_prob": 0.8906
     }
   },
   "suite_c_per_receptor": {
     "HRH1_dICL3": {
       "n_drugs": 24,
+      "n_cifs_archived": 2,
       "top3_by_boltz_pic50": [
         {
           "drug": "Cyproheptadine",
           "boltz_pic50": 8.6641,
           "affinity_prob": 0.97286,
           "ligand_iptm": 0.9813,
-          "min_pocket_dist_a": 2.819
+          "min_pocket_dist_a": 2.819,
+          "cif_archived": false
         },
         {
           "drug": "Doxepin",
           "boltz_pic50": 8.5501,
           "affinity_prob": 0.95814,
           "ligand_iptm": 0.9883,
-          "min_pocket_dist_a": 2.738
+          "min_pocket_dist_a": 2.738,
+          "cif_archived": false
         },
         {
           "drug": "Ketotifen",
           "boltz_pic50": 8.3973,
           "affinity_prob": 0.93548,
           "ligand_iptm": 0.987,
-          "min_pocket_dist_a": 2.819
+          "min_pocket_dist_a": 2.819,
+          "cif_archived": false
         }
       ],
       "top3_by_prob": [
@@ -263,50 +349,62 @@
           "boltz_pic50": 8.6641,
           "affinity_prob": 0.97286,
           "ligand_iptm": 0.9813,
-          "min_pocket_dist_a": 2.819
+          "min_pocket_dist_a": 2.819,
+          "cif_archived": false
         },
         {
           "drug": "Clozapine",
           "boltz_pic50": 8.382,
           "affinity_prob": 0.97234,
           "ligand_iptm": 0.9771,
-          "min_pocket_dist_a": 2.733
+          "min_pocket_dist_a": 2.733,
+          "cif_archived": false
         },
         {
           "drug": "Desloratadine",
           "boltz_pic50": 8.3288,
           "affinity_prob": 0.96717,
           "ligand_iptm": 0.9853,
-          "min_pocket_dist_a": 2.673
+          "min_pocket_dist_a": 2.673,
+          "cif_archived": false
         }
       ],
-      "chembl_n": 15,
-      "chembl_spearman_rho": 0.8464,
-      "chembl_spearman_p": 6.923823609737214e-05
+      "chembl_all_n": 17,
+      "chembl_all_spearman_rho": 0.8939,
+      "chembl_all_spearman_p": 1.3222019718134134e-06,
+      "chembl_all_mae": 0.71,
+      "chembl_exact_n": 15,
+      "chembl_exact_spearman_rho": 0.8464,
+      "chembl_exact_spearman_p": 6.923823609737214e-05,
+      "chembl_exact_mae": 0.704
     },
     "CHRM3_dICL3": {
       "n_drugs": 24,
+      "n_cifs_archived": 5,
       "top3_by_boltz_pic50": [
         {
           "drug": "Glycopyrrolate",
           "boltz_pic50": 8.6438,
           "affinity_prob": 0.98736,
           "ligand_iptm": 0.9857,
-          "min_pocket_dist_a": 3.529
+          "min_pocket_dist_a": null,
+          "cif_archived": false
         },
         {
           "drug": "Oxybutynin",
           "boltz_pic50": 8.2193,
           "affinity_prob": 0.91996,
           "ligand_iptm": 0.9735,
-          "min_pocket_dist_a": 3.071
+          "min_pocket_dist_a": 2.669,
+          "cif_archived": true
         },
         {
           "drug": "Clozapine",
           "boltz_pic50": 8.0907,
           "affinity_prob": 0.99656,
           "ligand_iptm": 0.9854,
-          "min_pocket_dist_a": 3.33
+          "min_pocket_dist_a": null,
+          "cif_archived": false
         }
       ],
       "top3_by_prob": [
@@ -315,50 +413,62 @@
           "boltz_pic50": 8.0907,
           "affinity_prob": 0.99656,
           "ligand_iptm": 0.9854,
-          "min_pocket_dist_a": 3.33
+          "min_pocket_dist_a": null,
+          "cif_archived": false
         },
         {
           "drug": "Glycopyrrolate",
           "boltz_pic50": 8.6438,
           "affinity_prob": 0.98736,
           "ligand_iptm": 0.9857,
-          "min_pocket_dist_a": 3.529
+          "min_pocket_dist_a": null,
+          "cif_archived": false
         },
         {
           "drug": "Olanzapine",
           "boltz_pic50": 7.5133,
           "affinity_prob": 0.96073,
           "ligand_iptm": 0.9855,
-          "min_pocket_dist_a": 3.269
+          "min_pocket_dist_a": 3.04,
+          "cif_archived": true
         }
       ],
-      "chembl_n": 12,
-      "chembl_spearman_rho": 0.8021,
-      "chembl_spearman_p": 0.0016965328946357112
+      "chembl_all_n": 16,
+      "chembl_all_spearman_rho": 0.8189,
+      "chembl_all_spearman_p": 0.00010475984439437374,
+      "chembl_all_mae": 0.813,
+      "chembl_exact_n": 13,
+      "chembl_exact_spearman_rho": 0.8116,
+      "chembl_exact_spearman_p": 0.0007565232992187424,
+      "chembl_exact_mae": 0.697
     },
     "BTK_KD": {
       "n_drugs": 24,
+      "n_cifs_archived": 3,
       "top3_by_boltz_pic50": [
         {
           "drug": "Ibrutinib",
           "boltz_pic50": 9.0636,
           "affinity_prob": 0.97823,
           "ligand_iptm": 0.9893,
-          "min_pocket_dist_a": 1.776
+          "min_pocket_dist_a": 1.776,
+          "cif_archived": true
         },
         {
           "drug": "Fenebrutinib",
           "boltz_pic50": 8.4474,
           "affinity_prob": 0.92128,
           "ligand_iptm": 0.9836,
-          "min_pocket_dist_a": 2.641
+          "min_pocket_dist_a": 2.641,
+          "cif_archived": false
         },
         {
           "drug": "Rilzabrutinib",
           "boltz_pic50": 8.3764,
           "affinity_prob": 0.935,
           "ligand_iptm": 0.9645,
-          "min_pocket_dist_a": 2.928
+          "min_pocket_dist_a": 2.928,
+          "cif_archived": true
         }
       ],
       "top3_by_prob": [
@@ -367,52 +477,70 @@
           "boltz_pic50": 9.0636,
           "affinity_prob": 0.97823,
           "ligand_iptm": 0.9893,
-          "min_pocket_dist_a": 1.776
+          "min_pocket_dist_a": 1.776,
+          "cif_archived": true
         },
         {
           "drug": "Rilzabrutinib",
           "boltz_pic50": 8.3764,
           "affinity_prob": 0.935,
           "ligand_iptm": 0.9645,
-          "min_pocket_dist_a": 2.928
+          "min_pocket_dist_a": 2.928,
+          "cif_archived": true
         },
         {
           "drug": "Fenebrutinib",
           "boltz_pic50": 8.4474,
           "affinity_prob": 0.92128,
           "ligand_iptm": 0.9836,
-          "min_pocket_dist_a": 2.641
+          "min_pocket_dist_a": 2.641,
+          "cif_archived": false
         }
       ],
-      "chembl_n": 4,
-      "chembl_spearman_rho": -0.6325,
-      "chembl_spearman_p": 0.367544467966324,
+      "chembl_all_n": 4,
+      "chembl_all_spearman_rho": -0.6325,
+      "chembl_all_spearman_p": 0.367544467966324,
+      "chembl_all_mae": 0.539,
+      "chembl_exact_n": 4,
+      "chembl_exact_spearman_rho": -0.6325,
+      "chembl_exact_spearman_p": 0.367544467966324,
+      "chembl_exact_mae": 0.539,
       "btk_class_auroc_prob": 1.0,
-      "btk_class_auroc_pic50": 1.0
+      "btk_class_auroc_pic50": 1.0,
+      "cys481_noncovalent_distances_a": {
+        "Remibrutinib": 1.593,
+        "Rilzabrutinib": 3.133,
+        "Fenebrutinib": null,
+        "Ibrutinib": 1.776
+      }
     },
     "MRGPRX2": {
       "n_drugs": 24,
+      "n_cifs_archived": 1,
       "top3_by_boltz_pic50": [
         {
           "drug": "Rilzabrutinib",
           "boltz_pic50": 7.6394,
           "affinity_prob": 0.50767,
           "ligand_iptm": 0.9545,
-          "min_pocket_dist_a": 2.599
+          "min_pocket_dist_a": 2.599,
+          "cif_archived": false
         },
         {
           "drug": "Fenebrutinib",
           "boltz_pic50": 7.3033,
           "affinity_prob": 0.07171,
           "ligand_iptm": 0.7503,
-          "min_pocket_dist_a": 4.613
+          "min_pocket_dist_a": 4.613,
+          "cif_archived": false
         },
         {
           "drug": "Remibrutinib",
           "boltz_pic50": 6.7967,
           "affinity_prob": 0.0692,
           "ligand_iptm": 0.8939,
-          "min_pocket_dist_a": 2.662
+          "min_pocket_dist_a": 2.662,
+          "cif_archived": false
         }
       ],
       "top3_by_prob": [
@@ -421,23 +549,34 @@
           "boltz_pic50": 5.6445,
           "affinity_prob": 0.64765,
           "ligand_iptm": 0.9487,
-          "min_pocket_dist_a": 2.739
+          "min_pocket_dist_a": 2.739,
+          "cif_archived": false
         },
         {
           "drug": "Clozapine",
           "boltz_pic50": 5.9348,
           "affinity_prob": 0.63489,
           "ligand_iptm": 0.8744,
-          "min_pocket_dist_a": 2.97
+          "min_pocket_dist_a": 2.97,
+          "cif_archived": false
         },
         {
           "drug": "Cyproheptadine",
           "boltz_pic50": 5.5638,
           "affinity_prob": 0.57388,
           "ligand_iptm": 0.9418,
-          "min_pocket_dist_a": 3.059
+          "min_pocket_dist_a": 3.059,
+          "cif_archived": false
         }
-      ]
+      ],
+      "ep262_pocket_audit": {
+        "ligand_iptm": 0.9548,
+        "boltz_pic50": 6.0339,
+        "affinity_prob": 0.22492,
+        "subpocket1_e164_d184_min_dist_a": 5.637,
+        "subpocket2_f239_f257_min_dist_a": 2.207,
+        "subpocket2_clash_note": "Phe239.CE2...F24 = 2.21 A and Phe257.O...F21 = 2.35 A (mild sub-vdW contacts in unminimized diffusion pose; EP262 archived NVIDIA L4 run used connectivity SMILES)"
+      }
     }
   }
 }

@@ -1,12 +1,11 @@
-nct_id,title,status,phases,enrollment,start_date,interventions,mechanistic_axis
-NCT04513548,Study of Mechanism of Action of Ligelizumab (QGE031) in Patients With Chronic Urticaria,TERMINATED,PHASE1,11,2020-08-05,Ligelizumab; Placebo,Axis_A_IgE
-NCT04853992,Trial to Assess the Efficacy and Safety of LEO 152020 in Adult Patients With Cholinergic Urticaria,COMPLETED,PHASE2,20,2021-05-10,LEO 152020; LEO 152020 placebo,Downstream_Histamine_Other
-NCT02012387,Efficacy Study of Omalizumab in Cholinergic Urticaria,COMPLETED,PHASE2,24,2014-01,Active; Placebo; Open labeled,Axis_A_IgE
-NCT04548869,"A Single Dose Study of the Safety, Pharmacokinetics and Pharmacodynamics of CDX-0159 in Patients With Cold Contact Urticaria, Symptomatic Dermographism, or Cholinergic Urticaria",COMPLETED,PHASE1,41,2020-11-24,CDX-0159,Axis_B_MastCell_KIT_MRGPRX2
-NCT01916967,An Efficacy and Safety Study of Desloratadine (MK-4117) in Japanese Participants With Chronic Urticaria (MK-4117-201),COMPLETED,PHASE3,239,2013-08-27,Desloratadine; Placebo,Downstream_Histamine_Other
-NCT06948188,Identification of Subpopulations of Patients With Cholinergic Urticaria Based on Infrared Exposure Test Results.,NOT_YET_RECRUITING,NA,50,2025-05-30,Infrared exposure test,Diagnostic_or_Other
-NCT03749148,Cholinergic Urticaria - Efficacy of Dupilumab,COMPLETED,PHASE2,48,2018-12-10,Dupilumab; Placebo,Axis_A_IL4R
-NCT05024058,Study of Efficacy and Safety of Ligelizumab in Adolescents and Adults With Chronic Inducible Urticaria Who Remain Symptomatic Despite Treatment With H1- Antihistamines,TERMINATED,PHASE3,39,2021-11-16,Ligelizumab; Placebo,Axis_A_IgE
-NCT06865651,Study of Remibrutinib (LOU064) Efficacy and Safety and Exploration of Its Mechanism of Action in Participants With Chronic Urticaria,RECRUITING,PHASE2,44,2025-05-22,Remibrutinib; Placebo,Axis_A_BTK
-NCT06201780,Assessment of Serum Levels of Janus Kinase 1 and 2 in Patients With Cholinergic Urticaria,UNKNOWN,NA,90,2023-12-15,serum levels of Janus Kinase 1and 2,Diagnostic_or_Other
-NCT05976243,"A Study to Investigate Efficacy, Safety, and Tolerability of Remibrutinib Compared With Placebo in Adults With CINDU Inadequately Controlled by H1-antihistamines",ACTIVE_NOT_RECRUITING,PHASE3,362,2023-12-07,Remibrutinib; Placebo,Axis_A_BTK
+nct_id,title,study_type,primary_purpose,status,phases,enrollment,start_date,interventions,excludes_anhidrosis,mechanistic_axis
+NCT04513548,Study of Mechanism of Action of Ligelizumab (QGE031) in Patients With Chronic Urticaria,INTERVENTIONAL,BASIC_SCIENCE,TERMINATED,PHASE1,11,2020-08-05,Ligelizumab; Placebo,False,Axis_A_IgE
+NCT04853992,Trial to Assess the Efficacy and Safety of LEO 152020 in Adult Patients With Cholinergic Urticaria,INTERVENTIONAL,TREATMENT,COMPLETED,PHASE2,20,2021-05-10,LEO 152020; LEO 152020 placebo,False,Downstream_Histamine_Other
+NCT02012387,Efficacy Study of Omalizumab in Cholinergic Urticaria,INTERVENTIONAL,TREATMENT,COMPLETED,PHASE2,24,2014-01,Active; Placebo; Open labeled,False,Axis_A_IgE
+NCT04548869,"A Single Dose Study of the Safety, Pharmacokinetics and Pharmacodynamics of CDX-0159 in Patients With Cold Contact Urticaria, Symptomatic Dermographism, or Cholinergic Urticaria",INTERVENTIONAL,TREATMENT,COMPLETED,PHASE1,41,2020-11-24,CDX-0159,False,Axis_B_MastCell_KIT_MRGPRX2
+NCT06948188,Identification of Subpopulations of Patients With Cholinergic Urticaria Based on Infrared Exposure Test Results.,INTERVENTIONAL,DIAGNOSTIC,NOT_YET_RECRUITING,NA,50,2025-05-30,Infrared exposure test,False,Interventional_Diagnostic
+NCT03749148,Cholinergic Urticaria - Efficacy of Dupilumab,INTERVENTIONAL,TREATMENT,COMPLETED,PHASE2,48,2018-12-10,Dupilumab; Placebo,False,Axis_A_IL4R
+NCT05024058,Study of Efficacy and Safety of Ligelizumab in Adolescents and Adults With Chronic Inducible Urticaria Who Remain Symptomatic Despite Treatment With H1- Antihistamines,INTERVENTIONAL,TREATMENT,TERMINATED,PHASE3,39,2021-11-16,Ligelizumab; Placebo,True,Axis_A_IgE
+NCT06865651,Study of Remibrutinib (LOU064) Efficacy and Safety and Exploration of Its Mechanism of Action in Participants With Chronic Urticaria,INTERVENTIONAL,BASIC_SCIENCE,RECRUITING,PHASE2,44,2025-05-22,Remibrutinib; Placebo,False,Axis_A_BTK
+NCT06201780,Assessment of Serum Levels of Janus Kinase 1 and 2 in Patients With Cholinergic Urticaria,INTERVENTIONAL,DIAGNOSTIC,UNKNOWN,NA,90,2023-12-15,serum levels of Janus Kinase 1and 2,False,Interventional_Diagnostic
+NCT05976243,"A Study to Investigate Efficacy, Safety, and Tolerability of Remibrutinib Compared With Placebo in Adults With CINDU Inadequately Controlled by H1-antihistamines",INTERVENTIONAL,TREATMENT,ACTIVE_NOT_RECRUITING,PHASE3,362,2023-12-07,Remibrutinib; Placebo,True,Axis_A_BTK
