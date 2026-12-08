@@ -1,0 +1,873 @@
+{
+  "schema": "08-cholu-boltz2-gpu-v1",
+  "total_jobs": 114,
+  "receptors": {
+    "HRH1_dICL3": {
+      "uniprot": "P35367",
+      "note": "Human HRH1 7TM core (1-225 + GSGS + 405-487; crystal-style ICL3 excision matching PDB 3RZE/7DFL)",
+      "seq": "MSLPNSSCLLEDKMCEGNKTTMASPQLMPLVVVLSTICLVTVGLNLLVLYAVRSERKLHTVGNLYIVSLSVADLIVGAVVMPMNILYLLMSKWSLGRPLCLFWLSMDYVASTASIFSVFILCIDRYRSVQQPLRYLKYRTKTRASATILGAWFLSFLWVIPILGWNHFMQQTSVRREDKCETDFYDVTWFKVMTAIINFYLPTLLMLWFYAKIYKAVRQHCQHREGSGSLHMNRERKAAKQLGFIMAAFILCWIPYFIFFMVIAFCKNCCNEHLHMFTIWLGYINSTLNPLIYPLCNENFKKTFKRILHIRS",
+      "pocket_residues": [
+        107,
+        158,
+        198
+      ]
+    },
+    "CHRM3_dICL3": {
+      "uniprot": "P20309",
+      "note": "Human CHRM3 7TM core (55-260 + GSGS + 480-565; crystal-style N-term/ICL3 excision matching PDB 4DAJ/8E9Z)",
+      "seq": "TTDDPLGGHTVWQVVFIAFLTGILALVTIIGNILVIVSFKVNKQLKTVNNYFLLSLACADLIIGVISMNLFTTYIIMNRWALGNLACDLWLAIDYVASNASVMNLLVISFDRYFSITRPLTYRAKRTTKRAGVMIGLAWVISFVLWAPAILFWQYFVGKRTVPPGECFIQFLSEPTITFGTAIAAFYMPVTIMTILYWRIYKETEKGSGSRMSLVKEKKAAQTLSAILLAFIITWTPYNIMVLVNTFCDSCIPKTFWNLGYWLCYINSTVNPVCYALCNKTFRTTFKMLLLCQCDK",
+      "pocket_residues": [
+        93,
+        94,
+        238
+      ]
+    },
+    "BTK_KD": {
+      "uniprot": "Q06187",
+      "note": "Human BTK catalytic kinase domain (382-659; matching remibrutinib/ibrutinib crystal structures)",
+      "seq": "KNAPSTAGLGYGSWEIDPKDLTFLKELGTGQFGVVKYGKWRGQYDVAIKMIKEGSMSEDEFIEEAKVMMNLSHEKLVQLYGVCTKQRPIFIITEYMANGCLLNYLREMRHRFQTQQLLEMCKDVCEAMEYLESKQFLHRDLAARNCLVNDQGVVKVSDFGLSRYVLDDEYTSSVGSKFPVRWSPPEVLMYSKFSSKSDIWAFGVLMWEIYSLGKMPYERFTNSETAEHIAQGLRLYRPHLASEKVYTIMYSCWHEKADERPTFKILLSNILDVMDEES",
+      "pocket_residues": [
+        96,
+        100,
+        158
+      ]
+    },
+    "MRGPRX2": {
+      "uniprot": "Q96LB1",
+      "note": "Full-length human MRGPRX2 (1-330; matching cryo-EM PDB 7S8L/7VV0)",
+      "seq": "MDPTTPAWGTESTTVNGNDQALLLLCGKETLIPVFLILFIALVGLVGNGFVLWLLGFRMRRNAFSVYVLSLAGADFLFLCFQIINCLVYLSNFFCSISINFPSFFTTVMTCAYLAGLSMLSTVSTERCLSVLWPIWYRCRRPRHLSAVVCVLLWALSLLLSILEGKFCGFLFSDGDSGWCQTFDFITAAWLIFLFMVLCGSSLALLVRILCGSRGLPLTRLYLTILLTVLVFLLCGLPFGIQWFLILWIWKDSDVLFCHIHPVSVVLSSLNSSANPIIYFFVGSFRKQWRLQQPILKLALQRALQDIAEVDHSEGCFRQGTPEMSRSSLV",
+      "pocket_residues": [
+        164,
+        184
+      ]
+    }
+  },
+  "suite_a_mgl1304": [
+    {
+      "job_id": "MGL_01_full_precursor",
+      "group": "MGL_WT",
+      "desc": "M. globosa MGL_1304 full precursor (1-183)",
+      "seq": "MVSLNIFSAAFVASLASAVFAAPSALERRAAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "MGL_02_mature_WT",
+      "group": "MGL_WT",
+      "desc": "M. globosa MGL_1304 mature 17-kDa allergen (30-183)",
+      "seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "MGL_03_delN_69_183",
+      "group": "MGL_Trunc",
+      "desc": "N-term truncation (69-183; deletes Cys45-Cys68 clamp)",
+      "seq": "TKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "MGL_04_delC_30_145",
+      "group": "MGL_Trunc",
+      "desc": "C-term truncation (30-145; deletes Cys101-183 staple & C-knot)",
+      "seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVEL"
+    },
+    {
+      "job_id": "MGL_05_core_65_145",
+      "group": "MGL_Trunc",
+      "desc": "Central linear peptide (65-145; Hiragun JACI 2013 IgE-null)",
+      "seq": "RSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVEL"
+    },
+    {
+      "job_id": "MGL_06_KO_C45A_C68A",
+      "group": "MGL_CysKO",
+      "desc": "Single N-term disulfide KO (C45A/C68A)",
+      "seq": "AAPDNTVWVTSVADHALILPRHKMSVGDSESPGNMRSFATKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "MGL_07_KO_C101A_C183A",
+      "group": "MGL_CysKO",
+      "desc": "Single C-term staple KO (C101A/C183A)",
+      "seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGAINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDA"
+    },
+    {
+      "job_id": "MGL_08_KO_Cknot_4x",
+      "group": "MGL_CysKO",
+      "desc": "C-term cystine-knot KO (C154A/C173A/C158A/C164A)",
+      "seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRAAIRCAYDPSDADVSQDEAGAETVIPGKYDC"
+    },
+    {
+      "job_id": "MGL_09_KO_all10Cys",
+      "group": "MGL_CysKO",
+      "desc": "All 10 Cys->Ala (simulating reduced E. coli TF-rMGL_1304)",
+      "seq": "AAPDNTVWVTSVADHALILPRHKMSVGDSESPGNMRSFATKPYSSKQGQLASDFWTKAHFKKTDKYVQITGAINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVALGYSSYVELVEPAGNRAAIRAAYDPSDADVSQDEAGAETVIPGKYDA"
+    },
+    {
+      "job_id": "MGL_10_M_restricta",
+      "group": "Malassezia_Orth",
+      "desc": "M. restricta A0A3G2S4X5 mature (#1 human skin fungus)",
+      "seq": "AAPDNQVWVTSVADHCLILPRHRMSIGDSESPGNMRSFCTKPYSSSQGQLSSNFWKKAHFKKTDSYVQLTGCINPSAQSTLLSDDDGGQYDSNGGEGGRGNPEGSVCLGYASYVQFVEPSGNRACIRCCKNPHECDIAHDEDGCENAIPGNYSCE"
+    },
+    {
+      "job_id": "MGL_11_M_sympodialis",
+      "group": "Malassezia_Orth",
+      "desc": "M. sympodialis O93972 mature (Mala s 8 allergen)",
+      "seq": "ASPDNQVWVTSASDYCLILPRHRESIGDSESPGRMRSFCSKPYDSSQGQINPGFWKEVHFKKTKNYVQLTGCINPRVQSTLLSHDDGGQYDSNGNGGVGNPEGSVCLGYSSYVELVEPSDGKACIRCCVNDKYCDVGHDEDGCEAVIPGQYC"
+    },
+    {
+      "job_id": "MGL_12_M_furfur",
+      "group": "Malassezia_Orth",
+      "desc": "M. furfur A0ABY8ETV4 mature",
+      "seq": "ASPSKQVWVTSASDHCLILPKNRQTIGDSEHPGGMKSYCTKPYSSEQGKLNSGFWSEVHFKKTDKYAQLTGCINPKVQSTLVSNDDGGQYDSNGGDGGKGNPRGSVCLGYASYVEIVEPRDRRACIRCCHNPADCDISNDEAGCPAVIPGKYC"
+    },
+    {
+      "job_id": "MGL_13_M_pachydermatis",
+      "group": "Malassezia_Orth",
+      "desc": "M. pachydermatis A0A0N0RRY9 mature",
+      "seq": "TTPDNQVWVTSVADHCMILPRHKMSIGDSEQPGGMKSYCTKPYDKSQGHLASDFWSEVHFKKTKHYVQLTGCIRPEVQSTLLRKDDGGQYDSNGGDGGRGNPRDSVCLGYSSYVELVEPTARRACIRCCVDDKYCNVNNDEDGCESVIPGQYC"
+    }
+  ],
+  "suite_b_ppi": [
+    {
+      "job_id": "PPI_01_MGL1304_x_MRGPRX2",
+      "desc": "Mature MGL_1304 + Human MRGPRX2 (direct non-IgE test)",
+      "chain_a_name": "MRGPRX2",
+      "chain_a_seq": "MDPTTPAWGTESTTVNGNDQALLLLCGKETLIPVFLILFIALVGLVGNGFVLWLLGFRMRRNAFSVYVLSLAGADFLFLCFQIINCLVYLSNFFCSISINFPSFFTTVMTCAYLAGLSMLSTVSTERCLSVLWPIWYRCRRPRHLSAVVCVLLWALSLLLSILEGKFCGFLFSDGDSGWCQTFDFITAAWLIFLFMVLCGSSLALLVRILCGSRGLPLTRLYLTILLTVLVFLLCGLPFGIQWFLILWIWKDSDVLFCHIHPVSVVLSSLNSSANPIIYFFVGSFRKQWRLQQPILKLALQRALQDIAEVDHSEGCFRQGTPEMSRSSLV",
+      "chain_b_name": "MGL_1304",
+      "chain_b_seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "PPI_02_MGL1304_x_FCER1A",
+      "desc": "Mature MGL_1304 + Human Fc\u03b5RI\u03b1 ectodomain (26-205, IgE-dependence control)",
+      "chain_a_name": "FCER1A_ecto",
+      "chain_a_seq": "VPQKPKVSLNPPWNRIFKGENVTLTCNGNNFFEVSSTKWFHNGSLSEETNSSLNIVNAKFEDSGEYKCQHQQVNESEPVYLEVFSDWLLLQASAEVVMEGQPLFLRCHGWRNWDVYKVIYYKDGEALKYWYENHNISITNATVEDSGTYYCTGKVWQLDYESEPLNITVIKAPREKYWLQ",
+      "chain_b_name": "MGL_1304",
+      "chain_b_seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "PPI_03_MGL1304_x_CHRM3",
+      "desc": "Mature MGL_1304 + Human CHRM3 dICL3 (direct eccrine blockade test)",
+      "chain_a_name": "CHRM3_dICL3",
+      "chain_a_seq": "TTDDPLGGHTVWQVVFIAFLTGILALVTIIGNILVIVSFKVNKQLKTVNNYFLLSLACADLIIGVISMNLFTTYIIMNRWALGNLACDLWLAIDYVASNASVMNLLVISFDRYFSITRPLTYRAKRTTKRAGVMIGLAWVISFVLWAPAILFWQYFVGKRTVPPGECFIQFLSEPTITFGTAIAAFYMPVTIMTILYWRIYKETEKGSGSRMSLVKEKKAAQTLSAILLAFIITWTPYNIMVLVNTFCDSCIPKTFWNLGYWLCYINSTVNPVCYALCNKTFRTTFKMLLLCQCDK",
+      "chain_b_name": "MGL_1304",
+      "chain_b_seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "PPI_04_MGL1304_x_TLR2",
+      "desc": "Mature MGL_1304 + Human TLR2 ectodomain (21-588, innate fungal sensing)",
+      "chain_a_name": "TLR2_ecto",
+      "chain_a_seq": "ESSNQASLSCDRNGICKGSSGSLNSIPSGLTEAVKSLDLSNNRITYISNSDLQRCVNLQALVLTSNGINTIEEDSFSSLGSLEHLDLSYNYLSNLSSSWFKPLSSLTFLNLLGNPYKTLGETSLFSHLTKLQILRVGNMDTFTKIQRKDFAGLTFLEELEIDASDLQSYEPKSLKSIQNVSHLILHMKQHILLLEIFVDVTSSVECLELRDTDLDTFHFSELSTGETNSLIKKFTFRNVKITDESLFQVMKLLNQISGLLELEFDDCTLNGVGNFRASDNDRVIDPGKVETLTIRRLHIPRFYLFYDLSTLYSLTERVKRITVENSKVFLVPCLLSQHLKSLEYLDLSENLMVEEYLKNSACEDAWPSLQTLILRQNHLASLEKTGETLLTLKNLTNIDISKNSFHSMPETCQWPEKMKYLNLSSTRIHSVTGCIPKTLEILDVSNNNLNLFSLNLPQLKELYISRNKLMTLPDASLLPMLLVLKISRNAITTFSKEQLDSFHTLKTLEAGGNNFICSCEFLSFTQEQQALAKVLIDWPANYLCDSPSHVRGQQVQDVRLSVSECHRT",
+      "chain_b_name": "MGL_1304",
+      "chain_b_seq": "AAPDNTVWVTSVADHCLILPRHKMSVGDSESPGNMRSFCTKPYSSKQGQLASDFWTKAHFKKTDKYVQITGCINPNVQSTLLSNDEGGQYDSNGGEGGRGNPAGSVCLGYSSYVELVEPAGNRACIRCCYDPSDCDVSQDEAGCETVIPGKYDC"
+    },
+    {
+      "job_id": "PPI_05_POSCTRL_IL33_x_IL1RL1",
+      "desc": "Positive calibration control: Human IL-33 (112-270) + IL1RL1/ST2 ectodomain (19-328, PDB 4KC3)",
+      "chain_a_name": "IL1RL1_ecto",
+      "chain_a_seq": "KFSKQSWGLENEALIVRCPRQGKPSYTVDWYYSQTNKSIPTQERNRVFASGQLLKFLPAAVADSGIYTCIVRSPTFNRTGYANVTIYKKQSDCNVPDYLMYSTVSGSEKNSKIYCPTIDLYNWTAPLEWFKNCQALQGSRYRAHKSFLVIDNVMTEDAGDYTCKFIHNENGANYSVTATRSFTVKDEQGFSLFPVIGAPAQNEIKEVEIGKNANLTCSACFGKGTQFLAAVLWQLNGTKITDFGEPRIQQEEGQNQSFSNGLACLDMVLRIADVKEEDLLLQYDCLALNLHGLRRHTVRLSRKNPIDHHS",
+      "chain_b_name": "IL33_mature",
+      "chain_b_seq": "SITGISPITEYLASLSTYNDQSITFALEDESYEIYVEDLKKDEKKDKVLLSYYESQHPSNESGDGVDGKMLMVTLSPTKDFWLHANNKEHSVELHKCEKPLPDQAFFVLHNMHSNCVSFECKTDPGVFIGVKDNHLALIKVDSSENLCTENILFKLSET"
+    }
+  ],
+  "suite_c_drugs": [
+    {
+      "job_id": "DRUG_HRH1_dICL3__Cetirizine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Cetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Levocetirizine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Levocetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Fexofenadine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Fexofenadine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Bilastine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Bilastine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CCOCCn1c(C2CCN(CCc3ccc(C(C)(C)C(=O)O)cc3)CC2)nc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Desloratadine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Desloratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Ebastine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Ebastine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Loratadine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Loratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Rupatadine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Rupatadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Cc1cncc(CN2CCC(=C3c4ccc(Cl)cc4CCc4cccnc43)CC2)c1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Ketotifen",
+      "receptor": "HRH1_dICL3",
+      "drug": "Ketotifen",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Hydroxyzine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Hydroxyzine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Diphenhydramine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Diphenhydramine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCOC(c1ccccc1)c1ccccc1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Cyproheptadine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Cyproheptadine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN1CCC(=C2c3ccccc3C=Cc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Promethazine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Promethazine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CC(CN1c2ccccc2Sc2ccccc21)N(C)C"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Doxepin",
+      "receptor": "HRH1_dICL3",
+      "drug": "Doxepin",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCC=C1c2ccccc2COc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Olanzapine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Olanzapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Clozapine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Clozapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Oxybutynin",
+      "receptor": "HRH1_dICL3",
+      "drug": "Oxybutynin",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "CCN(CC)CC#CCOC(=O)C(O)(c1ccccc1)C1CCCCC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Glycopyrrolate",
+      "receptor": "HRH1_dICL3",
+      "drug": "Glycopyrrolate",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "C[N+]1(C)CCC(OC(=O)C(O)(c2ccccc2)C2CCCC2)C1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Remibrutinib",
+      "receptor": "HRH1_dICL3",
+      "drug": "Remibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N(C)CCOc1c(N)ncnc1-c1cc(F)cc(NC(=O)c2ccc(C3CC3)cc2F)c1C"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Rilzabrutinib",
+      "receptor": "HRH1_dICL3",
+      "drug": "Rilzabrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "CC(C)(/C=C(\\C#N)C(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3F)c3c(N)ncnc32)C1)N1CCN(C2COC2)CC1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Fenebrutinib",
+      "receptor": "HRH1_dICL3",
+      "drug": "Fenebrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C[C@H]1CN(C2COC2)CCN1c1ccc(Nc2cc(-c3ccnc(N4CCn5c(cc6c5CC(C)(C)C6)C4=O)c3CO)cn(C)c2=O)nc1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Ibrutinib",
+      "receptor": "HRH1_dICL3",
+      "drug": "Ibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__EP262",
+      "receptor": "HRH1_dICL3",
+      "drug": "EP262",
+      "drug_class": "AxisB_MRGPRX2",
+      "smiles": "C1CC(CC(C1)NC(=O)C2=CN(N=C2Cl)CC(F)(F)F)NC3=CC(=NC4=C3C=C(C=C4)Cl)C(F)(F)F"
+    },
+    {
+      "job_id": "DRUG_HRH1_dICL3__Pilocarpine",
+      "receptor": "HRH1_dICL3",
+      "drug": "Pilocarpine",
+      "drug_class": "Sudomotor_Agonist",
+      "smiles": "CC[C@@H]1C(=O)OC[C@@H]1Cc1cncn1C"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Cetirizine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Cetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Levocetirizine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Levocetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Fexofenadine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Fexofenadine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Bilastine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Bilastine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CCOCCn1c(C2CCN(CCc3ccc(C(C)(C)C(=O)O)cc3)CC2)nc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Desloratadine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Desloratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Ebastine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Ebastine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Loratadine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Loratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Rupatadine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Rupatadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Cc1cncc(CN2CCC(=C3c4ccc(Cl)cc4CCc4cccnc43)CC2)c1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Ketotifen",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Ketotifen",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Hydroxyzine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Hydroxyzine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Diphenhydramine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Diphenhydramine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCOC(c1ccccc1)c1ccccc1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Cyproheptadine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Cyproheptadine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN1CCC(=C2c3ccccc3C=Cc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Promethazine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Promethazine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CC(CN1c2ccccc2Sc2ccccc21)N(C)C"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Doxepin",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Doxepin",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCC=C1c2ccccc2COc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Olanzapine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Olanzapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Clozapine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Clozapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Oxybutynin",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Oxybutynin",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "CCN(CC)CC#CCOC(=O)C(O)(c1ccccc1)C1CCCCC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Glycopyrrolate",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Glycopyrrolate",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "C[N+]1(C)CCC(OC(=O)C(O)(c2ccccc2)C2CCCC2)C1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Remibrutinib",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Remibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N(C)CCOc1c(N)ncnc1-c1cc(F)cc(NC(=O)c2ccc(C3CC3)cc2F)c1C"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Rilzabrutinib",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Rilzabrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "CC(C)(/C=C(\\C#N)C(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3F)c3c(N)ncnc32)C1)N1CCN(C2COC2)CC1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Fenebrutinib",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Fenebrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C[C@H]1CN(C2COC2)CCN1c1ccc(Nc2cc(-c3ccnc(N4CCn5c(cc6c5CC(C)(C)C6)C4=O)c3CO)cn(C)c2=O)nc1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Ibrutinib",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Ibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__EP262",
+      "receptor": "CHRM3_dICL3",
+      "drug": "EP262",
+      "drug_class": "AxisB_MRGPRX2",
+      "smiles": "C1CC(CC(C1)NC(=O)C2=CN(N=C2Cl)CC(F)(F)F)NC3=CC(=NC4=C3C=C(C=C4)Cl)C(F)(F)F"
+    },
+    {
+      "job_id": "DRUG_CHRM3_dICL3__Pilocarpine",
+      "receptor": "CHRM3_dICL3",
+      "drug": "Pilocarpine",
+      "drug_class": "Sudomotor_Agonist",
+      "smiles": "CC[C@@H]1C(=O)OC[C@@H]1Cc1cncn1C"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Cetirizine",
+      "receptor": "BTK_KD",
+      "drug": "Cetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Levocetirizine",
+      "receptor": "BTK_KD",
+      "drug": "Levocetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Fexofenadine",
+      "receptor": "BTK_KD",
+      "drug": "Fexofenadine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Bilastine",
+      "receptor": "BTK_KD",
+      "drug": "Bilastine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CCOCCn1c(C2CCN(CCc3ccc(C(C)(C)C(=O)O)cc3)CC2)nc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Desloratadine",
+      "receptor": "BTK_KD",
+      "drug": "Desloratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Ebastine",
+      "receptor": "BTK_KD",
+      "drug": "Ebastine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Loratadine",
+      "receptor": "BTK_KD",
+      "drug": "Loratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Rupatadine",
+      "receptor": "BTK_KD",
+      "drug": "Rupatadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Cc1cncc(CN2CCC(=C3c4ccc(Cl)cc4CCc4cccnc43)CC2)c1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Ketotifen",
+      "receptor": "BTK_KD",
+      "drug": "Ketotifen",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Hydroxyzine",
+      "receptor": "BTK_KD",
+      "drug": "Hydroxyzine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Diphenhydramine",
+      "receptor": "BTK_KD",
+      "drug": "Diphenhydramine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCOC(c1ccccc1)c1ccccc1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Cyproheptadine",
+      "receptor": "BTK_KD",
+      "drug": "Cyproheptadine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN1CCC(=C2c3ccccc3C=Cc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Promethazine",
+      "receptor": "BTK_KD",
+      "drug": "Promethazine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CC(CN1c2ccccc2Sc2ccccc21)N(C)C"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Doxepin",
+      "receptor": "BTK_KD",
+      "drug": "Doxepin",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCC=C1c2ccccc2COc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Olanzapine",
+      "receptor": "BTK_KD",
+      "drug": "Olanzapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Clozapine",
+      "receptor": "BTK_KD",
+      "drug": "Clozapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Oxybutynin",
+      "receptor": "BTK_KD",
+      "drug": "Oxybutynin",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "CCN(CC)CC#CCOC(=O)C(O)(c1ccccc1)C1CCCCC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Glycopyrrolate",
+      "receptor": "BTK_KD",
+      "drug": "Glycopyrrolate",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "C[N+]1(C)CCC(OC(=O)C(O)(c2ccccc2)C2CCCC2)C1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Remibrutinib",
+      "receptor": "BTK_KD",
+      "drug": "Remibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N(C)CCOc1c(N)ncnc1-c1cc(F)cc(NC(=O)c2ccc(C3CC3)cc2F)c1C"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Rilzabrutinib",
+      "receptor": "BTK_KD",
+      "drug": "Rilzabrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "CC(C)(/C=C(\\C#N)C(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3F)c3c(N)ncnc32)C1)N1CCN(C2COC2)CC1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Fenebrutinib",
+      "receptor": "BTK_KD",
+      "drug": "Fenebrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C[C@H]1CN(C2COC2)CCN1c1ccc(Nc2cc(-c3ccnc(N4CCn5c(cc6c5CC(C)(C)C6)C4=O)c3CO)cn(C)c2=O)nc1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Ibrutinib",
+      "receptor": "BTK_KD",
+      "drug": "Ibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__EP262",
+      "receptor": "BTK_KD",
+      "drug": "EP262",
+      "drug_class": "AxisB_MRGPRX2",
+      "smiles": "C1CC(CC(C1)NC(=O)C2=CN(N=C2Cl)CC(F)(F)F)NC3=CC(=NC4=C3C=C(C=C4)Cl)C(F)(F)F"
+    },
+    {
+      "job_id": "DRUG_BTK_KD__Pilocarpine",
+      "receptor": "BTK_KD",
+      "drug": "Pilocarpine",
+      "drug_class": "Sudomotor_Agonist",
+      "smiles": "CC[C@@H]1C(=O)OC[C@@H]1Cc1cncn1C"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Cetirizine",
+      "receptor": "MRGPRX2",
+      "drug": "Cetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Levocetirizine",
+      "receptor": "MRGPRX2",
+      "drug": "Levocetirizine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Fexofenadine",
+      "receptor": "MRGPRX2",
+      "drug": "Fexofenadine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Bilastine",
+      "receptor": "MRGPRX2",
+      "drug": "Bilastine",
+      "drug_class": "H1_2nd_Clean",
+      "smiles": "CCOCCn1c(C2CCN(CCc3ccc(C(C)(C)C(=O)O)cc3)CC2)nc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Desloratadine",
+      "receptor": "MRGPRX2",
+      "drug": "Desloratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Ebastine",
+      "receptor": "MRGPRX2",
+      "drug": "Ebastine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Loratadine",
+      "receptor": "MRGPRX2",
+      "drug": "Loratadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Rupatadine",
+      "receptor": "MRGPRX2",
+      "drug": "Rupatadine",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "Cc1cncc(CN2CCC(=C3c4ccc(Cl)cc4CCc4cccnc43)CC2)c1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Ketotifen",
+      "receptor": "MRGPRX2",
+      "drug": "Ketotifen",
+      "drug_class": "H1_2nd_CHRM3Active",
+      "smiles": "CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Hydroxyzine",
+      "receptor": "MRGPRX2",
+      "drug": "Hydroxyzine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Diphenhydramine",
+      "receptor": "MRGPRX2",
+      "drug": "Diphenhydramine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCOC(c1ccccc1)c1ccccc1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Cyproheptadine",
+      "receptor": "MRGPRX2",
+      "drug": "Cyproheptadine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN1CCC(=C2c3ccccc3C=Cc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Promethazine",
+      "receptor": "MRGPRX2",
+      "drug": "Promethazine",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CC(CN1c2ccccc2Sc2ccccc21)N(C)C"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Doxepin",
+      "receptor": "MRGPRX2",
+      "drug": "Doxepin",
+      "drug_class": "H1_1st_Gen",
+      "smiles": "CN(C)CCC=C1c2ccccc2COc2ccccc21"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Olanzapine",
+      "receptor": "MRGPRX2",
+      "drug": "Olanzapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Clozapine",
+      "receptor": "MRGPRX2",
+      "drug": "Clozapine",
+      "drug_class": "CNS_CHRM3_Trigger",
+      "smiles": "CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Oxybutynin",
+      "receptor": "MRGPRX2",
+      "drug": "Oxybutynin",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "CCN(CC)CC#CCOC(=O)C(O)(c1ccccc1)C1CCCCC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Glycopyrrolate",
+      "receptor": "MRGPRX2",
+      "drug": "Glycopyrrolate",
+      "drug_class": "Muscarinic_Antag",
+      "smiles": "C[N+]1(C)CCC(OC(=O)C(O)(c2ccccc2)C2CCCC2)C1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Remibrutinib",
+      "receptor": "MRGPRX2",
+      "drug": "Remibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N(C)CCOc1c(N)ncnc1-c1cc(F)cc(NC(=O)c2ccc(C3CC3)cc2F)c1C"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Rilzabrutinib",
+      "receptor": "MRGPRX2",
+      "drug": "Rilzabrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "CC(C)(/C=C(\\C#N)C(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3F)c3c(N)ncnc32)C1)N1CCN(C2COC2)CC1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Fenebrutinib",
+      "receptor": "MRGPRX2",
+      "drug": "Fenebrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C[C@H]1CN(C2COC2)CCN1c1ccc(Nc2cc(-c3ccnc(N4CCn5c(cc6c5CC(C)(C)C6)C4=O)c3CO)cn(C)c2=O)nc1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Ibrutinib",
+      "receptor": "MRGPRX2",
+      "drug": "Ibrutinib",
+      "drug_class": "AxisA_BTK",
+      "smiles": "C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__EP262",
+      "receptor": "MRGPRX2",
+      "drug": "EP262",
+      "drug_class": "AxisB_MRGPRX2",
+      "smiles": "C1CC(CC(C1)NC(=O)C2=CN(N=C2Cl)CC(F)(F)F)NC3=CC(=NC4=C3C=C(C=C4)Cl)C(F)(F)F"
+    },
+    {
+      "job_id": "DRUG_MRGPRX2__Pilocarpine",
+      "receptor": "MRGPRX2",
+      "drug": "Pilocarpine",
+      "drug_class": "Sudomotor_Agonist",
+      "smiles": "CC[C@@H]1C(=O)OC[C@@H]1Cc1cncn1C"
+    }
+  ],
+  "mgl1304_afdb_disulfides": [
+    {
+      "cys1": 45,
+      "cys2": 68,
+      "sg_dist_angstrom": 2.031,
+      "seq_sep": 23
+    },
+    {
+      "cys1": 101,
+      "cys2": 183,
+      "sg_dist_angstrom": 2.034,
+      "seq_sep": 82
+    },
+    {
+      "cys1": 136,
+      "cys2": 157,
+      "sg_dist_angstrom": 2.021,
+      "seq_sep": 21
+    },
+    {
+      "cys1": 154,
+      "cys2": 173,
+      "sg_dist_angstrom": 2.048,
+      "seq_sep": 19
+    },
+    {
+      "cys1": 158,
+      "cys2": 164,
+      "sg_dist_angstrom": 2.039,
+      "seq_sep": 6
+    }
+  ]
+}

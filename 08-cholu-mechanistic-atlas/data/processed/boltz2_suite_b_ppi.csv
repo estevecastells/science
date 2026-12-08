@@ -1,0 +1,6 @@
+suite,job_id,desc,chain_a,chain_b,ptm,iptm,protein_iptm,complex_plddt,confidence_score,min_interchain_dist_a,n_heavy_contacts_4p5a,n_chain_b_interface_res
+B_PPI,PPI_05_POSCTRL_IL33_x_IL1RL1,"Positive calibration control: Human IL-33 (112-270) + IL1RL1/ST2 ectodomain (19-328, PDB 4KC3)",IL1RL1_ecto,IL33_mature,0.9121,0.9105,0.9105,0.8439,0.8572,2.061,670,51
+B_PPI,PPI_02_MGL1304_x_FCER1A,"Mature MGL_1304 + Human FcεRIα ectodomain (26-205, IgE-dependence control)",FCER1A_ecto,MGL_1304,0.7721,0.6254,0.6254,0.9028,0.8473,2.38,143,8
+B_PPI,PPI_03_MGL1304_x_CHRM3,Mature MGL_1304 + Human CHRM3 dICL3 (direct eccrine blockade test),CHRM3_dICL3,MGL_1304,0.7802,0.5583,0.5583,0.8811,0.8165,2.245,288,23
+B_PPI,PPI_01_MGL1304_x_MRGPRX2,Mature MGL_1304 + Human MRGPRX2 (direct non-IgE test),MRGPRX2,MGL_1304,0.6549,0.2701,0.2701,0.8304,0.7183,2.012,591,40
+B_PPI,PPI_04_MGL1304_x_TLR2,"Mature MGL_1304 + Human TLR2 ectodomain (21-588, innate fungal sensing)",TLR2_ecto,MGL_1304,0.7158,0.2179,0.2179,0.8662,0.7365,2.445,181,16

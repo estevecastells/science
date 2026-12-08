@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CholU Mechanistic Atlas — Multi-Modal Single-Cell, GWAS, 3D Structural &amp; Pharmacovigilance Explorer</title>
+  <meta name="description" content="Interactive multi-modal research atlas resolving the Two-Axis pathobiology of cholinergic urticaria across 48,055 human single cells, FinnGen R12 GWAS, 21.05M openFDA FAERS reports, 114 GPU Boltz-2 3D complexes, and a live peri-eccrine biophysical simulator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --paper: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f1ec;
+      --ink: #111827;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --line: #e5e2da;
+      --line-strong: #d1cdc2;
+      --axis-a: #1d4ed8;
+      --axis-a-soft: #eff6ff;
+      --axis-b: #b91c1c;
+      --axis-b-soft: #fef2f2;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 4px 12px rgba(17, 24, 39, 0.03);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--axis-a); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 12.5px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar a { color: #93c5fd; font-weight: 500; }
+    .topbar-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Masthead */
+    .masthead {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 34px 24px 24px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 980px;
+    }
+    .subtitle {
+      color: var(--ink-soft);
+      font-size: 15.5px;
+      max-width: 880px;
+      margin: 0 0 18px;
+    }
+    .scope-note {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--ink-soft);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 18px;
+    }
+
+    /* Sticky Tab Navigation */
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 0 24px;
+      max-width: 1268px;
+      margin: 0 auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--axis-a);
+    }
+
+    /* Main Layout */
+    main { padding: 28px 24px 64px; }
+    .panel-view { display: none; }
+    .panel-view.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .lead-copy { color: var(--ink-soft); margin: 0 0 22px; max-width: 900px; }
+
+    /* Metric Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 4px 0 3px;
+    }
+    .kpi-val.axis-a { color: var(--axis-a); }
+    .kpi-val.axis-b { color: var(--axis-b); }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-sub { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-asymm { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-asymm { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-sub { font-size: 12.8px; color: var(--muted); margin: 0 0 12px; }
+
+    .axis-card-a { background: var(--axis-a-soft); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 18px 20px; }
+    .axis-card-b { background: var(--axis-b-soft); border: 1px solid #fecaca; border-radius: var(--radius); padding: 18px 20px; }
+    .axis-card-a h3 { color: #1e3a8a; }
+    .axis-card-b h3 { color: #991b1b; }
+    .clean-list { margin: 8px 0 0; padding-left: 18px; }
+    .clean-list li { margin-bottom: 6px; font-size: 13.5px; color: var(--ink-soft); }
+
+    /* Controls & Badges */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    input[type="search"], select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.primary:hover { background: #1f2937; }
+    .btn.active-btn { background: var(--axis-a); color: #fff; border-color: var(--axis-a); }
+
+    .badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--axis-a-soft); color: var(--axis-a); }
+    .b-red { background: var(--axis-b-soft); color: var(--axis-b); }
+    .b-green { background: var(--emerald-soft); color: var(--emerald); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-slate { background: var(--surface-alt); color: var(--ink-soft); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 9px 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f9fafb; }
+    td.num { font-family: "JetBrains Mono", monospace; text-align: right; white-space: nowrap; }
+
+    /* 3D Viewer */
+    .viewer-shell {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .viewer-shell { grid-template-columns: 1fr; } }
+    .mol-canvas {
+      width: 100%;
+      height: 500px;
+      position: relative;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .struct-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .struct-item:hover { background: var(--surface-alt); }
+    .struct-item.active { border-color: var(--axis-a); background: var(--axis-a-soft); }
+    .struct-title { font-weight: 700; font-size: 13px; color: var(--ink); display: block; }
+    .struct-meta { font-size: 11.8px; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Biophysical Simulator */
+    .sim-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 940px) { .sim-grid { grid-template-columns: 1fr; } }
+    .slider-row { margin-bottom: 14px; }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--axis-a); cursor: pointer; }
+    .svg-box { width: 100%; overflow-x: auto; }
+    svg { display: block; max-width: 100%; height: auto; }
+
+    /* Figure Gallery */
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .fig-card img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      cursor: zoom-in;
+      display: block;
+    }
+    .fig-caption { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 6px; background: white; }
+
+    /* Callout & Footer */
+    .audit-box {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 16px;
+    }
+    pre.bib {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      font-size: 12.8px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>Open Science Lab</strong> &middot; Investigation 08 &middot; Reproducible Multi-Modal Systems Immunology</div>
+    <div class="topbar-links">
+      <a href="../">Lab Portal</a>
+      <a href="https://github.com/estevecastells/science/tree/main/08-cholu-mechanistic-atlas">GitHub Repo &amp; Scripts</a>
+      <a href="https://github.com/estevecastells/science/blob/main/08-cholu-mechanistic-atlas/Cholinergic_Urticaria_Two_Axis_Mechanistic_Atlas_Preprint.pdf">Preprint PDF</a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <div class="kicker">Open Science Preprint Companion &middot; Real Public Data &middot; GPU Boltz-2 Structural Atlas</div>
+      <h1>A Multi-Modal Single-Cell, Population-Genetic, 3D Structural, and Pharmacovigilance Atlas of Cholinergic Urticaria</h1>
+      <p class="subtitle">
+        Resolving the <strong>Two-Axis Pathobiology</strong> of cholinergic urticaria (<em>Axis A:</em> fungal <code>MGL_1304</code> sweat-allergy IgE/BTK axis vs. <em>Axis B:</em> eccrine proteotoxic stress, <code>CHRM3</code> sweat-shutdown, acetylcholine spillover, and <code>MRGPRX2</code> bypass) using 100% real public datasets and 114 GPU Boltz-2 3D structural complexes.
+      </p>
+      <div class="scope-note">
+        <strong>Research &amp; Educational Scope Only:</strong> All datasets, 3D structures, pharmacovigilance signals, and peri-eccrine simulations in this atlas are computational research artifacts intended for hypothesis generation and reproducibility auditing—not medical advice, clinical diagnosis, or prescribing guidance.
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-shell" aria-label="Atlas sections">
+    <div class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="overview">1. Two-Axis Overview</button>
+      <button class="tab-btn" data-tab="transcriptomics">2. Eccrine Single-Cell</button>
+      <button class="tab-btn" data-tab="genetics">3. FinnGen GWAS &amp; GTEx</button>
+      <button class="tab-btn" data-tab="faers">4. 21M FAERS &times; ChEMBL</button>
+      <button class="tab-btn" data-tab="3d">5. Live 3D Viewer (Boltz-2)</button>
+      <button class="tab-btn" data-tab="simulator">6. Live Endotype Simulator</button>
+      <button class="tab-btn" data-tab="figures">7. Figures &amp; Preprint</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="panel-view active">
+      <h2>Unified Two-Axis Mechanistic Resolution</h2>
+      <p class="lead-copy">
+        Integrating five human transcriptomic cohorts (<code>48,055</code> single cells + <code>56</code> biopsies), full-genome FinnGen R12 summary statistics (<code>21.3M</code> variants), GTEx v8 54-tissue selectivity, <code>21.05M</code> openFDA FAERS reports joined to human ChEMBL receptor affinities, <code>114</code> GPU Boltz-2 3D complexes, and a coupled peri-eccrine biophysical ODE explains why single-axis BTK inhibition hits a 58–70% response ceiling in Phase III cholinergic urticaria trials.
+      </p>
+
+      <div class="kpi-grid" id="kpiStrip">
+        <div class="kpi"><div class="kpi-label">Human Single Cells</div><div class="kpi-val" id="kCells">48,055</div><div class="kpi-sub">GSE305684 + GSE221927 + GSE130973 (+ 56 bulk biopsies)</div></div>
+        <div class="kpi"><div class="kpi-label">FinnGen R12 GWAS</div><div class="kpi-val axis-a" id="kGwas">7/8 (87.5%)</div><div class="kpi-sub">Zero-overlap urticaria GWS replication (IVW slope 1.29, p=1.9e-3)</div></div>
+        <div class="kpi"><div class="kpi-label">openFDA FAERS Audit</div><div class="kpi-val axis-b" id="kFaers">21.05M</div><div class="kpi-sub">CHRM3 pKi predicts sweat shutdown (&rho;=+0.486, p=0.030; hyperhidrosis null)</div></div>
+        <div class="kpi"><div class="kpi-label">Boltz-2 3D GPU Suite</div><div class="kpi-val" id="kBoltz">114</div><div class="kpi-sub" id="kBoltzSub">MGL_1304 5-disulfide fold, 5 PPIs &amp; 96 drug-receptor co-folds</div></div>
+        <div class="kpi"><div class="kpi-label">Virtual N=1,000 Rescue</div><div class="kpi-val emerald" id="kSim">54.4% &rarr; 92.5%</div><div class="kpi-sub">BTK monotherapy ceiling vs Dual BTK + MRGPRX2 (LHS 91.4% robust)</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="axis-card-a">
+          <h3>Axis A: Sweat-Allergy / IgE&ndash;BTK Endotype (~58%)</h3>
+          <ul class="clean-list">
+            <li><strong>Sweat &amp; Barrier State:</strong> Preserved thermal eccrine sweating paired with micro-leakage across ductal tight junctions (<code>CLDN3</code>, <code>OCLN</code> mapped to eccrine secretory/duct compartments in <code>GSE221927</code>).</li>
+            <li><strong>Atomic Allergen Discovery:</strong> Fungal sweat allergen <code>MGL_1304</code> (<code>Pfam PF38094 / ROW1</code>) is cleaved at a conserved Kex2 <code>RR</code> motif across all <strong>5 human-skin <em>Malassezia</em> species</strong> (including #1 skin fungus <em>M. restricta</em>, 80.0% identity), locking all 10/10 cysteines into a <strong>5-disulfide staple fold</strong> (<code>Cys101&ndash;Cys183</code> C-terminal lock + cystine knot).</li>
+            <li><strong>pH Polarity Switch:</strong> Shifts from cationic in acidic sweat (pH 4.5, <code>+1.4</code> to <code>+2.4</code>) to strongly anionic in dermal interstitium (pH 7.4, <code>&minus;6.1</code> to <code>&minus;7.1</code>), electrostatically repelling anionic <code>MRGPRX2</code> and requiring IgE-Fab crosslinking.</li>
+            <li><strong>Genetic &amp; Therapeutic Axis:</strong> Shared adaptive-immune/mast-cell genetics (<code>HLA-DQA1</code>, <code>IP6K3</code>, <code>TPSB2</code>, <code>CBLB</code>, <code>FCER1A/OR10J3</code>) and high sensitivity to BTK inhibition (<code>99.1%</code> virtual response), anti-IgE, and CHRM3-sparing H1 antagonists.</li>
+          </ul>
+        </div>
+        <div class="axis-card-b">
+          <h3>Axis B: Hypohidrotic / ACh-Spillover Endotype (~20% + 22% Mixed)</h3>
+          <ul class="clean-list">
+            <li><strong>Single-Cell Eccrine Pathology:</strong> Paired pre/post steroid-pulse AIGA scRNA-seq (<code>GSE305684</code>, 18,409 cells) reveals patient-concordant collapse of master eccrine secretory identity (<code>FOXA1 &minus;1.50</code>, <code>DCD &minus;3.03</code>, <code>PIP &minus;3.13</code>, <code>MUCL1 &minus;3.57</code>, <code>SCGB2A2 &minus;2.84</code>) alongside proteotoxic chaperone/inflammatory induction (<code>SAA1 +2.13</code>, <code>BHLHE40 +1.78</code>, <code>HSPA6 +1.44</code>, <code>HSPB1 +1.41</code>, <code>BAG3 +1.39</code>).</li>
+            <li><strong>Cross-Cohort Confirmation:</strong> Forensic audit of laser-microdissected <code>GSE193125</code> confirms dramatic <code>OR51A7</code> collapse (<code>&minus;5.89 log2FC</code>, <code>p=1.39e-4</code>) and orthogonal separation from CSU wheals (<code>&rho;=+0.055</code> / <code>&minus;0.066</code>).</li>
+            <li><strong>Pharmacovigilance Proof:</strong> Across 21.05M FAERS reports, human <code>CHRM3 pKi</code> predicts sweat shutdown (<code>&rho;=+0.486, p=0.030</code>) while zero-urticaria-indication <code>CHRM3</code>-active antipsychotics trigger CholU (<strong>Olanzapine ROR 18.6&times;</strong>, <strong>Clozapine ROR 13.1&times;</strong>).</li>
+            <li><strong>Therapeutic Gap:</strong> Synaptic ACh overflow + neuropeptide/MRGPRX2 bypass render Axis B refractory to pure BTK blockade (<code>0.0%</code> virtual monotherapy response), yet <strong>0</strong> dedicated Phase 2/3 MRGPRX2 or eccrine-restoration CholU trials exist on ClinicalTrials.gov.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Five Convergent Evidence Modules</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Real Public Data Source</th><th>Scale</th><th>Primary Verified Finding</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>01 Transcriptomics</strong></td><td>NCBI GEO <code>GSE305684</code>, <code>GSE221927</code>, <code>GSE130973</code>, <code>GSE193125</code>, <code>GSE72540</code>, <code>GSE57178</code></td><td>48,055 cells + 56 biopsies</td><td>82 concordant UP proteotoxic/stress &amp; 23 DOWN eccrine-identity DEGs; vascular <code>IL33:IL1RL1</code> &amp; <code>KITLG:KIT</code> mast crosstalk (<code>p=0.005</code>); CSU orthogonality.</td></tr>
+              <tr><td><strong>02 Population Genetics</strong></td><td>FinnGen R12 <code>L12_URTICA_CHOLINERG</code> &amp; <code>L12_URTICARIA</code> + GTEx v8</td><td>21.3M variants &times; 54 tissues</td><td>Zero-overlap GWS replication 7/8 (<code>&rho;=+0.762, p=0.028</code>; All-101 IVW <code>p=6.2e-10</code>); 110&ndash;310&times; ascertainment gap; 4 genes #1 in Human Skin.</td></tr>
+              <tr><td><strong>03 Pharmacovigilance</strong></td><td>openFDA FAERS + ChEMBL human receptor Ki + ClinicalTrials.gov v2</td><td>21.05M reports &times; 59 drugs</td><td><code>CHRM3 pKi</code> predicts sweat shutdown (<code>p=0.030</code>) vs null hyperhidrosis (<code>p=0.772</code>); Olanzapine/Clozapine CholU signals; 0 Axis B trials.</td></tr>
+              <tr><td><strong>04&ndash;05 3D Structural GPU</strong></td><td>UniProt, AlphaFoldDB + Colab GPU <code>Boltz-2</code> v2.2.1</td><td>114 3D complexes</td><td>5-disulfide <code>MGL_1304</code> pan-<em>Malassezia</em> fold; direct PPI screen vs <code>IL33:IL1RL1</code>; 24-drug &times; 4-receptor flexible affinity benchmark vs ChEMBL.</td></tr>
+              <tr><td><strong>06 Biophysical ODE</strong></td><td>Coupled peri-eccrine 6-state ODE calibrated to ChEMBL Ki &amp; RemIND</td><td>N=1,000 trial + N=2,000 LHS</td><td>Reproduces RemIND BTK ceiling (54.4%), quantifies 4&times; anticholinergic stinging paradox (+106% to +639%), predicts Dual BTK+MRGPRX2 rescue (92.5%).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRANSCRIPTOMICS -->
+    <section id="tab-transcriptomics" class="panel-view">
+      <h2>Human Eccrine Sweat-Gland &amp; Cutaneous Mast-Cell Transcriptomics</h2>
+      <p class="lead-copy">
+        First unified single-cell and bulk transcriptomic synthesis connecting paired steroid-responsive acquired idiopathic generalized anhidrosis (<code>GSE305684</code>, March 2026), healthy isolated eccrine compartments (<code>GSE221927</code>), full-thickness skin mast-cell crosstalk (<code>GSE130973</code>), laser-microdissected anhidrotic glands (<code>GSE193125</code>), and chronic spontaneous urticaria wheals (<code>GSE72540</code>/<code>GSE57178</code>).
+      </p>
+
+      <div class="audit-box">
+        <strong>Forensic Metadata Audit Catch (<code>GSE193125</code>):</strong> Auditing raw FPKM matrices against Murayama et al. (<em>JID</em> 2023) revealed that <code>GSE193125_series_matrix.txt.gz</code> swapped <code>anhidrotic</code>/<code>hidrotic</code> labels on patients <code>172</code>, <code>340</code>, and <code>448</code>: canonical anhidrosis-silenced olfactory receptors (<code>OR51A7</code>, <code>OR6C74</code>, <code>OR4A15</code>) are strictly <code>0.00 FPKM</code> across all 4 Group B samples (<code>448-1, 340-2, 654-2, 172-2</code>) vs high expression in all 3 Group A hidrotic samples (<code>340-1, 654-1, 172-1</code>). Anchoring to verified Group B vs Group A restores exact concordance (<code>OR51A7 &minus;5.89 log2FC, p=1.39e-4</code>; <code>HSPB1 +1.15</code>) and is guarded by an automated regression assertion.
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>GSE305684 Patient-Concordant Eccrine Secretory DEGs (Pre-Pulse Anhidrotic vs Post-Pulse)</h3>
+            <p class="card-sub">Genes significant at pooled BH-FDR &lt; 0.05 AND concordant nominal p &lt; 0.05 in BOTH independent patients (AIGA1 &amp; AIGA2; 1,977 pre vs 447 post eccrine secretory cells).</p>
+          </div>
+          <div class="toolbar" style="margin:0;">
+            <input type="search" id="deSearch" placeholder="Search gene (e.g. DCD, FOXA1, HSPB1)..." />
+            <select id="deFilter">
+              <option value="all">All Concordant</option>
+              <option value="up">UP in Anhidrotic (Proteotoxic/Stress)</option>
+              <option value="down">DOWN in Anhidrotic (Identity Collapse)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:380px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr><th>Gene</th><th>Direction</th><th style="text-align:right">Pooled log2FC</th><th style="text-align:right">AIGA1 log2FC</th><th style="text-align:right">AIGA2 log2FC</th><th style="text-align:right">Pooled BH-FDR</th></tr>
+            </thead>
+            <tbody id="deTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>GSE221927 Healthy Eccrine Compartments (13,584 Cells)</h3>
+          <p class="card-sub">Mean log1p(CP10K) showing strict separation of <code>CHRM3/AQP5/ANO1</code> (Clear Secretory), <code>DCD/PIP/SCGB2A2</code> (Dark Secretory), and <code>KRT77/CFTR/OCLN</code> (Eccrine Duct).</p>
+          <div class="svg-box" id="eccrineHeatmapBox"></div>
+        </div>
+        <div class="card">
+          <h3>GSE130973 Dermal Mast-Cell Niche Crosstalk (16,062 Cells)</h3>
+          <p class="card-sub">Permutation-tested ligand&ndash;receptor signaling into cutaneous mast cells (red = permutation <code>p &lt; 0.05</code>).</p>
+          <div class="svg-box" id="crosstalkChartBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GENETICS -->
+    <section id="tab-genetics" class="panel-view">
+      <h2>FinnGen R12 Population Genetics &amp; GTEx v8 54-Tissue Selectivity</h2>
+      <p class="lead-copy">
+        First genome-wide audit of ICD-10 <code>L50.5</code> Cholinergic Urticaria (<code>21,326,875</code> variants; <code>&lambda;_GC = 1.0094</code>), quantifying the 110&ndash;310&times; hospital-coding ascertainment gap and proving zero-overlap genetic sharing with non-overlapping urticaria (<code>N&approx;14,379</code> cases).
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Zero-Overlap Urticaria &rarr; CholU Effect-Size Replication</h3>
+          <p class="card-sub">Analytically deconvolving the 186 overlapping CholU cases out of FinnGen R12 <code>L12_URTICARIA</code> (<code>N=14,565</code>) confirms <strong>7/8 GWS loci</strong> share exact effect direction (<code>&rho;=+0.762, p=0.028</code>; IVW slope <code>1.29 &plusmn; 0.41, p=1.85e-3</code>) and <strong>63/101 suggestive loci</strong> align (IVW slope <code>1.01, p=6.19e-10</code>).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Locus / Gene</th><th>rsID</th><th style="text-align:right">Non-Overlap Urt &beta;</th><th style="text-align:right">CholU &beta; (SE)</th><th style="text-align:right">CholU P</th><th>Concordant</th></tr>
+              </thead>
+              <tbody id="gwsRepTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>GTEx v8 54-Tissue Skin Selectivity (Top 12 Axis Genes)</h3>
+          <p class="card-sub">Four core two-axis genes—<code>DCD</code> (8,350&times;), <code>KRT77</code> (6,933&times;), <code>FCER1A</code> (207&times;), and <code>MRGPRX2</code> (117&times;, <code>0.000 TPM</code> Brain Cortex)—rank <strong>#1 out of 54 human tissues</strong> in Skin.</p>
+          <div class="svg-box" id="gtexChartBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top Common Suggestive Loci in FinnGen R12 Cholinergic Urticaria (MAF &ge; 0.5%, p &lt; 10<sup>&minus;5</sup>)</h3>
+        <p class="card-sub">Reported transparently with zero genome-wide significant (p &lt; 5&times;10<sup>&minus;8</sup>) hits due to <code>n=186</code> coded cases (0.036% biobank prevalence vs 4&ndash;11% young-adult epidemiology; 80% power at n=186 requires OR &ge; 2.12 at MAF 0.25 vs OR 1.16 at N=5,000).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Chr:Pos (GRCh38)</th><th>rsID</th><th>Nearest Gene</th><th style="text-align:right">AF Cases / Ctrls</th><th style="text-align:right">Odds Ratio</th><th style="text-align:right">P-value</th></tr>
+            </thead>
+            <tbody id="choluLociTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FAERS x CHEMBL -->
+    <section id="tab-faers" class="panel-view">
+      <h2>21.05-Million-Report openFDA FAERS &times; Human ChEMBL Receptor Audit</h2>
+      <p class="lead-copy">
+        Joining live openFDA FAERS adverse-event disproportionality (<code>21,053,771</code> total reports) to experimental human ChEMBL receptor binding affinities demonstrates that <code>CHRM3</code> muscarinic potency quantitatively predicts human sweat shutdown (anhidrosis/hypohidrosis) while remaining strictly null for the opposite-sign specificity control (hyperhidrosis, <code>n=128,935</code>).
+      </p>
+
+      <div class="grid-asymm">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="faersPlotTitle">Human CHRM3 pKi vs Real-World Sweat-Shutdown ROR</h3>
+              <p class="card-sub" id="faersPlotSub">Non-urticaria drugs (n=20): Spearman &rho; = +0.486 (p = 0.030). Toggle to inspect the opposite-sign Hyperhidrosis null control (&rho; = &minus;0.059, p = 0.772).</p>
+            </div>
+            <div class="toolbar" style="margin:0;">
+              <button class="btn active-btn" id="btnPlotShut">Sweat Shutdown</button>
+              <button class="btn" id="btnPlotHyper">Null Control: Hyperhidrosis</button>
+            </div>
+          </div>
+          <div class="svg-box" id="faersScatterBox"></div>
+        </div>
+        <div class="card">
+          <h3>ClinicalTrials.gov v2 CholU Pipeline Audit (<span id="ctCount">11</span> Studies)</h3>
+          <p class="card-sub">6 Axis A studies (3 anti-IgE, 2 BTK, 1 IL-4R&alpha;), 1 broad anti-KIT study, and <strong>0 dedicated Axis B MRGPRX2 or eccrine-restoration Phase 2/3 trials</strong>.</p>
+          <div class="table-wrap" style="max-height:340px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>NCT ID</th><th>Phase / Status</th><th>Axis</th><th>Title</th></tr>
+              </thead>
+              <tbody id="ctTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Complete 59-Drug Human Receptor &amp; FAERS Pharmacovigilance Table</h3>
+            <p class="card-sub">Highlights 2nd-gen H1 off-target dichotomy (<code>Desloratadine</code> 243 nM &amp; <code>Ebastine</code> 392 nM match <code>Diphenhydramine</code> 392 nM on <code>CHRM3</code>) and zero-urticaria-indication <code>Olanzapine</code> (ROR 18.6&times;) &amp; <code>Clozapine</code> (ROR 13.1&times;) CholU triggers.</p>
+          </div>
+          <div class="toolbar" style="margin:0;">
+            <input type="search" id="drugSearch" placeholder="Filter drug name..." />
+            <select id="drugClassFilter">
+              <option value="all">All Drug Classes</option>
+              <option value="H1_2nd_Gen">2nd-Gen H1 Antihistamines</option>
+              <option value="H1_1st_Gen">1st-Gen H1 Antihistamines</option>
+              <option value="Muscarinic_Antag">Muscarinic Antagonists</option>
+              <option value="CNS_Psych">CNS Psych (Zero Urticaria Ind.)</option>
+              <option value="CAI_SweatBlock">Carbonic Anhydrase Inhibitors</option>
+              <option value="BTK_Inhibitor">BTK Inhibitors</option>
+              <option value="Urticaria_Immuno">Urticaria Biologics / Immuno</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Drug</th><th>Class</th><th style="text-align:right">HRH1 pKi</th><th style="text-align:right">CHRM3 pKi (nM)</th>
+                <th style="text-align:right">Sweat Shut. n</th><th style="text-align:right">Shut. ROR</th>
+                <th style="text-align:right">Clean CholU n</th><th style="text-align:right">Clean CholU ROR</th>
+              </tr>
+            </thead>
+            <tbody id="drugTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE 3D VIEWER -->
+    <section id="tab-3d" class="panel-view">
+      <h2>Interactive 3D Molecular Atlas (GPU Boltz-2 Structural Suite)</h2>
+      <p class="lead-copy">
+        Explore live WebGL 3D atomic coordinates generated by <code>Boltz-2</code> directly in your browser. Inspect the <strong>5-disulfide staple architecture</strong> of mature 17-kDa fungal sweat allergen <code>MGL_1304</code>, its <em>M. restricta</em> ortholog, disulfide-knockout collapse, and key Axis A / Axis B drug&ndash;receptor co-folds.
+      </p>
+
+      <div class="card">
+        <div class="viewer-shell">
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:8px;">Select Boltz-2 3D Structure</div>
+            <div id="structList"></div>
+          </div>
+          <div>
+            <div class="toolbar" style="justify-content:space-between;margin-bottom:10px;">
+              <div>
+                <strong id="activeStructTitle" style="font-size:14.5px;">MGL_1304 Mature 17-kDa WT (PF38094)</strong>
+                <div id="activeStructMeta" style="font-size:12.2px;color:var(--muted);">5 canonical disulfides (Cys45–68, Cys101–183 staple, Cys136–157, Cys154–173, Cys158–164)</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn active-btn" id="btnStyleCartoon">Cartoon + Disulfides/Ligand</button>
+                <button class="btn" id="btnStyleCharge">Electrostatic Charge (Acidic/Basic)</button>
+                <button class="btn" id="btnStyleSurface">Surface</button>
+                <button class="btn" id="btnToggleSpin">Spin</button>
+                <button class="btn" id="btnReset3d">Reset</button>
+              </div>
+            </div>
+            <div id="molViewer" class="mol-canvas"></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px;">
+              Drag to rotate &middot; Scroll to zoom &middot; Right-drag to pan. Gold sticks = cysteine disulfide bridges (S&ndash;S &lt; 2.6 &Aring;); magenta/cyan sticks = co-folded small-molecule ligand inside receptor pocket.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Suite A: MGL_1304 Disulfide Ablation &amp; 5-Species Orthologs</h3>
+          <p class="card-sub">Cross-validated against AlphaFoldDB (<code>AF-A8PX28-F1</code>) with Kabsch C&alpha; RMSD, TM-score, and exact S&ndash;S bridge counts.</p>
+          <div class="table-wrap" style="max-height:330px; overflow-y:auto;">
+            <table>
+              <thead><tr><th>Construct / Species</th><th>Group</th><th style="text-align:right">pTM</th><th style="text-align:right">S&ndash;S</th><th style="text-align:right">RMSD (&Aring;)</th><th style="text-align:right">TM vs WT</th></tr></thead>
+              <tbody id="suiteATbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Suite B: Direct Receptor PPI Screen vs IL-33:IL1RL1 Control</h3>
+          <p class="card-sub">Tests whether mature 17-kDa <code>MGL_1304</code> binds mast-cell or eccrine receptors directly vs requiring IgE-Fab mediation.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Complex</th><th style="text-align:right">ipTM</th><th style="text-align:right">pTM</th><th style="text-align:right">Contacts (&lt;4.5&Aring;)</th><th style="text-align:right">Min Dist (&Aring;)</th></tr></thead>
+              <tbody id="suiteBTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Suite C: 24-Drug &times; 4-Receptor Boltz-2 3D Affinity Matrix (96 Co-Folds)</h3>
+        <p class="card-sub" id="suiteCSub">Each cell shows Boltz-2 binding probability <code>P(bind)</code> and predicted <code>pIC50</code> across <code>HRH1</code>, <code>CHRM3</code>, <code>BTK</code>, and <code>MRGPRX2</code>.</p>
+        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Drug</th>
+                <th style="text-align:right">HRH1 P(bind) / pIC50</th>
+                <th style="text-align:right">CHRM3 P(bind) / pIC50</th>
+                <th style="text-align:right">BTK P(bind) / pIC50</th>
+                <th style="text-align:right">MRGPRX2 P(bind) / pIC50</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: LIVE BIOPHYSICAL SIMULATOR -->
+    <section id="tab-simulator" class="panel-view">
+      <h2>Live Peri-Eccrine Two-Axis Biophysical Endotype Simulator</h2>
+      <p class="lead-copy">
+        Interactive browser implementation of the exact 6-state coupled peri-eccrine ODE from Module 06 (<code>06_biophysical_perieccrine_model.py</code>). Adjust Axis A sensitization, Axis B eccrine <code>CHRM3</code> integrity, BTK/MRGPRX2 inhibition, and real ChEMBL-parameterized antihistamines to inspect the anticholinergic stinging paradox and dual-axis rescue in real time.
+      </p>
+
+      <div class="card">
+        <div class="toolbar">
+          <span style="font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;">Patient Endotype Presets:</span>
+          <button class="btn active-btn" id="preAxisA">Axis A: Sweat-Allergy</button>
+          <button class="btn" id="preMixed">Mixed Endotype</button>
+          <button class="btn" id="preAxisB">Axis B: Hypohidrotic</button>
+          <button class="btn" id="preHealthy">Healthy Control</button>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div class="slider-row">
+              <label><span>Axis A: Anti-MGL_1304 IgE &amp; Duct Leak (&sigma;<sub>IgE</sub>)</span><span class="mono" id="valSigma">0.85</span></label>
+              <input type="range" id="slSigma" min="0" max="1" step="0.02" value="0.85" />
+            </div>
+            <div class="slider-row">
+              <label><span>Axis B: Eccrine CHRM3 / Sweat Integrity (R<sub>M3</sub>)</span><span class="mono" id="valRm3">0.90</span></label>
+              <input type="range" id="slRm3" min="0.10" max="1.0" step="0.02" value="0.90" />
+            </div>
+            <div class="slider-row">
+              <label><span>BTK Blockade (Remibrutinib-like, %)</span><span class="mono" id="valBtk">0%</span></label>
+              <input type="range" id="slBtk" min="0" max="95" step="5" value="0" />
+            </div>
+            <div class="slider-row">
+              <label><span>MRGPRX2 Blockade (EP262-like, %)</span><span class="mono" id="valMrg">0%</span></label>
+              <input type="range" id="slMrg" min="0" max="95" step="5" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="selH1Drug"><span>Concomitant H1 / CNS Drug (4&times; Dose, Real ChEMBL Ki)</span></label>
+              <select id="selH1Drug" style="width:100%;">
+                <option value="none">None (Untreated Baseline)</option>
+                <option value="cetirizine">Cetirizine 4&times; (HRH1 31.6 nM | CHRM3 &gt;20,000 nM — Clean)</option>
+                <option value="bilastine">Bilastine 4&times; (HRH1 44 nM | CHRM3 &gt;20,000 nM — Clean)</option>
+                <option value="fexofenadine">Fexofenadine 4&times; (HRH1 77.6 nM | CHRM3 &gt;20,000 nM — Clean)</option>
+                <option value="desloratadine">Desloratadine 4&times; (HRH1 1.6 nM | CHRM3 243 nM — M3-Active)</option>
+                <option value="ebastine">Ebastine 4&times; (HRH1 9.7 nM | CHRM3 392 nM — M3-Active)</option>
+                <option value="diphenhydramine">Diphenhydramine 4&times; (HRH1 170 nM | CHRM3 392 nM — 1st-Gen)</option>
+                <option value="promethazine">Promethazine 4&times; (HRH1 2.9 nM | CHRM3 12.1 nM — 1st-Gen)</option>
+                <option value="olanzapine">Olanzapine (HRH1 2.0 nM | CHRM3 100 nM — CNS Trigger)</option>
+              </select>
+            </div>
+            <div class="scope-note" style="margin:12px 0 0;">
+              <strong>Simulator Interpretation:</strong> Watch how <code>CHRM3</code>-active drugs reduce sweat flux and spike synaptic ACh + stinging pain in hypohidrotic states (low R<sub>M3</sub>), whereas clean 2nd-gen H1 agents preserve sweat cooling. Educational biophysical model only.
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+              <div class="kpi"><div class="kpi-label">Peak Wheal</div><div class="kpi-val" id="simWheal">0.00</div><div class="kpi-sub" id="simWhealDelta">vs baseline</div></div>
+              <div class="kpi"><div class="kpi-label">Peak Stinging</div><div class="kpi-val axis-b" id="simSting">0.00</div><div class="kpi-sub" id="simStingDelta">ACh/heat pain</div></div>
+              <div class="kpi"><div class="kpi-label">Peak Synaptic ACh</div><div class="kpi-val axis-a" id="simAch">0.00 &mu;M</div><div class="kpi-sub" id="simSweat">Sweat output</div></div>
+              <div class="kpi"><div class="kpi-label">Dominant Driver</div><div class="kpi-val" style="font-size:1.02rem;" id="simDriver">Axis A</div><div class="kpi-sub" id="simM3Occ">M3 occ: 0%</div></div>
+            </div>
+            <div class="svg-box" id="simPlotBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: FIGURES & PREPRINT -->
+    <section id="tab-figures" class="panel-view">
+      <h2>Publication Figures (300 DPI), Preprint PDF &amp; Provenance</h2>
+      <p class="lead-copy">
+        Click any figure to enlarge in full resolution. Every figure, table, and quantitative metric is reproducibly generated from raw public datasets via numbered Python scripts (<code>01</code>&ndash;<code>09</code>) with SHA-256 checksums and automated pytest regression checks.
+      </p>
+
+      <div class="toolbar" style="margin-bottom:20px;">
+        <a class="btn primary" href="https://github.com/estevecastells/science/blob/main/08-cholu-mechanistic-atlas/Cholinergic_Urticaria_Two_Axis_Mechanistic_Atlas_Preprint.pdf">Download Camera-Ready Preprint PDF</a>
+        <a class="btn" href="https://github.com/estevecastells/science/blob/main/08-cholu-mechanistic-atlas/MANUSCRIPT.md">Read Manuscript Markdown</a>
+        <a class="btn" href="https://github.com/estevecastells/science/blob/main/08-cholu-mechanistic-atlas/data/SHA256SUMS.txt">Verify SHA-256 Checksums</a>
+        <a class="btn" href="https://github.com/estevecastells/science/blob/main/08-cholu-mechanistic-atlas/CITATION.cff">CITATION.cff</a>
+      </div>
+
+      <div id="figGallery"></div>
+
+      <div class="card">
+        <h3>BibTeX Citation</h3>
+        <pre class="bib">@article{castells2026cholu_atlas,
+  author  = {Castells, Esteve},
+  title   = {A Multi-Modal Single-Cell, Population-Genetic, 3D Structural, and Pharmacovigilance Atlas Resolves the Two-Axis Pathobiology of Cholinergic Urticaria},
+  year    = {2026},
+  journal = {Open Science Lab Preprint},
+  url     = {https://estevecastells.github.io/science/cholu-atlas/},
+  note    = {Reproducible code, data, and 114 GPU Boltz-2 3D structural complexes: https://github.com/estevecastells/science/tree/main/08-cholu-mechanistic-atlas}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Open Science Lab &middot; MIT License &middot; 100% Real Public Data (NCBI GEO, FinnGen R12, GTEx v8, ChEMBL, openFDA FAERS, ClinicalTrials.gov v2, UniProt/AlphaFoldDB, GPU Boltz-2) &middot; Research Software Only.
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Enlarged publication figure" /></div>
+
+  <script>
+    "use strict";
+
+    let ATLAS = null;
+    let VIEWER = null;
+    let ACTIVE_STRUCT = null;
+    let VIEW_STYLE = "cartoon";
+    let SPINNING = false;
+    let FAERS_MODE = "shut";
+
+    const STRUCTURES = [
+      { id: "mgl_wt", file: "cifs/mgl1304_mature_wt.cif", type: "mgl", title: "MGL_1304 Mature 17-kDa WT (M. globosa)", meta: "PF38094/ROW1 fold · 5 canonical disulfides · Cys101–Cys183 C-term staple" },
+      { id: "mgl_res", file: "cifs/mgl1304_m_restricta.cif", type: "mgl", title: "M. restricta Ortholog (A0A3G2S4X5)", meta: "80.0% identity · #1 human skin fungus · 5/5 disulfides conserved" },
+      { id: "mgl_ko", file: "cifs/mgl1304_ko_all10cys.cif", type: "mgl", title: "MGL_1304 All-10-Cys→Ala Knockout", meta: "Disulfide ablation control · structural core destabilization" },
+      { id: "btk_rem", file: "cifs/btk_remibrutinib.cif", type: "drug", title: "Remibrutinib @ Human BTK Kinase", meta: "Axis A Phase III oral BTK inhibitor (RemIND) co-folded in ATP cleft" },
+      { id: "mrg_ep", file: "cifs/mrgprx2_ep262.cif", type: "drug", title: "EP262 @ Human MRGPRX2", meta: "Axis B mast-cell bypass antagonist · 0.000 TPM Brain Cortex selectivity" },
+      { id: "m3_des", file: "cifs/chrm3_desloratadine.cif", type: "drug", title: "Desloratadine @ Human CHRM3", meta: "2nd-gen H1 with potent M3 off-target (ChEMBL 243 nM)" },
+      { id: "m3_ola", file: "cifs/chrm3_olanzapine.cif", type: "drug", title: "Olanzapine @ Human CHRM3", meta: "Zero-urticaria-indication CNS CholU trigger (FAERS ROR 18.6×)" },
+      { id: "h1_cet", file: "cifs/hrh1_cetirizine.cif", type: "drug", title: "Cetirizine @ Human HRH1", meta: "CHRM3-sparing 2nd-gen H1 benchmark (>20,000 nM at CHRM3)" },
+    ];
+
+    const FIGURES = [
+      { file: "figures/fig01_eccrine_singlecell_landscape.png", title: "Figure 1 | Multi-Cohort Human Eccrine Sweat-Gland & Cutaneous Mast-Cell Transcriptomics Atlas (48,055 Single Cells + 56 Biopsies)" },
+      { file: "figures/fig02_finngen_gwas_genetics_gtex.png", title: "Figure 2 | First Full-Genome Population-Genetic Audit of Cholinergic Urticaria (FinnGen R12 L50.5) & GTEx v8 54-Tissue Architecture" },
+      { file: "figures/fig03_faers_chrm3_pharmacovigilance.png", title: "Figure 3 | 21.05-Million-Report openFDA FAERS × ChEMBL Pharmacovigilance Audit of Sweat Shutdown & Drug-Induced CholU" },
+      { file: "figures/fig04_mgl1304_evolution_disulfide_boltz2.png", title: "Figure 4 | First Atomic 3D & Evolutionary Dissection of Fungal Sweat Allergen MGL_1304 (Boltz-2 GPU Suite A)" },
+      { file: "figures/fig05_mgl1304_ppi_and_4receptor_boltz2.png", title: "Figure 5 | GPU Boltz-2 Protein–Protein & 4-Receptor 3D Structural Pharmacology Atlas (101 Complexes)" },
+      { file: "figures/fig06_biophysical_bifurcation_paradox.png", title: "Figure 6 | Coupled Peri-Eccrine Biophysical Model Resolves BTK Ceiling, Anticholinergic Paradox & Sweat Desensitization" },
+      { file: "figures/fig07_clinical_trials_endotype_framework.png", title: "Figure 7 | Clinical Trial Gap & Unified Two-Axis Mechanistic Framework for Precision Cholinergic Urticaria Research" },
+    ];
+
+    const SIM_DRUGS = {
+      none: { name: "None", kiH1: 1e9, kiM3: 1e9, c4x: 0 },
+      cetirizine: { name: "Cetirizine 4x", kiH1: 31.6, kiM3: 20000, c4x: 470 },
+      bilastine: { name: "Bilastine 4x", kiH1: 44.0, kiM3: 20000, c4x: 640 },
+      fexofenadine: { name: "Fexofenadine 4x", kiH1: 77.6, kiM3: 20000, c4x: 880 },
+      desloratadine: { name: "Desloratadine 4x", kiH1: 1.58, kiM3: 243, c4x: 72 },
+      ebastine: { name: "Ebastine 4x", kiH1: 9.66, kiM3: 392, c4x: 220 },
+      diphenhydramine: { name: "Diphenhydramine 4x", kiH1: 170, kiM3: 392, c4x: 1120 },
+      promethazine: { name: "Promethazine 4x", kiH1: 2.88, kiM3: 12.1, c4x: 140 },
+      olanzapine: { name: "Olanzapine", kiH1: 2.0, kiM3: 100, c4x: 560 },
+    };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+    function fmtP(p) {
+      if (p == null || Number.isNaN(Number(p))) return "—";
+      const v = Number(p);
+      return v < 0.001 ? v.toExponential(2) : v.toFixed(4);
+    }
+
+    // Tabs
+    document.getElementById("tabBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel-view").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = document.getElementById("tab-" + btn.dataset.tab);
+      if (target) target.classList.add("active");
+      if (btn.dataset.tab === "3d") {
+        setTimeout(() => {
+          if (!VIEWER) initViewer();
+          else { VIEWER.resize(); VIEWER.render(); }
+        }, 60);
+      }
+    });
+
+    // Lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+    function renderFigures() {
+      const box = document.getElementById("figGallery");
+      box.innerHTML = FIGURES.map((f, idx) => `
+        <div class="fig-card">
+          <img src="${f.file}" alt="${esc(f.title)}" loading="lazy" data-src="${f.file}" />
+          <div class="fig-caption"><strong>${esc(f.title)}</strong></div>
+        </div>
+      `).join("");
+      box.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => {
+          lbImg.src = img.dataset.src;
+          lb.classList.add("open");
+        });
+      });
+    }
+
+    // Tab 2: DE Table + Heatmaps
+    function renderDETable() {
+      if (!ATLAS) return;
+      const q = document.getElementById("deSearch").value.trim().toLowerCase();
+      const mode = document.getElementById("deFilter").value;
+      const rows = (ATLAS.transcriptomics.top_concordant_de || []).filter(r => {
+        if (q && !String(r.gene).toLowerCase().includes(q)) return false;
+        if (mode === "up" && r.log2fc_pre_vs_post <= 0) return false;
+        if (mode === "down" && r.log2fc_pre_vs_post >= 0) return false;
+        return true;
+      });
+      document.getElementById("deTbody").innerHTML = rows.map(r => {
+        const isUp = r.log2fc_pre_vs_post > 0;
+        const badge = isUp
+          ? '<span class="badge b-red">UP Anhidrotic</span>'
+          : '<span class="badge b-blue">DOWN Anhidrotic</span>';
+        return `<tr>
+          <td><strong>${esc(r.gene)}</strong></td>
+          <td>${badge}</td>
+          <td class="num">${r.log2fc_pre_vs_post >= 0 ? "+" : ""}${Number(r.log2fc_pre_vs_post).toFixed(2)}</td>
+          <td class="num">${r.log2fc_aiga1 >= 0 ? "+" : ""}${Number(r.log2fc_aiga1).toFixed(2)}</td>
+          <td class="num">${r.log2fc_aiga2 >= 0 ? "+" : ""}${Number(r.log2fc_aiga2).toFixed(2)}</td>
+          <td class="num">${fmtP(r.fdr_pool)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderEccrineHeatmap() {
+      const data = ATLAS.transcriptomics.eccrine_compartments || [];
+      const genes = ["CHRM3", "AQP5", "ANO1", "SLC12A2", "DCD", "PIP", "SCGB2A2", "KRT77", "CFTR", "CLDN3", "OCLN", "ACTA2", "KITLG", "IL33"];
+      const comps = ["Eccrine_Clear_Secretory", "Eccrine_Dark_Secretory", "Eccrine_Duct", "Eccrine_Myoepithelial", "Endothelial", "Fibroblast"];
+      const labels = ["Clear Sec.", "Dark Sec.", "Ecc. Duct", "Myoepith.", "Endothel.", "Fibroblast"];
+      const lookup = {};
+      data.forEach(d => { lookup[d.gene + "|" + d.compartment] = Number(d.mean_log1p_cp10k || 0); });
+      const cellW = 66, cellH = 22, left = 76, top = 30;
+      const W = left + comps.length * cellW + 16, H = top + genes.length * cellH + 14;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+      labels.forEach((lbTxt, j) => {
+        svg += `<text x="${left + j * cellW + cellW / 2}" y="20" text-anchor="middle" font-size="10.5" font-weight="600" fill="#374151">${lbTxt}</text>`;
+      });
+      genes.forEach((g, i) => {
+        const vals = comps.map(c => lookup[g + "|" + c] || 0);
+        const mx = Math.max(...vals, 0.001);
+        svg += `<text x="${left - 8}" y="${top + i * cellH + 15}" text-anchor="end" font-size="11" font-weight="700" font-family="JetBrains Mono" fill="#111827">${g}</text>`;
+        vals.forEach((v, j) => {
+          const frac = v / mx;
+          const r = Math.round(247 - frac * 218);
+          const gr = Math.round(251 - frac * 173);
+          const b = Math.round(255 - frac * 40);
+          const fill = `rgb(${r},${gr},${b})`;
+          const tc = frac > 0.58 ? "#ffffff" : "#111827";
+          svg += `<rect x="${left + j * cellW}" y="${top + i * cellH}" width="${cellW - 2}" height="${cellH - 2}" rx="3" fill="${fill}" />`;
+          if (v >= 0.05) {
+            svg += `<text x="${left + j * cellW + (cellW - 2) / 2}" y="${top + i * cellH + 14}" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="${tc}">${v.toFixed(2)}</text>`;
+          }
+        });
+      });
+      svg += "</svg>";
+      document.getElementById("eccrineHeatmapBox").innerHTML = svg;
+    }
+
+    function renderCrosstalkChart() {
+      const raw = (ATLAS.transcriptomics.mast_crosstalk || [])
+        .filter(r => !(r.ligand === "MIF" && ["Fibroblast", "Myeloid", "Keratinocyte"].includes(r.sender)))
+        .slice(0, 10);
+      const left = 195, barW = 240, rowH = 27, top = 12;
+      const W = left + barW + 95, H = top + raw.length * rowH + 18;
+      const maxS = Math.max(...raw.map(r => r.lr_score), 1.3);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+      raw.forEach((r, i) => {
+        const y = top + i * rowH;
+        const w = (r.lr_score / maxS) * barW;
+        const sig = r.p_perm < 0.05;
+        const col = sig ? "#b91c1c" : (String(r.sender).includes("Eccrine") ? "#1d4ed8" : "#64748b");
+        const sender = String(r.sender).replace("Eccrine_Secretory", "Ecc. Sec.").replace("Eccrine_Duct", "Ecc. Duct").replace("_", " ");
+        svg += `<text x="${left - 8}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${sig ? 700 : 500}" fill="#111827">${esc(sender)} &rarr; ${esc(r.ligand)}:${esc(r.receptor)}</text>`;
+        svg += `<rect x="${left}" y="${y + 4}" width="${w.toFixed(1)}" height="17" rx="3" fill="${col}" />`;
+        svg += `<text x="${left + w + 6}" y="${y + 16}" font-size="10.5" font-family="JetBrains Mono" font-weight="${sig ? 700 : 400}" fill="${sig ? "#b91c1c" : "#374151"}">${r.lr_score.toFixed(2)} ${sig ? "★ p=" + r.p_perm.toFixed(3) : "(p=" + r.p_perm.toFixed(2) + ")"}</text>`;
+      });
+      svg += "</svg>";
+      document.getElementById("crosstalkChartBox").innerHTML = svg;
+    }
+
+    // Tab 3: Genetics & GTEx
+    function renderGenetics() {
+      const gws = ATLAS.genetics.gws_replication || [];
+      document.getElementById("gwsRepTbody").innerHTML = gws.map(r => `
+        <tr>
+          <td><strong>${esc(String(r.gene).split(",")[0])}</strong></td>
+          <td class="mono">${esc(String(r.rsid).split(",")[0])}</td>
+          <td class="num">${Number(r.urt_nonoverlap_beta) >= 0 ? "+" : ""}${Number(r.urt_nonoverlap_beta).toFixed(3)}</td>
+          <td class="num">${Number(r.cholu_beta) >= 0 ? "+" : ""}${Number(r.cholu_beta).toFixed(3)} (${Number(r.cholu_se).toFixed(2)})</td>
+          <td class="num">${fmtP(r.cholu_pval)}</td>
+          <td>${r.same_direction ? '<span class="badge b-green">Same Dir</span>' : '<span class="badge b-slate">Opposite</span>'}</td>
+        </tr>
+      `).join("");
+
+      const loci = ATLAS.genetics.top_cholu_loci || [];
+      document.getElementById("choluLociTbody").innerHTML = loci.map(r => `
+        <tr>
+          <td class="mono">chr${esc(r.chrom)}:${Number(r.pos).toLocaleString()}</td>
+          <td class="mono">${esc(String(r.rsid).split(",")[0])}</td>
+          <td><strong>${esc(r.nearest_gene)}</strong></td>
+          <td class="num">${(Number(r.af_cases) * 100).toFixed(2)}% / ${(Number(r.af_controls) * 100).toFixed(2)}%</td>
+          <td class="num">${Number(r.or).toFixed(2)}</td>
+          <td class="num">${fmtP(r.pval)}</td>
+        </tr>
+      `).join("");
+
+      const gtex = [...(ATLAS.genetics.gtex_skin_selectivity || [])]
+        .sort((a, b) => (a.skin_rank_of_54 - b.skin_rank_of_54) || (b.skin_to_brain_ratio - a.skin_to_brain_ratio))
+        .slice(0, 12);
+      const left = 105, barW = 280, rowH = 25, top = 10;
+      const W = left + barW + 120, H = top + gtex.length * rowH + 14;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+      gtex.forEach((g, i) => {
+        const y = top + i * rowH;
+        const lr = Math.max(0, Math.log10(Math.max(g.skin_to_brain_ratio, 1)));
+        const w = (lr / 4.2) * barW;
+        const rk1 = g.skin_rank_of_54 === 1;
+        const col = rk1 ? "#047857" : (g.axis === "Axis_A_IgE_BTK" ? "#1d4ed8" : "#d97706");
+        svg += `<text x="${left - 8}" y="${y + 15}" text-anchor="end" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#111827">${esc(g.gene)} (#${g.skin_rank_of_54})</text>`;
+        svg += `<rect x="${left}" y="${y + 3}" width="${Math.max(w, 4).toFixed(1)}" height="16" rx="3" fill="${col}" />`;
+        const lbl = g.skin_to_brain_ratio >= 10 ? Math.round(g.skin_to_brain_ratio).toLocaleString() + "×" : g.skin_to_brain_ratio.toFixed(1) + "×";
+        svg += `<text x="${left + Math.max(w, 4) + 6}" y="${y + 15}" font-size="10.5" font-family="JetBrains Mono" font-weight="${rk1 ? 700 : 400}" fill="${rk1 ? "#047857" : "#374151"}">${lbl}${rk1 ? " #1 SKIN" : ""}</text>`;
+      });
+      svg += "</svg>";
+      document.getElementById("gtexChartBox").innerHTML = svg;
+    }
+
+    // Tab 4: FAERS & Trials
+    function renderFaersScatter() {
+      if (!ATLAS) return;
+      const drugs = (ATLAS.pharmacovigilance.drug_table || []).filter(d =>
+        d.CHRM3_pchembl != null &&
+        !["CAI_SweatBlock", "Cholinergic_Agonist", "Urticaria_Immuno", "BTK_Inhibitor"].includes(d.drug_class) &&
+        d.faers_n_total >= 500
+      );
+      const isShut = FAERS_MODE === "shut";
+      const vals = drugs.map(d => ({
+        drug: d.drug, cls: d.drug_class, x: Number(d.CHRM3_pchembl),
+        y: Math.log2(Number(isShut ? d.ror_sweat_shutdown : d.ror_hyperhidrosis) + 0.1),
+        ror: Number(isShut ? d.ror_sweat_shutdown : d.ror_hyperhidrosis),
+      }));
+      const W = 560, H = 315, padL = 52, padR = 24, padT = 18, padB = 40;
+      const xMin = 3.8, xMax = 10.7;
+      const yMin = Math.min(...vals.map(v => v.y), -3.5) - 0.4;
+      const yMax = Math.max(...vals.map(v => v.y), 4.0) + 0.6;
+      const sx = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
+      const sy = y => H - padB - ((y - yMin) / (yMax - yMin)) * (H - padT - padB);
+      const cMap = { Muscarinic_Antag: "#b91c1c", CNS_Psych: "#7c3aed", H1_1st_Gen: "#d97706", H1_2nd_Gen: "#1d4ed8" };
+      const highlight = new Set(["Glycopyrrolate", "Benztropine", "Oxybutynin", "Amitriptyline", "Desloratadine", "Olanzapine", "Diphenhydramine", "Clozapine", "Paroxetine"]);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+      // Axes
+      svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#374151" stroke-width="1" />`;
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#374151" stroke-width="1" />`;
+      const yNull = sy(Math.log2(1.1));
+      svg += `<line x1="${padL}" y1="${yNull.toFixed(1)}" x2="${W - padR}" y2="${yNull.toFixed(1)}" stroke="#9ca3af" stroke-dasharray="4 3" />`;
+      for (let t = 4; t <= 10; t++) {
+        const px = sx(t);
+        svg += `<text x="${px.toFixed(1)}" y="${H - padB + 15}" text-anchor="middle" font-size="10.5" fill="#4b5563">${t}</text>`;
+      }
+      svg += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">Experimental Human ChEMBL CHRM3 pKi (-log10 Ki)</text>`;
+      svg += `<text x="14" y="${(padT + H - padB) / 2}" transform="rotate(-90 14 ${(padT + H - padB) / 2})" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">log2(${isShut ? "Sweat-Shutdown" : "Hyperhidrosis"} ROR + 0.1)</text>`;
+
+      vals.forEach(v => {
+        const cx = sx(v.x), cy = sy(v.y), col = cMap[v.cls] || "#475569";
+        svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${esc(v.drug)}: CHRM3 pKi=${v.x.toFixed(2)}, ROR=${v.ror.toFixed(2)}</title></circle>`;
+        if (highlight.has(v.drug)) {
+          const dx = v.x > 9.3 ? -8 : 8;
+          const anc = v.x > 9.3 ? "end" : "start";
+          svg += `<text x="${(cx + dx).toFixed(1)}" y="${(cy - 6).toFixed(1)}" text-anchor="${anc}" font-size="10" font-weight="600" fill="#111827">${esc(v.drug)}</text>`;
+        }
+      });
+      svg += "</svg>";
+      document.getElementById("faersScatterBox").innerHTML = svg;
+    }
+
+    function renderDrugTable() {
+      const q = document.getElementById("drugSearch").value.trim().toLowerCase();
+      const cls = document.getElementById("drugClassFilter").value;
+      const rows = (ATLAS.pharmacovigilance.drug_table || []).filter(r => {
+        if (q && !String(r.drug).toLowerCase().includes(q)) return false;
+        if (cls !== "all" && r.drug_class !== cls) return false;
+        return true;
+      }).sort((a, b) => (b.ror_sweat_shutdown || 0) - (a.ror_sweat_shutdown || 0));
+
+      document.getElementById("drugTbody").innerHTML = rows.map(r => {
+        const m3Str = r.CHRM3_pchembl != null
+          ? `${r.CHRM3_censored_low ? "<" : ""}${Number(r.CHRM3_pchembl).toFixed(2)} (${r.CHRM3_nm != null ? Math.round(r.CHRM3_nm) + " nM" : "—"})`
+          : "—";
+        const h1Str = r.HRH1_pchembl != null ? Number(r.HRH1_pchembl).toFixed(2) : "—";
+        const clsTag = r.drug_class === "CNS_Psych" && r.ror_cholu_clean >= 10
+          ? '<span class="badge b-red">CNS M3 Trigger</span>'
+          : `<span class="badge b-slate">${esc(String(r.drug_class).replace(/_/g, " "))}</span>`;
+        return `<tr>
+          <td><strong>${esc(r.drug)}</strong></td>
+          <td>${clsTag}</td>
+          <td class="num">${h1Str}</td>
+          <td class="num">${m3Str}</td>
+          <td class="num">${Number(r.a_sweat_shutdown || 0)}</td>
+          <td class="num">${Number(r.ror_sweat_shutdown || 0).toFixed(2)}</td>
+          <td class="num">${Number(r.a_cholu_ind_clean || 0)}</td>
+          <td class="num">${Number(r.ror_cholu_clean || 0).toFixed(2)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderTrials() {
+      const trials = ATLAS.pharmacovigilance.clinical_trials || [];
+      document.getElementById("ctCount").textContent = trials.length;
+      document.getElementById("ctTbody").innerHTML = trials.map(t => {
+        const ax = String(t.mechanistic_axis || "");
+        const bCls = ax.startsWith("Axis_A") ? "b-blue" : (ax.startsWith("Axis_B") ? "b-amber" : "b-slate");
+        return `<tr>
+          <td class="mono"><a href="https://clinicaltrials.gov/study/${esc(t.nct_id)}" target="_blank" rel="noopener">${esc(t.nct_id)}</a></td>
+          <td><span class="mono" style="font-size:11.5px;">${esc(t.phases || "N/A")}</span><br/><span style="font-size:11px;color:var(--muted);">${esc(t.status)}</span></td>
+          <td><span class="badge ${bCls}">${esc(ax.replace(/_/g, " "))}</span></td>
+          <td style="font-size:12.2px;">${esc(t.title)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    // Tab 5: 3Dmol.js Viewer + Boltz-2 Tables
+    function renderStructList() {
+      const box = document.getElementById("structList");
+      box.innerHTML = STRUCTURES.map((s, idx) => `
+        <button class="struct-item ${idx === 0 ? "active" : ""}" data-sid="${s.id}">
+          <span class="struct-title">${esc(s.title)}</span>
+          <span class="struct-meta">${esc(s.meta)}</span>
+        </button>
+      `).join("");
+      box.querySelectorAll(".struct-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".struct-item").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const s = STRUCTURES.find(x => x.id === btn.dataset.sid);
+          if (s) loadStructure(s);
+        });
+      });
+    }
+
+    function apply3DStyle() {
+      if (!VIEWER || !ACTIVE_STRUCT) return;
+      VIEWER.removeAllSurfaces();
+      VIEWER.setStyle({}, {});
+      if (ACTIVE_STRUCT.type === "mgl") {
+        if (VIEW_STYLE === "charge") {
+          VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "#cbd5e1" } });
+          VIEWER.setStyle({ resn: ["ASP", "GLU"] }, { cartoon: { color: "#ef4444" }, stick: { color: "#ef4444", radius: 0.14 } });
+          VIEWER.setStyle({ resn: ["LYS", "ARG", "HIS"] }, { cartoon: { color: "#3b82f6" }, stick: { color: "#3b82f6", radius: 0.14 } });
+          VIEWER.setStyle({ resn: "CYS" }, { stick: { color: "#f59e0b", radius: 0.24 }, sphere: { color: "#fbbf24", radius: 0.36 } });
+        } else if (VIEW_STYLE === "surface") {
+          VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "spectrum", opacity: 0.5 } });
+          VIEWER.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.85, color: "#93c5fd" }, { chain: "A" });
+          VIEWER.setStyle({ resn: "CYS" }, { stick: { color: "#f59e0b", radius: 0.28 } });
+        } else {
+          VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "spectrum" } });
+          VIEWER.setStyle({ resn: "CYS" }, { stick: { color: "#f59e0b", radius: 0.28 }, sphere: { color: "#fbbf24", radius: 0.42 } });
+        }
+      } else {
+        // Drug-receptor complex
+        if (VIEW_STYLE === "surface") {
+          VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "#64748b", opacity: 0.6 } });
+          VIEWER.addSurface($3Dmol.SurfaceType.SES, { opacity: 0.55, color: "#cbd5e1" }, { chain: "A" });
+        } else if (VIEW_STYLE === "charge") {
+          VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "#94a3b8" } });
+          VIEWER.setStyle({ chain: "A", resn: ["ASP", "GLU"] }, { cartoon: { color: "#ef4444" } });
+          VIEWER.setStyle({ chain: "A", resn: ["LYS", "ARG"] }, { cartoon: { color: "#3b82f6" } });
+        } else {
+          VIEWER.setStyle({ chain: "A" }, { cartoon: { color: "#93c5fd", opacity: 0.88 } });
+        }
+        VIEWER.setStyle({ hetflag: true }, { stick: { colorscheme: "magentaCarbon", radius: 0.28 }, sphere: { colorscheme: "magentaCarbon", radius: 0.38 } });
+        VIEWER.setStyle({ chain: "B" }, { stick: { colorscheme: "magentaCarbon", radius: 0.28 }, sphere: { colorscheme: "magentaCarbon", radius: 0.38 } });
+      }
+      VIEWER.render();
+    }
+
+    async function loadStructure(s) {
+      ACTIVE_STRUCT = s;
+      document.getElementById("activeStructTitle").textContent = s.title;
+      document.getElementById("activeStructMeta").textContent = s.meta;
+      if (!VIEWER) initViewer();
+      try {
+        const resp = await fetch(s.file);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const cif = await resp.text();
+        VIEWER.clear();
+        VIEWER.addModel(cif, "cif");
+        apply3DStyle();
+        VIEWER.zoomTo();
+        VIEWER.render();
+      } catch (err) {
+        document.getElementById("activeStructMeta").textContent = "Could not load 3D coordinate file (" + s.file + "): " + err.message;
+      }
+    }
+
+    function initViewer() {
+      if (typeof $3Dmol === "undefined") return;
+      const el = document.getElementById("molViewer");
+      VIEWER = $3Dmol.createViewer(el, { backgroundColor: "#0f172a" });
+      loadStructure(STRUCTURES[0]);
+    }
+
+    function renderBoltzTables() {
+      const st = ATLAS.structural_boltz2;
+      if (!st) return;
+      document.getElementById("suiteATbody").innerHTML = (st.suite_a || []).map(r => `
+        <tr>
+          <td><strong>${esc(r.job_id.replace(/^MGL_\d+_/, "").replace(/_/g, " "))}</strong></td>
+          <td><span class="badge ${r.group === "MGL_WT" ? "b-green" : r.group === "Malassezia_Orth" ? "b-blue" : "b-amber"}">${esc(r.group)}</span></td>
+          <td class="num">${Number(r.ptm).toFixed(3)}</td>
+          <td class="num">${Number(r.n_disulfides_formed)}/5</td>
+          <td class="num">${r.ca_rmsd_vs_wt_a != null ? Number(r.ca_rmsd_vs_wt_a).toFixed(2) : "—"}</td>
+          <td class="num">${r.tm_score_vs_wt != null ? Number(r.tm_score_vs_wt).toFixed(3) : "—"}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("suiteBTbody").innerHTML = (st.suite_b || []).map(r => {
+        const isPos = String(r.job_id).includes("POSCTRL");
+        return `<tr>
+          <td><strong>${esc(r.chain_a)} + ${esc(r.chain_b)}</strong> ${isPos ? '<span class="badge b-green">Pos Ctrl</span>' : ""}</td>
+          <td class="num"><strong>${Number(r.iptm).toFixed(3)}</strong></td>
+          <td class="num">${Number(r.ptm).toFixed(3)}</td>
+          <td class="num">${Number(r.n_heavy_contacts_4p5a)}</td>
+          <td class="num">${Number(r.min_interchain_dist_a).toFixed(2)}</td>
+        </tr>`;
+      }).join("");
+
+      const pMap = {};
+      (st.matrix_prob || []).forEach(r => { pMap[r.drug] = r; });
+      const icMap = {};
+      (st.matrix_pic50 || []).forEach(r => { icMap[r.drug] = r; });
+      const recs = ["HRH1_dICL3", "CHRM3_dICL3", "BTK_KD", "MRGPRX2"];
+      const drugs = Object.keys(pMap);
+      document.getElementById("matrixTbody").innerHTML = drugs.map(d => {
+        const cells = recs.map(rc => {
+          const pv = pMap[d]?.[rc];
+          const ic = icMap[d]?.[rc];
+          if (pv == null) return '<td class="num">—</td>';
+          const bg = pv >= 0.75 ? "background:#eff6ff;font-weight:700;color:#1d4ed8;" : (pv >= 0.5 ? "background:#f8fafc;" : "");
+          return `<td class="num" style="${bg}">${Number(pv).toFixed(2)} / ${Number(ic).toFixed(2)}</td>`;
+        }).join("");
+        return `<tr><td><strong>${esc(d)}</strong></td>${cells}</tr>`;
+      }).join("");
+    }
+
+    // Tab 6: Live Peri-Eccrine ODE Solver (exact Module 06 biophysical equations!)
+    function solveODE(sigma, rM3, btkFrac, mrgFrac, h1Frac, m3Occ) {
+      const rEff = Math.max(0.05, rM3 * (1.0 - m3Occ));
+      const dt = 0.25, nSteps = 180; // 45 min
+      let A = 0, M = 0, G = 1.0, H = 0, W = 0, S = 0;
+      const ts = [], ws = [], ss = [], achs = [], sws = [];
+      let peakW = 0, peakS = 0, peakA = 0, cumSw = 0;
+      for (let i = 0; i <= nSteps; i++) {
+        const t = i * dt;
+        const drive = (t >= 3 && t <= 23) ? Math.sin(Math.PI * (t - 3) / 20) : 0;
+        const jAch = 3.2 * drive;
+        const swFlux = (1.65 * rEff * A) / (0.85 + A);
+        const mglLeak = 1.4 * sigma * (0.20 + 0.80 * swFlux);
+        const aSpill = Math.pow(Math.max(A, 0), 5) / (Math.pow(2.75, 5) + Math.pow(Math.max(A, 0), 5));
+        const degA = 0.34 * (1 - btkFrac) * (Math.pow(M, 3) / (Math.pow(0.45, 3) + Math.pow(M, 3)));
+        const degB = 0.42 * (1 - mrgFrac) * aSpill;
+        const degTot = (degA + degB) * G;
+        const heatTrap = Math.max(0, 1.0 - rEff) * drive;
+        const dA = jAch - 0.65 * A - (1.65 * rEff * A) / (0.85 + A);
+        const dM = mglLeak - 0.35 * M;
+        const dG = -0.30 * degTot + 0.004 * (1.0 - G);
+        const dH = 1.45 * degTot - 0.16 * H;
+        const h1Eff = (1 - h1Frac) * H;
+        const whealDrive = 0.72 * h1Eff + 0.28 * (degA + degB);
+        const dW = 0.45 * (whealDrive / (0.35 + whealDrive) - W);
+        const stingDrive = 0.55 * aSpill + 0.45 * heatTrap + 0.15 * h1Eff;
+        const dS = 0.55 * (stingDrive / (0.40 + stingDrive) - S);
+
+        if (i % 2 === 0) {
+          ts.push(t); ws.push(W); ss.push(S); achs.push(A); sws.push(swFlux);
+        }
+        if (W > peakW) peakW = W;
+        if (S > peakS) peakS = S;
+        if (A > peakA) peakA = A;
+        cumSw += swFlux * dt;
+
+        A = Math.max(0, A + dA * dt);
+        M = Math.max(0, M + dM * dt);
+        G = Math.min(1, Math.max(0.05, G + dG * dt));
+        H = Math.max(0, H + dH * dt);
+        W = Math.max(0, W + dW * dt);
+        S = Math.max(0, S + dS * dt);
+      }
+      return { ts, ws, ss, achs, sws, peakW, peakS, peakA, cumSw };
+    }
+
+    function updateSimulator() {
+      const sigma = Number(document.getElementById("slSigma").value);
+      const rM3 = Number(document.getElementById("slRm3").value);
+      const btk = Number(document.getElementById("slBtk").value) / 100;
+      const mrg = Number(document.getElementById("slMrg").value) / 100;
+      const dObj = SIM_DRUGS[document.getElementById("selH1Drug").value] || SIM_DRUGS.none;
+      const h1Occ = dObj.c4x > 0 ? dObj.c4x / (dObj.c4x + dObj.kiH1) : 0;
+      const m3Occ = dObj.c4x > 0 ? dObj.c4x / (dObj.c4x + dObj.kiM3) : 0;
+
+      document.getElementById("valSigma").textContent = sigma.toFixed(2);
+      document.getElementById("valRm3").textContent = rM3.toFixed(2);
+      document.getElementById("valBtk").textContent = Math.round(btk * 100) + "%";
+      document.getElementById("valMrg").textContent = Math.round(mrg * 100) + "%";
+
+      const base = solveODE(sigma, rM3, 0, 0, 0, 0);
+      const cur = solveODE(sigma, rM3, btk, mrg, h1Occ * 0.85, m3Occ);
+
+      const dW = base.peakW > 0.01 ? ((cur.peakW - base.peakW) / base.peakW) * 100 : 0;
+      const dS = base.peakS > 0.01 ? ((cur.peakS - base.peakS) / base.peakS) * 100 : 0;
+      const swLoss = base.cumSw > 0.01 ? ((base.cumSw - cur.cumSw) / base.cumSw) * 100 : 0;
+
+      document.getElementById("simWheal").textContent = cur.peakW.toFixed(2);
+      document.getElementById("simWhealDelta").textContent = (dW >= 0 ? "+" : "") + dW.toFixed(0) + "% vs untreated";
+      document.getElementById("simSting").textContent = cur.peakS.toFixed(2);
+      document.getElementById("simStingDelta").textContent = (dS >= 0 ? "+" : "") + dS.toFixed(0) + "% vs untreated";
+      document.getElementById("simAch").textContent = cur.peakA.toFixed(2) + " μM";
+      document.getElementById("simSweat").textContent = swLoss > 1 ? `-${swLoss.toFixed(0)}% sweat output` : "Sweat preserved";
+      document.getElementById("simM3Occ").textContent = `CHRM3 occ: ${(m3Occ * 100).toFixed(0)}% | H1 occ: ${(h1Occ * 100).toFixed(0)}%`;
+
+      let drv = "Healthy Quiescent";
+      if (sigma >= 0.45 && rM3 >= 0.62) drv = "Axis A (IgE/BTK)";
+      else if (rM3 < 0.48 && sigma < 0.45) drv = "Axis B (ACh/MRGPRX2)";
+      else if (sigma >= 0.45 && rM3 < 0.62) drv = "Mixed (Dual Axis)";
+      document.getElementById("simDriver").textContent = drv;
+
+      // Render SVG time course
+      const W = 640, H = 290, padL = 48, padR = 20, padT = 24, padB = 38;
+      const sx = t => padL + (t / 45) * (W - padL - padR);
+      const sy = v => H - padB - Math.min(1.0, Math.max(0, v)) * (H - padT - padB);
+      const mkPath = (arr, scale = 1) => cur.ts.map((t, i) => `${i === 0 ? "M" : "L"}${sx(t).toFixed(1)},${sy(arr[i] / scale).toFixed(1)}`).join(" ");
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+      // Thermal provocation shade (3-23 min)
+      svg += `<rect x="${sx(3).toFixed(1)}" y="${padT}" width="${(sx(23) - sx(3)).toFixed(1)}" height="${H - padT - padB}" fill="#fef3c7" opacity="0.45" />`;
+      svg += `<text x="${sx(13).toFixed(1)}" y="${padT + 13}" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Thermal Provocation (3–23 min)</text>`;
+      svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#374151" />`;
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#374151" />`;
+      [0, 10, 20, 30, 40].forEach(t => {
+        svg += `<text x="${sx(t).toFixed(1)}" y="${H - padB + 15}" text-anchor="middle" font-size="10.5" fill="#4b5563">${t}m</text>`;
+      });
+      [0, 0.5, 1.0].forEach(v => {
+        svg += `<text x="${padL - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#4b5563">${v.toFixed(1)}</text>`;
+      });
+      // Untreated baseline wheal dashed
+      const basePath = base.ts.map((t, i) => `${i === 0 ? "M" : "L"}${sx(t).toFixed(1)},${sy(base.ws[i]).toFixed(1)}`).join(" ");
+      svg += `<path d="${basePath}" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3" />`;
+      svg += `<path d="${mkPath(cur.ws, 1)}" fill="none" stroke="#1d4ed8" stroke-width="2.6" />`;
+      svg += `<path d="${mkPath(cur.ss, 1)}" fill="none" stroke="#b91c1c" stroke-width="2.2" />`;
+      svg += `<path d="${mkPath(cur.achs, 4.5)}" fill="none" stroke="#047857" stroke-width="1.9" stroke-dasharray="6 2" />`;
+      // Legend
+      svg += `<g font-size="10.5" font-weight="600">
+        <rect x="${padL + 8}" y="5" width="10" height="4" fill="#1d4ed8"/><text x="${padL + 22}" y="11" fill="#1d4ed8">Wheal Severity</text>
+        <rect x="${padL + 125}" y="5" width="10" height="4" fill="#b91c1c"/><text x="${padL + 139}" y="11" fill="#b91c1c">Stinging Pain</text>
+        <rect x="${padL + 235}" y="5" width="10" height="4" fill="#047857"/><text x="${padL + 249}" y="11" fill="#047857">Synaptic ACh (/4.5 μM)</text>
+        <rect x="${padL + 395}" y="5" width="10" height="4" fill="#9ca3af"/><text x="${padL + 409}" y="11" fill="#6b7280">Untreated Wheal</text>
+      </g>`;
+      svg += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">Time During Thermal Challenge (minutes)</text>`;
+      svg += "</svg>";
+      document.getElementById("simPlotBox").innerHTML = svg;
+    }
+
+    function setSimPreset(sig, rm3, activeId) {
+      document.getElementById("slSigma").value = sig;
+      document.getElementById("slRm3").value = rm3;
+      ["preAxisA", "preMixed", "preAxisB", "preHealthy"].forEach(id => {
+        document.getElementById(id).classList.toggle("active-btn", id === activeId);
+      });
+      updateSimulator();
+    }
+
+    // Bind interactive controls
+    document.getElementById("deSearch").addEventListener("input", renderDETable);
+    document.getElementById("deFilter").addEventListener("change", renderDETable);
+    document.getElementById("drugSearch").addEventListener("input", renderDrugTable);
+    document.getElementById("drugClassFilter").addEventListener("change", renderDrugTable);
+    document.getElementById("btnPlotShut").addEventListener("click", () => {
+      FAERS_MODE = "shut";
+      document.getElementById("btnPlotShut").classList.add("active-btn");
+      document.getElementById("btnPlotHyper").classList.remove("active-btn");
+      document.getElementById("faersPlotTitle").textContent = "Human CHRM3 pKi vs Real-World Sweat-Shutdown ROR";
+      renderFaersScatter();
+    });
+    document.getElementById("btnPlotHyper").addEventListener("click", () => {
+      FAERS_MODE = "hyper";
+      document.getElementById("btnPlotHyper").classList.add("active-btn");
+      document.getElementById("btnPlotShut").classList.remove("active-btn");
+      document.getElementById("faersPlotTitle").textContent = "Opposite-Sign Specificity Control: CHRM3 pKi vs Hyperhidrosis ROR (NULL)";
+      renderFaersScatter();
+    });
+    document.getElementById("btnStyleCartoon").addEventListener("click", () => {
+      VIEW_STYLE = "cartoon";
+      ["btnStyleCartoon", "btnStyleCharge", "btnStyleSurface"].forEach(i => document.getElementById(i).classList.toggle("active-btn", i === "btnStyleCartoon"));
+      apply3DStyle();
+    });
+    document.getElementById("btnStyleCharge").addEventListener("click", () => {
+      VIEW_STYLE = "charge";
+      ["btnStyleCartoon", "btnStyleCharge", "btnStyleSurface"].forEach(i => document.getElementById(i).classList.toggle("active-btn", i === "btnStyleCharge"));
+      apply3DStyle();
+    });
+    document.getElementById("btnStyleSurface").addEventListener("click", () => {
+      VIEW_STYLE = "surface";
+      ["btnStyleCartoon", "btnStyleCharge", "btnStyleSurface"].forEach(i => document.getElementById(i).classList.toggle("active-btn", i === "btnStyleSurface"));
+      apply3DStyle();
+    });
+    document.getElementById("btnToggleSpin").addEventListener("click", () => {
+      SPINNING = !SPINNING;
+      document.getElementById("btnToggleSpin").classList.toggle("active-btn", SPINNING);
+      if (VIEWER) VIEWER.spin(SPINNING);
+    });
+    document.getElementById("btnReset3d").addEventListener("click", () => {
+      if (VIEWER) { VIEWER.zoomTo(); VIEWER.render(); }
+    });
+
+    ["slSigma", "slRm3", "slBtk", "slMrg", "selH1Drug"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateSimulator);
+    });
+    document.getElementById("preAxisA").addEventListener("click", () => setSimPreset(0.85, 0.90, "preAxisA"));
+    document.getElementById("preMixed").addEventListener("click", () => setSimPreset(0.60, 0.45, "preMixed"));
+    document.getElementById("preAxisB").addEventListener("click", () => setSimPreset(0.10, 0.28, "preAxisB"));
+    document.getElementById("preHealthy").addEventListener("click", () => setSimPreset(0.02, 0.95, "preHealthy"));
+
+    // Boot
+    renderFigures();
+    renderStructList();
+    updateSimulator();
+
+    fetch("data/cholu_atlas_v1.json")
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(data => {
+        ATLAS = data;
+        const h = data.headline_metrics || {};
+        if (h.total_human_single_cells) document.getElementById("kCells").textContent = Number(h.total_human_single_cells).toLocaleString();
+        if (h.boltz2_gpu_complexes) document.getElementById("kBoltz").textContent = h.boltz2_gpu_complexes;
+        if (h.boltz2_afdb_rmsd_a != null) {
+          document.getElementById("kBoltzSub").textContent = `MGL_1304 vs AFDB RMSD ${h.boltz2_afdb_rmsd_a} Å · ChEMBL ρ=${h.boltz2_chembl_spearman ?? "—"}`;
+        }
+        const vm = data.structural_boltz2?.summary?.suite_c_chembl_validation?.all_chembl_incl_censored;
+        if (vm) {
+          document.getElementById("suiteCSub").textContent =
+            `Head-to-head validation vs real human ChEMBL (n=${vm.n_pairs} pairs): Spearman ρ = ${vm.spearman_rho >= 0 ? "+" : ""}${vm.spearman_rho} (p = ${fmtP(vm.spearman_p)}), MAE = ${vm.mae_log_units} log units, Potent (p≥7) AUROC = ${vm.auroc_potent_p7_pic50}.`;
+        }
+        renderDETable();
+        renderEccrineHeatmap();
+        renderCrosstalkChart();
+        renderGenetics();
+        renderFaersScatter();
+        renderDrugTable();
+        renderTrials();
+        renderBoltzTables();
+      })
+      .catch(err => {
+        console.warn("Atlas JSON load notice:", err);
+      });
+  </script>
+</body>
+</html>

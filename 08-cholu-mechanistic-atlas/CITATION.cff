@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this atlas, code, processed multi-omics tables, Boltz-2 3D structural models, or peri-eccrine biophysical simulator in your research, please cite this work as below."
+type: software
+title: "A Multi-Modal Single-Cell, Population-Genetic, 3D Structural, and Pharmacovigilance Atlas Resolves the Two-Axis Pathobiology of Cholinergic Urticaria"
+authors:
+  - family-names: "Castells"
+    given-names: "Esteve"
+    affiliation: "Independent Researcher, Open Science Lab"
+repository-code: "https://github.com/estevecastells/science/tree/main/08-cholu-mechanistic-atlas"
+url: "https://estevecastells.github.io/science/cholu-atlas/"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-08"
+keywords:
+  - cholinergic urticaria
+  - eccrine sweat gland
+  - single-cell RNA-seq
+  - FinnGen GWAS
+  - MGL_1304
+  - Malassezia
+  - Boltz-2
+  - MRGPRX2
+  - CHRM3
+  - pharmacovigilance
+  - openFDA FAERS
+  - systems immunology

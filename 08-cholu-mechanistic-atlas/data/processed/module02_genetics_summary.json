@@ -1,0 +1,435 @@
+{
+  "finngen_r12_cholu": {
+    "n_variants_total": 21326875,
+    "n_variants_maf01": 9719544,
+    "lambda_gc_maf01": 1.0094,
+    "n_gws_5e8": 0,
+    "n_loci_p1e5_all": 55,
+    "n_loci_p1e5_common_maf005": 8,
+    "top_common_loci": [
+      {
+        "chrom": 14,
+        "pos": 106836167,
+        "ref": "C",
+        "alt": "T",
+        "rsid": "rs8014773",
+        "nearest_gene": "IGHVIII-76-1",
+        "pval": 5.57789e-07,
+        "mlogp": 6.2535,
+        "beta": 2.0741,
+        "se": 0.4144,
+        "or": 7.957,
+        "af_alt": 0.0051,
+        "af_cases": 0.02959,
+        "af_controls": 0.00509
+      },
+      {
+        "chrom": 5,
+        "pos": 146327546,
+        "ref": "G",
+        "alt": "A",
+        "rsid": "rs78556452",
+        "nearest_gene": "CTC-359M8.1,RP11-449H3.3",
+        "pval": 2.0226e-06,
+        "mlogp": 5.6941,
+        "beta": 1.1072,
+        "se": 0.233,
+        "or": 3.026,
+        "af_alt": 0.0217,
+        "af_cases": 0.07065,
+        "af_controls": 0.02168
+      },
+      {
+        "chrom": 4,
+        "pos": 163987603,
+        "ref": "A",
+        "alt": "G",
+        "rsid": "rs11932622",
+        "nearest_gene": "MARCHF1",
+        "pval": 3.31581e-06,
+        "mlogp": 5.4794,
+        "beta": 0.4632,
+        "se": 0.0996,
+        "or": 1.589,
+        "af_alt": 0.32879,
+        "af_cases": 0.45472,
+        "af_controls": 0.32875
+      },
+      {
+        "chrom": 4,
+        "pos": 91059455,
+        "ref": "T",
+        "alt": "TTA",
+        "rsid": "rs1425217035",
+        "nearest_gene": "CCSER1",
+        "pval": 3.52363e-06,
+        "mlogp": 5.453,
+        "beta": -1.172,
+        "se": 0.2527,
+        "or": 0.31,
+        "af_alt": 0.07638,
+        "af_cases": 0.01442,
+        "af_controls": 0.0764
+      },
+      {
+        "chrom": 2,
+        "pos": 184528107,
+        "ref": "T",
+        "alt": "A",
+        "rsid": "rs186803534",
+        "nearest_gene": "RP11-363K21.1",
+        "pval": 5.21639e-06,
+        "mlogp": 5.2826,
+        "beta": 1.7192,
+        "se": 0.3774,
+        "or": 5.58,
+        "af_alt": 0.00615,
+        "af_cases": 0.03104,
+        "af_controls": 0.00614
+      },
+      {
+        "chrom": 7,
+        "pos": 140262217,
+        "ref": "CAAT",
+        "alt": "C",
+        "rsid": "rs149914429,rs71170966",
+        "nearest_gene": "RNU1-58P",
+        "pval": 6.08415e-06,
+        "mlogp": 5.2158,
+        "beta": 0.7263,
+        "se": 0.1606,
+        "or": 2.067,
+        "af_alt": 0.07143,
+        "af_cases": 0.14143,
+        "af_controls": 0.07141
+      },
+      {
+        "chrom": 6,
+        "pos": 152166695,
+        "ref": "G",
+        "alt": "A",
+        "rsid": "rs2813497",
+        "nearest_gene": "SYNE1",
+        "pval": 9.38707e-06,
+        "mlogp": 5.0275,
+        "beta": 0.4562,
+        "se": 0.103,
+        "or": 1.578,
+        "af_alt": 0.58835,
+        "af_cases": 0.70636,
+        "af_controls": 0.58831
+      },
+      {
+        "chrom": 2,
+        "pos": 230658453,
+        "ref": "G",
+        "alt": "A",
+        "rsid": "rs555087355",
+        "nearest_gene": "LINC01907",
+        "pval": 9.64362e-06,
+        "mlogp": 5.0158,
+        "beta": 1.5502,
+        "se": 0.3503,
+        "or": 4.712,
+        "af_alt": 0.00737,
+        "af_cases": 0.03466,
+        "af_controls": 0.00736
+      }
+    ],
+    "axis_gene_summary": {
+      "Axis_A_IgE_BTK_Th2": {
+        "count": 24,
+        "median": 0.3138,
+        "min": 0.0326
+      },
+      "Axis_B_Eccrine_Neuro_MRGPRX2": {
+        "count": 39,
+        "median": 0.2341,
+        "min": 0.0032
+      },
+      "Neg_Control": {
+        "count": 18,
+        "median": 0.1795,
+        "min": 0.022
+      }
+    }
+  },
+  "finngen_urticaria_to_cholu_replication": {
+    "n_urt_gws_loci": 8,
+    "n_urt_p1e5_loci": 101,
+    "gws_5e8_replication": {
+      "n_loci": 8,
+      "same_direction_n": 7,
+      "same_direction_pct": 87.5,
+      "binom_p_one_sided": 0.035156,
+      "spearman_rho": 0.7619,
+      "spearman_p": 0.028005,
+      "pearson_r": 0.6886,
+      "pearson_p": 0.058982,
+      "ivw_slope_cholu_on_urt": 1.293,
+      "ivw_se": 0.411,
+      "ivw_p": 0.001676,
+      "n_cholu_nominal_p05": 2
+    },
+    "all_p1e5_replication": {
+      "n_loci": 101,
+      "same_direction_n": 63,
+      "same_direction_pct": 62.4,
+      "binom_p_one_sided": 0.008253,
+      "spearman_rho": 0.1656,
+      "spearman_p": 0.097824,
+      "pearson_r": 0.3076,
+      "pearson_p": 0.001754,
+      "ivw_slope_cholu_on_urt": 1.047,
+      "ivw_se": 0.162,
+      "ivw_p": 0.0,
+      "n_cholu_nominal_p05": 12
+    },
+    "gws_loci_table": [
+      {
+        "chrom": 6,
+        "pos": 32634888,
+        "rsid": "rs139299944",
+        "gene": "HLA-DQA1",
+        "is_gws_5e8": true,
+        "urt_pval": 1.10969e-20,
+        "urt_beta": -0.1139,
+        "urt_se": 0.0122,
+        "cholu_pval": 0.0119421,
+        "cholu_beta": -0.2536,
+        "cholu_se": 0.1009,
+        "same_direction": true
+      },
+      {
+        "chrom": 1,
+        "pos": 247556467,
+        "rsid": "rs56043070",
+        "gene": "GCSAML",
+        "is_gws_5e8": true,
+        "urt_pval": 3.56862e-16,
+        "urt_beta": 0.2066,
+        "urt_se": 0.0253,
+        "cholu_pval": 0.613903,
+        "cholu_beta": -0.1185,
+        "cholu_se": 0.2349,
+        "same_direction": false
+      },
+      {
+        "chrom": 3,
+        "pos": 105697772,
+        "rsid": "rs6800344",
+        "gene": "CBLB",
+        "is_gws_5e8": true,
+        "urt_pval": 3.59087e-14,
+        "urt_beta": -0.0925,
+        "urt_se": 0.0122,
+        "cholu_pval": 0.546223,
+        "cholu_beta": -0.0643,
+        "cholu_se": 0.1065,
+        "same_direction": true
+      },
+      {
+        "chrom": 6,
+        "pos": 31484193,
+        "rsid": "rs35031426,rs9281496",
+        "gene": "MICB-DT",
+        "is_gws_5e8": true,
+        "urt_pval": 2.13796e-13,
+        "urt_beta": 0.1488,
+        "urt_se": 0.0203,
+        "cholu_pval": 0.496865,
+        "cholu_beta": 0.1279,
+        "cholu_se": 0.1882,
+        "same_direction": true
+      },
+      {
+        "chrom": 1,
+        "pos": 159321893,
+        "rsid": "rs6703348",
+        "gene": "OR10J3",
+        "is_gws_5e8": true,
+        "urt_pval": 1.04016e-12,
+        "urt_beta": -0.0996,
+        "urt_se": 0.014,
+        "cholu_pval": 0.321563,
+        "cholu_beta": -0.1194,
+        "cholu_se": 0.1204,
+        "same_direction": true
+      },
+      {
+        "chrom": 6,
+        "pos": 33748444,
+        "rsid": "rs181181043",
+        "gene": "IP6K3",
+        "is_gws_5e8": true,
+        "urt_pval": 1.84204e-12,
+        "urt_beta": 0.2164,
+        "urt_se": 0.0307,
+        "cholu_pval": 0.0354136,
+        "cholu_beta": 0.6038,
+        "cholu_se": 0.287,
+        "same_direction": true
+      },
+      {
+        "chrom": 6,
+        "pos": 30108087,
+        "rsid": "rs2023472",
+        "gene": "TRIM31,TRIM31-AS1",
+        "is_gws_5e8": true,
+        "urt_pval": 5.13098e-12,
+        "urt_beta": -0.0865,
+        "urt_se": 0.0125,
+        "cholu_pval": 0.155111,
+        "cholu_beta": -0.1579,
+        "cholu_se": 0.111,
+        "same_direction": true
+      },
+      {
+        "chrom": 16,
+        "pos": 1229622,
+        "rsid": "rs72633259",
+        "gene": "TPSB2",
+        "is_gws_5e8": true,
+        "urt_pval": 5.27959e-12,
+        "urt_beta": 0.0853,
+        "urt_se": 0.0124,
+        "cholu_pval": 0.396451,
+        "cholu_beta": 0.0917,
+        "cholu_se": 0.1082,
+        "same_direction": true
+      }
+    ],
+    "urticaria_r12_total_cases": 14565,
+    "overlap_case_fraction_pct": 1.28,
+    "gws_5e8_zero_overlap_deconvolved": {
+      "n_loci": 8,
+      "same_direction_n": 7,
+      "same_direction_pct": 87.5,
+      "binom_p_one_sided": 0.035156,
+      "spearman_rho": 0.7619,
+      "spearman_p": 0.028005,
+      "pearson_r": 0.677,
+      "pearson_p": 0.065183,
+      "ivw_slope": 1.286,
+      "ivw_se": 0.413,
+      "ivw_z": 3.11,
+      "ivw_p": 0.0018546838580469082
+    },
+    "all_p1e5_zero_overlap_deconvolved": {
+      "n_loci": 101,
+      "same_direction_n": 63,
+      "same_direction_pct": 62.4,
+      "binom_p_one_sided": 0.008253,
+      "spearman_rho": 0.1577,
+      "spearman_p": 0.11535,
+      "pearson_r": 0.285,
+      "pearson_p": 0.003865,
+      "ivw_slope": 1.014,
+      "ivw_se": 0.164,
+      "ivw_z": 6.19,
+      "ivw_p": 6.18777672558186e-10
+    }
+  },
+  "gwas_power_audit": {
+    "finngen_r12_cases": 186,
+    "finngen_r12_total_cohort": 519870,
+    "biobank_diagnosed_prevalence_pct": 0.0358,
+    "population_prevalence_young_adults_pct": "4.0 - 11.2 (Zuberbier et al. / Magerl et al.)",
+    "ascertainment_gap_fold": "~110x - 310x under-ascertained in hospital ICD-10 coding",
+    "min_detectable_or_80pct_power": {
+      "186": {
+        "maf_0.05": 4.47,
+        "maf_0.25": 2.12
+      },
+      "1000": {
+        "maf_0.05": 1.91,
+        "maf_0.25": 1.38
+      },
+      "5000": {
+        "maf_0.05": 1.34,
+        "maf_0.25": 1.16
+      }
+    }
+  },
+  "gtex_v8_skin_selectivity": {
+    "n_genes": 28,
+    "rank1_in_skin": [
+      "DCD",
+      "KRT77",
+      "FCER1A",
+      "MRGPRX2"
+    ],
+    "top5_in_skin": [
+      {
+        "gene": "DCD",
+        "skin_rank_of_54": 1,
+        "skin_sun_exposed_tpm": 1763.35,
+        "brain_cortex_tpm": 0.201,
+        "skin_to_brain_ratio": 8350.39
+      },
+      {
+        "gene": "KRT77",
+        "skin_rank_of_54": 1,
+        "skin_sun_exposed_tpm": 230.024,
+        "brain_cortex_tpm": 0.052,
+        "skin_to_brain_ratio": 6933.05
+      },
+      {
+        "gene": "FCER1A",
+        "skin_rank_of_54": 1,
+        "skin_sun_exposed_tpm": 14.232,
+        "brain_cortex_tpm": 0.063,
+        "skin_to_brain_ratio": 206.66
+      },
+      {
+        "gene": "MRGPRX2",
+        "skin_rank_of_54": 1,
+        "skin_sun_exposed_tpm": 1.073,
+        "brain_cortex_tpm": 0.0,
+        "skin_to_brain_ratio": 116.76
+      },
+      {
+        "gene": "PIP",
+        "skin_rank_of_54": 2,
+        "skin_sun_exposed_tpm": 160.695,
+        "brain_cortex_tpm": 0.114,
+        "skin_to_brain_ratio": 1295.85
+      },
+      {
+        "gene": "VIPR1",
+        "skin_rank_of_54": 2,
+        "skin_sun_exposed_tpm": 41.414,
+        "brain_cortex_tpm": 18.947,
+        "skin_to_brain_ratio": 2.19
+      },
+      {
+        "gene": "AQP5",
+        "skin_rank_of_54": 3,
+        "skin_sun_exposed_tpm": 164.104,
+        "brain_cortex_tpm": 1.707,
+        "skin_to_brain_ratio": 95.57
+      },
+      {
+        "gene": "OCLN",
+        "skin_rank_of_54": 3,
+        "skin_sun_exposed_tpm": 6.221,
+        "brain_cortex_tpm": 0.504,
+        "skin_to_brain_ratio": 12.13
+      },
+      {
+        "gene": "TPSAB1",
+        "skin_rank_of_54": 5,
+        "skin_sun_exposed_tpm": 71.834,
+        "brain_cortex_tpm": 0.129,
+        "skin_to_brain_ratio": 516.35
+      },
+      {
+        "gene": "HDC",
+        "skin_rank_of_54": 5,
+        "skin_sun_exposed_tpm": 7.733,
+        "brain_cortex_tpm": 0.384,
+        "skin_to_brain_ratio": 19.65
+      }
+    ]
+  }
+}

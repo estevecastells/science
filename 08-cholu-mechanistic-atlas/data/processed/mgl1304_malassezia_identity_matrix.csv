@@ -1,0 +1,6 @@
+,M_globosa,M_restricta,M_sympodialis,M_furfur,M_pachydermatis
+M_globosa,100.0,80.0,71.4,71.4,73.4
+M_restricta,80.0,100.0,74.8,70.3,70.3
+M_sympodialis,71.4,74.8,100.0,71.9,74.5
+M_furfur,71.4,70.3,71.9,100.0,70.6
+M_pachydermatis,73.4,70.3,74.5,70.6,100.0
