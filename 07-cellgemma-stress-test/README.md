@@ -2,8 +2,10 @@
 
 > **Research Software & Open Mechanistic Audit:** All experiments are reproducible computational audits on real public datasets (Tahoe-100M / ChEMBL chemistry, `10x Genomics pbmc3k`, `Adamson et al. Cell 2016` K562 CRISPRi, `Norman et al. Science 2019` K562 CRISPRa, `Srivatsan et al. Science 2020` SciPlex 3 A549, and official `google/cellgemma-e4b` weights & Stage-2 decoders). Outputs are strictly for methodological research and must not be used for clinical decisions or prescribing guidance.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24974249.svg)](https://doi.org/10.5281/zenodo.24974249)
+
 **Interactive v2.1 Browser Explorer (9 Tabs):** https://estevecastells.github.io/science/cellgemma-audit/  
-**Camera-Ready `bioRxiv` Preprint PDF (v2.1):** [`CellGemma_E4B_Mechanistic_WetLab_Audit_Preprint.pdf`](CellGemma_E4B_Mechanistic_WetLab_Audit_Preprint.pdf) · **Markdown Source:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Citation Metadata:** [`CITATION.cff`](CITATION.cff)
+**Camera-Ready `bioRxiv` Preprint PDF (v2.1):** [`CellGemma_E4B_Mechanistic_WetLab_Audit_Preprint.pdf`](CellGemma_E4B_Mechanistic_WetLab_Audit_Preprint.pdf) · **Markdown Source:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Citation Metadata:** [`CITATION.cff`](CITATION.cff) · **Zenodo DOI:** [`10.5281/zenodo.24974249`](https://doi.org/10.5281/zenodo.24974249)
 
 ---
 

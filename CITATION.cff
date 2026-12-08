@@ -11,6 +11,7 @@ abstract: >-
 repository-code: "https://github.com/estevecastells/science"
 url: "https://estevecastells.github.io/science/cellgemma-audit/"
 license: MIT
+doi: "10.5281/zenodo.24974249"
 version: "2.1.0"
 date-released: "2026-12-08"
 keywords:

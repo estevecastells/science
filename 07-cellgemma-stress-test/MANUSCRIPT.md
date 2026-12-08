@@ -2,7 +2,7 @@
 
 **Author:** Esteve Castells¹  
 **Affiliation:** ¹Independent Researcher, Open Science Lab  
-**Code & Curated Data (MIT License):** https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test  
+**Code & Curated Data (MIT License):** https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test · **Zenodo Archive DOI:** https://doi.org/10.5281/zenodo.24974249  
 **Interactive Audit Explorer (v2.1):** https://estevecastells.github.io/science/cellgemma-audit/  
 **Preprint Version:** v2.1 (805 Native Unquantized `bfloat16` GPU Inferences + White-Box 42-Layer & Single-Head Circuit Dissection — Research Use Only)
 
@@ -227,7 +227,7 @@ By combining 805 native `bfloat16` GPU runs with 42-layer and 16-head white-box 
 
 ## 6. Data and Code Availability
 
-All deterministic benchmark builders (`01`, `05`), native `bfloat16` GPU inference and white-box patching scripts (`02`, `04`, `06`, `06b`, `06c`), statistical analysis and plotting pipelines (`03`, `07`, `07b`), camera-ready PDF compiler (`08`), all 805 raw `BF16` JSONL outputs (`bf16_results.jsonl`, `wetlab_bf16_results.jsonl`, `natural_eos_bf16_results.jsonl`), white-box 42-layer and 16-head patching JSONs (`mech_interp_42layers.json`, `head_patching_l29_l35.json`), curated CSVs with cryptographic `SHA256SUMS.txt` integrity manifests, automated `pytest` regression suite, `CITATION.cff`, and interactive 9-tab browser explorer are openly available under the MIT License at https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test (live web lab: https://estevecastells.github.io/science/cellgemma-audit/).
+All deterministic benchmark builders (`01`, `05`), native `bfloat16` GPU inference and white-box patching scripts (`02`, `04`, `06`, `06b`, `06c`), statistical analysis and plotting pipelines (`03`, `07`, `07b`), camera-ready PDF compiler (`08`), all 805 raw `BF16` JSONL outputs (`bf16_results.jsonl`, `wetlab_bf16_results.jsonl`, `natural_eos_bf16_results.jsonl`), white-box 42-layer and 16-head patching JSONs (`mech_interp_42layers.json`, `head_patching_l29_l35.json`), curated CSVs with cryptographic `SHA256SUMS.txt` integrity manifests, automated `pytest` regression suite, `CITATION.cff`, and interactive 9-tab browser explorer are openly available under the MIT License at https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test, permanently archived on Zenodo at https://doi.org/10.5281/zenodo.24974249 (live web lab: https://estevecastells.github.io/science/cellgemma-audit/).
 
 ---
 
