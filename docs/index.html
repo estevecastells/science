@@ -293,32 +293,32 @@
     </article>
 
     <article class="card">
-      <span class="tag">Investigation 07 &middot; Mechanistic Interpretability &amp; Wet-Lab Ground Truth (v2.0 Native BF16 + Preprint)</span>
-      <h2>CellGemma-E4B Circuit &amp; Wet-Lab Audit &mdash; 654 Native <code>bfloat16</code> Runs &amp; 42-Layer White-Box Patching</h2>
+      <span class="tag">Investigation 07 &middot; Mechanistic Interpretability &amp; Wet-Lab Ground Truth (v2.1 Native BF16 + Preprint PDF)</span>
+      <h2>CellGemma-E4B Circuit &amp; Wet-Lab Audit &mdash; 805 Native <code>bfloat16</code> Runs &amp; 16-Head White-Box Patching</h2>
       <p>
-        Maps the internal <strong>42-layer circuit</strong> of Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> in pure unquantized <code>bfloat16</code>
-        and benchmarks it against real wet-lab Perturb-seq &amp; chemical dose ground truth: <strong>40 FDA drugs</strong>, <strong>100% zero-leakage OOD <code>Adamson 2016</code></strong>,
-        in-distribution <strong><code>Norman 2019</code> epistasis + STRING-KG swaps</strong>, <strong><code>SciPlex 3</code> vs. OOD Ridge</strong>,
-        <strong>Stage-2 <code>BatchNorm1d</code> truncation sign-inversion</strong>, and <strong>22 untruncated <code>2,048</code>-token <code>&lt;eos&gt;</code> controls</strong>.
+        Maps the internal <strong>42-layer &amp; 16-head circuit</strong> of Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> in pure unquantized <code>bfloat16</code>
+        and benchmarks it against real wet-lab Perturb-seq &amp; chemical dose ground truth across <strong>173 full untruncated <code>2,048</code>-token <code>&lt;eos&gt;</code> sweeps</strong>:
+        <strong>40 FDA drugs</strong>, <strong>100% zero-leakage OOD <code>Adamson 2016</code> (36/36)</strong>, in-distribution <strong><code>Norman 2019</code> (30/30 + STRING-KG swaps)</strong>,
+        <strong><code>SciPlex 3</code> (96/96) vs. 100% OOD Ridge</strong>, and <strong>Stage-2 <code>BatchNorm1d</code> truncation sign-inversion</strong>.
       </p>
       <div class="stats">
         <div class="stat">
-          <strong>L29 +67.8% (211&times;)</strong>
-          <span>Single-layer KV-shared SMILES bottleneck (<code>L29.H2 = 24.7%</code>); 40/40 SMILES &amp; 11/12 STRING-KG wins</span>
+          <strong>L29 Dual-Route (1.76&times;)</strong>
+          <span><code>L29 +67.8%</code>: direct SMILES <code>L29.H2</code> (+15.0%) + <code>Source:</code>-relay <code>L29.H6</code> (+14.6%; &rho; = +0.84)</span>
         </div>
         <div class="stat">
-          <strong>93.8% vs 32.3%</strong>
-          <span>Norman epistasis double-counting (p = 2.13&times;10<sup>&minus;6</sup>) &amp; 4/5 Stage-2 decoders flip sign at 160 tok</span>
+          <strong>0/30 Norman Wins</strong>
+          <span>Full <code>2,048</code>-tok double-counting (88.8% vs 34.9%) trails linear additivity on 30/30 pairs (p = 1.86&times;10<sup>&minus;9</sup>)</span>
         </div>
         <div class="stat">
-          <strong>OOD Ridge 6/6</strong>
-          <span>100% OOD Ridge beats in-distribution CellGemma on SciPlex 3 (0.455 vs 0.055; 6/6 even at 2,048 tok)</span>
+          <strong>OOD Ridge 96/96</strong>
+          <span>100% OOD Ridge beats in-distribution untruncated CellGemma on 96/96 SciPlex conditions (0.455 vs 0.054)</span>
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./cellgemma-audit/">Open CellGemma Audit Lab v2.0 (9 Tabs)</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Read v2.0 Preprint Draft</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, 654 Runs &amp; 8 Figures</a>
+        <a class="btn btn-primary" href="./cellgemma-audit/">Open CellGemma Audit Lab v2.1 (9 Tabs)</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/CellGemma_E4B_Mechanistic_WetLab_Audit_Preprint.pdf">Read Preprint PDF</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, 805 Runs &amp; 9 Figures</a>
       </div>
     </article>
 

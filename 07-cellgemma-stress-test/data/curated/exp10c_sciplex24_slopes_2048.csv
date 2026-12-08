@@ -1,0 +1,25 @@
+drug,tier,pathway,real_delta_l2,cg2048_l2_0p01,cg2048_l2_10p0,cg2048_delta_l2,ridge_delta_l2,tok_0p01,tok_10p0,pearson_cg2048_10uM,pearson_ridge_10uM
+Panobinostat,strong,Epigenetics,8.8773,2.3357,2.6442,0.3085,0.5989,2048,2048,0.6888,0.7962
+Belinostat,strong,Epigenetics,10.4386,1.4536,2.2814,0.8278,0.5629,2048,2048,0.3775,0.7708
+Trichostatin,strong,Others,12.1916,1.7524,1.4175,-0.3349,0.5701,2048,2048,0.3026,0.7713
+Pracinostat,strong,Cytoskeletal Signaling,11.0321,2.2045,2.3494,0.1449,0.566,2048,2048,0.4926,0.7944
+Entinostat,strong,Epigenetics,5.8793,1.6344,1.5838,-0.0506,0.4075,2048,2048,0.3843,0.6782
+Raltitrexed,strong,DNA Damage,4.4668,1.4716,1.5882,0.1166,0.3859,2048,2048,0.3445,0.3994
+Rigosertib,strong,Cell Cycle,5.7963,1.963,0.8855,-1.0775,0.2477,2048,464,0.2451,0.3334
+Fedratinib,strong,JAK/STAT,4.0378,1.9369,0.7075,-1.2294,0.2316,2048,254,0.26,0.5598
+KW2449,strong,Angiogenesis,2.2327,1.9243,2.1507,0.2264,0.5822,2048,2048,0.1097,0.291
+Crizotinib,strong,Protein Tyrosine Kinase,2.9202,1.9471,0.7365,-1.2106,0.1227,2048,326,-0.0245,0.4633
+Sorafenib,strong,MAPK,3.0489,1.8776,0.4385,-1.4391,0.1269,2048,170,0.0261,0.4003
+Navitoclax,strong,Apoptosis,2.2938,0.7513,0.3649,-0.3864,0.376,345,132,0.1419,0.3637
+Toremifene,moderate,Endocrinology & Hormones,3.4801,0.5523,0.6199,0.0676,0.4035,300,360,0.0479,0.3281
+Enzastaurin,moderate,TGF-beta/Smad,2.3875,1.0139,1.2052,0.1913,0.4628,2048,2048,0.3075,0.432
+Abexinostat,moderate,Cytoskeletal Signaling,8.801,2.133,1.5121,-0.6209,0.5714,2048,2048,0.3181,0.8288
+Dacinostat,moderate,Epigenetics,9.3533,2.2637,2.4699,0.2062,0.6027,2048,2048,0.5009,0.8048
+Ivosidenib,moderate,Metabolism,1.1196,0.6225,0.6554,0.0329,0.2426,362,344,0.0614,0.2957
+Thalidomide,moderate,Ubiquitin,1.5295,1.6785,0.7906,-0.8879,0.2653,2048,384,-0.0412,0.3532
+Quercetin,flat,Epigenetics,-0.2433,1.0009,0.7469,-0.254,0.1771,518,370,0.0869,0.4616
+Valproic,flat,Neuronal Signaling,-0.3444,0.382,0.3471,-0.0349,0.2063,118,118,-0.0325,0.4258
+Roxadustat,flat,Angiogenesis,0.0919,1.2613,0.6022,-0.6591,0.331,2048,268,-0.0163,0.3762
+Ramelteon,flat,GPCR & G Protein,-0.0252,1.1819,0.5661,-0.6158,0.3199,510,266,0.0173,0.4263
+Maraviroc,flat,Microbiology,-0.2457,0.4105,0.4956,0.0851,0.3745,128,216,-0.0228,0.3971
+AICAR,flat,PI3K/Akt/mTOR,-0.073,0.9592,0.9081,-0.0511,0.2053,514,420,-0.0331,0.4042

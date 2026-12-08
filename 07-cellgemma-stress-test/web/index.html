@@ -181,20 +181,20 @@
     <nav class="topbar">
       <a href="../">&larr; Open Science Lab</a>
       <div>
-        <a href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Preprint v2.0</a>
+        <a href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/CellGemma_E4B_Mechanistic_WetLab_Audit_Preprint.pdf">Preprint PDF (v2.1)</a>
         &nbsp;&middot;&nbsp;
-        <a href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, Raw Data &amp; 8 Figures on GitHub &rarr;</a>
+        <a href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Markdown</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, Raw Data &amp; 9 Figures on GitHub &rarr;</a>
       </div>
     </nav>
 
     <header>
-      <div class="eyebrow">Investigation 07 (v2.0) &middot; White-Box Mechanistic Circuit &amp; Wet-Lab Ground-Truth Audit &middot; Native BF16</div>
+      <div class="eyebrow">Investigation 07 (v2.1) &middot; White-Box Mechanistic Circuit &amp; Wet-Lab Ground-Truth Audit &middot; Native BF16</div>
       <h1>CellGemma-E4B Mechanistic Circuit &amp; Wet-Lab Benchmark Lab</h1>
       <p class="lead">
-        <strong>654 live native unquantized <code>bfloat16</code> GPU runs</strong> (324 Phase-1 + 308 wet-lab + 22 untruncated <code>2,048</code>-token natural-<code>&lt;eos&gt;</code> controls) + <strong>42-layer white-box activation patching &amp; attention attribution</strong>
-        on Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> (Stage-1 LLM + official Stage-2 <code>tahoe</code>, <code>parse</code>, <code>k562</code>,
-        <code>norman</code>, and <code>sciplex</code> decoders), exposing the single-layer <code>L29</code> SMILES circuit and Stage-2 <code>BatchNorm1d</code> truncation sign-flip trap alongside real wet-lab ground truth on
-        <strong>100% zero-leakage OOD Adamson 2016 CRISPRi</strong>, <strong>Norman 2019 epistasis</strong>, and <strong>SciPlex 3 4-decade dose&ndash;response vs. OOD Leave-One-Drug-Out Ridge</strong>.
+        <strong>805 live native unquantized <code>bfloat16</code> GPU runs</strong> (324 Phase-1 + 308 wet-lab 160-tok + 173 untruncated <code>2,048</code>-token natural-<code>&lt;eos&gt;</code> runs covering <strong>100% of Adamson-36, Norman-Additive-30 &amp; SciPlex-96</strong>) + <strong>42-layer &amp; single-head white-box activation patching</strong>
+        on Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> (Stage-1 LLM + all 5 official Stage-2 decoders), exposing the dual-route <code>L29.H2</code>/<code>L29.H6</code> SMILES circuit and Stage-2 <code>BatchNorm1d</code> truncation sign-flip trap alongside real wet-lab ground truth.
       </p>
     </header>
 
@@ -251,6 +251,22 @@
               <tbody id="koTableBody"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+
+      <div class="section-card" id="headPatchCard">
+        <h2>Single-Head Causal Patching on L29 &amp; L35: Direct SMILES (<code>L29.H2</code>) + Source-Relay (<code>L29.H6</code>) Dual Route</h2>
+        <p class="desc" id="headPatchSummary">Loading single-head denoising (sufficiency) and noising (necessity) causal patching across all 16 heads of L29 and L35 (n=8 cross-class pairs)...</p>
+        <div class="table-wrap" style="max-height:290px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Head</th><th>Denoise (Sufficiency)</th><th>Noise (Necessity)</th>
+                <th>SMILES Attn</th><th>Source Attn</th><th>Name Attn</th><th>SMILES/Name</th><th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="headPatchBody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -424,14 +440,22 @@
       </div>
 
       <div class="section-card">
-        <h2>Exp 10: Untruncated Natural-<code>&lt;eos&gt;</code> (<code>max_new_tokens = 2048</code>) Calibration Control (n = 22)</h2>
-        <p class="desc">Directly compares 160-token truncated vs. untruncated 2,048-token native BF16 generation across Tahoe dose, SciPlex 3 dose, 100% OOD Adamson CRISPRi, and Norman singles/doubles—resolving Stage-2 BatchNorm sign inversion and separating potent (&ge;2,048 tok) from benign (&sim;370&ndash;798 tok) perturbations while confirming within-drug dose compression and OOD Ridge dominance.</p>
-        <div class="table-wrap" style="max-height:360px;">
+        <h2>Exp 10: Full 100% Untruncated Natural-<code>&lt;eos&gt;</code> (<code>max_new_tokens = 2048</code>) Audit (162 Wet-Lab + 11 Controls = 173 Runs)</h2>
+        <p class="desc" id="eos10FullSummary">Complete untruncated <code>2,048</code>-token native BF16 audit across 100% of Adamson 2016 OOD (36/36), Norman 2019 Mean-Additive pairs (30/30), and SciPlex 3 A549 (96/96)—resolving Stage-2 BatchNorm sign inversion while testing whether epistasis double-counting and OOD Ridge dominance persist without truncation.</p>
+        <div class="controls">
+          <select id="eos10SuiteFilter">
+            <option value="sciplex96">SciPlex 3 A549 (All 96/96 vs. OOD Ridge)</option>
+            <option value="adamson36">Adamson 2016 100% OOD (All 36/36 vs. Mean-Shift)</option>
+            <option value="norman30">Norman 2019 Mean-Additive (All 30/30 vs. Real Add)</option>
+            <option value="controls22">Original Targeted Controls (n=22 incl. Tahoe)</option>
+          </select>
+        </div>
+        <div class="table-wrap" style="max-height:380px;">
           <table>
             <thead>
               <tr>
-                <th>Run ID</th><th>Decoder</th><th>Tokens</th><th>Hit &lt;eos&gt;?</th>
-                <th>+UP / &minus;DN</th><th>2048-tok L2</th><th>160-tok r</th><th>2048-tok r</th><th>Baseline r</th><th>Stage-1 Sign Acc</th>
+                <th>Condition / ID</th><th>Suite</th><th>Tokens</th><th>Hit &lt;eos&gt;?</th>
+                <th>+UP / &minus;DN</th><th>2048-tok L2</th><th>160-tok r</th><th>2048-tok r</th><th>Baseline r</th><th>Stage-1 Align / Sign</th>
               </tr>
             </thead>
             <tbody id="eos10Body"></tbody>
@@ -701,7 +725,7 @@
         document.getElementById("probeSummaryText").innerHTML =
           `Strict LODO CV Ridge R&sup2; predicting <code>log10(dose)</code> at <code>Target:+</code> stays blind in local window L0&ndash;L4 (` +
           `<code>${fmt(e6.dose_probe_l0_l4_mean_r2, 2)}</code>), jumps at <strong>L05 (<code>+${fmt(e6.dose_probe_l05_r2, 3)}</code> via L05.H6)</strong>, ` +
-          `and peaks at <strong>L${e6.dose_probe_max_r2_layer} (<code>R² = +${fmt(e6.dose_probe_max_r2_target, 3)}</code>)</strong>—before Stage-2&rsquo;s dose-blind &alpha;=50 decoder flattens amplitudes.`;
+          `and peaks at <strong>L${e6.dose_probe_max_r2_layer} (<code>R² = +${fmt(e6.dose_probe_max_r2_target, 3)}</code>)</strong>—yet within-drug dose scaling remains compressed in Stage-1 output calibration and rank-based Stage-2 decoding.`;
         const pw = 520, ph = 185, pp = { l: 44, r: 16, t: 18, b: 30 };
         const psx = (i) => pp.l + (i / 41) * (pw - pp.l - pp.r);
         const psy = (y) => ph - pp.b - ((y - (-0.7)) / (1.1 - (-0.7))) * (ph - pp.t - pp.b);
@@ -751,6 +775,37 @@
             <td class="mono">${fmt(r.igkc_logit, 2)}</td>
             <td class="mono ${r.cxcl10_rank_of_19881 <= 10 ? "tag-pos" : ""}">#${r.cxcl10_rank_of_19881}</td>
           </tr>`).join("");
+
+        if (v2.exp6b_head_patch && v2.summary.v21_paper_shield && document.getElementById("headPatchBody")) {
+          const hp = v2.summary.v21_paper_shield.exp6b_head_patching;
+          const js = hp.joint_summary;
+          document.getElementById("headPatchSummary").innerHTML =
+            `Single-head causal patching across all 16 heads of L29 &amp; L35 (n=${hp.n_pairs} cross-class pairs) uncovers a <strong>dual-route circuit</strong>: ` +
+            `<strong><code>L29.H2</code></strong> (<code>+${(hp.l29_h2.denoise_mean*100).toFixed(1)}%</code> denoise / <code>+${(hp.l29_h2.noise_mean*100).toFixed(1)}%</code> noise; <code>24.7%</code> direct SMILES attn) ` +
+            `pairs with <strong><code>L29.H6</code></strong> (<code>+${(hp.l29_h6.denoise_mean*100).toFixed(1)}%</code> denoise / <code>+${(hp.l29_h6.noise_mean*100).toFixed(1)}%</code> noise; <code>52.9%</code> <code>Source:</code> relay attn, up to <code>+48.2%</code> on Cetirizine vs Trametinib) ` +
+            `plus <strong><code>L35.H2</code></strong> (<code>+${(hp.l35_h2.denoise_mean*100).toFixed(1)}%</code>; joint <code>L29.H2+L35.H2 = +${(js.L29H2_plus_L35H2_denoise_mean*100).toFixed(1)}%</code>). ` +
+            `Full L29 (all 8 heads = <code>+${(js.L29_all8_denoise_mean*100).toFixed(1)}%</code>) exhibits <strong>${hp.l29_superadditivity_ratio}&times; super-additive synergy</strong> over the sum of single heads (<code>+${(hp.l29_single_head_sum_denoise*100).toFixed(1)}%</code>); ` +
+            `SMILES attn vs. causal denoise Spearman <code>&rho; = +${fmt(hp.attn_vs_denoise_spearman_rho, 2)}</code> (p = ${fmtP(hp.attn_vs_denoise_spearman_p)}).`;
+          const roleOf = (r) => {
+            if (r.label === "L29.H2") return '<span class="badge-ood">Direct SMILES Reader</span>';
+            if (r.label === "L29.H6") return '<span class="badge-id">Source-Relay Reader</span>';
+            if (r.label === "L35.H2") return '<span class="badge-ood">Secondary SMILES Reader</span>';
+            return r.denoise_mean >= 0.02 ? "Supporting Head" : "Inert";
+          };
+          document.getElementById("headPatchBody").innerHTML = v2.exp6b_head_patch
+            .slice().sort((a, b) => b.denoise_mean - a.denoise_mean)
+            .map((r) => `
+              <tr>
+                <td class="mono"><strong>${r.label}</strong></td>
+                <td class="mono ${r.denoise_mean >= 0.05 ? "tag-pos" : ""}">${r.denoise_mean >= 0 ? "+" : ""}${(r.denoise_mean * 100).toFixed(2)}% &plusmn; ${(r.denoise_sem * 100).toFixed(2)}%</td>
+                <td class="mono ${r.noise_mean >= 0.05 ? "tag-neg" : ""}">${r.noise_mean >= 0 ? "+" : ""}${(r.noise_mean * 100).toFixed(2)}% &plusmn; ${(r.noise_sem * 100).toFixed(2)}%</td>
+                <td class="mono">${(r.smiles_attn * 100).toFixed(2)}%</td>
+                <td class="mono ${r.source_attn >= 0.30 ? "tag-neu" : ""}">${r.source_attn !== undefined ? (r.source_attn * 100).toFixed(1) + "%" : "—"}</td>
+                <td class="mono">${(r.name_attn * 100).toFixed(2)}%</td>
+                <td class="mono">${fmt(r.smiles_to_name_ratio, 1)}&times;</td>
+                <td>${roleOf(r)}</td>
+              </tr>`).join("");
+        }
       }
 
       function renderAdamsonTable() {
@@ -940,8 +995,68 @@
             <circle cx="${W - 172}" cy="92" r="4.5" fill="#2dd4bf" /><text x="${W - 160}" y="96" fill="#f1f5f9" font-size="11">CellGemma Stage-2 [ID]</text>
           </svg>`;
         renderSciplexTable();
-        if (v2.exp10_eos && document.getElementById("eos10Body")) {
-          document.getElementById("eos10Body").innerHTML = v2.exp10_eos.map((r) => `
+        renderEos10Table();
+      }
+
+      function renderEos10Table() {
+        const v2 = DATA && DATA.v2_frontier;
+        if (!v2 || !document.getElementById("eos10Body")) return;
+        const suite = document.getElementById("eos10SuiteFilter") ? document.getElementById("eos10SuiteFilter").value : "controls22";
+        const ps = v2.summary.v21_paper_shield;
+        const sumEl = document.getElementById("eos10FullSummary");
+        if (ps && sumEl) {
+          const a = ps.exp10a_adamson36_full_2048, n = ps.exp10b_norman30_additive_full_2048, s = ps.exp10c_sciplex96_full_2048;
+          sumEl.innerHTML =
+            `<strong>100% Untruncated 2,048-Token &lt;eos&gt; Audit (${ps.total_natural_eos_runs} runs; total ${ps.total_bf16_runs_all_phases} native BF16 runs):</strong> ` +
+            `<strong>Adamson 100% OOD (36/36):</strong> rescues Raw-160 sign flip (<code>${fmt(a.all36_pearson_raw160_median_ci[0], 3)} &rarr; ${fmt(a.all36_pearson_2048_median_ci[0], 3)}</code>, p=${fmtP(a.all36_wilcoxon_2048_vs_raw160_p)}; Strong-26 beats MS ${a.strong26_2048_beats_ms_count}/26). ` +
+            `<strong>Norman Mean-Additive (30/30):</strong> double-counting persists (<code>${(n.all30_s1_align_main_add_2048_median_ci[0]*100).toFixed(1)}%</code> main vs <code>${(n.all30_s1_align_epistasis_2048_median_ci[0]*100).toFixed(1)}%</code> epistasis, p=${fmtP(n.all30_wilcoxon_main_vs_epi_2048_p)}; CG-2048 <code>${fmt(n.all30_pearson_cg_add_2048_median_ci[0], 3)}</code> vs Real Add <code>${fmt(n.all30_pearson_real_add_median_ci[0], 3)}</code>). ` +
+            `<strong>SciPlex 3 (96/96):</strong> 100% OOD Ridge <code>${fmt(s.all96_pearson_ridge_median_ci[0], 3)}</code> still beats untruncated CellGemma <code>${fmt(s.all96_pearson_cg2048_median_ci[0], 3)}</code> on <strong>${s.all96_ridge_beats_cg2048_count}/96</strong> conditions (p=${fmtP(s.all96_wilcoxon_ridge_vs_cg2048_p)})!`;
+        }
+        let rowsHtml = "";
+        if (suite === "sciplex96" && v2.exp10c_sciplex96) {
+          rowsHtml = v2.exp10c_sciplex96.map((r) => `
+            <tr>
+              <td><strong>${r.drug} (${r.dose_um} &mu;M)</strong></td>
+              <td class="mono">${r.tier}</td>
+              <td class="mono">${r.n_gen_tokens}</td>
+              <td class="mono ${r.hit_eos ? "tag-pos" : "tag-neu"}">${r.hit_eos ? "YES" : "cap (2048)"}</td>
+              <td class="mono">+${r.n_up_2048} / &minus;${r.n_dn_2048}</td>
+              <td class="mono">${fmt(r.cg_l2_2048, 2)} (real ${fmt(r.real_l2, 2)})</td>
+              <td class="mono">${fmt(r.pearson_cg_160, 3)}</td>
+              <td class="mono ${r.pearson_cg_2048 > r.pearson_ridge ? "tag-pos" : "tag-neu"}">${fmt(r.pearson_cg_2048, 3)}</td>
+              <td class="mono tag-pos">${fmt(r.pearson_ridge, 3)}</td>
+              <td class="mono">${(r.s1_sign_acc_2048 * 100).toFixed(1)}%</td>
+            </tr>`).join("");
+        } else if (suite === "adamson36" && v2.exp10a_adamson36) {
+          rowsHtml = v2.exp10a_adamson36.map((r) => `
+            <tr>
+              <td><strong>${r.gene}</strong></td>
+              <td class="mono">${r.tier}</td>
+              <td class="mono">${r.n_gen_tokens}</td>
+              <td class="mono ${r.hit_eos ? "tag-pos" : "tag-neu"}">${r.hit_eos ? "YES" : "cap (2048)"}</td>
+              <td class="mono">+${r.n_up_2048} / &minus;${r.n_dn_2048}</td>
+              <td class="mono">${fmt(r.l2_2048, 2)} (real ${fmt(r.real_l2, 2)})</td>
+              <td class="mono tag-neg">${fmt(r.pearson_cg_raw160, 3)}</td>
+              <td class="mono ${r.pearson_cg_2048 > r.pearson_ms ? "tag-pos" : "tag-neu"}">${fmt(r.pearson_cg_2048, 3)}</td>
+              <td class="mono">${fmt(r.pearson_ms, 3)}</td>
+              <td class="mono">${(r.s1_sign_acc_2048 * 100).toFixed(1)}%</td>
+            </tr>`).join("");
+        } else if (suite === "norman30" && v2.exp10b_norman30) {
+          rowsHtml = v2.exp10b_norman30.map((r) => `
+            <tr>
+              <td><strong>${r.pair}</strong></td>
+              <td class="mono">${r.regime}</td>
+              <td class="mono">${r.n_gen_tokens}</td>
+              <td class="mono ${r.hit_eos ? "tag-pos" : "tag-neu"}">${r.hit_eos ? "YES" : "cap (2048)"}</td>
+              <td class="mono">+${r.n_up_2048} / &minus;${r.n_dn_2048}</td>
+              <td class="mono">${fmt(r.cg_add_l2_2048, 2)} (real ${fmt(r.real_ab_l2, 2)})</td>
+              <td class="mono">${fmt(r.pearson_cg_add_160, 3)}</td>
+              <td class="mono ${r.pearson_cg_add_2048 > r.pearson_real_additive ? "tag-pos" : "tag-neg"}">${fmt(r.pearson_cg_add_2048, 3)}</td>
+              <td class="mono tag-pos">${fmt(r.pearson_real_additive, 3)}</td>
+              <td class="mono">Main ${(r.s1_align_main_add_2048 * 100).toFixed(0)}% / Epi ${(r.s1_align_epistasis_2048 * 100).toFixed(0)}%</td>
+            </tr>`).join("");
+        } else if (v2.exp10_eos) {
+          rowsHtml = v2.exp10_eos.map((r) => `
             <tr>
               <td class="mono"><strong>${r.run_id}</strong></td>
               <td class="mono">${r.decoder}</td>
@@ -955,6 +1070,7 @@
               <td class="mono">${r.s1_sign_acc_2048 !== null ? (r.s1_sign_acc_2048 * 100).toFixed(1) + "%" : "—"}</td>
             </tr>`).join("");
         }
+        document.getElementById("eos10Body").innerHTML = rowsHtml;
       }
 
       function renderSwapTable() {
@@ -1109,6 +1225,9 @@
       document.getElementById("nmRegimeFilter").addEventListener("change", () => { if (DATA && DATA.v2_frontier) renderNormanPairs(); });
       document.getElementById("nmSort").addEventListener("change", () => { if (DATA && DATA.v2_frontier) renderNormanPairs(); });
       document.getElementById("spTierFilter").addEventListener("change", () => { if (DATA && DATA.v2_frontier) renderSciplexTable(); });
+      if (document.getElementById("eos10SuiteFilter")) {
+        document.getElementById("eos10SuiteFilter").addEventListener("change", () => { if (DATA && DATA.v2_frontier) renderEos10Table(); });
+      }
 
       fetch("./data/audit_data.json")
         .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })

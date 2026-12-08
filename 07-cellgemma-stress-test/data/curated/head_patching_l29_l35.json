@@ -1,0 +1,629 @@
+{
+  "schema_version": "07-cellgemma-head-patch-v2.1",
+  "gpu_name": "NVIDIA L4",
+  "n_pairs_done": 8,
+  "target_layers": [
+    29,
+    35
+  ],
+  "n_heads": 8,
+  "layer_head_dims": {
+    "29": 512,
+    "35": 512
+  },
+  "head_summary": [
+    {
+      "layer": 29,
+      "head": 0,
+      "label": "L29.H0",
+      "denoise_mean": 0.00492,
+      "denoise_sem": 0.00543,
+      "denoise_median": 0.00273,
+      "noise_mean": -0.00047,
+      "noise_sem": 0.00693,
+      "noise_median": -0.00094
+    },
+    {
+      "layer": 29,
+      "head": 1,
+      "label": "L29.H1",
+      "denoise_mean": 0.01016,
+      "denoise_sem": 0.00551,
+      "denoise_median": 0.01358,
+      "noise_mean": 0.00989,
+      "noise_sem": 0.00518,
+      "noise_median": 0.01315
+    },
+    {
+      "layer": 29,
+      "head": 2,
+      "label": "L29.H2",
+      "denoise_mean": 0.14997,
+      "denoise_sem": 0.03592,
+      "denoise_median": 0.14789,
+      "noise_mean": 0.13799,
+      "noise_sem": 0.03082,
+      "noise_median": 0.12993
+    },
+    {
+      "layer": 29,
+      "head": 3,
+      "label": "L29.H3",
+      "denoise_mean": 0.00131,
+      "denoise_sem": 0.00185,
+      "denoise_median": 0.00155,
+      "noise_mean": 0.00281,
+      "noise_sem": 0.00201,
+      "noise_median": 0.00063
+    },
+    {
+      "layer": 29,
+      "head": 4,
+      "label": "L29.H4",
+      "denoise_mean": -0.0005,
+      "denoise_sem": 0.00088,
+      "denoise_median": -0.00128,
+      "noise_mean": 0.00091,
+      "noise_sem": 0.00204,
+      "noise_median": 0.00069
+    },
+    {
+      "layer": 29,
+      "head": 5,
+      "label": "L29.H5",
+      "denoise_mean": 0.04555,
+      "denoise_sem": 0.01851,
+      "denoise_median": 0.0317,
+      "noise_mean": 0.03964,
+      "noise_sem": 0.01868,
+      "noise_median": 0.03396
+    },
+    {
+      "layer": 29,
+      "head": 6,
+      "label": "L29.H6",
+      "denoise_mean": 0.14628,
+      "denoise_sem": 0.05977,
+      "denoise_median": 0.07425,
+      "noise_mean": 0.12768,
+      "noise_sem": 0.04763,
+      "noise_median": 0.07589
+    },
+    {
+      "layer": 29,
+      "head": 7,
+      "label": "L29.H7",
+      "denoise_mean": 0.02716,
+      "denoise_sem": 0.01215,
+      "denoise_median": 0.01689,
+      "noise_mean": 0.02654,
+      "noise_sem": 0.01225,
+      "noise_median": 0.02203
+    },
+    {
+      "layer": 35,
+      "head": 0,
+      "label": "L35.H0",
+      "denoise_mean": 0.00345,
+      "denoise_sem": 0.00193,
+      "denoise_median": 0.0038,
+      "noise_mean": 0.00247,
+      "noise_sem": 0.00211,
+      "noise_median": -0.00013
+    },
+    {
+      "layer": 35,
+      "head": 1,
+      "label": "L35.H1",
+      "denoise_mean": 0.02271,
+      "denoise_sem": 0.01096,
+      "denoise_median": 0.02086,
+      "noise_mean": 0.02418,
+      "noise_sem": 0.01033,
+      "noise_median": 0.02493
+    },
+    {
+      "layer": 35,
+      "head": 2,
+      "label": "L35.H2",
+      "denoise_mean": 0.06616,
+      "denoise_sem": 0.02105,
+      "denoise_median": 0.05275,
+      "noise_mean": 0.06361,
+      "noise_sem": 0.02066,
+      "noise_median": 0.05424
+    },
+    {
+      "layer": 35,
+      "head": 3,
+      "label": "L35.H3",
+      "denoise_mean": 0.00871,
+      "denoise_sem": 0.00222,
+      "denoise_median": 0.00699,
+      "noise_mean": 0.00751,
+      "noise_sem": 0.00213,
+      "noise_median": 0.00637
+    },
+    {
+      "layer": 35,
+      "head": 4,
+      "label": "L35.H4",
+      "denoise_mean": 0.01992,
+      "denoise_sem": 0.00302,
+      "denoise_median": 0.02112,
+      "noise_mean": 0.02055,
+      "noise_sem": 0.00364,
+      "noise_median": 0.0187
+    },
+    {
+      "layer": 35,
+      "head": 5,
+      "label": "L35.H5",
+      "denoise_mean": 0.00173,
+      "denoise_sem": 0.00079,
+      "denoise_median": 0.00191,
+      "noise_mean": 0.00181,
+      "noise_sem": 0.00111,
+      "noise_median": 0.00146
+    },
+    {
+      "layer": 35,
+      "head": 6,
+      "label": "L35.H6",
+      "denoise_mean": 0.00214,
+      "denoise_sem": 0.00273,
+      "denoise_median": 0.0015,
+      "noise_mean": 0.00169,
+      "noise_sem": 0.00262,
+      "noise_median": 0.00261
+    },
+    {
+      "layer": 35,
+      "head": 7,
+      "label": "L35.H7",
+      "denoise_mean": 0.00182,
+      "denoise_sem": 0.00226,
+      "denoise_median": 0.00037,
+      "noise_mean": 0.00286,
+      "noise_sem": 0.00211,
+      "noise_median": 0.00139
+    }
+  ],
+  "joint_summary": {
+    "L29H2_plus_L35H2_denoise_mean": 0.23714,
+    "L29H2_plus_L35H2_denoise_sem": 0.0593,
+    "L29H2_plus_L35H2_noise_mean": 0.22431,
+    "L29H2_plus_L35H2_noise_sem": 0.05664,
+    "L29_all8_denoise_mean": 0.67805,
+    "L29_all8_denoise_sem": 0.05367,
+    "L29_all8_noise_mean": 0.67663,
+    "L29_all8_noise_sem": 0.05649
+  },
+  "pair_records": [
+    {
+      "pair": "Panobinostat vs Dexamethasone",
+      "ld_clean": 7.45,
+      "ld_corr": -15.125,
+      "L29": {
+        "denoise_recovery": [
+          -0.00145,
+          0.00173,
+          0.05226,
+          0.00664,
+          0.00305,
+          0.04444,
+          0.10894,
+          0.01287
+        ],
+        "noise_erasure": [
+          0.02547,
+          0.01606,
+          0.02824,
+          0.0,
+          0.00166,
+          0.04651,
+          0.07973,
+          0.01107
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.00609,
+          -0.01703,
+          0.03447,
+          0.02215,
+          0.01177,
+          -0.00194,
+          -0.00055,
+          0.00817
+        ],
+        "noise_erasure": [
+          0.00166,
+          -0.01716,
+          0.00332,
+          0.00388,
+          0.00664,
+          -0.00332,
+          -0.01384,
+          -0.00221
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.09192,
+      "joint_L29H2_L35H2_noise": 0.04153,
+      "joint_L29_all8_denoise": 0.8361,
+      "joint_L29_all8_noise": 0.58804
+    },
+    {
+      "pair": "Dexamethasone vs Panobinostat",
+      "ld_clean": 15.275,
+      "ld_corr": -7.2,
+      "L29": {
+        "denoise_recovery": [
+          0.02948,
+          0.02002,
+          0.0267,
+          0.00056,
+          -0.00056,
+          0.05729,
+          0.07731,
+          0.0139
+        ],
+        "noise_erasure": [
+          -0.0041,
+          0.0,
+          0.05506,
+          0.01043,
+          0.0089,
+          0.04422,
+          0.0933,
+          0.01682
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.00501,
+          -0.01446,
+          0.01279,
+          0.00834,
+          0.0089,
+          0.00056,
+          -0.01057,
+          -0.00056
+        ],
+        "noise_erasure": [
+          0.00918,
+          -0.00744,
+          0.04345,
+          0.02072,
+          0.01988,
+          0.00056,
+          0.00403,
+          0.01474
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.04449,
+      "joint_L29H2_L35H2_noise": 0.0967,
+      "joint_L29_all8_denoise": 0.59761,
+      "joint_L29_all8_noise": 0.84316
+    },
+    {
+      "pair": "Bortezomib vs Doxorubicin",
+      "ld_clean": 13.6914,
+      "ld_corr": -6.025,
+      "L29": {
+        "denoise_recovery": [
+          0.02282,
+          0.02029,
+          0.18069,
+          0.00254,
+          -0.0038,
+          0.05896,
+          0.06023,
+          0.04565
+        ],
+        "noise_erasure": [
+          0.00222,
+          0.02548,
+          0.19483,
+          -0.00107,
+          -0.00693,
+          0.00769,
+          0.03005,
+          0.04168
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.00254,
+          0.0653,
+          0.08178,
+          0.0038,
+          0.02092,
+          0.00507,
+          0.01205,
+          0.01395
+        ],
+        "noise_erasure": [
+          -0.00218,
+          0.05639,
+          0.06502,
+          0.00598,
+          0.01403,
+          -0.00012,
+          0.00899,
+          0.00119
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.27515,
+      "joint_L29H2_L35H2_noise": 0.29469,
+      "joint_L29_all8_denoise": 0.74906,
+      "joint_L29_all8_noise": 0.66716
+    },
+    {
+      "pair": "Doxorubicin vs Bortezomib",
+      "ld_clean": 6.35,
+      "ld_corr": -13.5914,
+      "L29": {
+        "denoise_recovery": [
+          0.00901,
+          0.03271,
+          0.20548,
+          -0.00153,
+          0.0029,
+          0.01816,
+          0.03325,
+          0.04425
+        ],
+        "noise_erasure": [
+          0.02006,
+          0.02633,
+          0.17207,
+          0.00125,
+          0.00063,
+          0.06268,
+          0.06018,
+          0.04576
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.00286,
+          0.05606,
+          0.06703,
+          0.00848,
+          0.01518,
+          0.00204,
+          0.00972,
+          0.00129
+        ],
+        "noise_erasure": [
+          -0.00125,
+          0.0608,
+          0.07647,
+          0.00063,
+          0.01504,
+          0.0,
+          0.01003,
+          0.00815
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.31111,
+      "joint_L29H2_L35H2_noise": 0.26703,
+      "joint_L29_all8_denoise": 0.66464,
+      "joint_L29_all8_noise": 0.75158
+    },
+    {
+      "pair": "Trametinib vs Cetirizine",
+      "ld_clean": 4.975,
+      "ld_corr": -5.575,
+      "L29": {
+        "denoise_recovery": [
+          -0.016,
+          -0.01422,
+          0.17772,
+          0.00592,
+          0.00059,
+          0.01896,
+          0.33294,
+          0.01777
+        ],
+        "noise_erasure": [
+          -0.00474,
+          -0.00355,
+          0.09123,
+          0.01303,
+          -0.00474,
+          0.0237,
+          0.33412,
+          -0.03436
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.00474,
+          0.02784,
+          0.04147,
+          0.01303,
+          0.02133,
+          0.00415,
+          0.00355,
+          0.00178
+        ],
+        "noise_erasure": [
+          0.01422,
+          0.01303,
+          0.01777,
+          0.00711,
+          0.01896,
+          0.00237,
+          0.00118,
+          -0.00355
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.20261,
+      "joint_L29H2_L35H2_noise": 0.13744,
+      "joint_L29_all8_denoise": 0.56635,
+      "joint_L29_all8_noise": 0.56991
+    },
+    {
+      "pair": "Cetirizine vs Trametinib",
+      "ld_clean": 7.4,
+      "ld_corr": -4.3125,
+      "L29": {
+        "denoise_recovery": [
+          0.00213,
+          -0.0064,
+          0.09285,
+          0.00747,
+          -0.00213,
+          0.00854,
+          0.48239,
+          -0.02561
+        ],
+        "noise_erasure": [
+          -0.03735,
+          -0.01441,
+          0.14514,
+          0.0016,
+          0.00907,
+          -0.01387,
+          0.34792,
+          0.02561
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.01281,
+          0.01387,
+          0.02561,
+          0.00427,
+          0.02241,
+          0.00213,
+          0.00854,
+          -0.00534
+        ],
+        "noise_erasure": [
+          -0.0016,
+          0.03682,
+          0.04269,
+          0.0048,
+          0.03789,
+          0.0064,
+          -0.0,
+          0.0016
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.15155,
+      "joint_L29H2_L35H2_noise": 0.17503,
+      "joint_L29_all8_denoise": 0.55176,
+      "joint_L29_all8_noise": 0.54856
+    },
+    {
+      "pair": "Erlotinib vs Methotrexate",
+      "ld_clean": 3.425,
+      "ld_corr": -8.7781,
+      "L29": {
+        "denoise_recovery": [
+          0.00333,
+          0.01716,
+          0.34597,
+          -0.00512,
+          -0.00205,
+          0.1621,
+          0.07119,
+          0.09245
+        ],
+        "noise_erasure": [
+          -0.01229,
+          0.01024,
+          0.11472,
+          -0.00205,
+          -0.00205,
+          -0.00615,
+          0.0041,
+          0.01844
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          -0.0064,
+          0.04405,
+          0.20205,
+          0.00563,
+          0.03688,
+          0.00179,
+          -0.00359,
+          -0.00077
+        ],
+        "noise_erasure": [
+          -0.0,
+          0.00819,
+          0.06556,
+          0.01024,
+          0.01844,
+          0.0041,
+          0.0041,
+          0.0
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.58822,
+      "joint_L29H2_L35H2_noise": 0.22125,
+      "joint_L29_all8_denoise": 0.94264,
+      "joint_L29_all8_noise": 0.4927
+    },
+    {
+      "pair": "Methotrexate vs Erlotinib",
+      "ld_clean": 9.2437,
+      "ld_corr": -3.25,
+      "L29": {
+        "denoise_recovery": [
+          -0.01001,
+          0.01001,
+          0.11806,
+          -0.006,
+          -0.002,
+          -0.004,
+          0.004,
+          0.01601
+        ],
+        "noise_erasure": [
+          0.007,
+          0.01901,
+          0.30265,
+          -0.00075,
+          0.00075,
+          0.15233,
+          0.07204,
+          0.08729
+        ]
+      },
+      "L35": {
+        "denoise_recovery": [
+          0.0,
+          0.006,
+          0.06403,
+          0.004,
+          0.02201,
+          0.0,
+          -0.002,
+          -0.004
+        ],
+        "noise_erasure": [
+          -0.00025,
+          0.04277,
+          0.1946,
+          0.00675,
+          0.03352,
+          0.0045,
+          -0.001,
+          0.003
+        ]
+      },
+      "joint_L29H2_L35H2_denoise": 0.23212,
+      "joint_L29H2_L35H2_noise": 0.56078,
+      "joint_L29_all8_denoise": 0.51626,
+      "joint_L29_all8_noise": 0.95198
+    }
+  ],
+  "wall_s": 250.3
+}

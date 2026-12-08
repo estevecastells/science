@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this audit, code, curated BF16 outputs, or mechanistic interpretability analyses in your research, please cite this work as below."
+type: software
+title: "White-Box Mechanistic Circuit and Wet-Lab Ground-Truth Auditing of a Single-Cell Perturbation Foundation Model (CellGemma-E4B) in Native bfloat16"
+authors:
+  - family-names: "Castells"
+    given-names: "Esteve"
+    affiliation: "Independent Researcher, Open Science Lab"
+repository-code: "https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test"
+url: "https://estevecastells.github.io/science/cellgemma-audit/"
+license: "MIT"
+version: "2.1.0"
+date-released: "2026-12-08"
+keywords:
+  - single-cell transcriptomics
+  - virtual cell
+  - foundation models
+  - mechanistic interpretability
+  - activation patching
+  - Perturb-seq
+  - CellGemma
+  - epistasis
+  - dose-response
+  - reproducibility
