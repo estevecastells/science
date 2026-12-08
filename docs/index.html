@@ -293,32 +293,32 @@
     </article>
 
     <article class="card">
-      <span class="tag">Investigation 07 &middot; Virtual-Cell Foundation Models &amp; Causal Interpretability (Native BF16 + Preprint Draft)</span>
-      <h2>CellGemma-E4B Causal Stress Test — 324 Native <code>bfloat16</code> GPU Runs Auditing SMILES Attribution, Chirality, Dose &amp; PBMCs</h2>
+      <span class="tag">Investigation 07 &middot; Mechanistic Interpretability &amp; Wet-Lab Ground Truth (v2.0 Native BF16 + Preprint)</span>
+      <h2>CellGemma-E4B Circuit &amp; Wet-Lab Audit &mdash; 654 Native <code>bfloat16</code> Runs &amp; 42-Layer White-Box Patching</h2>
       <p>
-        Audits Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> in pure unquantized <code>torch.bfloat16</code> across
-        <strong>40 FDA drugs (8 orthogonal classes)</strong>, all <strong>9 ChEMBL clinical enantiomer pairs</strong>,
-        <strong>4-decade dose&ndash;response curves</strong>, <strong>4 primary <code>10x pbmc3k</code> immune lineages &times; 8 cytokines</strong>,
-        and <code>BF16</code>-vs-<code>Q6_K</code> quantization parity&mdash;exposing both genuine SMILES structure reading and sharp stereochemical, dose-floor, and T-cell failure boundaries.
+        Maps the internal <strong>42-layer circuit</strong> of Google DeepMind&rsquo;s <code>google/cellgemma-e4b</code> in pure unquantized <code>bfloat16</code>
+        and benchmarks it against real wet-lab Perturb-seq &amp; chemical dose ground truth: <strong>40 FDA drugs</strong>, <strong>100% zero-leakage OOD <code>Adamson 2016</code></strong>,
+        in-distribution <strong><code>Norman 2019</code> epistasis + STRING-KG swaps</strong>, <strong><code>SciPlex 3</code> vs. OOD Ridge</strong>,
+        <strong>Stage-2 <code>BatchNorm1d</code> truncation sign-inversion</strong>, and <strong>22 untruncated <code>2,048</code>-token <code>&lt;eos&gt;</code> controls</strong>.
       </p>
       <div class="stats">
         <div class="stat">
-          <strong>40/40 SMILES Wins</strong>
-          <span>Causal Name&times;SMILES swap: median SDI +0.615 (p = 1.82&times;10<sup>&minus;12</sup>); butane decoy null (p = 0.43)</span>
+          <strong>L29 +67.8% (211&times;)</strong>
+          <span>Single-layer KV-shared SMILES bottleneck (<code>L29.H2 = 24.7%</code>); 40/40 SMILES &amp; 11/12 STRING-KG wins</span>
         </div>
         <div class="stat">
-          <strong>0.947 (@ &harr; @@)</strong>
-          <span>Zero-noise greedy chiral flip: tokenization fragility, flat dose (p = 0.53) &amp; T-cell +IGKC collapse</span>
+          <strong>93.8% vs 32.3%</strong>
+          <span>Norman epistasis double-counting (p = 2.13&times;10<sup>&minus;6</sup>) &amp; 4/5 Stage-2 decoders flip sign at 160 tok</span>
         </div>
         <div class="stat">
-          <strong>r = 0.983 Parity</strong>
-          <span>Native GPU BF16 vs. local CPU Q6_K GGUF across 18 Tahoe + Parse runs (1 OOD outlier: IL31)</span>
+          <strong>OOD Ridge 6/6</strong>
+          <span>100% OOD Ridge beats in-distribution CellGemma on SciPlex 3 (0.455 vs 0.055; 6/6 even at 2,048 tok)</span>
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./cellgemma-audit/">Open CellGemma Causal Audit Lab</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Read Preprint Draft</a>
-        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, 324 Runs &amp; 4 Figures</a>
+        <a class="btn btn-primary" href="./cellgemma-audit/">Open CellGemma Audit Lab v2.0 (9 Tabs)</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/07-cellgemma-stress-test/MANUSCRIPT.md">Read v2.0 Preprint Draft</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/07-cellgemma-stress-test">Code, 654 Runs &amp; 8 Figures</a>
       </div>
     </article>
 

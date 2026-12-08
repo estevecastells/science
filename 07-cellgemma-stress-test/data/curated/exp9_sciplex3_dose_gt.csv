@@ -1,0 +1,97 @@
+run_id,drug,tier,pathway,dose_um,log10_um,n_valid_degs,s1_n_measured,s1_sign_acc,real_l2,cg_l2,cg_l2_raw160,ridge_l2,pearson_cg,pearson_cg_raw160,pearson_ms,pearson_ridge,dir_acc_top20_cg,dir_acc_top20_ms,dir_acc_top20_ridge
+e9_sp_aicar_0p01um,AICAR,flat,PI3K/Akt/mTOR,0.01,-2.0,79,31,0.3548,3.7535,1.851,0.575,2.0164,-0.0646,-0.0494,-0.0602,0.4946,0.6,0.6,0.9
+e9_sp_aicar_0p1um,AICAR,flat,PI3K/Akt/mTOR,0.1,-1.0,80,36,0.3056,3.8151,1.8982,0.5697,2.0353,-0.0398,-0.0237,-0.0333,0.4845,0.55,0.5,0.9
+e9_sp_aicar_1p0um,AICAR,flat,PI3K/Akt/mTOR,1.0,0.0,80,38,0.2368,3.7833,2.0645,0.6412,2.1079,-0.0926,-0.04,-0.0626,0.4261,0.4,0.45,0.9
+e9_sp_aicar_10p0um,AICAR,flat,PI3K/Akt/mTOR,10.0,1.0,79,39,0.3846,3.6805,2.0649,0.6786,2.2217,-0.019,-0.0221,-0.067,0.4042,0.4,0.35,0.9
+e9_sp_maraviroc_0p01um,Maraviroc,flat,Microbiology,0.01,-2.0,63,18,0.4444,3.6885,1.2627,0.3995,2.0613,0.0192,-0.0022,-0.0193,0.4792,0.45,0.45,0.85
+e9_sp_maraviroc_0p1um,Maraviroc,flat,Microbiology,0.1,-1.0,63,15,0.4667,3.8416,1.0601,0.3099,2.1597,0.0198,-0.0708,-0.075,0.433,0.35,0.35,0.9
+e9_sp_maraviroc_1p0um,Maraviroc,flat,Microbiology,1.0,0.0,62,16,0.5,3.8815,1.2654,0.3486,2.2883,-0.0147,-0.0618,-0.066,0.4357,0.35,0.4,0.85
+e9_sp_maraviroc_10p0um,Maraviroc,flat,Microbiology,10.0,1.0,63,18,0.6667,3.4428,1.2938,0.3419,2.4358,0.013,-0.0139,-0.0356,0.3971,0.55,0.5,0.9
+e9_sp_quercetin_0p01um,Quercetin,flat,Epigenetics,0.01,-2.0,79,29,0.8621,4.1393,1.7309,0.5511,1.971,0.1592,0.1159,0.0987,0.4732,0.65,0.6,0.95
+e9_sp_quercetin_0p1um,Quercetin,flat,Epigenetics,0.1,-1.0,80,21,0.7619,3.8038,1.5105,0.5053,1.9859,0.0945,0.1083,0.0719,0.4785,0.75,0.75,0.9
+e9_sp_quercetin_1p0um,Quercetin,flat,Epigenetics,1.0,0.0,79,21,0.7619,4.0443,1.5209,0.5327,2.0488,0.1167,0.0732,0.0456,0.4549,0.35,0.3,0.85
+e9_sp_quercetin_10p0um,Quercetin,flat,Epigenetics,10.0,1.0,79,23,0.6522,3.896,1.5195,0.4748,2.1481,0.1172,0.117,0.1236,0.4616,0.7,0.65,0.85
+e9_sp_ramelteon_0p01um,Ramelteon,flat,GPCR & G Protein,0.01,-2.0,78,34,0.7353,3.9276,1.7663,0.5158,1.9959,0.1026,0.0444,0.042,0.5024,0.75,0.7,1.0
+e9_sp_ramelteon_0p1um,Ramelteon,flat,GPCR & G Protein,0.1,-1.0,80,40,0.75,3.6142,1.8205,0.4985,2.0691,0.1121,0.041,-0.0537,0.5132,0.5,0.45,0.95
+e9_sp_ramelteon_1p0um,Ramelteon,flat,GPCR & G Protein,1.0,0.0,80,28,0.4286,3.6729,1.5581,0.4303,2.1798,-0.0578,-0.0624,-0.0429,0.4877,0.3,0.4,0.95
+e9_sp_ramelteon_10p0um,Ramelteon,flat,GPCR & G Protein,10.0,1.0,80,22,0.6818,3.9024,1.3651,0.3833,2.3158,0.0601,0.0575,0.047,0.4263,0.55,0.55,0.95
+e9_sp_roxadustat_0p01um,Roxadustat,flat,Angiogenesis,0.01,-2.0,77,19,0.5789,4.0248,1.1778,0.3841,2.0253,0.0183,0.0206,0.0286,0.4595,0.6,0.6,0.95
+e9_sp_roxadustat_0p1um,Roxadustat,flat,Angiogenesis,0.1,-1.0,79,29,0.4138,4.2145,1.5542,0.4411,2.1016,0.0309,0.0733,0.0885,0.4545,0.75,0.75,0.9
+e9_sp_roxadustat_1p0um,Roxadustat,flat,Angiogenesis,1.0,0.0,78,34,0.4118,4.507,1.7715,0.4637,2.2161,-0.0387,-0.05,-0.0096,0.4069,0.3,0.3,0.85
+e9_sp_roxadustat_10p0um,Roxadustat,flat,Angiogenesis,10.0,1.0,77,30,0.3667,4.1167,1.6332,0.4537,2.3563,-0.0376,-0.0029,-0.0038,0.3762,0.45,0.45,0.9
+e9_sp_valproic_0p01um,Valproic,flat,Neuronal Signaling,0.01,-2.0,59,24,0.5,3.8712,1.4616,0.4088,1.9894,0.0068,-0.029,-0.035,0.4804,0.4,0.45,0.9
+e9_sp_valproic_0p1um,Valproic,flat,Neuronal Signaling,0.1,-1.0,71,33,0.6061,3.861,1.5867,0.3804,2.0127,0.0281,-0.0034,-0.0519,0.4327,0.25,0.25,0.8
+e9_sp_valproic_1p0um,Valproic,flat,Neuronal Signaling,1.0,0.0,59,25,0.4,3.8635,1.4419,0.3481,2.0857,-0.012,-0.1137,-0.1048,0.4433,0.55,0.5,0.75
+e9_sp_valproic_10p0um,Valproic,flat,Neuronal Signaling,10.0,1.0,59,25,0.68,3.5268,1.4152,0.3497,2.1957,0.0542,-0.0598,-0.065,0.4258,0.45,0.4,0.95
+e9_sp_abexinostat_0p01um,Abexinostat,moderate,Cytoskeletal Signaling,0.01,-2.0,77,39,0.4615,5.2608,2.1018,0.6846,2.7566,0.0318,0.0485,0.0717,0.4914,0.45,0.45,0.85
+e9_sp_abexinostat_0p1um,Abexinostat,moderate,Cytoskeletal Signaling,0.1,-1.0,77,34,0.7353,6.4297,2.0267,0.67,2.9231,0.1802,0.1676,0.1605,0.5512,0.65,0.6,0.85
+e9_sp_abexinostat_1p0um,Abexinostat,moderate,Cytoskeletal Signaling,1.0,0.0,78,36,0.8889,10.4196,2.1139,0.7096,3.1164,0.3146,0.3537,0.4194,0.7795,0.7,0.7,1.0
+e9_sp_abexinostat_10p0um,Abexinostat,moderate,Cytoskeletal Signaling,10.0,1.0,78,41,0.9512,14.0618,2.1859,0.7008,3.328,0.3501,0.3927,0.4579,0.8288,0.85,0.85,1.0
+e9_sp_dacinostat_0p01um,Dacinostat,moderate,Epigenetics,0.01,-2.0,78,45,0.8667,7.1427,2.0855,0.5897,3.0317,0.34,0.3753,0.2591,0.6074,0.75,0.7,0.95
+e9_sp_dacinostat_0p1um,Dacinostat,moderate,Epigenetics,0.1,-1.0,77,48,0.9375,10.21,2.2729,0.6838,3.2055,0.4268,0.4288,0.4245,0.7698,1.0,0.85,1.0
+e9_sp_dacinostat_1p0um,Dacinostat,moderate,Epigenetics,1.0,0.0,80,47,0.9787,14.236,2.3811,0.804,3.409,0.4681,0.4758,0.4558,0.8121,1.0,0.9,1.0
+e9_sp_dacinostat_10p0um,Dacinostat,moderate,Epigenetics,10.0,1.0,80,46,0.9348,16.496,2.3773,0.805,3.6344,0.4534,0.4661,0.4331,0.8048,1.0,0.85,1.0
+e9_sp_enzastaurin_0p01um,Enzastaurin,moderate,TGF-beta/Smad,0.01,-2.0,80,35,0.4857,3.5865,1.8024,0.4745,2.1402,0.0115,-0.0062,-0.028,0.4121,0.55,0.55,0.85
+e9_sp_enzastaurin_0p1um,Enzastaurin,moderate,TGF-beta/Smad,0.1,-1.0,80,37,0.4865,3.9474,1.8316,0.4717,2.2596,-0.0203,-0.0209,-0.077,0.367,0.6,0.6,0.95
+e9_sp_enzastaurin_1p0um,Enzastaurin,moderate,TGF-beta/Smad,1.0,0.0,80,31,0.5806,3.802,1.7837,0.516,2.4186,0.0012,-0.033,-0.0753,0.3517,0.3,0.3,0.8
+e9_sp_enzastaurin_10p0um,Enzastaurin,moderate,TGF-beta/Smad,10.0,1.0,80,37,0.8919,5.974,1.9306,0.5626,2.603,0.2762,0.239,0.2616,0.432,0.8,0.75,0.65
+e9_sp_ivosidenib_0p01um,Ivosidenib,moderate,Metabolism,0.01,-2.0,77,27,0.5556,3.7871,1.5194,0.4343,2.0553,0.055,0.0428,0.0073,0.5444,0.45,0.5,1.0
+e9_sp_ivosidenib_0p1um,Ivosidenib,moderate,Metabolism,0.1,-1.0,76,19,0.4737,3.6223,1.3341,0.4348,2.1146,0.0173,0.0328,0.0131,0.5011,0.5,0.5,0.85
+e9_sp_ivosidenib_1p0um,Ivosidenib,moderate,Metabolism,1.0,0.0,78,29,0.6897,5.6272,1.689,0.4974,2.1988,0.0623,0.0444,0.004,0.3174,0.7,0.7,0.8
+e9_sp_ivosidenib_10p0um,Ivosidenib,moderate,Metabolism,10.0,1.0,77,27,0.5185,4.9067,1.6312,0.4792,2.2979,0.0474,0.0417,0.0155,0.2957,0.5,0.45,0.7
+e9_sp_thalidomide_0p01um,Thalidomide,moderate,Ubiquitin,0.01,-2.0,79,27,0.4815,3.5407,1.5669,0.4528,1.9815,0.018,0.002,0.0069,0.5208,0.5,0.5,0.9
+e9_sp_thalidomide_0p1um,Thalidomide,moderate,Ubiquitin,0.1,-1.0,79,30,0.4,4.4289,1.588,0.4265,2.0279,-0.0097,-0.0167,0.0133,0.4182,0.5,0.55,0.85
+e9_sp_thalidomide_1p0um,Thalidomide,moderate,Ubiquitin,1.0,0.0,79,28,0.6071,5.102,1.6546,0.4395,2.1205,0.0199,-0.0084,0.0149,0.3816,0.5,0.5,0.7
+e9_sp_thalidomide_10p0um,Thalidomide,moderate,Ubiquitin,10.0,1.0,80,32,0.4062,5.0702,1.7917,0.4867,2.2468,-0.0354,-0.0431,-0.0023,0.3532,0.5,0.5,0.7
+e9_sp_toremifene_0p01um,Toremifene,moderate,Endocrinology & Hormones,0.01,-2.0,79,24,0.5833,4.2212,1.5146,0.4511,2.1136,0.0977,0.0771,0.0489,0.4534,0.6,0.6,0.9
+e9_sp_toremifene_0p1um,Toremifene,moderate,Endocrinology & Hormones,0.1,-1.0,80,18,0.9444,4.3929,1.3877,0.4067,2.2162,0.1489,0.1454,0.1248,0.4483,0.65,0.65,0.85
+e9_sp_toremifene_1p0um,Toremifene,moderate,Endocrinology & Hormones,1.0,0.0,79,18,0.7222,4.8614,1.3597,0.4406,2.3549,0.1372,0.14,0.1107,0.4033,0.7,0.7,0.8
+e9_sp_toremifene_10p0um,Toremifene,moderate,Endocrinology & Hormones,10.0,1.0,78,20,0.55,7.7013,1.4008,0.4528,2.5171,0.0141,0.0006,0.0107,0.3281,0.5,0.5,0.8
+e9_sp_belinostat_0p01um,Belinostat,strong,Epigenetics,0.01,-2.0,79,25,0.56,4.5866,1.3373,0.417,2.6121,0.0437,0.1003,0.1046,0.385,0.8,0.8,0.85
+e9_sp_belinostat_0p1um,Belinostat,strong,Epigenetics,0.1,-1.0,77,52,0.8462,5.0946,2.2314,0.6355,2.7823,0.2879,0.2364,0.1477,0.4692,0.7,0.5,0.9
+e9_sp_belinostat_1p0um,Belinostat,strong,Epigenetics,1.0,0.0,78,49,0.9184,7.7008,2.2987,0.719,2.9732,0.4166,0.3459,0.2422,0.5813,0.95,0.75,0.95
+e9_sp_belinostat_10p0um,Belinostat,strong,Epigenetics,10.0,1.0,78,50,0.86,15.0252,2.3756,0.7618,3.175,0.4004,0.4339,0.4529,0.7708,1.0,0.95,1.0
+e9_sp_crizotinib_0p01um,Crizotinib,strong,Protein Tyrosine Kinase,0.01,-2.0,77,33,0.5152,3.83,1.7252,0.5238,2.0093,-0.0071,-0.0147,-0.0357,0.513,0.45,0.45,0.95
+e9_sp_crizotinib_0p1um,Crizotinib,strong,Protein Tyrosine Kinase,0.1,-1.0,79,43,0.3953,4.0653,2.0697,0.5553,2.0115,-0.0175,-0.0185,-0.0744,0.502,0.4,0.35,0.95
+e9_sp_crizotinib_1p0um,Crizotinib,strong,Protein Tyrosine Kinase,1.0,0.0,76,29,0.3448,4.2255,1.706,0.4788,2.0558,-0.0906,-0.017,-0.0111,0.5448,0.45,0.55,0.9
+e9_sp_crizotinib_10p0um,Crizotinib,strong,Protein Tyrosine Kinase,10.0,1.0,80,31,0.5161,6.7502,1.7226,0.4712,2.132,-0.0572,0.0235,0.0789,0.4633,0.5,0.6,0.85
+e9_sp_entinostat_0p01um,Entinostat,strong,Epigenetics,0.01,-2.0,80,37,0.5405,3.8023,1.8384,0.5266,2.2591,0.0451,0.0622,0.0333,0.4648,0.45,0.45,0.9
+e9_sp_entinostat_0p1um,Entinostat,strong,Epigenetics,0.1,-1.0,77,26,0.5385,3.8589,1.5182,0.4412,2.3661,0.0503,0.0161,-0.002,0.4475,0.45,0.4,0.85
+e9_sp_entinostat_1p0um,Entinostat,strong,Epigenetics,1.0,0.0,79,38,0.5526,4.6174,2.1035,0.7513,2.506,0.0864,0.0893,0.1073,0.571,0.65,0.6,0.95
+e9_sp_entinostat_10p0um,Entinostat,strong,Epigenetics,10.0,1.0,77,31,0.9355,9.6816,1.8383,0.5975,2.6666,0.3578,0.4022,0.3707,0.6782,0.95,0.8,1.0
+e9_sp_fedratinib_0p01um,Fedratinib,strong,JAK/STAT,0.01,-2.0,79,33,0.5152,3.8624,1.8488,0.6358,2.1265,0.0614,0.093,0.1145,0.4341,0.5,0.5,0.7
+e9_sp_fedratinib_0p1um,Fedratinib,strong,JAK/STAT,0.1,-1.0,79,28,0.75,4.3599,1.7117,0.5211,2.1725,0.1021,0.0418,-0.0207,0.3954,0.3,0.3,0.8
+e9_sp_fedratinib_1p0um,Fedratinib,strong,JAK/STAT,1.0,0.0,80,31,0.7742,4.538,1.8021,0.6108,2.2535,0.1759,0.1486,0.1295,0.4021,0.65,0.65,0.85
+e9_sp_fedratinib_10p0um,Fedratinib,strong,JAK/STAT,10.0,1.0,78,34,0.7941,7.9002,1.8953,0.6225,2.3581,0.2122,0.2513,0.2443,0.5598,0.85,0.85,1.0
+e9_sp_kw2449_0p01um,KW2449,strong,Angiogenesis,0.01,-2.0,79,46,0.3913,3.8245,2.1124,0.6065,2.4703,-0.0655,-0.0226,0.1242,0.4108,0.65,0.65,1.0
+e9_sp_kw2449_0p1um,KW2449,strong,Angiogenesis,0.1,-1.0,80,45,0.4667,3.8272,1.9894,0.5702,2.6438,-0.0077,0.0124,0.052,0.3555,0.45,0.5,0.8
+e9_sp_kw2449_1p0um,KW2449,strong,Angiogenesis,1.0,0.0,77,51,0.5882,4.9165,2.2966,0.6913,2.8412,0.0916,0.0811,0.1079,0.3673,0.65,0.55,0.8
+e9_sp_kw2449_10p0um,KW2449,strong,Angiogenesis,10.0,1.0,78,48,0.6458,6.0572,2.2465,0.7089,3.0525,0.1015,0.0556,0.116,0.291,0.55,0.5,0.65
+e9_sp_navitoclax_0p01um,Navitoclax,strong,Apoptosis,0.01,-2.0,76,40,0.7,4.2479,1.9406,0.5405,2.0756,0.1638,0.1023,0.0583,0.4541,0.7,0.65,0.95
+e9_sp_navitoclax_0p1um,Navitoclax,strong,Apoptosis,0.1,-1.0,65,27,0.4444,3.6997,1.5141,0.3752,2.1752,0.0188,-0.0408,-0.0352,0.4467,0.4,0.4,0.9
+e9_sp_navitoclax_1p0um,Navitoclax,strong,Apoptosis,1.0,0.0,65,30,0.6,3.8443,1.6386,0.4112,2.3045,0.0328,-0.0265,-0.0218,0.4289,0.45,0.45,0.85
+e9_sp_navitoclax_10p0um,Navitoclax,strong,Apoptosis,10.0,1.0,66,30,0.8,6.5417,1.6074,0.3909,2.4516,0.1884,0.1374,0.1113,0.3637,0.55,0.55,0.75
+e9_sp_panobinostat_0p01um,Panobinostat,strong,Epigenetics,0.01,-2.0,79,42,0.8095,7.443,2.1609,0.7435,2.9047,0.2804,0.2893,0.2282,0.599,0.75,0.6,1.0
+e9_sp_panobinostat_0p1um,Panobinostat,strong,Epigenetics,0.1,-1.0,80,45,0.9778,14.2694,2.3634,0.8057,3.0739,0.4749,0.4613,0.4608,0.7901,1.0,0.9,1.0
+e9_sp_panobinostat_1p0um,Panobinostat,strong,Epigenetics,1.0,0.0,79,55,1.0,15.7905,2.5762,0.8752,3.2759,0.6037,0.5366,0.4319,0.7756,1.0,0.85,1.0
+e9_sp_panobinostat_10p0um,Panobinostat,strong,Epigenetics,10.0,1.0,78,45,0.9778,16.3203,2.4051,0.8375,3.5036,0.5314,0.5188,0.4314,0.7962,1.0,0.85,1.0
+e9_sp_pracinostat_0p01um,Pracinostat,strong,Cytoskeletal Signaling,0.01,-2.0,80,44,0.9318,4.9668,2.1067,0.6346,2.6822,0.2966,0.2237,0.0931,0.4766,0.65,0.45,0.9
+e9_sp_pracinostat_0p1um,Pracinostat,strong,Cytoskeletal Signaling,0.1,-1.0,79,47,0.9787,5.924,2.2722,0.7136,2.8495,0.3844,0.2694,0.1137,0.5007,0.65,0.5,0.85
+e9_sp_pracinostat_1p0um,Pracinostat,strong,Cytoskeletal Signaling,1.0,0.0,78,46,0.8913,8.4285,2.3386,0.719,3.0414,0.4685,0.4238,0.3395,0.6829,1.0,0.8,1.0
+e9_sp_pracinostat_10p0um,Pracinostat,strong,Cytoskeletal Signaling,10.0,1.0,79,42,0.9524,15.9989,2.2409,0.743,3.2482,0.3901,0.4239,0.4388,0.7944,1.0,0.9,1.0
+e9_sp_raltitrexed_0p01um,Raltitrexed,strong,DNA Damage,0.01,-2.0,78,35,0.4571,3.8611,1.8774,0.5727,2.085,0.0099,0.0036,0.0092,0.4632,0.35,0.35,0.95
+e9_sp_raltitrexed_0p1um,Raltitrexed,strong,DNA Damage,0.1,-1.0,79,38,0.6579,4.3743,2.0059,0.6009,2.1795,0.1313,0.116,0.0738,0.4348,0.65,0.65,0.95
+e9_sp_raltitrexed_1p0um,Raltitrexed,strong,DNA Damage,1.0,0.0,78,39,0.9487,7.5563,2.0704,0.6357,2.3122,0.346,0.2798,0.161,0.3697,0.75,0.75,0.85
+e9_sp_raltitrexed_10p0um,Raltitrexed,strong,DNA Damage,10.0,1.0,80,41,0.9512,8.3279,2.1314,0.6467,2.4709,0.301,0.256,0.171,0.3994,0.7,0.65,0.9
+e9_sp_rigosertib_0p01um,Rigosertib,strong,Cell Cycle,0.01,-2.0,78,32,0.375,3.5353,1.7847,0.5419,1.9873,-0.0577,-0.044,-0.0285,0.537,0.45,0.45,0.95
+e9_sp_rigosertib_0p1um,Rigosertib,strong,Cell Cycle,0.1,-1.0,77,34,0.3824,4.2182,1.7881,0.4956,2.0328,-0.0712,0.039,0.0775,0.5149,0.65,0.75,0.9
+e9_sp_rigosertib_1p0um,Rigosertib,strong,Cell Cycle,1.0,0.0,78,35,0.7714,7.5276,1.9214,0.6024,2.1191,0.2056,0.2405,0.2623,0.353,0.75,0.75,0.85
+e9_sp_rigosertib_10p0um,Rigosertib,strong,Cell Cycle,10.0,1.0,79,36,0.8889,9.3316,1.9101,0.5993,2.235,0.2442,0.2764,0.304,0.3334,0.9,0.9,0.8
+e9_sp_sorafenib_0p01um,Sorafenib,strong,MAPK,0.01,-2.0,79,32,0.5938,4.082,1.7827,0.5395,2.0509,0.0311,0.0651,0.0687,0.4558,0.65,0.6,0.85
+e9_sp_sorafenib_0p1um,Sorafenib,strong,MAPK,0.1,-1.0,78,26,0.4231,4.1841,1.4557,0.4212,2.0602,-0.048,0.0071,-0.0214,0.4858,0.35,0.45,0.85
+e9_sp_sorafenib_1p0um,Sorafenib,strong,MAPK,1.0,0.0,78,25,0.44,3.8363,1.5323,0.471,2.106,-0.0068,-0.0029,-0.0717,0.5163,0.5,0.45,0.95
+e9_sp_sorafenib_10p0um,Sorafenib,strong,MAPK,10.0,1.0,78,25,0.64,7.1309,1.479,0.4037,2.1778,0.017,0.0071,0.0107,0.4003,0.5,0.5,0.75
+e9_sp_trichostatin_0p01um,Trichostatin,strong,Others,0.01,-2.0,80,46,0.5,3.7559,2.167,0.7211,2.6835,0.0385,0.0086,-0.0412,0.3336,0.35,0.35,0.8
+e9_sp_trichostatin_0p1um,Trichostatin,strong,Others,0.1,-1.0,79,31,0.4194,3.9399,1.6555,0.4828,2.8607,-0.0149,-0.0297,0.0029,0.3572,0.5,0.5,0.9
+e9_sp_trichostatin_1p0um,Trichostatin,strong,Others,1.0,0.0,80,37,0.5676,5.0122,1.9895,0.6165,3.054,0.0568,0.0422,0.0351,0.3867,0.5,0.5,0.75
+e9_sp_trichostatin_10p0um,Trichostatin,strong,Others,10.0,1.0,79,40,0.975,15.9475,2.0747,0.6608,3.2536,0.3604,0.3981,0.4485,0.7713,0.85,0.85,1.0

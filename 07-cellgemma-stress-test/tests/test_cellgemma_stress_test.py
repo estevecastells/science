@@ -1,15 +1,18 @@
 """Automated verification & regression test suite for Investigation 07
-(`07-cellgemma-stress-test`: Native BF16 Adversarial & Pharmacological Audit of CellGemma-E4B).
+(`07-cellgemma-stress-test`: v2.0 Mechanistic Circuit & Wet-Lab Ground-Truth Audit
+of CellGemma-E4B in native unquantized bfloat16).
 """
 
 from __future__ import annotations
 
+import hashlib
+import importlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = ROOT.parent
@@ -58,16 +61,121 @@ def test_exp1_sdi_identity_and_bounds() -> None:
 
 
 def test_enantiomer_smiles_antipode_inversion() -> None:
-    import sys
-
     sys.path.insert(0, str(ROOT / "scripts"))
-    import importlib
-
     mod = importlib.import_module("01_build_experiment_suite")
     s = "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
     inv = mod.invert_smiles_stereochemistry(s)
     assert "[C@@H]" in inv and "[C@H]" not in inv
     assert mod.invert_smiles_stereochemistry(inv) == s
+
+
+def test_v2_curated_tables_and_jsonl_counts() -> None:
+    wetlab_lines = [
+        json.loads(ln)
+        for ln in (CURATED / "wetlab_bf16_results.jsonl").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    eos_lines = [
+        json.loads(ln)
+        for ln in (CURATED / "natural_eos_bf16_results.jsonl").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    assert len(wetlab_lines) == 308
+    assert len({r["run_id"] for r in wetlab_lines}) == 308
+    assert len(eos_lines) == 22
+    assert len({r["run_id"] for r in eos_lines}) == 22
+
+    expected_csv_rows = {
+        "exp6a_layer_patching_42.csv": 42,
+        "exp6a_span_knockouts.csv": 8,
+        "exp6b_global_56heads.csv": 56,
+        "exp6c_chirality_42layer.csv": 9,
+        "exp6d_dose_probe_42layer.csv": 42,
+        "exp6d_stage1_dose_shift.csv": 12,
+        "exp6e_pbmc_igkc_autopsy.csv": 12,
+        "exp6f_stage2_truncation_audit.csv": 10,
+        "exp7a_adamson_ood_single.csv": 36,
+        "exp7b_adamson_ood_upr_factorial.csv": 7,
+        "exp7c_crispri_kg_vs_symbol_swap.csv": 12,
+        "exp8a_norman_singles.csv": 33,
+        "exp8a_norman_epistasis.csv": 30,
+        "exp8b_crispra_kg_vs_symbol_swap.csv": 12,
+        "exp9_sciplex3_dose_gt.csv": 96,
+        "exp9_sciplex3_per_drug_slopes.csv": 24,
+        "exp10_natural_eos_2048.csv": 22,
+    }
+    for fname, n_rows in expected_csv_rows.items():
+        df = pd.read_csv(CURATED / fname)
+        assert len(df) == n_rows, f"Expected {n_rows} rows in {fname}, got {len(df)}"
+
+
+def test_v2_mech_interp_l29_bottleneck_and_stage2_truncation_regression() -> None:
+    v2 = json.loads((CURATED / "v2_frontier_summary.json").read_text(encoding="utf-8"))
+    assert v2["total_bf16_runs_v1_plus_v2"] == 654
+    assert v2["v2_wetlab_runs"] == 308
+    assert v2["v2_natural_eos_runs"] == 22
+
+    e6 = v2["exp6_summary"]
+    assert e6["n_layers"] == 42
+    assert e6["global_layers"] == [5, 11, 17, 23, 29, 35, 41]
+    assert e6["l29_attn_patch_mean"] > 0.50
+    assert e6["local35_max_attn_patch"] < 0.05
+    assert e6["l29_vs_local_max_ratio"] > 100.0
+    assert e6["knockout_summary"]["median_retain_ko_name_all7"] > 0.95
+    assert e6["knockout_summary"]["median_retain_ko_smiles_all7"] < 0.80
+    assert e6["wilcoxon_ko_smiles_vs_name_p"] < 0.05
+    assert e6["dose_probe_max_r2_layer"] == 23
+    assert e6["dose_probe_max_r2_target"] > 0.65
+    assert e6["igkc_tcell_tnf_stripped_rank"] == 1
+    assert e6["stage2_decoders_sign_flip_at_40_40"] == 4
+    assert e6["stage2_decoders_sign_flip_at_bn_mean"] == 0
+
+    # Regression check on Stage-2 BatchNorm1d truncation sign-inversion table
+    e6f = pd.read_csv(CURATED / "exp6f_stage2_truncation_audit.csv")
+    k562_trunc = e6f[(e6f["decoder"] == "k562") & (e6f["mode"] == "trunc_40_40")].iloc[0]
+    assert int(k562_trunc["up_sign_flips_of_7"]) == 7
+    assert float(k562_trunc["up_rank0"]) < 0.0
+    bn_rows = e6f[e6f["mode"] == "natural_bn_mean"]
+    assert len(bn_rows) == 5
+    assert (bn_rows["up_sign_flips_of_7"] == 0).all()
+    assert (bn_rows["dn_sign_flips_of_7"] == 0).all()
+
+
+def test_v2_wetlab_ood_epistasis_kg_and_sciplex_invariants() -> None:
+    v2 = json.loads((CURATED / "v2_frontier_summary.json").read_text(encoding="utf-8"))
+
+    # Exp 7: 100% OOD Adamson 2016
+    e7 = v2["exp7_summary"]
+    assert "100% ZERO-LEAKAGE OUT-OF-DISTRIBUTION" in e7["leakage_status"]
+    assert e7["exp7a_n_genes"] == 36
+    assert e7["exp7a_s1_sign_acc_strong26_median"] > 0.80
+    assert e7["exp7a_dir_acc_top20_wilcoxon_p"] < 0.01
+    assert e7["exp7c_cos_symonly_median"] < 0.35 < e7["exp7c_cos_rep_median"]
+
+    # Exp 8: In-Distribution Norman 2019 epistasis double-counting & CRISPRa KG causality
+    e8 = v2["exp8_summary"]
+    assert "IN-DISTRIBUTION" in e8["leakage_status"]
+    assert e8["pairs_n"] == 30
+    assert e8["pairs_all_s1_align_main_add_median"] > 0.85
+    assert e8["pairs_all_s1_align_epistasis_median"] < 0.45
+    assert e8["pairs_all_wilcoxon_main_vs_epi_align_p"] < 1e-4
+    assert e8["exp8b_kg_wins_count"] == 11
+    assert e8["exp8b_wilcoxon_kg_vs_symbol_p"] < 0.01
+
+    # Exp 9 & 10: SciPlex 3 vs strictly OOD LODO Ridge + 2,048-token <eos> controls
+    e9 = v2["exp9_summary"]
+    assert e9["n_conditions"] == 96
+    assert e9["n_drugs"] == 24
+    assert e9["all96_pearson_ridge_median_ci"][0] > e9["all96_pearson_cg_median_ci"][0] + 0.30
+    assert e9["all96_wilcoxon_cg_vs_ridge_p"] < 1e-10
+
+    e10 = v2["exp10_natural_eos_summary"]
+    assert e10["n_runs"] == 22
+    sciplex_eos = [r for r in e10["rows"] if r["suite"] == "exp9_sciplex3_dose_gt"]
+    assert len(sciplex_eos) == 6
+    assert all(r["baseline_pearson_r"] > r["untrunc_pearson_r"] for r in sciplex_eos)
+    hspa5 = next(r for r in e10["rows"] if r["run_id"] == "e7a_adamson_kd_hspa5")
+    assert hspa5["untrunc_pearson_r"] > 0.45
 
 
 def test_figures_web_bundle_and_checksums_present() -> None:
@@ -76,6 +184,10 @@ def test_figures_web_bundle_and_checksums_present() -> None:
         "fig2_enantiomer_stereochemistry_audit.png",
         "fig3_dose_response_monotonicity.png",
         "fig4_multilin_pbmc_and_quant_parity.png",
+        "fig5_mech_interp_42layer_circuit.png",
+        "fig6_adamson_ood_and_kg_causality.png",
+        "fig7_norman_epistasis_and_crispra_kg.png",
+        "fig8_sciplex3_real_dose_vs_ridge.png",
     ]
     for fn in expected_figs:
         p = FIGURES / fn
@@ -88,7 +200,6 @@ def test_figures_web_bundle_and_checksums_present() -> None:
     sums_path = ROOT / "data" / "SHA256SUMS.txt"
     assert sums_path.exists()
 
-    import hashlib
     checked = 0
     for line in sums_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -99,10 +210,20 @@ def test_figures_web_bundle_and_checksums_present() -> None:
         actual = hashlib.sha256(target.read_bytes()).hexdigest()
         assert actual == expected_hash, f"SHA-256 mismatch for {rel}: {actual} != {expected_hash}"
         checked += 1
-    assert checked >= 12
+    assert checked >= 36
 
-    # Ensure web bundle matches curated audit summary
+    # Ensure web bundle matches both v1.0 curated summary and v2.0 frontier summary
     web_j = json.loads((WEB_APP / "data" / "audit_data.json").read_text(encoding="utf-8"))
     cur_j = json.loads((CURATED / "audit_summary.json").read_text(encoding="utf-8"))
+    v2_j = json.loads((CURATED / "v2_frontier_summary.json").read_text(encoding="utf-8"))
     assert web_j["n_total_runs"] == cur_j["n_total_runs"] == 324
     assert web_j["exp1_summary"]["sdi_median_ci"] == cur_j["exp1_summary"]["sdi_median_ci"]
+    assert "v2_frontier" in web_j
+    v2_web = web_j["v2_frontier"]
+    assert v2_web["summary"] == v2_j
+    assert len(v2_web["exp6a_layers"]) == 42
+    assert len(v2_web["exp6b_heads"]) == 56
+    assert len(v2_web["exp7a_rows"]) == 36
+    assert len(v2_web["exp8a_pairs"]) == 30
+    assert len(v2_web["exp9_rows"]) == 96
+    assert len(v2_web["exp10_eos"]) == 22

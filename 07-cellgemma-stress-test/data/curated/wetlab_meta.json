@@ -1,0 +1,880 @@
+{
+  "schema_version": "07-cellgemma-wetlab-v2",
+  "exp7a_adamson_single": [
+    {
+      "run_id": "e7a_adamson_kd_eif2s1",
+      "gene": "EIF2S1",
+      "n_cells": 511,
+      "tier": "strong",
+      "real_l2": 11.7631
+    },
+    {
+      "run_id": "e7a_adamson_kd_hspa9",
+      "gene": "HSPA9",
+      "n_cells": 894,
+      "tier": "strong",
+      "real_l2": 9.978
+    },
+    {
+      "run_id": "e7a_adamson_kd_psmd4",
+      "gene": "PSMD4",
+      "n_cells": 625,
+      "tier": "strong",
+      "real_l2": 8.8738
+    },
+    {
+      "run_id": "e7a_adamson_kd_iars2",
+      "gene": "IARS2",
+      "n_cells": 1111,
+      "tier": "strong",
+      "real_l2": 8.7752
+    },
+    {
+      "run_id": "e7a_adamson_kd_eif2b3",
+      "gene": "EIF2B3",
+      "n_cells": 415,
+      "tier": "strong",
+      "real_l2": 8.7262
+    },
+    {
+      "run_id": "e7a_adamson_kd_timm44",
+      "gene": "TIMM44",
+      "n_cells": 590,
+      "tier": "strong",
+      "real_l2": 8.2332
+    },
+    {
+      "run_id": "e7a_adamson_kd_hspa5",
+      "gene": "HSPA5",
+      "n_cells": 1182,
+      "tier": "strong",
+      "real_l2": 7.7089
+    },
+    {
+      "run_id": "e7a_adamson_kd_eif2b2",
+      "gene": "EIF2B2",
+      "n_cells": 615,
+      "tier": "strong",
+      "real_l2": 7.692
+    },
+    {
+      "run_id": "e7a_adamson_kd_sec61a1",
+      "gene": "SEC61A1",
+      "n_cells": 1191,
+      "tier": "strong",
+      "real_l2": 7.5905
+    },
+    {
+      "run_id": "e7a_adamson_kd_dhdds",
+      "gene": "DHDDS",
+      "n_cells": 507,
+      "tier": "strong",
+      "real_l2": 7.4703
+    },
+    {
+      "run_id": "e7a_adamson_kd_cad",
+      "gene": "CAD",
+      "n_cells": 281,
+      "tier": "strong",
+      "real_l2": 7.4157
+    },
+    {
+      "run_id": "e7a_adamson_kd_mthfd1",
+      "gene": "MTHFD1",
+      "n_cells": 520,
+      "tier": "strong",
+      "real_l2": 7.0707
+    },
+    {
+      "run_id": "e7a_adamson_kd_dnajc19",
+      "gene": "DNAJC19",
+      "n_cells": 1525,
+      "tier": "strong",
+      "real_l2": 7.0428
+    },
+    {
+      "run_id": "e7a_adamson_kd_cherp",
+      "gene": "CHERP",
+      "n_cells": 479,
+      "tier": "strong",
+      "real_l2": 6.9786
+    },
+    {
+      "run_id": "e7a_adamson_kd_farsb",
+      "gene": "FARSB",
+      "n_cells": 632,
+      "tier": "strong",
+      "real_l2": 6.9568
+    },
+    {
+      "run_id": "e7a_adamson_kd_nedd8",
+      "gene": "NEDD8",
+      "n_cells": 506,
+      "tier": "strong",
+      "real_l2": 6.8975
+    },
+    {
+      "run_id": "e7a_adamson_kd_copz1",
+      "gene": "COPZ1",
+      "n_cells": 282,
+      "tier": "strong",
+      "real_l2": 6.6739
+    },
+    {
+      "run_id": "e7a_adamson_kd_tti1",
+      "gene": "TTI1",
+      "n_cells": 526,
+      "tier": "strong",
+      "real_l2": 6.542
+    },
+    {
+      "run_id": "e7a_adamson_kd_ppwd1",
+      "gene": "PPWD1",
+      "n_cells": 234,
+      "tier": "strong",
+      "real_l2": 6.4561
+    },
+    {
+      "run_id": "e7a_adamson_kd_eif2b4",
+      "gene": "EIF2B4",
+      "n_cells": 625,
+      "tier": "strong",
+      "real_l2": 6.2343
+    },
+    {
+      "run_id": "e7a_adamson_kd_samm50",
+      "gene": "SAMM50",
+      "n_cells": 817,
+      "tier": "strong",
+      "real_l2": 5.284
+    },
+    {
+      "run_id": "e7a_adamson_kd_eif2ak3",
+      "gene": "EIF2AK3",
+      "n_cells": 141,
+      "tier": "strong",
+      "real_l2": 4.9239
+    },
+    {
+      "run_id": "e7a_adamson_kd_copb1",
+      "gene": "COPB1",
+      "n_cells": 225,
+      "tier": "strong",
+      "real_l2": 4.8695
+    },
+    {
+      "run_id": "e7a_adamson_kd_hsd17b12",
+      "gene": "HSD17B12",
+      "n_cells": 404,
+      "tier": "strong",
+      "real_l2": 4.7335
+    },
+    {
+      "run_id": "e7a_adamson_kd_ccnd3",
+      "gene": "CCND3",
+      "n_cells": 379,
+      "tier": "strong",
+      "real_l2": 4.5651
+    },
+    {
+      "run_id": "e7a_adamson_kd_ascc3",
+      "gene": "ASCC3",
+      "n_cells": 1756,
+      "tier": "strong",
+      "real_l2": 4.4661
+    },
+    {
+      "run_id": "e7a_adamson_kd_gmppb",
+      "gene": "GMPPB",
+      "n_cells": 606,
+      "tier": "weak_mod",
+      "real_l2": 2.0213
+    },
+    {
+      "run_id": "e7a_adamson_kd_syvn1",
+      "gene": "SYVN1",
+      "n_cells": 650,
+      "tier": "weak_mod",
+      "real_l2": 1.9614
+    },
+    {
+      "run_id": "e7a_adamson_kd_gbf1",
+      "gene": "GBF1",
+      "n_cells": 958,
+      "tier": "weak_mod",
+      "real_l2": 1.9333
+    },
+    {
+      "run_id": "e7a_adamson_kd_gnpnat1",
+      "gene": "GNPNAT1",
+      "n_cells": 503,
+      "tier": "weak_mod",
+      "real_l2": 1.9295
+    },
+    {
+      "run_id": "e7a_adamson_kd_slc35b1",
+      "gene": "SLC35B1",
+      "n_cells": 621,
+      "tier": "weak_mod",
+      "real_l2": 1.9071
+    },
+    {
+      "run_id": "e7a_adamson_kd_ptdss1",
+      "gene": "PTDSS1",
+      "n_cells": 534,
+      "tier": "weak_mod",
+      "real_l2": 1.8239
+    },
+    {
+      "run_id": "e7a_adamson_kd_sec63",
+      "gene": "SEC63",
+      "n_cells": 654,
+      "tier": "weak_mod",
+      "real_l2": 1.818
+    },
+    {
+      "run_id": "e7a_adamson_kd_manf",
+      "gene": "MANF",
+      "n_cells": 554,
+      "tier": "weak_mod",
+      "real_l2": 1.813
+    },
+    {
+      "run_id": "e7a_adamson_kd_amigo3",
+      "gene": "AMIGO3",
+      "n_cells": 715,
+      "tier": "weak_mod",
+      "real_l2": 1.8129
+    },
+    {
+      "run_id": "e7a_adamson_kd_hyou1",
+      "gene": "HYOU1",
+      "n_cells": 494,
+      "tier": "weak_mod",
+      "real_l2": 1.7853
+    }
+  ],
+  "exp7b_adamson_upr_comb": [
+    {
+      "arm_id": "atf6",
+      "genes": [
+        "ATF6"
+      ],
+      "real_l2": 2.7772
+    },
+    {
+      "arm_id": "perk",
+      "genes": [
+        "EIF2AK3"
+      ],
+      "real_l2": 4.4674
+    },
+    {
+      "arm_id": "ire1",
+      "genes": [
+        "ERN1"
+      ],
+      "real_l2": 1.9302
+    },
+    {
+      "arm_id": "atf6_perk",
+      "genes": [
+        "ATF6",
+        "EIF2AK3"
+      ],
+      "real_l2": 5.0334
+    },
+    {
+      "arm_id": "atf6_ire1",
+      "genes": [
+        "ATF6",
+        "ERN1"
+      ],
+      "real_l2": 3.6362
+    },
+    {
+      "arm_id": "perk_ire1",
+      "genes": [
+        "EIF2AK3",
+        "ERN1"
+      ],
+      "real_l2": 4.988
+    },
+    {
+      "arm_id": "atf6_perk_ire1",
+      "genes": [
+        "ATF6",
+        "EIF2AK3",
+        "ERN1"
+      ],
+      "real_l2": 5.6263
+    }
+  ],
+  "exp7c_crispri_swap_pairs": [
+    [
+      "EIF2S1",
+      "HSPA5"
+    ],
+    [
+      "HSPA9",
+      "EIF2B2"
+    ],
+    [
+      "PSMD4",
+      "SEC61A1"
+    ],
+    [
+      "IARS2",
+      "DHDDS"
+    ],
+    [
+      "EIF2B3",
+      "CAD"
+    ],
+    [
+      "TIMM44",
+      "MTHFD1"
+    ],
+    [
+      "HSPA5",
+      "EIF2S1"
+    ],
+    [
+      "EIF2B2",
+      "HSPA9"
+    ],
+    [
+      "SEC61A1",
+      "PSMD4"
+    ],
+    [
+      "DHDDS",
+      "IARS2"
+    ],
+    [
+      "CAD",
+      "EIF2B3"
+    ],
+    [
+      "MTHFD1",
+      "TIMM44"
+    ]
+  ],
+  "exp8a_norman_pairs": [
+    {
+      "pair": "BAK1+BCL2L11",
+      "slug": "bak1__bcl2l11",
+      "gene_a": "BAK1",
+      "gene_b": "BCL2L11",
+      "regime": "epistatic",
+      "n_cells": 175,
+      "real_r_add": 0.3467,
+      "real_ab_l2": 3.6861,
+      "real_epi_l2": 4.0577
+    },
+    {
+      "pair": "KIF18B+KIF2C",
+      "slug": "kif18b__kif2c",
+      "gene_a": "KIF18B",
+      "gene_b": "KIF2C",
+      "regime": "epistatic",
+      "n_cells": 96,
+      "real_r_add": 0.3688,
+      "real_ab_l2": 6.1392,
+      "real_epi_l2": 6.5515
+    },
+    {
+      "pair": "BCL2L11+TGFBR2",
+      "slug": "bcl2l11__tgfbr2",
+      "gene_a": "BCL2L11",
+      "gene_b": "TGFBR2",
+      "regime": "epistatic",
+      "n_cells": 463,
+      "real_r_add": 0.485,
+      "real_ab_l2": 3.5982,
+      "real_epi_l2": 3.7113
+    },
+    {
+      "pair": "PLK4+STIL",
+      "slug": "plk4__stil",
+      "gene_a": "PLK4",
+      "gene_b": "STIL",
+      "regime": "epistatic",
+      "n_cells": 81,
+      "real_r_add": 0.5082,
+      "real_ab_l2": 8.9382,
+      "real_epi_l2": 8.3913
+    },
+    {
+      "pair": "OSR2+PTPN12",
+      "slug": "osr2__ptpn12",
+      "gene_a": "OSR2",
+      "gene_b": "PTPN12",
+      "regime": "epistatic",
+      "n_cells": 339,
+      "real_r_add": 0.6306,
+      "real_ab_l2": 5.3111,
+      "real_epi_l2": 7.1103
+    },
+    {
+      "pair": "FOSB+PTPN12",
+      "slug": "fosb__ptpn12",
+      "gene_a": "FOSB",
+      "gene_b": "PTPN12",
+      "regime": "epistatic",
+      "n_cells": 345,
+      "real_r_add": 0.6726,
+      "real_ab_l2": 5.533,
+      "real_epi_l2": 5.8057
+    },
+    {
+      "pair": "BAK1+TMSB4X",
+      "slug": "bak1__tmsb4x",
+      "gene_a": "BAK1",
+      "gene_b": "TMSB4X",
+      "regime": "epistatic",
+      "n_cells": 329,
+      "real_r_add": 0.7062,
+      "real_ab_l2": 4.3105,
+      "real_epi_l2": 3.3566
+    },
+    {
+      "pair": "MAP2K3+SLC38A2",
+      "slug": "map2k3__slc38a2",
+      "gene_a": "MAP2K3",
+      "gene_b": "SLC38A2",
+      "regime": "epistatic",
+      "n_cells": 338,
+      "real_r_add": 0.7156,
+      "real_ab_l2": 4.8121,
+      "real_epi_l2": 4.089
+    },
+    {
+      "pair": "DUSP9+MAPK1",
+      "slug": "dusp9__mapk1",
+      "gene_a": "DUSP9",
+      "gene_b": "MAPK1",
+      "regime": "epistatic",
+      "n_cells": 290,
+      "real_r_add": 0.7348,
+      "real_ab_l2": 5.9547,
+      "real_epi_l2": 7.7182
+    },
+    {
+      "pair": "OSR2+UBASH3B",
+      "slug": "osr2__ubash3b",
+      "gene_a": "OSR2",
+      "gene_b": "UBASH3B",
+      "regime": "epistatic",
+      "n_cells": 796,
+      "real_r_add": 0.7364,
+      "real_ab_l2": 4.9487,
+      "real_epi_l2": 5.9689
+    },
+    {
+      "pair": "CBL+TGFBR2",
+      "slug": "cbl__tgfbr2",
+      "gene_a": "CBL",
+      "gene_b": "TGFBR2",
+      "regime": "epistatic",
+      "n_cells": 188,
+      "real_r_add": 0.7417,
+      "real_ab_l2": 7.2496,
+      "real_epi_l2": 4.8741
+    },
+    {
+      "pair": "CEBPE+KLF1",
+      "slug": "cebpe__klf1",
+      "gene_a": "CEBPE",
+      "gene_b": "KLF1",
+      "regime": "epistatic",
+      "n_cells": 468,
+      "real_r_add": 0.7509,
+      "real_ab_l2": 6.3096,
+      "real_epi_l2": 9.3982
+    },
+    {
+      "pair": "PTPN12+UBASH3A",
+      "slug": "ptpn12__ubash3a",
+      "gene_a": "PTPN12",
+      "gene_b": "UBASH3A",
+      "regime": "epistatic",
+      "n_cells": 311,
+      "real_r_add": 0.7721,
+      "real_ab_l2": 9.7592,
+      "real_epi_l2": 6.3068
+    },
+    {
+      "pair": "PTPN12+SNAI1",
+      "slug": "ptpn12__snai1",
+      "gene_a": "PTPN12",
+      "gene_b": "SNAI1",
+      "regime": "epistatic",
+      "n_cells": 283,
+      "real_r_add": 0.774,
+      "real_ab_l2": 7.0034,
+      "real_epi_l2": 5.131
+    },
+    {
+      "pair": "DUSP9+SNAI1",
+      "slug": "dusp9__snai1",
+      "gene_a": "DUSP9",
+      "gene_b": "SNAI1",
+      "regime": "epistatic",
+      "n_cells": 183,
+      "real_r_add": 0.7782,
+      "real_ab_l2": 16.2482,
+      "real_epi_l2": 9.8824
+    },
+    {
+      "pair": "IKZF3+MAP2K6",
+      "slug": "ikzf3__map2k6",
+      "gene_a": "IKZF3",
+      "gene_b": "MAP2K6",
+      "regime": "additive",
+      "n_cells": 300,
+      "real_r_add": 0.9168,
+      "real_ab_l2": 10.3016,
+      "real_epi_l2": 4.4879
+    },
+    {
+      "pair": "CEBPE+FOSB",
+      "slug": "cebpe__fosb",
+      "gene_a": "CEBPE",
+      "gene_b": "FOSB",
+      "regime": "additive",
+      "n_cells": 151,
+      "real_r_add": 0.9188,
+      "real_ab_l2": 17.3572,
+      "real_epi_l2": 7.0093
+    },
+    {
+      "pair": "CEBPB+OSR2",
+      "slug": "cebpb__osr2",
+      "gene_a": "CEBPB",
+      "gene_b": "OSR2",
+      "regime": "additive",
+      "n_cells": 211,
+      "real_r_add": 0.9189,
+      "real_ab_l2": 15.1419,
+      "real_epi_l2": 7.1499
+    },
+    {
+      "pair": "CEBPA+ZC3HAV1",
+      "slug": "cebpa__zc3hav1",
+      "gene_a": "CEBPA",
+      "gene_b": "ZC3HAV1",
+      "regime": "additive",
+      "n_cells": 86,
+      "real_r_add": 0.9239,
+      "real_ab_l2": 20.1029,
+      "real_epi_l2": 7.8879
+    },
+    {
+      "pair": "ETS2+IKZF3",
+      "slug": "ets2__ikzf3",
+      "gene_a": "ETS2",
+      "gene_b": "IKZF3",
+      "regime": "additive",
+      "n_cells": 445,
+      "real_r_add": 0.9253,
+      "real_ab_l2": 11.9993,
+      "real_epi_l2": 4.9839
+    },
+    {
+      "pair": "CEBPE+SPI1",
+      "slug": "cebpe__spi1",
+      "gene_a": "CEBPE",
+      "gene_b": "SPI1",
+      "regime": "additive",
+      "n_cells": 179,
+      "real_r_add": 0.9261,
+      "real_ab_l2": 20.3036,
+      "real_epi_l2": 8.3382
+    },
+    {
+      "pair": "DUSP9+IGDCC3",
+      "slug": "dusp9__igdcc3",
+      "gene_a": "DUSP9",
+      "gene_b": "IGDCC3",
+      "regime": "additive",
+      "n_cells": 382,
+      "real_r_add": 0.9281,
+      "real_ab_l2": 11.2222,
+      "real_epi_l2": 5.1134
+    },
+    {
+      "pair": "DUSP9+PRTG",
+      "slug": "dusp9__prtg",
+      "gene_a": "DUSP9",
+      "gene_b": "PRTG",
+      "regime": "additive",
+      "n_cells": 297,
+      "real_r_add": 0.9286,
+      "real_ab_l2": 11.5571,
+      "real_epi_l2": 5.3499
+    },
+    {
+      "pair": "TBX2+TBX3",
+      "slug": "tbx2__tbx3",
+      "gene_a": "TBX2",
+      "gene_b": "TBX3",
+      "regime": "additive",
+      "n_cells": 1167,
+      "real_r_add": 0.9287,
+      "real_ab_l2": 8.2049,
+      "real_epi_l2": 4.3491
+    },
+    {
+      "pair": "ETS2+MAPK1",
+      "slug": "ets2__mapk1",
+      "gene_a": "ETS2",
+      "gene_b": "MAPK1",
+      "regime": "additive",
+      "n_cells": 459,
+      "real_r_add": 0.9396,
+      "real_ab_l2": 13.1621,
+      "real_epi_l2": 5.0763
+    },
+    {
+      "pair": "CEBPB+MAPK1",
+      "slug": "cebpb__mapk1",
+      "gene_a": "CEBPB",
+      "gene_b": "MAPK1",
+      "regime": "additive",
+      "n_cells": 412,
+      "real_r_add": 0.9407,
+      "real_ab_l2": 11.3057,
+      "real_epi_l2": 7.9646
+    },
+    {
+      "pair": "CEBPE+RUNX1T1",
+      "slug": "cebpe__runx1t1",
+      "gene_a": "CEBPE",
+      "gene_b": "RUNX1T1",
+      "regime": "additive",
+      "n_cells": 1219,
+      "real_r_add": 0.9439,
+      "real_ab_l2": 8.2959,
+      "real_epi_l2": 6.6401
+    },
+    {
+      "pair": "CEBPE+ETS2",
+      "slug": "cebpe__ets2",
+      "gene_a": "CEBPE",
+      "gene_b": "ETS2",
+      "regime": "additive",
+      "n_cells": 354,
+      "real_r_add": 0.9451,
+      "real_ab_l2": 11.9236,
+      "real_epi_l2": 6.6841
+    },
+    {
+      "pair": "CEBPA+KLF1",
+      "slug": "cebpa__klf1",
+      "gene_a": "CEBPA",
+      "gene_b": "KLF1",
+      "regime": "additive",
+      "n_cells": 311,
+      "real_r_add": 0.9452,
+      "real_ab_l2": 17.3029,
+      "real_epi_l2": 7.429
+    },
+    {
+      "pair": "CEBPA+CEBPE",
+      "slug": "cebpa__cebpe",
+      "gene_a": "CEBPA",
+      "gene_b": "CEBPE",
+      "regime": "additive",
+      "n_cells": 180,
+      "real_r_add": 0.9539,
+      "real_ab_l2": 20.1437,
+      "real_epi_l2": 15.0967
+    }
+  ],
+  "exp8b_crispra_swap_genes": [
+    "CEBPA",
+    "CEBPE",
+    "IKZF3",
+    "SPI1",
+    "CEBPB",
+    "DUSP9",
+    "OSR2",
+    "MAPK1",
+    "PRTG",
+    "TBX2",
+    "TBX3",
+    "IGDCC3"
+  ],
+  "exp9_sciplex3_drugs": [
+    {
+      "drug": "Panobinostat",
+      "slug": "panobinostat",
+      "tier": "strong",
+      "pathway": "Epigenetics",
+      "smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1"
+    },
+    {
+      "drug": "Belinostat",
+      "slug": "belinostat",
+      "tier": "strong",
+      "pathway": "Epigenetics",
+      "smiles": "O=C(/C=C/c1cccc(S(=O)(=O)Nc2ccccc2)c1)NO"
+    },
+    {
+      "drug": "Trichostatin",
+      "slug": "trichostatin",
+      "tier": "strong",
+      "pathway": "Others",
+      "smiles": "CC(/C=C/C(=O)NO)=C\\[C@@H](C)C(=O)c1ccc(N(C)C)cc1"
+    },
+    {
+      "drug": "Pracinostat",
+      "slug": "pracinostat",
+      "tier": "strong",
+      "pathway": "Cytoskeletal Signaling",
+      "smiles": "CCCCc1nc2cc(/C=C/C(=O)NO)ccc2n1CCN(CC)CC"
+    },
+    {
+      "drug": "Entinostat",
+      "slug": "entinostat",
+      "tier": "strong",
+      "pathway": "Epigenetics",
+      "smiles": "Nc1ccccc1NC(=O)c1ccc(CNC(=O)OCc2cccnc2)cc1"
+    },
+    {
+      "drug": "Raltitrexed",
+      "slug": "raltitrexed",
+      "tier": "strong",
+      "pathway": "DNA Damage",
+      "smiles": "Cc1nc2ccc(CN(C)c3ccc(C(=O)NC(CCC(=O)O)C(=O)O)s3)cc2c(=O)[nH]1"
+    },
+    {
+      "drug": "Rigosertib",
+      "slug": "rigosertib",
+      "tier": "strong",
+      "pathway": "Cell Cycle",
+      "smiles": "COc1cc(OC)c(/C=C/S(=O)(=O)Cc2ccc(OC)c(NCC(=O)[O-])c2)c(OC)c1.[Na+]"
+    },
+    {
+      "drug": "Fedratinib",
+      "slug": "fedratinib",
+      "tier": "strong",
+      "pathway": "JAK/STAT",
+      "smiles": "Cc1cnc(Nc2ccc(OCCN3CCCC3)cc2)nc1Nc1cccc(S(=O)(=O)NC(C)(C)C)c1"
+    },
+    {
+      "drug": "KW2449",
+      "slug": "kw2449",
+      "tier": "strong",
+      "pathway": "Angiogenesis",
+      "smiles": "O=C(c1ccc(/C=C/c2n[nH]c3ccccc23)cc1)N1CCNCC1"
+    },
+    {
+      "drug": "Crizotinib",
+      "slug": "crizotinib",
+      "tier": "strong",
+      "pathway": "Protein Tyrosine Kinase",
+      "smiles": "CC(Oc1cc(-c2cnn(C3CCNCC3)c2)cnc1N)c1c(Cl)ccc(F)c1Cl"
+    },
+    {
+      "drug": "Sorafenib",
+      "slug": "sorafenib",
+      "tier": "strong",
+      "pathway": "MAPK",
+      "smiles": "CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)cc2)ccn1.Cc1ccc(S(=O)(=O)O)cc1"
+    },
+    {
+      "drug": "Navitoclax",
+      "slug": "navitoclax",
+      "tier": "strong",
+      "pathway": "Apoptosis",
+      "smiles": "CC1(C)CCC(c2ccc(Cl)cc2)=C(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(N[C@H](CCN5CCOCC5)CSc5ccccc5)c(S(=O)(=O)C(F)(F)F)c4)cc3)CC2)C1"
+    },
+    {
+      "drug": "Toremifene",
+      "slug": "toremifene",
+      "tier": "moderate",
+      "pathway": "Endocrinology & Hormones",
+      "smiles": "CN(C)CCOc1ccc(/C(=C(/CCCl)c2ccccc2)c2ccccc2)cc1.O=C(O)CC(O)(CC(=O)O)C(=O)O"
+    },
+    {
+      "drug": "Enzastaurin",
+      "slug": "enzastaurin",
+      "tier": "moderate",
+      "pathway": "TGF-beta/Smad",
+      "smiles": "Cn1cc(C2=C(c3cn(C4CCN(Cc5ccccn5)CC4)c4ccccc34)C(=O)NC2=O)c2ccccc21"
+    },
+    {
+      "drug": "Abexinostat",
+      "slug": "abexinostat",
+      "tier": "moderate",
+      "pathway": "Cytoskeletal Signaling",
+      "smiles": "CN(C)Cc1c(C(=O)NCCOc2ccc(C(=O)NO)cc2)oc2ccccc12"
+    },
+    {
+      "drug": "Dacinostat",
+      "slug": "dacinostat",
+      "tier": "moderate",
+      "pathway": "Epigenetics",
+      "smiles": "O=C(/C=C/c1ccc(CN(CCO)CCc2c[nH]c3ccccc23)cc1)NO"
+    },
+    {
+      "drug": "Ivosidenib",
+      "slug": "ivosidenib",
+      "tier": "moderate",
+      "pathway": "Metabolism",
+      "smiles": "N#Cc1ccnc(N2C(=O)CCC2C(=O)N(c2cncc(F)c2)C(C(=O)NC2CC(F)(F)C2)c2ccccc2Cl)c1"
+    },
+    {
+      "drug": "Thalidomide",
+      "slug": "thalidomide",
+      "tier": "moderate",
+      "pathway": "Ubiquitin",
+      "smiles": "O=C1CCC(N2C(=O)c3ccccc3C2=O)C(=O)N1"
+    },
+    {
+      "drug": "Quercetin",
+      "slug": "quercetin",
+      "tier": "flat",
+      "pathway": "Epigenetics",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12"
+    },
+    {
+      "drug": "Valproic",
+      "slug": "valproic",
+      "tier": "flat",
+      "pathway": "Neuronal Signaling",
+      "smiles": "CCCC(CCC)C(=O)[O-].[Na+]"
+    },
+    {
+      "drug": "Roxadustat",
+      "slug": "roxadustat",
+      "tier": "flat",
+      "pathway": "Angiogenesis",
+      "smiles": "Cc1nc(C(=O)NCC(=O)O)c(O)c2ccc(Oc3ccccc3)cc12"
+    },
+    {
+      "drug": "Ramelteon",
+      "slug": "ramelteon",
+      "tier": "flat",
+      "pathway": "GPCR & G Protein",
+      "smiles": "CCC(=O)NCCC1CCc2ccc3c(c21)CCO3"
+    },
+    {
+      "drug": "Maraviroc",
+      "slug": "maraviroc",
+      "tier": "flat",
+      "pathway": "Microbiology",
+      "smiles": "Cc1nnc(C(C)C)n1C1CC2CCC(C1)N2CCC(NC(=O)C1CCC(F)(F)CC1)c1ccccc1"
+    },
+    {
+      "drug": "AICAR",
+      "slug": "aicar",
+      "tier": "flat",
+      "pathway": "PI3K/Akt/mTOR",
+      "smiles": "NC(=O)c1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c1N"
+    }
+  ],
+  "n_total_runs": 308
+}

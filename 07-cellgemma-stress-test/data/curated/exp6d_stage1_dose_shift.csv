@@ -1,0 +1,13 @@
+drug,tier,stage1_jsd_5uM_vs_0p005uM,stage1_logit_l2_shift,stage1_top20_jaccard
+Panobinostat,potent,0.39697,659.01,0.3333
+Trametinib,potent,0.2926,652.054,0.2121
+Bortezomib,potent,0.03804,617.216,0.3793
+Dexamethasone,potent,0.41889,767.464,0.2903
+Doxorubicin,potent,0.67822,1080.181,0.0
+Pevonedistat,potent,0.43679,667.867,0.3333
+Cetirizine,benign,0.53234,882.863,0.1765
+Fexofenadine,benign,0.34169,731.507,0.25
+Metformin,benign,0.26822,673.665,0.3793
+Atorvastatin,benign,0.45487,762.322,0.2121
+Ibuprofen,benign,0.34753,779.906,0.3333
+Omeprazole,benign,0.14749,575.449,0.5385

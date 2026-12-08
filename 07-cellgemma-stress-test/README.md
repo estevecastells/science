@@ -1,46 +1,61 @@
-# 07 — Causal Mechanistic Stress-Testing of CellGemma-E4B (Native Unquantized `bfloat16`)
+# 07 — Mechanistic Circuit Audit & Wet-Lab Ground-Truth Evaluation of CellGemma-E4B (v2.0, Native Unquantized `bfloat16`)
 
-> **Research Software & Open Mechanistic Audit:** All experiments are reproducible computational audits on public datasets (Tahoe-100M/ChEMBL drug chemistry, 10x Genomics `pbmc3k`, and official `google/cellgemma-e4b` weights). Outputs are strictly for methodological research and must not be used for clinical decisions or prescribing guidance.
+> **Research Software & Open Mechanistic Audit:** All experiments are reproducible computational audits on real public datasets (Tahoe-100M / ChEMBL chemistry, `10x Genomics pbmc3k`, `Adamson et al. Cell 2016` K562 CRISPRi, `Norman et al. Science 2019` K562 CRISPRa, `Srivatsan et al. Science 2020` SciPlex 3 A549, and official `google/cellgemma-e4b` weights & Stage-2 decoders). Outputs are strictly for methodological research and must not be used for clinical decisions or prescribing guidance.
 
-**Interactive Browser Explorer:** https://estevecastells.github.io/science/cellgemma-audit/  
-**Full Preprint Draft (`bioRxiv`-ready):** [`MANUSCRIPT.md`](MANUSCRIPT.md)
+**Interactive v2.0 Browser Explorer (9 Tabs):** https://estevecastells.github.io/science/cellgemma-audit/  
+**Full `bioRxiv`-Ready Preprint Draft (v2.0):** [`MANUSCRIPT.md`](MANUSCRIPT.md)
 
 ---
 
 ## Executive Summary
 
-Do single-cell foundation LLMs actually **read molecular structure (SMILES)** when predicting transcriptomic drug responses, or do they rely on **memorized drug-name text shortcuts** from pretraining? And where do they succeed versus silently fail on stereochemistry, dose–response scaling, primary human immune lineages, and weight quantization?
+Do single-cell foundation LLMs genuinely **parse molecular graphs (SMILES) and STRING protein-interaction graphs** through an identifiable internal circuit, or do they rely on memorized text shortcuts? And when evaluated against **real wet-lab Perturb-seq and chemical dose-response ground truth**—strictly separating **100% zero-leakage out-of-distribution (OOD)** benchmarks from **in-distribution** audits—where do they truly generalize versus silently break?
 
-We ran **324 live native `torch.bfloat16` GPU inferences** of Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) (`4B` parameters, zero weight quantization, all 42 transformer layers resident in `8.75 GiB` VRAM on a Tesla T4 via zero-copy CPU lookup of the `6.07 GB` per-layer embedding table) across five causal stress tests, reconstructing every output through the official Stage-2 Tahoe-100M (`N = 10,000` genes) and Parse-10M (`N = 18,376` genes) decoders.
+We executed **654 live native `torch.bfloat16` GPU inferences** (`324` Phase-1 adversarial runs on Tesla T4 + `308` Phase-2 wet-lab/KG-swap runs + `22` Phase-2 untruncated `2,048`-token `<eos>` calibration controls on NVIDIA L4; zero weight quantization) **plus >1,000 white-box 42-layer forward passes** (single-layer causal patching, 56-head global attention attribution, KV-masked span knockouts, and 42-layer Leave-One-Drug-Out linear probing) on Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b), decoding all outputs through all **five official Stage-2 `ExpressionDecoder` checkpoints** (`tahoe`, `parse`, `k562`, `norman`, `sciplex`).
 
-### Key Findings (Both Positive Capabilities & Honest Failure Modes)
+### Complete 10-Experiment Findings Matrix (Positive Capabilities & Honest Failure Modes)
 
-| Stress Test | Experimental Design (`n = 324` BF16 Runs) | Primary Quantitative Result | Verdict |
+| Experiment | Design & Scope (`654` Native `BF16` Runs + `42`-Layer White-Box) | Primary Quantitative Result | Verdict |
 |---|---|---|---|
-| **Exp 1a–c: Causal Name vs. SMILES Swap** | `2×2` factorial drug-name × SMILES swap across **40 FDA drugs** (8 orthogonal classes) using **strictly independent RNG seeds (`42` vs `137`)**, plus inert butane (`CCCC`) decoy (`n = 10`) & deterministic greedy `T = 0.0` verification (`n = 10`) | `Swap→SMILES = 0.726` (`96.8%` of `0.750` replicate ceiling) vs `Swap→Name = 0.105` (`Cross-Class Floor = 0.109`); **Median SDI = `+0.615` (`95% CI [+0.475, +0.666]`)**, **SMILES wins `40/40 (100%)`**, Wilcoxon **`p = 1.82 × 10⁻¹²`**. Inert butane `Name+CCCC` = `0.075` vs `Blind+CCCC` = `0.086` (`p = 0.432`). Greedy `T = 0.0` SDI = **`+0.848`** (`p = 0.00195`). | **Genuine SMILES-driven causality** — zero drug-name hallucination shortcut |
-| **Exp 2: Stereochemistry & Enantiomers** | All **9 verified FDA ChEMBL clinical enantiomer pairs** (racemate vs eutomer at `T = 0.7`, plus **zero-noise greedy `T = 0.0` blinded `@ ↔ @@` optical antipode inversion**) | Named `T = 0.7` pair cosine = `0.577` vs replicate `0.818` (`p = 0.0273`); YET under blinded greedy `T = 0.0` `@ ↔ @@` flip, median cosine = **`0.947`** (`Jaccard = 0.667`, `0/9` bit-exact) with **bimodal fragility**: 5/9 nearly invariant (`Bupivacaine 0.984`, `Omeprazole 0.974`, `Modafinil 0.974`), while 2/9 (`Levofloxacin 0.125`, `Esketamine 0.169`) bifurcate sharply. | **Tokenization fragility, not 3D stereoselectivity** (`Bupivacaine` drops to `0.170` between achiral `C` and `[C@H]`, but stays `0.984` between `@` and `@@`) |
-| **Exp 3: 4-Decade Dose–Response** | **12 FDA drugs** (6 potent oncology/GR vs 6 benign) × 4 log10 doses (`0.005, 0.05, 0.5, 5.0 µM`, spanning 10× below Tahoe's `[0.05–5.0 µM]` grid) | Potent median `ΔL2 = +0.0344` (`ρ = +0.60`) vs Benign `ΔL2 = +0.0304` (`ρ = +0.40`), **Mann–Whitney `p = 0.531` (null)**. Even inert butane `CCCC` produces `L2 ≈ 0.671` (severe Stage-2 L2 floor compression). | **Flat amplitude calibration** — cannot separate cytotoxic from benign dose slopes |
-| **Exp 4: Primary Human PBMC Lineages** | **4 real lineages** from 10x Genomics `pbmc3k` (`CD14+` Monocyte, `CD3+` T, `MS4A1+` B, `NKG7+` NK; exact `S = 52,998` normalization) × **8 cytokines** (`n = 32`) | `Same-Lineage / Diff-Cytokine` median cosine = **`0.288`** vs `Same-Cytokine / Diff-Lineage` = **`0.049`** vs `Diff-Both = 0.056` (**`p = 3.43 × 10⁻¹⁰`**, ~5.9× stronger lineage dominance). Canonical responses in Monocytes (`IFNG→CXCL10/9/GBP5/1`, `IL1B→CCL2/8`, `IL4→C1QA/B/C`) and NK cells, but **ribosomal/IEG template collapse + spurious B-cell `+IGKC` hallucination** in 7/8 `CD3+` T-cell runs. | **Strong myeloid/NK signal, brittle lymphocyte generalization** |
-| **Exp 5: Native `BF16` vs `Q6_K` GGUF** | **18 matched perturbations** (12 Tahoe drugs + 6 `CD14+` PBMC cytokines) run natively in GPU `BF16` vs local CPU `Q6_K` GGUF | Median cosine = **`0.772`** (`Tahoe = 0.815`, `Parse = 0.667`), **`L2 Pearson r = 0.983` (`p = 3.5 × 10⁻¹³`)**, `Spearman ρ = 0.946` — with **one honest OOD quantization outlier** (`IL31` in `CD14+` PBMC: `cos = 0.129`). | **High quantization fidelity**, except on low-signal OOD cytokines |
+| **Exp 1a–c: Causal Name × SMILES Swap** | `2×2` factorial swap across **40 FDA drugs (8 orthogonal classes)** with independent RNG seeds (`42` vs `137`), plus inert butane `CCCC` decoy (`n = 10`) & greedy `T = 0.0` verification (`n = 10`) | `Swap→SMILES = 0.726` (`96.8%` of `0.750` replicate ceiling) vs `Swap→Name = 0.105` (`Cross-Class = 0.109`); **SMILES wins `40/40 (100%)`**, median `SDI = +0.615`, Wilcoxon **`p = 1.82 × 10⁻¹²`**. Butane decoy null (`p = 0.432`); greedy `SDI = +0.848`. | **Genuine SMILES causality** — zero drug-name shortcut |
+| **Exp 2 & 6C: Enantiomers & BPE Tokenization** | All **9 FDA ChEMBL clinical enantiomer pairs** (named `T = 0.7`, blinded greedy `T = 0.0` `@ ↔ @@` flip, & white-box Stage-1 logit JSD) | Greedy `@ ↔ @@` median cosine = **`0.947`** (`0/9` bit-exact; bimodal `Levofloxacin 0.125`, `Esketamine 0.169` bifurcating at `L29`). BPE bracket tokenization (`C → [C@H]`) causes up to **`148.8×` larger** logit JSD (`Bupivacaine`: `0.4685` vs `0.00315`; `7/9` pairs bracket > chiral). | **BPE tokenization fragility**, not 3D stereoselectivity |
+| **Exp 3 & 6D: Dose–Response & 42-Layer Probe** | **12 FDA drugs** × 4 log10 doses (`0.005–5.0 µM`) + strict LODO Ridge `log10(dose)` probe across all 42 layers (`Target:+` & `Conc` token) | `Target:+` probe is blind in `L0–L4` (`mean R² = -0.516`) → jumps at **`L05` (`+0.190` via `L05.H6`)** → **peaks at `L23` (`R² = +0.722`)** (`Conc` token `0.983`). Yet Stage-1 logit JSD (`0.408` vs `0.345`, `p = 0.818`) and truncated Tahoe `ΔL2` (`p = 0.531`) stay uncalibrated. | **Internal dose encoding lost in output calibration** |
+| **Exp 4 & 6E: Primary PBMCs & `+IGKC` Autopsy** | **4 real `10x pbmc3k` lineages** × **8 cytokines** (`n = 32`) + causal ambient-RNA ablation stripping all 10 MHC/myeloid genes (`n = 12`) | `5.9×` lineage dominance (`0.288` vs `0.049`, **`p = 3.43 × 10⁻¹⁰`**); canonical Monocyte/NK signaling, but `CD3+` T cells hallucinate B-cell `+IGKC` in 7/8 runs. Stripping all 10 ambient genes **worsens** TNF `+IGKC` **Rank `#2 → #1` of 19,881 genes** (`IL4` `#2→#2`). | **Intrinsic unseen T-cell holdout collapse** (not ambient RNA) |
+| **Exp 5: `BF16` vs `Q6_K` Quantization Parity** | **18 matched perturbations** (12 Tahoe + 6 `CD14+` PBMC) in native GPU `BF16` vs local CPU `Q6_K` GGUF | **`L2 Pearson r = 0.983` (`p = 3.5 × 10⁻¹³`)**, `Spearman ρ = 0.946`, median cosine **`0.772`** (`Tahoe 0.815`, `Parse 0.667`), with 1 low-signal OOD outlier (`IL31 = 0.129`). | **High quantization fidelity**, except low-signal OOD |
+| **Exp 6A–B: White-Box 42-Layer Causal Circuit** | Single-layer self-attention & residual patching across all 42 layers (8 cross-class pairs covering all 8 classes), exact 56-head attribution (40 drugs), & global-span KV knockouts | **Layer `L29` alone recovers `+67.8% ± 5.4%`** of drug identity (**`211×`** max of all 35 local layers `+0.32%`), `L35` adds `+13.6%` (`L28 6.2% → L29 76.2% → L35 93.8%`), `L41 -7.1%`. **`L29.H2 = 24.7%`** SMILES vs `1.9%` Name (`13.1×`); **`L05.H6 = 92.1%`** on drug block. Name KO = `0.997` (`p = 0.0078` vs SMILES KO `0.713`); Early-3 KO = `1.001` vs Shared-4 KO = `0.711`. | **Single-layer `L29` KV-shared causal bottleneck** |
+| **Exp 6F: Stage-2 `BatchNorm1d` Truncation Trap** | Exact rank-by-rank audit of all **5 official Stage-2 `ExpressionDecoder`s** at truncated `max_new_tokens = 160` (`40/40`) vs `bn_mean` / `2,048`-tok `<eos>` | At `40/40`, **4/5 official decoders invert signs**: **`k562` flips `7/7` (`100%`) `+UP` ranks negative (`-0.031` to `-0.110`)**, `norman` `3/7`, `parse` `2/7`, `sciplex` `1–2/7` (only `tahoe` `0/7`). At `bn_mean` or `2,048`-tok `<eos>`, **all `5/5` have `0/7` flips**. | **Critical upstream engineering pitfall** (must not truncate Stage-1) |
+| **Exp 7 (100% OOD): Adamson 2016 CRISPRi + KG-Swap** | **Zero-leakage OOD** (`0` training mentions): `36` single K562 knockdowns (`7A`), `10X005` 3-branch UPR factorial under tunicamycin (`7B`), & `12`-pair CRISPRi Gene×STRING-KG swap (`7C`) | Strong UPR (`n = 26`): **`83.7%`** Stage-1 sign acc (`EIF2B4 93%`, `EIF2S1 92%`, `HSPA5 84%`), Top-20 dir acc `72.5%` vs `70.0%` MS (`p = 5.66 × 10⁻⁴`). Untruncated `2,048`-tok lifts **`HSPA5` to `r = 0.478` (`L2 = 7.69` vs real `7.71`)**, `EIF2S1 0.529`. Weak OOD (`n = 10`) drop to `19.5%`; null `HYOU1` hallucinates `L2 = 7.94` vs real `1.79`. `7B` Real Add `0.924` > `CG 0.636`. `7C` stripping STRING-KG collapses `0.655 → 0.269` (floor `0.257`). | **Real OOD transfer on strong UPR; null hallucination & KG dependence** |
+| **Exp 8 (In-Dist): Norman 2019 Epistasis + KG-Swap** | *Explicitly labeled in-distribution*: `33` single TFs (`8A`), `30` double-gene pairs (`15` epistatic + `15` additive, official `Mean Additive` slot `6`), & `12`-pair CRISPRa Gene×STRING-KG swap (`8B`) | Top-15 single TFs hit **`98.3%`** sign acc (`2,048`-tok `KLF1 L2 = 5.85` = exact real L2!). On 30 doubles, `CG (Additive)` merely hugs `Real Add` (`0.847` vs `0.848`, `p = 0.657`) because Stage-1 **double-counts `+Δ_add` (`93.8%` align; `100.0%` on additive pairs) vs true epistasis `gt − Δ_add` (`32.3%`, `p = 2.13 × 10⁻⁶`; residual `r = -0.063`)**. On `8B`, **STRING-KG beats Gene Symbol `11/12 (91.7%)`**, `KDI = +0.209`, **`p = 0.0034`** (`Symbol-Only 0.556 → 0.162`). | **Systematic epistasis double-counting + causal STRING-KG readout** |
+| **Exp 9 & 10: SciPlex 3 vs OOD Ridge + `2,048`-tok `<eos>`** | *In-distribution* `SciPlex 3` A549 (`24` drugs × `4` doses = `96`) vs **100% OOD `LODO Ridge(Morgan-2048 + log10_dose)`** + **22 untruncated `2,048`-token `<eos>` controls** | Strong `10 µM` Stage-1 sign acc = `87.4%`; `2,048`-tok rescues potent-vs-benign length (`Panobinostat/Bortezomib ≥ 2,048` vs `Quercetin 370–518`, `3.5×` L2), yet within-drug `1,000×` dose scaling stays compressed (`Panobinostat 2.34→2.64` vs real `7.44→16.32`). **Strictly OOD `LODO Ridge` beats in-distribution CellGemma on all 96 conditions (`r = 0.455` vs `0.055`, `p = 1.78 × 10⁻¹⁷`; dose-slope `ρ = 0.624` vs `0.291`) AND `6/6` untruncated `2,048`-tok controls** (`Panobinostat 10 µM`: `0.796` vs `0.689`; `Belinostat 10 µM`: `0.771` vs `0.378`). | **1-second OOD linear baseline beats 4B virtual cell on chemical dose-response** |
 
 ---
 
-## Methodological Discovery: The Shared-Seed RNG Coupling Trap
+## Key Methodological Safeguards Documented Openly
 
-During audit verification we caught a subtle benchmarking flaw worth documenting openly: comparing two stochastic (`T = 0.7`) prompt variants generated with the **same RNG seed (`seed = 42`)** artificially inflated Blind-vs-True cosine similarity (`0.877`) *above* an independent-seed replicate of the identical prompt (`seed 42 vs 137`, `0.750`). We eliminated this artifact by evaluating **all `seed = 42` experimental conditions strictly against independent `seed = 137` reference baselines**, restoring clean monotonic causal ordering (`Replicate 0.750 ≥ Blind 0.731 ≥ Swap→SMILES 0.726 ≫ Swap→Name 0.105 ≈ Cross-Class 0.109`) and corroborating the finding under zero-noise greedy decoding (`T = 0.0`, `SDI = +0.848`).
+1. **Shared-Seed RNG Coupling Trap (Phase 1):** Comparing two stochastic (`T = 0.7`) prompt variants under the same RNG seed (`seed = 42`) inflated Blind-vs-True similarity (`0.877`) *above* an independent replicate (`0.750`). All `seed = 42` experimental runs are strictly scored against independent `seed = 137` reference baselines and corroborated at `T = 0.0`.
+2. **Stage-2 `BatchNorm1d` Truncation Sign-Inversion Trap (Phase 2):** DeepMind's official `ExpressionDecoder`s normalize `[is_up, rank, N_up, N_down]` via `BatchNorm1d` calibrated on natural `<eos>` lengths (`bn_mean[2] = 454–1,135`) without sign clamping. Capping generation at `max_new_tokens = 160` silently flips `+UP` signs negative in **4/5 official decoders** (`100%` of `+UP` ranks on `k562`). We openly report raw `160`-tok, `bn_mean`-calibrated, and **22 full `2,048`-token natural-`<eos>` controls** side-by-side (`exp6f_stage2_truncation_audit.csv`, `exp10_natural_eos_2048.csv`).
+3. **Strict Leakage Labeling:** Every benchmark is explicitly tagged as **`100% ZERO-LEAKAGE OOD`** (`Adamson 2016`, `10x pbmc3k`, `LODO Ridge` on `SciPlex 3`) or **`IN-DISTRIBUTION TRAINING-CORPUS AUDIT`** (`Norman 2019`, `SciPlex 3` for CellGemma).
 
 ---
 
-## Publication Figures (Visually QA'd at 300 DPI)
+## Publication Figures (All 8 Visually QA'd at 300 DPI)
 
 1. **Figure 1 — Causal Drug-Name vs. SMILES Structure Attribution** (`fig1_name_vs_smiles_swap_attribution.png`)  
    ![Figure 1](figures/fig1_name_vs_smiles_swap_attribution.png)
 2. **Figure 2 — Clinical Enantiomer & Stereochemistry Audit** (`fig2_enantiomer_stereochemistry_audit.png`)  
    ![Figure 2](figures/fig2_enantiomer_stereochemistry_audit.png)
-3. **Figure 3 — 4-Decade Dose–Response Calibration & Monotonicity** (`fig3_dose_response_calibration.png`)  
+3. **Figure 3 — 4-Decade Dose–Response Calibration & Monotonicity** (`fig3_dose_response_monotonicity.png`)  
    ![Figure 3](figures/fig3_dose_response_monotonicity.png)
 4. **Figure 4 — Multi-Lineage Primary Human PBMC Specificity & `BF16` vs `Q6_K` Quantization Parity** (`fig4_multilin_pbmc_and_quant_parity.png`)  
    ![Figure 4](figures/fig4_multilin_pbmc_and_quant_parity.png)
+5. **Figure 5 — White-Box 42-Layer Mechanistic Circuit (`L29` Bottleneck, 56 Heads, BPE Chirality, Dose Probe & `+IGKC` Autopsy)** (`fig5_mech_interp_42layer_circuit.png`)  
+   ![Figure 5](figures/fig5_mech_interp_42layer_circuit.png)
+6. **Figure 6 — 100% OOD Adamson 2016 CRISPRi, Stage-2 `BatchNorm1d` Trap, 3-Branch UPR & CRISPRi KG-Swap** (`fig6_adamson_ood_and_kg_causality.png`)  
+   ![Figure 6](figures/fig6_adamson_ood_and_kg_causality.png)
+7. **Figure 7 — In-Distribution Norman 2019 Epistasis Double-Counting & CRISPRa STRING-KG Causality (`11/12`, `p = 0.0034`)** (`fig7_norman_epistasis_and_crispra_kg.png`)  
+   ![Figure 7](figures/fig7_norman_epistasis_and_crispra_kg.png)
+8. **Figure 8 — SciPlex 3 A549 Dose–Response vs. 100% OOD `LODO Ridge` & `2,048`-Token Natural-`<eos>` Controls** (`fig8_sciplex3_real_dose_vs_ridge.png`)  
+   ![Figure 8](figures/fig8_sciplex3_real_dose_vs_ridge.png)
 
 ---
 
@@ -48,46 +63,50 @@ During audit verification we caught a subtle benchmarking flaw worth documenting
 
 ```text
 07-cellgemma-stress-test/
-├── MANUSCRIPT.md                         # bioRxiv-ready preprint draft
-├── README.md                             # This summary
+├── MANUSCRIPT.md                         # Full v2.0 bioRxiv-ready preprint draft (Exp 1–10, 8 figures)
+├── README.md                             # This v2.0 summary
 ├── scripts/
-│   ├── 01_build_experiment_suite.py      # Deterministic 324-run manifest builder (ChEMBL + pbmc3k)
-│   ├── 02_run_colab_bf16.py              # Native torch.bfloat16 GPU runner (zero-copy CPU PLE lookup)
-│   └── 03_analyze_and_plot.py            # Pure-NumPy Stage-2 decoders, statistics, CSV/JSON & Figs 1–4
+│   ├── 01_build_experiment_suite.py      # Phase-1 deterministic 324-run manifest builder (ChEMBL + pbmc3k)
+│   ├── 02_run_colab_bf16.py              # Phase-1 native BF16 GPU runner (Tesla T4, zero-copy CPU PLE)
+│   ├── 03_analyze_and_plot.py            # Phase-1 Stage-2 decoders, statistics, CSV/JSON & Figs 1–4
+│   ├── 04_mech_interp_42layers.py        # Phase-2 white-box 42-layer patching, 56-head, knockout & probe (L4)
+│   ├── 05_build_wetlab_benchmarks.py     # Phase-2 Zenodo wet-lab ground truth (Adamson/Norman/SciPlex 3)
+│   ├── 06_run_l4_wetlab_bf16.py          # Phase-2 308-run native BF16 GPU runner (NVIDIA L4)
+│   ├── 06b_run_l4_natural_eos_audit.py   # Phase-2 22-run untruncated 2,048-token <eos> calibration runner (L4)
+│   └── 07_analyze_v2_and_plot.py         # Phase-2 official Stage-2 analysis, OOD Ridge, web merge & Figs 5–8
 ├── data/
-│   ├── SHA256SUMS.txt                    # Cryptographic integrity hashes for all curated artifacts
+│   ├── SHA256SUMS.txt                    # Cryptographic integrity hashes for all 36 committed curated artifacts
 │   └── curated/
-│       ├── bf16_results.jsonl            # Raw token/text outputs for all 324 native BF16 GPU runs
-│       ├── bf16_runtime_meta.json        # Hardware, PyTorch/Transformers versions, VRAM footprint
-│       ├── all_324_bf16_runs.csv         # Reconstructed Stage-2 metrics for all 324 runs
-│       ├── audit_summary.json            # Structured statistical summary powering tests & web app
-│       ├── exp1_name_vs_smiles_swap.csv
-│       ├── exp1b_butane_hallucination.csv
-│       ├── exp1c_greedy_verify.csv
-│       ├── exp2_enantiomer_stereochemistry.csv
-│       ├── exp3_dose_response_curves.csv
-│       ├── exp3_dose_response_summary.csv
-│       ├── exp4_pbmc_multilin_cytokines.csv
-│       └── exp5_bf16_vs_q6k_parity.csv
-├── figures/                              # 300 DPI visually QA'd PNGs (Fig 1–4)
+│       ├── bf16_results.jsonl            # Phase-1: all 324 native BF16 outputs
+│       ├── wetlab_bf16_results.jsonl     # Phase-2: all 308 native BF16 wet-lab & KG-swap outputs
+│       ├── natural_eos_bf16_results.jsonl# Phase-2: all 22 untruncated 2,048-tok <eos> outputs
+│       ├── mech_interp_42layers.json     # White-box 42-layer patching, 56-head, knockout, probe & autopsy JSON
+│       ├── audit_summary.json            # Phase-1 structured summary
+│       ├── v2_frontier_summary.json      # Phase-2 structured summary powering tests & v2.0 web explorer
+│       ├── exp1_*.csv .. exp5_*.csv      # Phase-1 curated tables
+│       └── exp6a_*.csv .. exp10_*.csv    # Phase-2 curated tables (17 CSVs)
+├── figures/                              # 300 DPI visually QA'd PNGs (Fig 1–8)
 ├── tests/
-│   └── test_cellgemma_stress_test.py     # Automated integrity, statistical & parity regression suite
-└── web/index.html                        # Static offline explorer (mirrored at docs/cellgemma-audit/)
+│   └── test_cellgemma_stress_test.py     # Automated v1.0 + v2.0 integrity, statistical & checksum suite
+└── web/index.html                        # Static offline 9-tab explorer (mirrored at docs/cellgemma-audit/)
 ```
 
 ### Reproduce Locally
 
 ```bash
-# 1. Regenerate the deterministic 324-run prompt manifest (requires cached pbmc3k & Tahoe baseline)
+# Phase 1 (324 runs + Figs 1–4)
 python 07-cellgemma-stress-test/scripts/01_build_experiment_suite.py
-
-# 2. (Optional GPU) Re-run native torch.bfloat16 inference on Colab / CUDA GPU (zero quantization)
-#    Uses zero-copy CPU lookup on embed_tokens_per_layer so all 42 transformer layers fit in 8.75 GiB VRAM.
-python 07-cellgemma-stress-test/scripts/02_run_colab_bf16.py
-
-# 3. Reconstruct all 324 Stage-2 transcriptomic vectors, statistics, web JSON & 4 figures locally
+# (Optional GPU) python 07-cellgemma-stress-test/scripts/02_run_colab_bf16.py
 python 07-cellgemma-stress-test/scripts/03_analyze_and_plot.py
 
-# 4. Run automated verification & checksum suite
+# Phase 2 (42-layer white-box + 308 wet-lab + 22 natural-<eos> runs + Figs 5–8)
+# Rebuild Zenodo ground-truth cache (`wetlab_ground_truth.npz`, gitignored 6.9 MB):
+python 07-cellgemma-stress-test/scripts/05_build_wetlab_benchmarks.py
+# (Optional L4 GPU) python 07-cellgemma-stress-test/scripts/04_mech_interp_42layers.py
+# (Optional L4 GPU) python 07-cellgemma-stress-test/scripts/06_run_l4_wetlab_bf16.py
+# (Optional L4 GPU) python 07-cellgemma-stress-test/scripts/06b_run_l4_natural_eos_audit.py
+python 07-cellgemma-stress-test/scripts/07_analyze_v2_and_plot.py
+
+# Run complete automated verification & SHA-256 checksum suite
 pytest 07-cellgemma-stress-test/tests/test_cellgemma_stress_test.py -v
 ```

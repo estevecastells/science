@@ -1,0 +1,8 @@
+arm_id,label,n_genes,real_l2,pearson_ms,pearson_cg_global,s1_sign_acc_global,dir_acc_top20_ms,dir_acc_top20_cg_global,pearson_real_additive,pearson_cg_additive,s1_align_epistasis,s1_align_main_add,epistasis_resid_r
+atf6,ATF6,1,2.7772,0.14,0.0881,0.3077,0.6,0.6,,,,,
+perk,EIF2AK3,1,4.4674,-0.2479,-0.1518,0.1538,0.25,0.25,,,,,
+ire1,ERN1,1,1.9302,-0.0696,-0.047,0.1139,0.45,0.45,,,,,
+atf6_perk,ATF6+EIF2AK3,2,5.0334,-0.2112,-0.1369,0.2785,0.4,0.4,0.9259,0.6288,0.5143,0.3889,0.008
+atf6_ire1,ATF6+ERN1,2,3.6362,0.0451,0.0498,0.3671,0.55,0.55,0.9218,0.5461,0.4474,0.4605,-0.0142
+perk_ire1,EIF2AK3+ERN1,2,4.988,-0.2657,-0.1465,0.1688,0.2,0.2,0.9625,0.6436,0.3816,0.4211,-0.0224
+atf6_perk_ire1,ATF6+EIF2AK3+ERN1,3,5.6263,-0.2087,-0.1114,0.1667,0.4,0.4,0.9123,0.707,0.7179,0.4103,0.0394
