@@ -1,0 +1,1117 @@
+{
+  "module": "02_lincs_l1000_repurposing_and_faers_neuro_audit",
+  "lincs_l1000": {
+    "axis_b1_query_counts": {
+      "n_up": 64,
+      "n_down": 61,
+      "up_sample": [
+        "AKR1C1",
+        "AL138963.4",
+        "B2M",
+        "BAG3",
+        "BHLHE40",
+        "CDKN1A",
+        "CEBPD",
+        "CRYAB",
+        "DNAJA1",
+        "DNAJB1",
+        "EEF1A1",
+        "EGR1"
+      ],
+      "down_genes": [
+        "AC011447.3",
+        "AC023424.3",
+        "AL118516.1",
+        "ALCAM",
+        "ALOX15B",
+        "ANKRD36C",
+        "AP001636.3",
+        "ARF4",
+        "AZGP1",
+        "BZW1",
+        "C5orf46",
+        "CAPN2",
+        "CCDC57",
+        "CCN2",
+        "CD164",
+        "CDH1",
+        "CPE",
+        "EMP3",
+        "ERICH1",
+        "ESRRG",
+        "FASN",
+        "GALNT7",
+        "HERPUD1",
+        "HIST1H2BN",
+        "HIST1H3A",
+        "HIST1H3J",
+        "HSPA5",
+        "KIAA1324",
+        "KRT18",
+        "LY6E",
+        "MCFD2",
+        "MGP",
+        "MIR205HG",
+        "MLPH",
+        "NACA",
+        "NR4A2",
+        "NUCB2",
+        "PDE4D",
+        "PIP",
+        "RPL12",
+        "RPL22L1",
+        "RPL30",
+        "RPL41",
+        "S100A6",
+        "SCGB1D2",
+        "SCGB2A1",
+        "SCGB2B2",
+        "SERHL2",
+        "SNHG25",
+        "SNRPA",
+        "SOX4",
+        "SPDEF",
+        "SPINT2",
+        "SPTAN1",
+        "TACSTD2",
+        "TMBIM6",
+        "TSPAN8",
+        "TTC6",
+        "TYW1B",
+        "WFDC2",
+        "XBP1"
+      ]
+    },
+    "axis_b2_query_counts": {
+      "n_up": 80,
+      "n_down": 80,
+      "up_sample": [
+        "S100A7A",
+        "SPRR2A",
+        "SERPINB4",
+        "SPRR2B",
+        "DEFB4A",
+        "VNN3",
+        "S100A9",
+        "LCE3A",
+        "S100A7",
+        "S100A8",
+        "PI3",
+        "CCL20"
+      ],
+      "down_sample": [
+        "WNT2",
+        "DLK1",
+        "RP11-3N13.2",
+        "NPTX1",
+        "CYP2W1",
+        "WFDC3",
+        "GRM7-AS1",
+        "CACNA1H",
+        "XXyac-YR29IB3.1",
+        "SLC14A1",
+        "WDR72",
+        "PRB4"
+      ]
+    },
+    "random_control_protocol": {
+      "b1_size": [
+        64,
+        61
+      ],
+      "b2_size": [
+        80,
+        80
+      ],
+      "n_draws_each": 5,
+      "limit": 250
+    },
+    "axis_b1_n_reversers_returned": 250,
+    "axis_b1_n_flagged_er_or_cytotoxins_in_top250": 5,
+    "axis_b2_n_flagged_er_or_cytotoxins_in_top250": 2,
+    "axis_b1_n_clean_named_reversers": 65,
+    "axis_b1_top15_clean_reversers": [
+      {
+        "pert_name": "GSK-1904529A",
+        "z_sum": -8.3003,
+        "z_up": -5.0466,
+        "z_down": -3.2538,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "flumatinib",
+        "z_sum": -8.0992,
+        "z_up": -5.428,
+        "z_down": -2.6713,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "meglitinide",
+        "z_sum": -7.6312,
+        "z_up": -4.6485,
+        "z_down": -2.9827,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "cephalothin",
+        "z_sum": -7.5824,
+        "z_up": -5.9763,
+        "z_down": -1.6061,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "L-733060",
+        "z_sum": -7.5574,
+        "z_up": -4.837,
+        "z_down": -2.7204,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "CEP-33779",
+        "z_sum": -7.4843,
+        "z_up": -1.1124,
+        "z_down": -6.3719,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "hydroxytoluic-acid",
+        "z_sum": -7.4601,
+        "z_up": -4.1373,
+        "z_down": -3.3228,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "NVP-TAE684",
+        "z_sum": -7.4133,
+        "z_up": -0.9001,
+        "z_down": -6.5132,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "WH-4025",
+        "z_sum": -7.2186,
+        "z_up": -3.2984,
+        "z_down": -3.9202,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "saracatinib",
+        "z_sum": -7.11,
+        "z_up": -4.3006,
+        "z_down": -2.8095,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "PRT-062607",
+        "z_sum": -7.0665,
+        "z_up": -7.0997,
+        "z_down": 0.0332,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "methocarbamol",
+        "z_sum": -6.9942,
+        "z_up": -4.7627,
+        "z_down": -2.2315,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 1
+      },
+      {
+        "pert_name": "FK-888",
+        "z_sum": -6.9832,
+        "z_up": -3.1569,
+        "z_down": -3.8264,
+        "also_reverses_csu": true,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "dexniguldipine",
+        "z_sum": -6.9751,
+        "z_up": -6.9949,
+        "z_down": 0.0198,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "ropinirole",
+        "z_sum": -6.9592,
+        "z_up": -5.9168,
+        "z_down": -1.0425,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b2": false,
+        "random_hit_freq_of_5": 0
+      }
+    ],
+    "axis_b1_top10_mimickers": [
+      {
+        "pert_name": "chrysenequinone",
+        "z_sum": 9.2787,
+        "z_up": 7.5231,
+        "z_down": 1.7556
+      },
+      {
+        "pert_name": "KU-C104122",
+        "z_sum": 8.35,
+        "z_up": 4.3416,
+        "z_down": 4.0084
+      },
+      {
+        "pert_name": "CVF-SUMO-14",
+        "z_sum": 8.2212,
+        "z_up": 5.5198,
+        "z_down": 2.7014
+      },
+      {
+        "pert_name": "EMF-sumo1-11",
+        "z_sum": 7.9896,
+        "z_up": 5.589,
+        "z_down": 2.4006
+      },
+      {
+        "pert_name": "CVF-SUMO-11",
+        "z_sum": 7.9392,
+        "z_up": 5.2978,
+        "z_down": 2.6413
+      },
+      {
+        "pert_name": "TL-HRAS-61",
+        "z_sum": 7.7936,
+        "z_up": 6.0489,
+        "z_down": 1.7447
+      },
+      {
+        "pert_name": "BNTX",
+        "z_sum": 7.7494,
+        "z_up": 6.8349,
+        "z_down": 0.9145
+      },
+      {
+        "pert_name": "SB-228357",
+        "z_sum": 7.7364,
+        "z_up": 8.8661,
+        "z_down": -1.1296
+      },
+      {
+        "pert_name": "pyrrolidine-dithiocarbamate",
+        "z_sum": 7.6549,
+        "z_up": 5.0671,
+        "z_down": 2.5878
+      },
+      {
+        "pert_name": "BI-78D3",
+        "z_sum": 7.6237,
+        "z_up": 4.8493,
+        "z_down": 2.7743
+      }
+    ],
+    "axis_b1_glucocorticoid_reversers_in_top250": [],
+    "axis_b2_n_clean_named_reversers": 67,
+    "axis_b2_top15_clean_reversers": [
+      {
+        "pert_name": "IND-24",
+        "z_sum": -8.1292,
+        "z_up": -4.2046,
+        "z_down": -3.9247,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "SB-242235",
+        "z_sum": -7.929,
+        "z_up": -4.7512,
+        "z_down": -3.1778,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "ML-204",
+        "z_sum": -7.5753,
+        "z_up": -6.0622,
+        "z_down": -1.5131,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "KU-C104486",
+        "z_sum": -7.2786,
+        "z_up": -4.0575,
+        "z_down": -3.221,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "MRS-1845",
+        "z_sum": -7.25,
+        "z_up": -5.5598,
+        "z_down": -1.6902,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "GALR3_FBS",
+        "z_sum": -7.1838,
+        "z_up": -4.6725,
+        "z_down": -2.5113,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "AMN-082",
+        "z_sum": -7.0786,
+        "z_up": -3.7554,
+        "z_down": -3.3231,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "GW-843682X",
+        "z_sum": -7.0656,
+        "z_up": -4.6519,
+        "z_down": -2.4137,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "VU-0415555-1",
+        "z_sum": -6.9222,
+        "z_up": -3.7931,
+        "z_down": -3.1291,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "VU-0404997-2",
+        "z_sum": -6.8652,
+        "z_up": -1.3661,
+        "z_down": -5.4991,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "Z160",
+        "z_sum": -6.861,
+        "z_up": -4.9307,
+        "z_down": -1.9303,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 1
+      },
+      {
+        "pert_name": "BG-1010",
+        "z_sum": -6.8361,
+        "z_up": -4.6427,
+        "z_down": -2.1934,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "losmapimod",
+        "z_sum": -6.802,
+        "z_up": -4.8541,
+        "z_down": -1.9479,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "diltiazem",
+        "z_sum": -6.777,
+        "z_up": -4.8831,
+        "z_down": -1.8939,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 0
+      },
+      {
+        "pert_name": "SA-1457103",
+        "z_sum": -6.7164,
+        "z_up": -5.1535,
+        "z_down": -1.5629,
+        "also_reverses_csu": false,
+        "also_reverses_axis_b1": false,
+        "random_hit_freq_of_5": 1
+      }
+    ],
+    "axis_b2_glucocorticoid_reversers_in_top250": [],
+    "axis_b2_retinoid_reversers_in_top250": [],
+    "dual_b1_b2_clean_reversers": [],
+    "b1_vs_csu_reverser_overlap_n": 6,
+    "b2_vs_csu_reverser_overlap_n": 5,
+    "top_axis_b1_crispr_reversers": [
+      {
+        "pert_name": "XPR043_DANG.311_96H_A08_BRDN0001483454",
+        "cell_line": "DANG",
+        "z_sum": -9.9167
+      },
+      {
+        "pert_name": "DRAM1",
+        "cell_line": "ES2",
+        "z_sum": -9.7984
+      },
+      {
+        "pert_name": "BAG2",
+        "cell_line": "ES2",
+        "z_sum": -9.2847
+      },
+      {
+        "pert_name": "PRKD3",
+        "cell_line": "YAPC",
+        "z_sum": -9.1539
+      },
+      {
+        "pert_name": "TLR3",
+        "cell_line": "A375",
+        "z_sum": -9.0847
+      },
+      {
+        "pert_name": "NME8",
+        "cell_line": "ES2",
+        "z_sum": -8.9764
+      },
+      {
+        "pert_name": "RNF123",
+        "cell_line": "ES2",
+        "z_sum": -8.8282
+      },
+      {
+        "pert_name": "OBSCN",
+        "cell_line": "YAPC",
+        "z_sum": -8.8197
+      },
+      {
+        "pert_name": "TGFBR3",
+        "cell_line": "ES2",
+        "z_sum": -8.8187
+      },
+      {
+        "pert_name": "KLHL5",
+        "cell_line": "BICR6",
+        "z_sum": -8.804
+      }
+    ],
+    "top_axis_b2_crispr_reversers": [
+      {
+        "pert_name": "TLK2",
+        "cell_line": "YAPC",
+        "z_sum": -10.4742
+      },
+      {
+        "pert_name": "MAP3K19",
+        "cell_line": "A375",
+        "z_sum": -10.4512
+      },
+      {
+        "pert_name": "CBL",
+        "cell_line": "A549",
+        "z_sum": -10.1887
+      },
+      {
+        "pert_name": "SLC5A2",
+        "cell_line": "AGS",
+        "z_sum": -10.1744
+      },
+      {
+        "pert_name": "DCAKD",
+        "cell_line": "YAPC",
+        "z_sum": -9.6983
+      },
+      {
+        "pert_name": "CDK10",
+        "cell_line": "PC3",
+        "z_sum": -9.6594
+      },
+      {
+        "pert_name": "FCRL5",
+        "cell_line": "A375",
+        "z_sum": -9.6589
+      },
+      {
+        "pert_name": "TET1",
+        "cell_line": "ES2",
+        "z_sum": -9.6434
+      },
+      {
+        "pert_name": "BCL3",
+        "cell_line": "A375",
+        "z_sum": -9.4989
+      },
+      {
+        "pert_name": "DDIT3",
+        "cell_line": "YAPC",
+        "z_sum": -9.4262
+      }
+    ]
+  },
+  "faers_chembl_audit": {
+    "n_drugs_audited": 70,
+    "faers_denominators": {
+      "total_reports": 21053771,
+      "sweat_shutdown": 909,
+      "pro_sweat_hyperhidrosis": 128927,
+      "cholu_clean": 68,
+      "stinging_pruritus_clean": 504402,
+      "cardiac_brady_avb": 68760
+    },
+    "dementia_active_comparator_cardiac_audit": {
+      "Donepezil": {
+        "faers_total": 37638,
+        "n_cardiac_brady_avb": 1322,
+        "raw_cardiac_ror": 11.308,
+        "ror_vs_memantine_active_comparator": 1.441,
+        "ci_vs_memantine": [
+          1.28,
+          1.621
+        ],
+        "p_vs_memantine": 4.797082919096953e-10,
+        "n_co_prescribed_with_memantine": 3863,
+        "faers_total_excl_memantine": 33775,
+        "n_cardiac_excl_memantine": 1235,
+        "memantine_total_excl_comparator": 10746,
+        "memantine_cardiac_excl_comparator": 273,
+        "ror_vs_memantine_mutually_exclusive": 1.456,
+        "ci_vs_memantine_mutually_exclusive": [
+          1.275,
+          1.663
+        ],
+        "p_vs_memantine_mutually_exclusive": 1.15516784991889e-08
+      },
+      "Rivastigmine": {
+        "faers_total": 19445,
+        "n_cardiac_brady_avb": 372,
+        "raw_cardiac_ror": 5.979,
+        "ror_vs_memantine_active_comparator": 0.772,
+        "ci_vs_memantine": [
+          0.667,
+          0.894
+        ],
+        "p_vs_memantine": 0.0005845591192130118,
+        "n_co_prescribed_with_memantine": 1096,
+        "faers_total_excl_memantine": 18349,
+        "n_cardiac_excl_memantine": 362,
+        "memantine_total_excl_comparator": 13513,
+        "memantine_cardiac_excl_comparator": 350,
+        "ror_vs_memantine_mutually_exclusive": 0.757,
+        "ci_vs_memantine_mutually_exclusive": [
+          0.652,
+          0.878
+        ],
+        "p_vs_memantine_mutually_exclusive": 0.00026469761559834177
+      },
+      "Memantine": {
+        "faers_total": 14609,
+        "n_cardiac_brady_avb": 360,
+        "raw_cardiac_ror": 7.746,
+        "ror_vs_memantine_active_comparator": 1.0,
+        "ci_vs_memantine": [
+          1.0,
+          1.0
+        ],
+        "p_vs_memantine": 1.0
+      }
+    },
+    "pro_sudomotor_tradeoff_table": [
+      {
+        "drug": "Pilocarpine",
+        "drug_class": "ProSudomotor_Muscarinic",
+        "faers_total": 2536,
+        "ror_pro_sweat": 4.338,
+        "ror_cardiac_brady_avb": 0.845,
+        "ror_sweat_shutdown": null,
+        "nm_CHRM3": 1445.44,
+        "type_CHRM3": "EC50",
+        "nm_CHRM2": 12022.64,
+        "type_CHRM2": "KI"
+      },
+      {
+        "drug": "Cevimeline",
+        "drug_class": "ProSudomotor_Muscarinic",
+        "faers_total": 2790,
+        "ror_pro_sweat": 2.481,
+        "ror_cardiac_brady_avb": 0.988,
+        "ror_sweat_shutdown": null,
+        "nm_CHRM3": 2570.4,
+        "type_CHRM3": "KI",
+        "nm_CHRM2": 851.14,
+        "type_CHRM2": "KI"
+      },
+      {
+        "drug": "Bethanechol",
+        "drug_class": "ProSudomotor_Muscarinic",
+        "faers_total": 561,
+        "ror_pro_sweat": 2.646,
+        "ror_cardiac_brady_avb": 2.745,
+        "ror_sweat_shutdown": null,
+        "nm_CHRM3": null,
+        "type_CHRM3": "none",
+        "nm_CHRM2": 3890.45,
+        "type_CHRM2": "AC50"
+      },
+      {
+        "drug": "Pyridostigmine",
+        "drug_class": "ProSudomotor_AChEI",
+        "faers_total": 10996,
+        "ror_pro_sweat": 2.018,
+        "ror_cardiac_brady_avb": 3.201,
+        "ror_sweat_shutdown": null,
+        "nm_CHRM3": null,
+        "type_CHRM3": "none",
+        "nm_CHRM2": null,
+        "type_CHRM2": "none"
+      },
+      {
+        "drug": "Donepezil",
+        "drug_class": "ProSudomotor_AChEI",
+        "faers_total": 37638,
+        "ror_pro_sweat": 2.145,
+        "ror_cardiac_brady_avb": 11.308,
+        "ror_sweat_shutdown": 0.615,
+        "nm_CHRM3": null,
+        "type_CHRM3": "none",
+        "nm_CHRM2": 1737.8,
+        "type_CHRM2": "AC50"
+      },
+      {
+        "drug": "Rivastigmine",
+        "drug_class": "ProSudomotor_AChEI",
+        "faers_total": 19445,
+        "ror_pro_sweat": 1.842,
+        "ror_cardiac_brady_avb": 5.979,
+        "ror_sweat_shutdown": null,
+        "nm_CHRM3": null,
+        "type_CHRM3": "none",
+        "nm_CHRM2": null,
+        "type_CHRM2": "none"
+      },
+      {
+        "drug": "Memantine",
+        "drug_class": "Dementia_ActiveComparator_Ctrl",
+        "faers_total": 14609,
+        "ror_pro_sweat": 1.367,
+        "ror_cardiac_brady_avb": 7.746,
+        "ror_sweat_shutdown": null,
+        "nm_CHRM3": null,
+        "type_CHRM3": "none",
+        "nm_CHRM2": null,
+        "type_CHRM2": "none"
+      }
+    ],
+    "neurogenic_modulators_summary": [
+      {
+        "drug": "Pregabalin",
+        "drug_class": "Neurogenic_a2d",
+        "faers_total": 274160,
+        "n_sweat_shutdown": 12,
+        "ror_sweat_shutdown": 1.014,
+        "p_sweat_shutdown": 0.8835220850602338,
+        "ror_pro_sweat": 2.254,
+        "ror_cardiac_brady_avb": 1.713,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.923,
+        "topical_viable": false,
+        "ionizable_dermal_caveat": true
+      },
+      {
+        "drug": "Gabapentin",
+        "drug_class": "Neurogenic_a2d",
+        "faers_total": 370446,
+        "n_sweat_shutdown": 28,
+        "ror_sweat_shutdown": 1.775,
+        "p_sweat_shutdown": 0.005063046499930689,
+        "ror_pro_sweat": 2.236,
+        "ror_cardiac_brady_avb": 1.257,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.792,
+        "topical_viable": false,
+        "ionizable_dermal_caveat": true
+      },
+      {
+        "drug": "Duloxetine",
+        "drug_class": "Neurogenic_SNRI",
+        "faers_total": 71557,
+        "n_sweat_shutdown": 10,
+        "ror_sweat_shutdown": 3.262,
+        "p_sweat_shutdown": 0.0013342404888826336,
+        "ror_pro_sweat": 4.348,
+        "ror_cardiac_brady_avb": 1.265,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -1.246,
+        "topical_viable": false,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Amitriptyline",
+        "drug_class": "Neurogenic_TCA",
+        "faers_total": 18085,
+        "n_sweat_shutdown": 5,
+        "ror_sweat_shutdown": 6.435,
+        "p_sweat_shutdown": 0.001259520403526248,
+        "ror_pro_sweat": 6.703,
+        "ror_cardiac_brady_avb": 1.818,
+        "nm_CHRM3": 5.37,
+        "potts_guy_log_kp": -1.453,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Nortriptyline",
+        "drug_class": "Neurogenic_TCA",
+        "faers_total": 5963,
+        "n_sweat_shutdown": 1,
+        "ror_sweat_shutdown": 3.888,
+        "p_sweat_shutdown": 0.22701490893563087,
+        "ror_pro_sweat": 18.035,
+        "ror_cardiac_brady_avb": 1.182,
+        "nm_CHRM3": 36.31,
+        "potts_guy_log_kp": -1.61,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Carbamazepine",
+        "drug_class": "Neurogenic_NaV",
+        "faers_total": 67447,
+        "n_sweat_shutdown": 11,
+        "ror_sweat_shutdown": 3.812,
+        "p_sweat_shutdown": 0.00022052104186739532,
+        "ror_pro_sweat": 1.277,
+        "ror_cardiac_brady_avb": 2.961,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -1.756,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Oxcarbazepine",
+        "drug_class": "Neurogenic_NaV",
+        "faers_total": 32717,
+        "n_sweat_shutdown": 6,
+        "ror_sweat_shutdown": 4.27,
+        "p_sweat_shutdown": 0.00330960989732871,
+        "ror_pro_sweat": 1.286,
+        "ror_cardiac_brady_avb": 1.946,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.383,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Lidocaine",
+        "drug_class": "Neurogenic_NaV_Topical",
+        "faers_total": 97664,
+        "n_sweat_shutdown": 4,
+        "ror_sweat_shutdown": 0.948,
+        "p_sweat_shutdown": 1.0,
+        "ror_pro_sweat": 1.256,
+        "ror_cardiac_brady_avb": 3.34,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.315,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Capsaicin",
+        "drug_class": "Neurogenic_TRPV1_Topical",
+        "faers_total": 4053,
+        "n_sweat_shutdown": 0,
+        "ror_sweat_shutdown": null,
+        "p_sweat_shutdown": null,
+        "ror_pro_sweat": 1.455,
+        "ror_cardiac_brady_avb": 0.755,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -1.892,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Pramoxine",
+        "drug_class": "Neurogenic_Topical",
+        "faers_total": 3683,
+        "n_sweat_shutdown": 0,
+        "ror_sweat_shutdown": null,
+        "p_sweat_shutdown": null,
+        "ror_pro_sweat": 1.288,
+        "ror_cardiac_brady_avb": 0.998,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.403,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Naltrexone",
+        "drug_class": "Neurogenic_Opioid",
+        "faers_total": 41007,
+        "n_sweat_shutdown": 5,
+        "ror_sweat_shutdown": 2.834,
+        "p_sweat_shutdown": 0.0341562246801882,
+        "ror_pro_sweat": 2.804,
+        "ror_cardiac_brady_avb": 0.312,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -3.72,
+        "topical_viable": false,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Butorphanol",
+        "drug_class": "Neurogenic_Opioid",
+        "faers_total": 329,
+        "n_sweat_shutdown": 0,
+        "ror_sweat_shutdown": null,
+        "p_sweat_shutdown": null,
+        "ror_pro_sweat": 2.505,
+        "ror_cardiac_brady_avb": 0.93,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.328,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      },
+      {
+        "drug": "Difelikefalin",
+        "drug_class": "Neurogenic_KOR",
+        "faers_total": 413,
+        "n_sweat_shutdown": 0,
+        "ror_sweat_shutdown": null,
+        "p_sweat_shutdown": null,
+        "ror_pro_sweat": null,
+        "ror_cardiac_brady_avb": 1.485,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -6.276,
+        "topical_viable": false,
+        "ionizable_dermal_caveat": true
+      },
+      {
+        "drug": "Mirtazapine",
+        "drug_class": "Neurogenic_Central",
+        "faers_total": 93072,
+        "n_sweat_shutdown": 6,
+        "ror_sweat_shutdown": 1.496,
+        "p_sweat_shutdown": 0.307158915868963,
+        "ror_pro_sweat": 2.52,
+        "ror_cardiac_brady_avb": 2.492,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.579,
+        "topical_viable": true,
+        "ionizable_dermal_caveat": false
+      }
+    ],
+    "axis_b2_retinoids_summary": [
+      {
+        "drug": "Adapalene",
+        "faers_total": 181340,
+        "ror_sweat_shutdown": null,
+        "ror_stinging_pruritus_clean": 16.777,
+        "potts_guy_log_kp": -0.493,
+        "topical_viable": false
+      },
+      {
+        "drug": "Tretinoin",
+        "faers_total": 9005,
+        "ror_sweat_shutdown": 2.574,
+        "ror_stinging_pruritus_clean": 3.314,
+        "potts_guy_log_kp": -0.575,
+        "topical_viable": false
+      },
+      {
+        "drug": "Tazarotene",
+        "faers_total": 1381,
+        "ror_sweat_shutdown": null,
+        "ror_stinging_pruritus_clean": 3.038,
+        "potts_guy_log_kp": -1.718,
+        "topical_viable": true
+      },
+      {
+        "drug": "Isotretinoin",
+        "faers_total": 50008,
+        "ror_sweat_shutdown": 1.391,
+        "ror_stinging_pruritus_clean": 0.327,
+        "potts_guy_log_kp": -0.575,
+        "topical_viable": false
+      },
+      {
+        "drug": "Acitretin",
+        "faers_total": 4929,
+        "ror_sweat_shutdown": null,
+        "ror_stinging_pruritus_clean": 1.673,
+        "potts_guy_log_kp": -1.043,
+        "topical_viable": false
+      }
+    ],
+    "lincs_clinical_reversers_audited": [
+      {
+        "drug": "Flumatinib",
+        "drug_class": "LINCS_AxisB1_Reverser",
+        "faers_total": 32,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": null,
+        "ror_cardiac_brady_avb": null,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.599,
+        "topical_viable": false
+      },
+      {
+        "drug": "Cephalothin",
+        "drug_class": "LINCS_AxisB1_Reverser",
+        "faers_total": 146,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 3.405,
+        "ror_cardiac_brady_avb": null,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -4.718,
+        "topical_viable": false
+      },
+      {
+        "drug": "Saracatinib",
+        "drug_class": "LINCS_AxisB1_Reverser",
+        "faers_total": 5,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": null,
+        "ror_cardiac_brady_avb": null,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -3.229,
+        "topical_viable": false
+      },
+      {
+        "drug": "Methocarbamol",
+        "drug_class": "LINCS_AxisB1_Reverser",
+        "faers_total": 23241,
+        "ror_sweat_shutdown": 1.995,
+        "ror_pro_sweat": 1.91,
+        "ror_cardiac_brady_avb": 1.081,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -3.815,
+        "topical_viable": false
+      },
+      {
+        "drug": "Ropinirole",
+        "drug_class": "LINCS_AxisB1_Reverser",
+        "faers_total": 19184,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 2.084,
+        "ror_cardiac_brady_avb": 1.134,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.288,
+        "topical_viable": true
+      },
+      {
+        "drug": "Trimebutine",
+        "drug_class": "LINCS_AxisB1_Reverser",
+        "faers_total": 2795,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 1.406,
+        "ror_cardiac_brady_avb": 5.676,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.431,
+        "topical_viable": true
+      },
+      {
+        "drug": "Losmapimod",
+        "drug_class": "LINCS_AxisB2_Reverser",
+        "faers_total": 3,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": null,
+        "ror_cardiac_brady_avb": null,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.316,
+        "topical_viable": true
+      },
+      {
+        "drug": "Diltiazem",
+        "drug_class": "LINCS_AxisB2_Reverser",
+        "faers_total": 34769,
+        "ror_sweat_shutdown": 0.666,
+        "ror_pro_sweat": 1.772,
+        "ror_cardiac_brady_avb": 6.399,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.857,
+        "topical_viable": true
+      },
+      {
+        "drug": "Indoramin",
+        "drug_class": "LINCS_AxisB2_Reverser",
+        "faers_total": 145,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 1.127,
+        "ror_cardiac_brady_avb": 27.541,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.28,
+        "topical_viable": true
+      },
+      {
+        "drug": "Methscopolamine",
+        "drug_class": "LINCS_AxisB2_Reverser",
+        "faers_total": 144,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 1.135,
+        "ror_cardiac_brady_avb": null,
+        "nm_CHRM3": 0.13,
+        "potts_guy_log_kp": -3.908,
+        "topical_viable": false
+      },
+      {
+        "drug": "Vincamine",
+        "drug_class": "LINCS_AxisB2_Reverser",
+        "faers_total": 19,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 9.017,
+        "ror_cardiac_brady_avb": null,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.786,
+        "topical_viable": true
+      },
+      {
+        "drug": "Lonafarnib",
+        "drug_class": "LINCS_AxisB2_Reverser",
+        "faers_total": 78,
+        "ror_sweat_shutdown": null,
+        "ror_pro_sweat": 2.108,
+        "ror_cardiac_brady_avb": 3.964,
+        "nm_CHRM3": null,
+        "potts_guy_log_kp": -2.421,
+        "topical_viable": false
+      }
+    ],
+    "chrm2_vs_cardiac_brady_corr": {
+      "n_all": 21,
+      "spearman_rho_all": 0.1988,
+      "p_all": 0.3877249690216247,
+      "n_excl_cardiac_ind": 20,
+      "spearman_rho_excl_cardiac_ind": 0.0963,
+      "p_excl_cardiac_ind": 0.6863748887537228
+    }
+  }
+}

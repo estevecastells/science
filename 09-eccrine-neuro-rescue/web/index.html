@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuro-Eccrine Rescue Atlas (09, v1.1) — Human DRG, LINCS L1000, Boltz-2 &amp; Explicit-Solvent OpenMM GPU MD</title>
+  <meta name="description" content="Peer-review hardened interactive multi-modal research atlas for hypohidrotic cholinergic urticaria and cholinergic pruritus: human DRG single-soma interactomics, dermal-mass audited hyperkeratosis, LINCS L1000 probes, 21.05M openFDA FAERS with mutually-exclusive Memantine active comparator, 265-complex GPU Boltz-2 with 3D stereochemistry audit, and 180 ns stereo+covalently verified (9/12; 220 ns cov-verified) explicit-solvent OpenMM GPU MD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F4F6;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --line: #E5E7EB;
+      --line-strong: #CBD5E1;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --danger: #BE123C;
+      --danger-soft: #FFE4E6;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .brand a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .brand a:hover { color: var(--accent); }
+    .brand-sep { color: var(--line-strong); }
+    .brand-id {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .top-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-link:hover { background: var(--surface-alt); border-color: var(--ink-muted); }
+    .btn-link.primary { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .btn-link.primary:hover { background: #115E59; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    header.hero {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 1020px;
+    }
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 960px;
+      margin: 0 0 18px;
+    }
+    .disclaimer {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: 0 6px 6px 0;
+      max-width: 920px;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .metric-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 1px;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 15px;
+      font-family: "Inter", sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+      color: var(--ink);
+    }
+    .lead {
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="search"], select {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    label.chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+    th {
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F9FAFB; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+
+    .badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--accent-soft); color: #115E59; }
+    .b-danger { background: var(--danger-soft); color: var(--danger); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-muted { background: var(--surface-alt); color: var(--ink-muted); }
+
+    .fig-box {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .fig-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .fig-cap {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+    }
+
+    #viewer3d {
+      width: 100%;
+      height: 440px;
+      position: relative;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #0F172A;
+    }
+    canvas.traj-canvas {
+      width: 100%;
+      height: 300px;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+    .heatmap-cell {
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 5px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../">&larr; Open Science Lab</a>
+        <span class="brand-sep">/</span>
+        <span class="brand-id">09-eccrine-neuro-rescue</span>
+      </div>
+      <div class="top-links">
+        <a class="btn-link" href="../cholu-atlas/">Paper #2 Atlas</a>
+        <a class="btn-link" href="https://github.com/estevecastells/science/tree/main/09-eccrine-neuro-rescue" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn-link primary" href="https://github.com/estevecastells/science/blob/main/09-eccrine-neuro-rescue/Neuro_Eccrine_Rescue_AxisB_Cholinergic_Urticaria_Preprint.pdf" target="_blank" rel="noopener">Preprint PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="kicker">Open Science Preprint v1.1 (Peer-Review Hardened) &middot; Neuro-Immunology, Perturbation Transcriptomics &amp; GPU Molecular Dynamics</div>
+      <h1>Neuro-Eccrine Interactomics, LINCS L1000 Probes &amp; Explicit-Solvent GPU Molecular Dynamics for Axis B Cholinergic Urticaria and Cholinergic Pruritus</h1>
+      <p class="subtitle">
+        Dissecting deep eccrine ER/CHRM3 collapse (<strong>Axis B1</strong>), dermal-mass-audited retention hyperkeratosis (<strong>Axis B2</strong>), and HRH1-low cholinergic/peptidergic human DRG stinging neurons (<strong>Axis B3</strong>) across 6 human transcriptomic cohorts, SigCom LINCS L1000, 21.05M openFDA FAERS reports (n=70 drugs incl. mutually-exclusive Memantine active comparator), 265 Boltz-2 complexes (232/265 stereospecific input SMILES; 3D CIF audit exposing 70/111 chiral inversions without <code>--use_potentials</code>), and 180 ns stereo+covalently verified (9/12; 220 ns cov-verified; 2 Boltz-2 chiral-inverted; 1 quarantined) explicit-solvent OpenMM GPU MD.
+      </p>
+      <div class="disclaimer">
+        <strong>Research &amp; Educational Scope Only:</strong> All analyses use exclusively public human biomedical repositories and physics-based simulations for mechanistic hypothesis generation and wet-lab prioritization. Not clinical advice, diagnosis, or prescribing guidance.
+      </div>
+    </header>
+
+    <section class="metrics-strip" id="metricsStrip"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Axis B1/B2/B3 Blueprint</button>
+      <button class="tab-btn" data-tab="tab-drg">2. Human DRG &amp; Tri-Cellular Atlas</button>
+      <button class="tab-btn" data-tab="tab-lincs">3. LINCS L1000 &amp; 21M FAERS</button>
+      <button class="tab-btn" data-tab="tab-pam">4. CHRM3 vs CHRM2 PAMs</button>
+      <button class="tab-btn" data-tab="tab-boltz">5. 265-Complex Boltz-2 Screen</button>
+      <button class="tab-btn" data-tab="tab-md">6. 180 ns Verified MD &amp; 3D Viewer</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & AXIS B1 vs B2 -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>Endotype-Matched Axis B Preclinical Research Framework (Non-Clinical)</h2>
+        <p class="lead">Triangulating single-cell human biology, exploratory LINCS L1000 perturbation probes, 21.05M openFDA FAERS pharmacovigilance signals, and exploratory explicit-solvent GPU MD across all three Axis B sub-endotypes—plus anticholinergic pharmacovigilance signals.</p>
+        <div class="table-wrap"><table id="tblMatrix"></table></div>
+      </div>
+
+      <div class="section-card">
+        <h2>Dermal-Dilution Audit: Axis B1 (AIGA ER Collapse) vs. Axis B2 (Ichthyosis — GSE192832, n=94)</h2>
+        <p class="lead">Direct dermal-mass normalization (<code>COL1A1</code>/<code>COL1A2</code>/<code>DCN</code>) plus <code>GSE130973</code> UMI auditing (keratinocytes contribute 4.6&times; more <code>AQP5</code> UMIs than eccrine cells) proves that <code>AQP5</code> normalization is confounded by epidermal hyperproliferation: <code>CHRM3</code> attenuates to null in both LI (&minus;0.235, p=0.52 NS) and peeling-skin NS (+0.479, p=0.11 NS), while <code>KRT77</code> attenuates in LI (&minus;0.626, p=0.11 NS) and drops specifically in NS (&minus;2.415, p=1.07&times;10<sup>&minus;5</sup>). Only secretory antimicrobial peptides <code>DCD</code> (&minus;1.757, nominal Welch p=0.026, BH-FDR=0.093) and <code>PIP</code> (&minus;1.839, nominal Welch p=0.027, BH-FDR=0.093) show nominal attenuation beyond dermal dilution in LI (and are null in CIE/EI/NS)&mdash;still cleanly orthogonal to Axis B1 (<code>&rho;=&minus;0.135</code>).</p>
+        <div class="table-wrap"><table id="tblDilution"></table></div>
+        <div class="fig-box">
+          <img src="figures/fig01_axis_b1_vs_b2_hyperkeratosis_eccrine.png" alt="Figure 1: Axis B1 vs Axis B2 hyperkeratosis and dermal-mass dilution audit" />
+          <div class="fig-cap"><strong>Figure 1.</strong> Human ichthyosis subtypes including dermal fibroblast markers (GSE192832, n=94), dermal-mass vs. confounded AQP5 normalization audit (with nominal p &amp; BH-FDR on DCD/PIP), and genome-wide orthogonality against Axis B1 (GSE305684 / GSE193125) and CSU.</div>
+        </div>
+        <div class="fig-box">
+          <img src="figures/fig07_axis_b_subendotype_therapeutic_blueprint.png" alt="Figure 7: Integrated Axis B1/B2/B3 preclinical research blueprint" />
+          <div class="fig-cap"><strong>Figure 7.</strong> Dermal permeability (Potts-Guy neutral log Kp + ionization guards) vs. real-world openFDA FAERS sweat-shutdown signals and non-directive Axis B1/B2/B3 preclinical research framework.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HUMAN DRG & TRI-CELLULAR INTERACTOME -->
+    <section id="tab-drg" class="tab-panel">
+      <div class="section-card">
+        <h2>Human DRG Single-Soma Receptor &amp; Channel Matrix (GSE249746, n=1,061 Neurons)</h2>
+        <p class="lead">Cholinergic-sensing (<code>hPEP.CHRNA7</code>) and thermal-stinging (<code>hPEP.TRPV1/A1.1/.2</code>) human nociceptors are <strong>HRH1-low</strong> (3&ndash;5&times; lower than <code>hNP1/hNP2/hPEP.SST</code>) and <strong>CHRM3-minimal</strong> (mean 0.004&ndash;0.032 across all 16 subtypes), yet co-express <code>SCN10A/NaV1.8</code>, <code>TRPV1</code>, <code>CACNA2D1/&alpha;2&delta;-1</code>, and retrograde <code>TAC1</code>/<code>CALCA</code> (98.6% in <code>hPEP.CHRNA7</code>). Independently replicated on <strong>n=61 held-out non-gating genes</strong> in GSE168243 10x snRNA-seq (n=1,837 nuclei; &Delta;&rho;=+0.8106, p=2.46&times;10<sup>&minus;15</sup>, 78.7% concordant).</p>
+        <div class="table-wrap"><table id="tblDrgHeat"></table></div>
+      </div>
+
+      <div class="section-card">
+        <h2>Biochemically Audited Neuro-Cutaneous Interactome (Max-Over-7-Subtypes Permutation, 1,000 Perms)</h2>
+        <p class="lead">Enforces authentic biosynthetic enzyme proxies (<code>&dagger;</code>: <code>PTGES3&rarr;PTGER3</code>, <code>HPGDS&rarr;PTGDR</code>, <code>LTC4S&rarr;CYSLTR2</code>, <code>HDC&rarr;HRH1</code>), removes chymotryptic <code>KLK7&rarr;PAR2</code>, and requires obligate <code>CALCRL+RAMP1</code> heterodimer co-expression (12/675 dermal vascular endothelial cells vs. 0/10 dermal mast cells).</p>
+        <div class="controls">
+          <select id="selArm">
+            <option value="ALL">All Arms</option>
+            <option value="Eccrine_to_DRG">Eccrine / Fib / Duct &rarr; DRG</option>
+            <option value="Mast_to_DRG_NonHist">Mast &rarr; DRG (Non-Histaminergic)</option>
+            <option value="Mast_to_DRG_Histaminergic">Mast &rarr; DRG (Histaminergic)</option>
+            <option value="DRG_to_Endo_Retrograde">DRG &rarr; Vascular Endothelium (Retrograde)</option>
+            <option value="DRG_to_Mast_Retrograde">DRG &rarr; Mast (Retrograde / Dropout Audit)</option>
+          </select>
+          <label class="chk"><input type="checkbox" id="chkGuard" checked /> Passed prevalence guard (15/35 tested; 12/15 FDR &lt; 0.05)</label>
+        </div>
+        <div class="table-wrap"><table id="tblInter"></table></div>
+        <div class="fig-box">
+          <img src="figures/fig02_human_drg_tricellular_interactome.png" alt="Figure 2: Human DRG receptors, leak-free held-out replication, and audited interactome" />
+          <div class="fig-cap"><strong>Figure 2.</strong> Human DRG single-soma receptor bifurcation (GSE249746), leak-free held-out 10x snRNA-seq replication (n=61 non-gating genes, GSE168243), and family-wise max-7 permutation interactome (FDR &lt; 0.05).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LINCS L1000 & 21M FAERS -->
+    <section id="tab-lincs" class="tab-panel">
+      <div class="grid-2">
+        <div class="section-card">
+          <h2>LINCS L1000 Axis B1 Probes (GSE305684 Dark+Clear)</h2>
+          <p class="lead">Upstream cytotoxic/withdrawn/solvent-filtered exploratory cancer-line probes (size-matched 5&times;64/61 random controls, limit=250; random hit rate &le;1/5; oncology TKIs remain preclinical probes only).</p>
+          <div class="table-wrap"><table id="tblLincsB1"></table></div>
+        </div>
+        <div class="section-card">
+          <h2>LINCS L1000 Axis B2 Probes (GSE192832 LI)</h2>
+          <p class="lead">Retention hyperkeratosis exploratory probes (size-matched 5&times;80/80 random controls, limit=250; <code>SB-242235</code> &amp; <code>Losmapimod</code> both 0/5 random hits; 0 dual B1+B2 clean reversers).</p>
+          <div class="table-wrap"><table id="tblLincsB2"></table></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>21.05M openFDA FAERS &times; 9-Target ChEMBL &times; Potts-Guy Dermal Audit (n=70 Drugs incl. Mutually-Exclusive Memantine Comparator)</h2>
+        <p class="lead">Raw openFDA reports (non-deduplicated; consistent base query on all numerators/denominators). <code>Memantine</code> (Alzheimer&rsquo;s NMDA comparator: cardiac ROR=7.75&times;) shows <code>Rivastigmine</code> (5.98&times;; mutually-exclusive excl. co-prescribed Memantine 0.76&times;, 95% CI 0.65&ndash;0.88) reflects elderly baseline confounding, whereas <code>Donepezil</code> (11.31&times;; marginal 1.44&times;, p=4.8&times;10<sup>&minus;10</sup>; mutually-exclusive excl. 3,863 co-prescribed reports <strong>1.46&times;</strong>, 95% CI 1.28&ndash;1.66, p=1.16&times;10<sup>&minus;8</sup>) retains excess bradycardia/AVB risk. ChEMBL assay types (<code>KI</code> vs <code>EC50</code>/<code>AC50</code>) are shown explicitly.</p>
+        <div class="controls">
+          <input type="search" id="searchFaers" placeholder="Search drug or class..." />
+          <select id="selFaersClass"><option value="ALL">All Drug Classes</option></select>
+          <label class="chk"><input type="checkbox" id="chkFaersTopical" /> Topical-viable only (MW&le;500, 1&le;cLogP&le;4.5, TPSA&le;90, non-ionizable)</label>
+        </div>
+        <div class="table-wrap"><table id="tblFaers"></table></div>
+        <div class="fig-box">
+          <img src="figures/fig03_lincs_l1000_and_faers_neuro_cardiac_tradeoff.png" alt="Figure 3: LINCS L1000 probes and 21.05M FAERS neurogenic & cardiac active-comparator audit" />
+          <div class="fig-cap"><strong>Figure 3.</strong> LINCS L1000 exploratory pathway probes, neurogenic pain sweat-shutdown ROR &plusmn; 95% CI (noting Nortriptyline n=1 NS and Amitriptyline TCA trap), and pro-sudomotor vs. cardiac bradycardia trade-off benchmarked against Memantine.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHRM3 vs CHRM2 ALLOSTERIC PAMS -->
+    <section id="tab-pam" class="tab-panel">
+      <div class="section-card">
+        <h2>Cryo-EM / X-Ray Vestibule Selectivity Map: Human CHRM3 (8E9Z) vs. Cardiac CHRM2 (4MQT)</h2>
+        <p class="lead">While the orthosteric agonist pocket is <strong>14/14 (100%) identical</strong>, the extracellular allosteric PAM vestibule (LY2119620 in 4MQT) is only <strong>7/15 (46.7%) conserved</strong>, inverting electrostatic polarity from <code>Glu172(&minus;)/Ala414/Asn419</code> in CHRM2 to <code>Pro217/Asp518(&minus;)/Lys523(+)</code> in CHRM3.</p>
+        <div class="table-wrap"><table id="tblVestibule"></table></div>
+      </div>
+
+      <div class="section-card">
+        <h2>Suite 1 Ternary Boltz-2 Screen &amp; Strict Supralid Audit (30 Ligands &times; {CHRM3+ACh, CHRM2+ACh})</h2>
+        <p class="lead">Strict supralid co-occupancy requires candidate&rarr;11-residue upper vestibule &le;4.5 &Aring;, candidate&rarr;5-residue orthosteric core &ge;4.5 &Aring;, ACh&rarr;Asp<sup>3.32</sup> &le;4.5 &Aring;, and ACh&rarr;Trp<sup>6.48</sup>/Asn<sup>6.52</sup> &le;5.0 &Aring;. Only <strong>1/30 (BQCA)</strong> passes in CHRM3+ACh (4/30 in CHRM2+ACh); <strong>0/8</strong> congeneric <code>CHEMBL149484</code>-series antagonists pass because all invade the orthosteric core (2.15&ndash;3.08 &Aring;) and expel ACh (7.76&ndash;17.00 &Aring;).</p>
+        <div class="controls">
+          <label class="chk"><input type="checkbox" id="chkVestOnly" /> Strict supralid in CHRM3+ACh only (1/30: BQCA)</label>
+        </div>
+        <div class="table-wrap"><table id="tblSuite1"></table></div>
+        <div class="fig-box">
+          <img src="figures/fig04_chrm3_vs_chrm2_allosteric_vestibule_ternary.png" alt="Figure 4: CHRM3 vs CHRM2 allosteric vestibule blueprint and strict supralid audit" />
+          <div class="fig-cap"><strong>Figure 4.</strong> Atomic selectivity handles (8E9Z vs 4MQT with Ballesteros-Weinstein numbering), ternary Boltz-2 CHRM3+ACh vs CHRM2+ACh potency scatter, and strict supralid co-occupancy audit exposing orthosteric invasion by existing M3 scaffolds.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 265-COMPLEX BOLTZ-2 SCREEN -->
+    <section id="tab-boltz" class="tab-panel">
+      <div class="section-card">
+        <h2>Suite 2 Boltz-2 Screen: MRGPRX2 vs. CHRM3 Off-Target &amp; PAR2 (F2RL1)</h2>
+        <p class="lead" id="benchSummaryLine">Loading stratified external ChEMBL &amp; 3D stereochemistry audit...</p>
+        <div class="controls">
+          <input type="search" id="searchS2" placeholder="Search ligand or role..." />
+          <label class="chk"><input type="checkbox" id="chkS2Safe" checked /> Confirmed FAERS sweat-sparing (N&ge;1,000, non-antichol.)</label>
+          <label class="chk"><input type="checkbox" id="chkS2Topical" /> Topical-viable</label>
+          <label class="chk"><input type="checkbox" id="chkS2Bbb" /> BBB-excluded (TPSA&gt;90 | MW&gt;450 | HBD&ge;4)</label>
+          <label class="chk"><input type="checkbox" id="chkS2Par2" /> Has PAR2 co-fold</label>
+        </div>
+        <div class="table-wrap"><table id="tblSuite2"></table></div>
+        <div class="fig-box">
+          <img src="figures/fig05_boltz2_265complex_mrgprx2_par2_topical_screen.png" alt="Figure 5: Stratified external ChEMBL audit and anticholinergic-filtered MRGPRX2/PAR2 screen" />
+          <div class="fig-cap"><strong>Figure 5.</strong> Stratified external ChEMBL benchmark (without cross-receptor Simpson&rsquo;s pooling), anticholinergic-tiered MRGPRX2 vs CHRM3 selectivity map, and top 10 chemically distinct PAR2 protease-itch scaffolds.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 180 NS STEREO+COV VERIFIED OPENMM GPU MD & 3D VIEWER -->
+    <section id="tab-md" class="tab-panel">
+      <div class="grid-2">
+        <div class="section-card">
+          <h2>Interactive 3D Molecular Viewer (Raw Boltz-2 vs. 20 ns OpenMM MD)</h2>
+          <div class="controls">
+            <select id="selStruct3d"></select>
+            <button class="btn-link" id="btnReset3d" type="button">Reset Camera</button>
+          </div>
+          <div id="viewer3d"></div>
+          <p class="lead" style="margin-top:10px; font-size:12.5px;">Cartoon: GPCR receptor (color-ramped N&rarr;C) &middot; Thick sticks: bound small-molecule ligand(s) &middot; Switch between Raw Boltz-2 (<code>.cif</code>) and 20 ns explicit-solvent equilibrated OpenMM MD (<code>.pdb</code>). Boltz-2 3D stereoisomer-inverted poses (<code>EP262</code>, <code>CHEMBL149484@CHRM2</code>) and quarantined <code>CHRM3+CHEMBL149484</code> are flagged explicitly.</p>
+        </div>
+        <div class="section-card">
+          <h2>Interactive 20 ns Trajectory Inspector (RMSD &amp; &Delta;E<sub>total</sub>)</h2>
+          <div class="controls">
+            <select id="selTrajJob"></select>
+          </div>
+          <canvas id="trajCanvas" class="traj-canvas" width="600" height="300"></canvas>
+          <div id="trajStatsBox" style="margin-top:12px; font-size:13px; color:var(--ink-muted);"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Exploratory Explicit-Solvent OpenMM GPU MD Scorecard (9/12 Stereo+Cov Verified = 180 ns; 2 Boltz-2 Chiral-Inv; 1 Quarantined)</h2>
+        <p class="lead">Amber14 (protein) + OpenFF 2.1.0 Sage (NAGL GNN-AM1BCC charges; neutral charge 0 for non-quaternary ligands, +1 for ACh) + TIP3P-FB water + 0.15 M NaCl at 310 K, 1 bar on NVIDIA L4/T4 CUDA (10 orthorhombic, 2 cubic boxes). Forensic covalent + 3D stereochemical auditing verified <strong>9/12 complexes (180 ns)</strong> as BOTH covalently and stereochemically faithful (<code>11/12 = 220 ns</code> covalently valid), quarantined <code>S1_CHRM3_CHEMBL149484</code> (ACh aziridinium bug + Boltz-2 diastereomer inversion <code>(S,R)</code>), and flagged <code>S2_MRGPRX2_EP262</code> (simulated opposite enantiomer IUPAC <code>(1S,3R)</code> vs clinical <code>(1R,3S)</code>) and <code>S1_CHRM2_CHEMBL149484</code> (simulated diastereomer <code>(R,S)</code> vs <code>(R,R)</code>) arising from running Boltz-2 v2.2.1 without <code>--use_potentials</code> (70/111 = 63.1% 3D chiral inversion rate across fully-assigned chiral CIFs; fixed via <code>--use_potentials</code> in <code>scripts/04</code> + graph-automorphism-aware <code>verify_3d_stereochemistry()</code> in <code>scripts/05</code>). Because raw &Delta;E<sub>total</sub> strongly scales with ligand heavy-atom count (<code>r=&minus;0.967</code> across MRGPRX2; <code>r=&minus;0.964</code> stereo-verified; 10-HA salicylic acid achieves &minus;2.75 kcal/mol/HA), this MD audit tests steric clash relaxation and neutral-state pose retention rather than active-vs-decoy binding free energy.</p>
+        <div class="table-wrap"><table id="tblMd"></table></div>
+        <div class="fig-box">
+          <img src="figures/fig06_openmm_explicit_md_240ns_physics.png" alt="Figure 6: Exploratory explicit-solvent OpenMM GPU MD results and stereo/MW/topology audit" />
+          <div class="fig-cap"><strong>Figure 6.</strong> 20 ns ligand RMSD trajectories (MRGPRX2 neutral-state poses flagging EP262 [INV (1S,3R)]), pre-MD vs equilibrated steric clash relaxation audit, and equilibrated &Delta;E<sub>total</sub> with per-heavy-atom efficiency (&Delta;E/n<sub>HA</sub>), MW-confounding callout, Boltz-2 3D chiral-inversion hatches, and quarantined topology flag.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Open Science Lab &middot; Project <code>09-eccrine-neuro-rescue</code> (v1.1, MIT License) &middot; 100% Real Public Human Data + Reproducible GPU Physics</div>
+      <div><a href="data/eccrine_neuro_rescue_v1.json" target="_blank" rel="noopener" style="color:var(--accent);">Download RFC-8259 JSON Data Bundle</a></div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      let DATA = null;
+      let viewer3d = null;
+
+      function esc(v) {
+        return String(v == null ? "—" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function fmt(v, d = 2) {
+        if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+        const n = Number(v);
+        const eps = n >= 0 ? 1e-9 : -1e-9;
+        return (n + eps).toFixed(d);
+      }
+      function fmtP(v) {
+        if (v === null || v === undefined) return "—";
+        const n = Number(v);
+        if (n < 0.001) return n.toExponential(2);
+        return n.toFixed(4);
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const panel = document.getElementById(btn.dataset.tab);
+          if (panel) panel.classList.add("active");
+          if (btn.dataset.tab === "tab-md" && DATA) {
+            setTimeout(() => {
+              init3DIfNeeded();
+              drawTrajectory();
+            }, 60);
+          }
+        });
+      });
+
+      function renderMetrics(m) {
+        const invN = m.boltz2_3d_chiral_inverted_n != null ? m.boltz2_3d_chiral_inverted_n : 70;
+        const assN = m.boltz2_3d_fully_assigned_chiral_n != null ? m.boltz2_3d_fully_assigned_chiral_n : 111;
+        const cards = [
+          [m.gse249746_human_drg_neurons.toLocaleString(), "Human DRG Single-Soma Neurons (GSE249746)"],
+          ["ρ = +" + Number(m.drg_replication_rho_heldout != null ? m.drg_replication_rho_heldout : m.drg_replication_rho).toFixed(3), "Leak-Free Held-Out DRG Replication (n=61)"],
+          [m.gse192832_biopsies + " biopsies", "Ichthyosis Subtypes + Dermal-Mass Audit"],
+          [(m.faers_reports_total / 1e6).toFixed(2) + "M", "openFDA FAERS × " + m.faers_drugs_audited + " Drugs (+ Memantine)"],
+          [m.boltz2_complexes_total + " / " + m.boltz2_cifs_archived, "Boltz-2 CIFs (" + invN + "/" + assN + " 3D Chiral-Inv Audit)"],
+          [(m.openmm_md_total_ns_stereo_verified || 180) + " ns", "Stereo+Cov Verified MD (" + (m.openmm_md_complexes_stereo_verified || 9) + "/12; 2 Inv, 1 Quar)"],
+        ];
+        document.getElementById("metricsStrip").innerHTML = cards
+          .map(([v, l]) => `<div class="metric-card"><div class="metric-val">${esc(v)}</div><div class="metric-lbl">${esc(l)}</div></div>`)
+          .join("");
+      }
+
+      function renderMatrix(rows) {
+        const badgeFor = (e) => {
+          if (e.includes("FAERS") || e.includes("Anticholinergic")) return '<span class="badge b-danger">FAERS Signal</span>';
+          if (e.includes("B1")) return '<span class="badge b-ok">Axis B1</span>';
+          if (e.includes("B2")) return '<span class="badge b-blue">Axis B2</span>';
+          return '<span class="badge b-warn">Axis B3</span>';
+        };
+        document.getElementById("tblMatrix").innerHTML =
+          `<thead><tr><th>Sub-Endotype</th><th>Drug / Probe</th><th>Research Hypothesis</th><th>Molecular Target</th><th>FAERS Sweat↓ ROR</th><th>FAERS Pro-Sweat</th><th>FAERS Cardiac</th><th>Topical</th><th>Evidence Tier</th></tr></thead><tbody>` +
+          rows.map((r) => `<tr>
+            <td>${badgeFor(r.sub_endotype)}</td>
+            <td><strong>${esc(r.representative_drug)}</strong></td>
+            <td>${esc(r.strategy)}</td>
+            <td class="mono">${esc(r.molecular_target)}</td>
+            <td class="mono">${r.faers_sweat_shutdown_ror != null ? fmt(r.faers_sweat_shutdown_ror, 2) + "×" : "—"}</td>
+            <td class="mono">${r.faers_pro_sweat_ror != null ? fmt(r.faers_pro_sweat_ror, 2) + "×" : "—"}</td>
+            <td class="mono">${r.faers_cardiac_ror != null ? fmt(r.faers_cardiac_ror, 2) + "×" : "—"}</td>
+            <td>${r.topical_viable == null ? '<span class="badge b-muted">—</span>' : (r.topical_viable ? '<span class="badge b-ok">Yes</span>' : '<span class="badge b-muted">No</span>')}</td>
+            <td>${esc(r.evidence_tier)}</td>
+          </tr>`).join("") + `</tbody>`;
+      }
+
+      function renderDilution(dil) {
+        const keys = ["DCD", "PIP", "SCGB2A2", "KRT77", "CFTR", "CHRM3", "SLC12A2", "AQP5", "COL1A1", "COL1A2", "DCN", "XBP1", "HSPB1"];
+        document.getElementById("tblDilution").innerHTML =
+          `<thead><tr><th>Gene</th><th>Raw log2FC (LI)</th><th>AQP5-Norm (Confounded)</th><th>Dermal-Mass Norm (LI)</th><th>Dermal Welch p</th><th>BH-FDR (7 Ecc.)</th><th>NS Peeling Dermal Δ</th><th>Audited Interpretation</th></tr></thead><tbody>` +
+          keys.filter((k) => dil[k]).map((k) => {
+            const d = dil[k];
+            const d3 = d.dermal3_normalized_delta_LI;
+            const p3 = d.dermal3_normalized_welch_p;
+            const fdr7 = d.dermal3_normalized_fdr_7eccrine;
+            let interp = '<span class="badge b-muted">Attenuated / Dermal-Dilution Explained (NS)</span>';
+            if (k === "AQP5") interp = '<span class="badge b-warn">Confounded by Epidermal Keratinocyte AQP5</span>';
+            else if (["COL1A1", "COL1A2", "DCN"].includes(k)) interp = '<span class="badge b-blue">Dermal Fibroblast Mass Reference</span>';
+            else if (p3 < 0.05 && d3 < -0.5) interp = '<span class="badge b-warn">Nominal Beyond Dilution (p&lt;0.05; FDR=0.093)</span>';
+            else if (p3 < 0.05 && d3 > 0.5) interp = '<span class="badge b-ok">Epidermal-Enriched (No B1 Collapse)</span>';
+            return `<tr><td class="mono"><strong>${esc(k)}</strong></td><td class="mono">${fmt(d.raw_log2fc_LI, 3)}</td><td class="mono">${fmt(d.aqp5_normalized_delta_LI, 3)}</td><td class="mono"><strong>${fmt(d3, 3)}</strong></td><td class="mono">${fmtP(p3)}</td><td class="mono">${fdr7 != null ? fmt(fdr7, 4) : "—"}</td><td class="mono">${fmt(d.dermal3_normalized_delta_NS, 3)}</td><td>${interp}</td></tr>`;
+          }).join("") + `</tbody>`;
+      }
+
+      function renderDrgHeatmap(matDict) {
+        const subtypes = ["hPEP.CHRNA7", "hPEP.TRPV1/A1.1", "hPEP.TRPV1/A1.2", "hPEP.SST", "hNP2", "hNP1", "hAb.LTMR", "hPropr"];
+        const genes = ["CHRNA7", "HRH1", "TRPV1", "TRPA1", "F2RL1", "MRGPRX1", "MRGPRD", "OSMR", "IL31RA", "SCN10A", "CACNA2D1", "TAC1", "CALCA"];
+        const cellBg = (v) => {
+          const t = Math.min(1, Math.max(0, v / 2.8));
+          const r = Math.round(248 - t * 233);
+          const g = Math.round(250 - t * 132);
+          const b = Math.round(252 - t * 142);
+          return `background:rgb(${r},${g},${b});color:${t > 0.55 ? "#FFFFFF" : "#111827"}`;
+        };
+        document.getElementById("tblDrgHeat").innerHTML =
+          `<thead><tr><th>Human DRG Subtype</th><th>n</th><th>Soma</th>` + genes.map((g) => `<th class="mono">${esc(g)}</th>`).join("") + `</tr></thead><tbody>` +
+          subtypes.filter((s) => matDict[s]).map((s) => {
+            const row = matDict[s];
+            return `<tr><td><strong>${esc(s)}</strong></td><td class="mono">${row.n_cells}</td><td class="mono">${row.median_soma_um}µm</td>` +
+              genes.map((g) => {
+                const v = Number(row.means[g] || 0);
+                return `<td class="heatmap-cell" style="${cellBg(v)}">${v.toFixed(2)}</td>`;
+              }).join("") + `</tr>`;
+          }).join("") + `</tbody>`;
+      }
+
+      function renderInteractome() {
+        const arm = document.getElementById("selArm").value;
+        const guard = document.getElementById("chkGuard").checked;
+        const rows = DATA.human_drg_tricellular.interactome_edges.filter((r) =>
+          (arm === "ALL" || r.arm === arm) && (!guard || r.passed_prevalence_guard)
+        );
+        document.getElementById("tblInter").innerHTML =
+          `<thead><tr><th>Arm</th><th>Sender</th><th>Receiver</th><th>Ligand &rarr; Receptor</th><th>Score</th><th>Spec. vs LTMR</th><th>Max-7 Perm FDR</th><th>Role</th></tr></thead><tbody>` +
+          rows.map((r) => {
+            const enz = r.is_enzyme_proxy ? "†" : "";
+            const recDisp = String(r.receptor || "").replace("CALCRL_RAMP1", "CALCRL+RAMP1");
+            const bcls = r.arm.includes("NonHist") ? "b-danger" : (r.arm.includes("Hist") ? "b-blue" : (r.arm.includes("Endo") ? "b-warn" : "b-ok"));
+            return `<tr>
+              <td><span class="badge ${bcls}">${esc(r.arm.replace(/_/g, " "))}</span></td>
+              <td class="mono">${esc(r.sender)}</td>
+              <td class="mono">${esc(r.receiver)}</td>
+              <td class="mono"><strong>${esc(r.ligand + enz)} &rarr; ${esc(recDisp)}</strong></td>
+              <td class="mono">${fmt(r.interaction_score, 3)}</td>
+              <td class="mono">${fmt(r.specificity_ratio, 2)}&times;</td>
+              <td class="mono">${fmtP(r.fdr_perm_vs_ltmr)}</td>
+              <td>${esc(r.biological_role)}</td>
+            </tr>`;
+          }).join("") + `</tbody>`;
+      }
+
+      function renderLincsTables(ls) {
+        const mk = (rows) =>
+          `<thead><tr><th>Compound</th><th>z-sum</th><th>z-up</th><th>z-down</th><th>Rand</th><th>CSU</th></tr></thead><tbody>` +
+          rows.slice(0, 15).map((r) => `<tr>
+            <td><strong>${esc(r.pert_name)}</strong></td>
+            <td class="mono">${fmt(r.z_sum, 2)}</td>
+            <td class="mono">${fmt(r.z_up, 2)}</td>
+            <td class="mono">${fmt(r.z_down, 2)}</td>
+            <td class="mono">${r.random_hit_freq_of_5}/5</td>
+            <td>${r.also_reverses_csu ? "Yes" : "No"}</td>
+          </tr>`).join("") + `</tbody>`;
+        document.getElementById("tblLincsB1").innerHTML = mk(ls.axis_b1_top15_clean_reversers);
+        document.getElementById("tblLincsB2").innerHTML = mk(ls.axis_b2_top15_clean_reversers);
+      }
+
+      function renderFaersTable() {
+        const q = document.getElementById("searchFaers").value.trim().toLowerCase();
+        const cls = document.getElementById("selFaersClass").value;
+        const topOnly = document.getElementById("chkFaersTopical").checked;
+        const rows = DATA.lincs_faers.faers_table.filter((r) =>
+          (cls === "ALL" || r.drug_class === cls) &&
+          (!topOnly || r.topical_viable) &&
+          (!q || r.drug.toLowerCase().includes(q) || r.drug_class.toLowerCase().includes(q))
+        );
+        document.getElementById("tblFaers").innerHTML =
+          `<thead><tr><th>Drug</th><th>Class</th><th>FAERS N</th><th>Sweat↓ ROR</th><th>Pro-Sweat ROR</th><th>Cardiac ROR</th><th>CHRM3 (nM / Type)</th><th>CHRM2 (nM / Type)</th><th>log Kp</th><th>Topical</th></tr></thead><tbody>` +
+          rows.map((r) => {
+            const pSd = r.p_sweat_shutdown;
+            const sigSd = (pSd != null && Number(pSd) < 0.05);
+            const sdBadge = r.ror_sweat_shutdown == null ? "—" :
+              (r.ror_sweat_shutdown >= 2.0 && sigSd
+                ? `<span class="badge b-danger">${fmt(r.ror_sweat_shutdown, 2)}&times;</span>`
+                : (r.ror_sweat_shutdown >= 2.0 && !sigSd
+                  ? `<span class="badge b-muted">${fmt(r.ror_sweat_shutdown, 2)}&times; NS</span>`
+                  : (r.ror_sweat_shutdown <= 1.5
+                    ? `<span class="badge b-ok">${fmt(r.ror_sweat_shutdown, 2)}&times;</span>`
+                    : `<span class="badge b-warn">${fmt(r.ror_sweat_shutdown, 2)}&times;</span>`)));
+            const cardBadge = r.ror_cardiac_brady_avb == null ? "—" :
+              `<span class="badge ${r.ror_cardiac_brady_avb >= 2.5 ? "b-danger" : "b-muted"}">${fmt(r.ror_cardiac_brady_avb, 2)}&times;</span>`;
+            const m3Str = r.nm_CHRM3 != null ? `${fmt(r.nm_CHRM3, 1)} (${esc(r.type_CHRM3 || "Ki")})` : "—";
+            const m2Str = r.nm_CHRM2 != null ? `${fmt(r.nm_CHRM2, 1)} (${esc(r.type_CHRM2 || "Ki")})` : "—";
+            return `<tr>
+              <td><strong>${esc(r.drug)}</strong></td>
+              <td class="mono">${esc(r.drug_class)}</td>
+              <td class="mono">${r.faers_total ? Number(r.faers_total).toLocaleString() : "0"}</td>
+              <td>${sdBadge}</td>
+              <td class="mono">${r.ror_pro_sweat != null ? fmt(r.ror_pro_sweat, 2) + "&times;" : "—"}</td>
+              <td>${cardBadge}</td>
+              <td class="mono">${m3Str}</td>
+              <td class="mono">${m2Str}</td>
+              <td class="mono">${fmt(r.potts_guy_log_kp, 2)}</td>
+              <td>${r.topical_viable ? '<span class="badge b-ok">Yes</span>' : (r.ionizable_dermal_caveat ? '<span class="badge b-warn">Ioniz.</span>' : "No")}</td>
+            </tr>`;
+          }).join("") + `</tbody>`;
+      }
+
+      function renderVestibuleAndSuite1() {
+        const vrows = DATA.structural_boltz2.vestibule_map;
+        document.getElementById("tblVestibule").innerHTML =
+          `<thead><tr><th>Site</th><th>CHRM2 (4MQT)</th><th>CHRM3 (8E9Z)</th><th>4MQT Dist (Å)</th><th>Cα Shift (Å)</th><th>Status</th></tr></thead><tbody>` +
+          vrows.map((r) => `<tr>
+            <td class="mono">${esc(r.pocket_site)}</td>
+            <td class="mono">${esc(r.chrm2_aa + r.chrm2_resnum)}</td>
+            <td class="mono"><strong>${esc(r.chrm3_aa + (r.chrm3_resnum || ""))}</strong></td>
+            <td class="mono">${fmt(r.chrm2_min_dist_a, 2)}</td>
+            <td class="mono">${fmt(r.superposed_ca_dist_a, 2)}</td>
+            <td>${r.conserved ? '<span class="badge b-muted">Conserved</span>' : '<span class="badge b-danger">Selectivity Handle</span>'}</td>
+          </tr>`).join("") + `</tbody>`;
+        renderSuite1Table();
+      }
+
+      function renderSuite1Table() {
+        const vOnly = document.getElementById("chkVestOnly").checked;
+        const rows = DATA.structural_boltz2.suite1_ternary_table.filter((r) => !vOnly || r.chrm3_strict_supralid_pam);
+        document.getElementById("tblSuite1").innerHTML =
+          `<thead><tr><th>Ligand</th><th>Role</th><th>M3+ACh pIC50</th><th>M2+ACh pIC50</th><th>&Delta;(M3&minus;M2)</th><th>ACh&rarr;W/N (Å)</th><th>Cand&rarr;Core (Å)</th><th>Cand&rarr;UpVest (Å)</th><th>Strict Supralid M3</th><th>Topical</th></tr></thead><tbody>` +
+          rows.map((r) => `<tr>
+            <td><strong>${esc(r.ligand_name)}</strong></td>
+            <td class="mono">${esc(r.role)}</td>
+            <td class="mono">${fmt(r.chrm3_pic50, 2)}</td>
+            <td class="mono">${fmt(r.chrm2_pic50, 2)}</td>
+            <td class="mono"><strong>${r.delta_pic50_m3_minus_m2 >= 0 ? "+" : ""}${fmt(r.delta_pic50_m3_minus_m2, 2)}</strong></td>
+            <td class="mono">${fmt(r.chrm3_ach_wn_a, 2)}</td>
+            <td class="mono">${fmt(r.chrm3_cand_orth_core_a, 2)}</td>
+            <td class="mono">${fmt(r.chrm3_cand_upper_vest_a, 2)}</td>
+            <td>${r.chrm3_strict_supralid_pam ? '<span class="badge b-ok">Yes (1/30)</span>' : (r.chrm2_strict_supralid_pam ? '<span class="badge b-blue">M2 Only</span>' : (Number(r.chrm3_cand_orth_core_a) >= 4.5 ? '<span class="badge b-warn">Outside Vest.</span>' : '<span class="badge b-muted">Invades Core</span>'))}</td>
+            <td>${r.topical_viable ? '<span class="badge b-ok">Yes</span>' : "No"}</td>
+          </tr>`).join("") + `</tbody>`;
+      }
+
+      function renderSuite2Table() {
+        const bAll = DATA.structural_boltz2.external_chembl_benchmark || {};
+        const bM3 = bAll.CHRM3_binary_diverse_ki || {};
+        const bT3 = bAll.CHRM3_ternary_congeneric || {};
+        const bT2 = bAll.CHRM2_ternary_congeneric || {};
+        const bMr = bAll.MRGPRX2_binary || {};
+        const bP2 = bAll.PAR2_binary_dedup_scaffolds || {};
+        const bSer = bAll.congeneric_chrm3_series_audit || {};
+        const c3d = (DATA.structural_boltz2.stereochemistry_3d_audit || {}).cif_3d_stereochemistry_audit || {};
+        document.getElementById("benchSummaryLine").innerHTML =
+          `Stratified External ChEMBL Audit (no cross-receptor Simpson&rsquo;s pooling) — Diverse <strong>CHRM3 K<sub>i</sub></strong> (n=${bM3.n || 0}, ${bM3.n_pos_ge_p7 || 0} pos/${bM3.n_neg_lt_p7 || 0} neg): &rho; = <strong>${fmt(bM3.spearman_rho, 3)}</strong> (p=${fmtP(bM3.spearman_p)}, AUROC=${fmt(bM3.auroc_p7_pic50, 2)}, MAE=${fmt(bM3.mae_log_units, 2)}); ` +
+          `Congeneric M3/M2 ternary series (n=8, median Tanimoto=${fmt(bSer.median_pairwise_morgan2_tanimoto, 3)}, n<sub>eff</sub>&asymp;1): &rho;<sub>M3</sub>=${fmt(bT3.spearman_rho, 2)}, &rho;<sub>M2</sub>=${fmt(bT2.spearman_rho, 2)} (${bSer.n_direction_correct || 0}/${bSer.n_analogs || 0} sign-correct, 0 opposite-sign controls); ` +
+          `Shallow-pocket ceiling compression on <strong>MRGPRX2</strong> (n=${bMr.n || 0}, 6@10.0: &rho;=${fmt(bMr.spearman_rho, 2)}, MAE=${fmt(bMr.mae_log_units, 2)}) &amp; deduplicated <strong>PAR2</strong> (n=${bP2.n || 0}: &rho;=${fmt(bP2.spearman_rho, 2)}, MAE=${fmt(bP2.mae_log_units, 2)}). ` +
+          `<strong>3D Chirality Audit:</strong> Boltz-2 v2.2.1 without <code>--use_potentials</code> inverted <strong>${c3d.n_tetrahedral_chiral_inverted || 70}/${c3d.n_fully_assigned_chiral || 111} (${fmt(c3d.tetrahedral_inversion_rate_pct || 63.1, 1)}%)</strong> fully-assigned chiral CIFs (fixed in <code>scripts/04</code> &amp; <code>scripts/05</code>).`;
+        const q = document.getElementById("searchS2").value.trim().toLowerCase();
+        const safeOnly = document.getElementById("chkS2Safe").checked;
+        const topOnly = document.getElementById("chkS2Topical").checked;
+        const bbbOnly = document.getElementById("chkS2Bbb").checked;
+        const par2Only = document.getElementById("chkS2Par2").checked;
+        const rows = DATA.structural_boltz2.suite2_mrgprx2_table.filter((r) =>
+          (!safeOnly || r.faers_sweat_sparing) &&
+          (!topOnly || r.topical_viable) &&
+          (!bbbOnly || r.bbb_excluded) &&
+          (!par2Only || r.par2_pic50 != null) &&
+          (!q || r.ligand_name.toLowerCase().includes(q) || r.role.toLowerCase().includes(q))
+        );
+        const tierBadge = (t) => {
+          if (t === "Confirmed_FAERS_Sweat_Sparing") return '<span class="badge b-ok">Confirmed Safe</span>';
+          if (t === "Anticholinergic_or_FAERS_Sweat_Risk") return '<span class="badge b-danger">Antichol/Risk</span>';
+          return '<span class="badge b-muted">Preclinical/Low-N</span>';
+        };
+        document.getElementById("tblSuite2").innerHTML =
+          `<thead><tr><th>Ligand</th><th>Role</th><th>Safety Tier</th><th>MRGPRX2 pIC50</th><th>CHRM3 pIC50</th><th>&Delta;(MRG&minus;M3)</th><th>SP1 (Å)</th><th>PAR2 pIC50</th><th>log Kp</th><th>Topical</th><th>BBB&minus;</th><th>Priority</th></tr></thead><tbody>` +
+          rows.map((r) => `<tr>
+            <td><strong>${esc(r.ligand_name)}</strong></td>
+            <td class="mono">${esc(r.role)}</td>
+            <td>${tierBadge(r.sweat_safety_tier)}</td>
+            <td class="mono"><strong>${fmt(r.mrg_pic50, 2)}</strong></td>
+            <td class="mono">${fmt(r.chrm3_pic50, 2)}</td>
+            <td class="mono">${r.delta_mrg_minus_chrm3 >= 0 ? "+" : ""}${fmt(r.delta_mrg_minus_chrm3, 2)}</td>
+            <td class="mono">${fmt(r.mrg_subpocket1_a, 2)}</td>
+            <td class="mono">${fmt(r.par2_pic50, 2)}</td>
+            <td class="mono">${fmt(r.potts_guy_log_kp, 2)}</td>
+            <td>${r.topical_viable ? '<span class="badge b-ok">Yes</span>' : "No"}</td>
+            <td>${r.bbb_excluded ? '<span class="badge b-blue">BBB&minus;</span>' : "No"}</td>
+            <td class="mono"><strong>${fmt(r.axis_b_priority_score, 2)}</strong></td>
+          </tr>`).join("") + `</tbody>`;
+      }
+
+      function formatMdOcc(r) {
+        if (r.receptor === "MRGPRX2") {
+          const s1 = r.primary_pocket_occ_4a_pct != null ? fmt(r.primary_pocket_occ_4a_pct, 0) + "%" : "—";
+          const s2 = r.secondary_pocket_occ_4a_pct != null ? fmt(r.secondary_pocket_occ_4a_pct, 0) + "%" : "—";
+          return `SP1:${s1} · SP2:${s2}`;
+        }
+        if (r.receptor && r.receptor.startsWith("CHRM")) {
+          const v = r.primary_pocket_occ_4a_pct != null ? fmt(r.primary_pocket_occ_4a_pct, 0) + "%" : "—";
+          const a = r.ach_orthosteric_occ_4a_pct != null ? fmt(r.ach_orthosteric_occ_4a_pct, 0) + "%" : "—";
+          return `Vest:${v} · ACh:${a}`;
+        }
+        if (r.ligand_name && r.ligand_name.includes("AZ3451")) {
+          return `5NDZ:ext (Tyr210)`;
+        }
+        return r.primary_pocket_occ_4a_pct != null ? `5NDD:${fmt(r.primary_pocket_occ_4a_pct, 0)}%` : "—";
+      }
+
+      function renderMdTab() {
+        const sc = DATA.openmm_md.scorecard;
+        document.getElementById("tblMd").innerHTML =
+          `<thead><tr><th>Complex</th><th>Box / HA</th><th>Clashes &lt;2.5Å (Raw&rarr;MD)</th><th>Lig RMSD (Å)</th><th>Pocket / ACh Occ (&lt;4Å)</th><th>&Delta;E_total (kcal/mol)</th><th>&Delta;E / n<sub>HA</sub></th><th>Speed</th><th>Audit Status</th></tr></thead><tbody>` +
+          sc.map((r) => {
+            const covOk = r.covalent_topology_verified !== false;
+            const stOk = r.stereochemistry_3d_verified !== false;
+            let statusHtml = "";
+            let rowStyle = "";
+            if (!covOk) {
+              statusHtml = '<span class="badge b-danger">Quarantined (ACh+Stereo)</span>';
+              rowStyle = ' style="opacity:0.78;background:#FEF2F2;"';
+            } else if (!stOk) {
+              statusHtml = '<span class="badge b-warn">Boltz-2 3D Stereo-Inv</span>';
+              rowStyle = ' style="background:#FFFBEB;"';
+            } else if (r.stable_bound_pose) {
+              statusHtml = '<span class="badge b-ok">Verified (&lt;3.5Å)</span>';
+            } else {
+              statusHtml = '<span class="badge b-warn">Verified Drift (&gt;3.5Å)</span>';
+            }
+            return `<tr${rowStyle}>
+              <td><strong>${esc(r.ligand_name)}</strong> <span class="mono">@ ${esc(r.receptor)}</span></td>
+              <td class="mono">${esc(r.solvation_box_type === "cubic" ? "Cubic" : "Ortho")} · ${r.ligand_heavy_atoms || "—"} HA</td>
+              <td class="mono">${r.pre_md_clashes_lt_2p5a} &rarr; <strong>${fmt(r.eq10ns_clashes_lt_2p5a, 2)}</strong></td>
+              <td class="mono">${fmt(r.eq10ns_lig_rmsd_mean_a, 2)} &plusmn; ${fmt(r.eq10ns_lig_rmsd_sd_a, 2)}</td>
+              <td class="mono">${formatMdOcc(r)}</td>
+              <td class="mono"><strong>${fmt(r.eq10ns_e_total_kcal, 1)}</strong> &plusmn; ${fmt(r.eq10ns_e_total_sd_kcal, 1)}</td>
+              <td class="mono">${fmt(r.eq10ns_de_per_heavy_atom_kcal, 2)}</td>
+              <td class="mono">${fmt(r.speed_ns_per_day, 0)} ns/d</td>
+              <td>${statusHtml}</td>
+            </tr>`;
+          }).join("") + `</tbody>`;
+
+        const sel3d = document.getElementById("selStruct3d");
+        sel3d.innerHTML = DATA.openmm_md.structures_3d
+          .map((s) => `<option value="${esc(s.file)}" data-fmt="${esc(s.format)}">${esc(s.label)}</option>`)
+          .join("");
+        const selT = document.getElementById("selTrajJob");
+        selT.innerHTML = sc
+          .map((r) => {
+            const flag = r.covalent_topology_verified === false
+              ? " [QUARANTINED]"
+              : (r.stereochemistry_3d_verified === false ? " [Boltz-2 3D STEREO-INV]" : "");
+            return `<option value="${esc(r.job_id)}">${esc(r.ligand_name + " @ " + r.receptor + flag)}</option>`;
+          })
+          .join("");
+      }
+
+      function init3DIfNeeded() {
+        if (typeof $3Dmol === "undefined") return;
+        const el = document.getElementById("viewer3d");
+        if (!viewer3d) {
+          viewer3d = $3Dmol.createViewer(el, { backgroundColor: "#0F172A" });
+        }
+        loadSelected3D();
+      }
+
+      function loadSelected3D() {
+        if (!viewer3d) return;
+        const sel = document.getElementById("selStruct3d");
+        const opt = sel.options[sel.selectedIndex];
+        if (!opt) return;
+        const url = opt.value;
+        const fmtType = opt.dataset.fmt || "pdb";
+        fetch(url)
+          .then((r) => r.text())
+          .then((txt) => {
+            viewer3d.clear();
+            viewer3d.addModel(txt, fmtType);
+            viewer3d.setStyle({ chain: "A" }, { cartoon: { color: "spectrum", opacity: 0.88 } });
+            viewer3d.setStyle({ hetflag: true }, { stick: { radius: 0.24, colorscheme: "greenCarbon" } });
+            viewer3d.setStyle({ chain: "B" }, { stick: { radius: 0.24, colorscheme: "greenCarbon" } });
+            viewer3d.setStyle({ chain: "C" }, { stick: { radius: 0.25, colorscheme: "cyanCarbon" } });
+            viewer3d.setStyle({ resn: "ACH" }, { stick: { radius: 0.22, colorscheme: "yellowCarbon" } });
+            viewer3d.setStyle({ resn: "LIG" }, { stick: { radius: 0.25, colorscheme: "cyanCarbon" } });
+            const ligSel = { not: { chain: "A" } };
+            viewer3d.zoomTo(ligSel);
+            viewer3d.zoom(0.72);
+            viewer3d.render();
+          })
+          .catch(() => {});
+      }
+
+      function drawTrajectory() {
+        const jid = document.getElementById("selTrajJob").value;
+        const tr = DATA.openmm_md.trajectories[jid];
+        const sc = DATA.openmm_md.scorecard.find((x) => x.job_id === jid);
+        const cv = document.getElementById("trajCanvas");
+        if (!tr || !cv) return;
+        const ctx = cv.getContext("2d");
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        const pad = { l: 52, r: 58, t: 26, b: 36 };
+        const pw = W - pad.l - pad.r;
+        const ph = H - pad.t - pad.b;
+
+        const maxT = Math.max(...tr.time_ns, 20);
+        const maxR = Math.max(4.5, Math.ceil(Math.max(...tr.lig_rmsd_a, ...tr.prot_rmsd_a) + 0.5));
+        const sx = (t) => pad.l + (t / maxT) * pw;
+        const sy = (v) => pad.t + ph - (v / maxR) * ph;
+
+        const eVals = (tr.e_total_kcal || []).filter((v) => v != null && Number.isFinite(Number(v))).map(Number);
+        const minE = eVals.length ? Math.floor(Math.min(...eVals, -90) / 10) * 10 : -100;
+        const maxE = eVals.length ? Math.ceil(Math.max(...eVals, 0) / 10) * 10 : 0;
+        const syE = (v) => pad.t + ph - ((v - minE) / Math.max(1, maxE - minE)) * ph;
+
+        ctx.strokeStyle = "#E5E7EB";
+        ctx.lineWidth = 1;
+        for (let g = 0; g <= 4; g++) {
+          const yy = pad.t + (g / 4) * ph;
+          ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke();
+          ctx.fillStyle = "#6B7280";
+          ctx.font = "11px JetBrains Mono";
+          ctx.textAlign = "right";
+          ctx.fillText((maxR * (1 - g / 4)).toFixed(1) + " Å", pad.l - 6, yy + 4);
+          if (eVals.length) {
+            ctx.fillStyle = "#BE123C";
+            ctx.textAlign = "left";
+            const ev = maxE - (g / 4) * (maxE - minE);
+            ctx.fillText(ev.toFixed(0) + " kcal", W - pad.r + 6, yy + 4);
+          }
+        }
+        // Stability cutoff line at 3.5 A
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "#94A3B8";
+        ctx.beginPath(); ctx.moveTo(pad.l, sy(3.5)); ctx.lineTo(W - pad.r, sy(3.5)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        function plotSeries(arr, color, lw, mapY) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          let started = false;
+          arr.forEach((v, i) => {
+            if (v == null || Number.isNaN(Number(v))) return;
+            const x = sx(tr.time_ns[i]), y = mapY(Number(v));
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+        if (tr.e_total_kcal && eVals.length) plotSeries(tr.e_total_kcal, "#E11D48", 1.5, syE);
+        plotSeries(tr.prot_rmsd_a, "#94A3B8", 1.5, sy);
+        plotSeries(tr.lig_rmsd_a, "#0F766E", 2.2, sy);
+
+        ctx.fillStyle = "#111827";
+        ctx.font = "11.5px Inter";
+        ctx.textAlign = "center";
+        ctx.fillText("Explicit-Solvent OpenMM Production Time (0 → " + maxT + " ns)", pad.l + pw / 2, H - 10);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0F766E"; ctx.fillText("■ Lig RMSD (Å)", pad.l + 4, 16);
+        ctx.fillStyle = "#64748B"; ctx.fillText("■ Receptor Cα", pad.l + 118, 16);
+        ctx.fillStyle = "#BE123C"; ctx.fillText("■ ΔE_total (kcal/mol, right)", pad.l + 230, 16);
+
+        if (sc) {
+          let warn = "";
+          if (sc.covalent_topology_verified === false) {
+            warn = `<div style="margin-top:6px;padding:6px 10px;background:#FFE4E6;color:#BE123C;border-radius:6px;font-weight:600;">QUARANTINED: ${esc(sc.quarantine_reason)} Excluded from verified MD summary statistics.</div>`;
+          } else if (sc.stereochemistry_3d_verified === false) {
+            warn = `<div style="margin-top:6px;padding:6px 10px;background:#FEF3C7;color:#B45309;border-radius:6px;font-weight:600;">BOLTZ-2 3D STEREOISOMER INVERSION: ${esc(sc.stereo_3d_note)} Covalently valid but excluded from 9/12 (180 ns) stereo+cov verified cohort.</div>`;
+          } else if (sc.stereo_3d_note) {
+            warn = `<div style="margin-top:6px;padding:6px 10px;background:#DBEAFE;color:#1D4ED8;border-radius:6px;font-weight:500;">STEREO NOTE: ${esc(sc.stereo_3d_note)}</div>`;
+          }
+          document.getElementById("trajStatsBox").innerHTML =
+            `<strong>${esc(sc.ligand_name)} @ ${esc(sc.receptor)}</strong> &middot; Equilibrated 10–20 ns Ligand RMSD: <code>${fmt(sc.eq10ns_lig_rmsd_mean_a, 2)} &plusmn; ${fmt(sc.eq10ns_lig_rmsd_sd_a, 2)} Å</code> &middot; ` +
+            `Clashes (&lt;2.5 Å): <code>${sc.pre_md_clashes_lt_2p5a} &rarr; ${fmt(sc.eq10ns_clashes_lt_2p5a, 2)}</code> &middot; ` +
+            `&Delta;E<sub>total</sub>: <code>${fmt(sc.eq10ns_e_total_kcal, 1)} &plusmn; ${fmt(sc.eq10ns_e_total_sd_kcal, 1)} kcal/mol</code> (<code>${fmt(sc.eq10ns_de_per_heavy_atom_kcal, 2)}/HA</code>) &middot; ` +
+            `Pocket / ACh Occ (&lt;4.0 Å): <code>${formatMdOcc(sc)}</code>` + warn;
+        }
+      }
+
+      fetch("data/eccrine_neuro_rescue_v1.json")
+        .then((r) => r.json())
+        .then((d) => {
+          DATA = d;
+          renderMetrics(d.headline_metrics);
+          renderMatrix(d.therapeutic_matrix);
+          renderDilution(d.axis_b1_b2.aqp5_dilution_audit);
+          renderDrgHeatmap(d.human_drg_tricellular.subtype_receptor_matrix);
+          renderInteractome();
+          renderLincsTables(d.lincs_faers.lincs_summary);
+
+          const classes = [...new Set(d.lincs_faers.faers_table.map((x) => x.drug_class))].sort();
+          const selCls = document.getElementById("selFaersClass");
+          classes.forEach((c) => {
+            const o = document.createElement("option");
+            o.value = c; o.textContent = c;
+            selCls.appendChild(o);
+          });
+          renderFaersTable();
+          renderVestibuleAndSuite1();
+          renderSuite2Table();
+          renderMdTab();
+
+          document.getElementById("selArm").addEventListener("change", renderInteractome);
+          document.getElementById("chkGuard").addEventListener("change", renderInteractome);
+          document.getElementById("searchFaers").addEventListener("input", renderFaersTable);
+          document.getElementById("selFaersClass").addEventListener("change", renderFaersTable);
+          document.getElementById("chkFaersTopical").addEventListener("change", renderFaersTable);
+          document.getElementById("chkVestOnly").addEventListener("change", renderSuite1Table);
+          ["searchS2", "chkS2Safe", "chkS2Topical", "chkS2Bbb", "chkS2Par2"].forEach((id) =>
+            document.getElementById(id).addEventListener(id === "searchS2" ? "input" : "change", renderSuite2Table)
+          );
+          document.getElementById("selStruct3d").addEventListener("change", loadSelected3D);
+          document.getElementById("btnReset3d").addEventListener("click", () => { if (viewer3d) { viewer3d.zoomTo({ not: { chain: "A" } }); viewer3d.zoom(0.72); viewer3d.render(); } });
+          document.getElementById("selTrajJob").addEventListener("change", drawTrajectory);
+        });
+    })();
+  </script>
+</body>
+</html>

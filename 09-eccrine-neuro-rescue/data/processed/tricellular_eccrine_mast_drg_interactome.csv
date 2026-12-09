@@ -1,0 +1,36 @@
+arm,sender,receiver,ligand,receptor,is_enzyme_proxy,sender_mean,sender_pct,receiver_mean,receiver_pct,interaction_score,neg_ctrl_ltmr_score,specificity_ratio,p_perm_vs_ltmr,passed_prevalence_guard,biological_role,fdr_perm_vs_ltmr
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hNP1,MIF,CD74,False,1.2461,0.4846,1.1648,0.961,1.2048,1.0064,1.197,0.03496503496503497,True,Eccrine MIF -> DRG CD74 (low-specificity ubiquitous),0.043706293706293704
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hNP1,MIF,CD74,False,1.2063,0.6,1.1648,0.961,1.1853,0.9901,1.197,0.03296703296703297,True,Mast MIF -> DRG CD74 (low-specificity ubiquitous),0.043706293706293704
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hPEP.TRPV1/A1.2,PTGES3,PTGER3,True,1.142,0.6,0.8472,0.7727,0.9836,0.2866,3.433,0.000999000999000999,True,Mast PGE2 proxy (PTGES3) -> DRG EP3 (PTGER3),0.001665001665001665
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hNP2,HPGDS,PTGDR,True,1.2819,0.5,0.6094,1.0,0.8839,0.1225,7.217,0.000999000999000999,True,Mast PGD2 proxy (HPGDS) -> DRG DP1 (PTGDR),0.001665001665001665
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hNP1,LTC4S,CYSLTR2,True,0.5094,0.3,0.801,0.961,0.6387,0.1662,3.844,0.000999000999000999,True,Mast leukotriene C4 proxy (LTC4S) -> DRG CysLT2R itch,0.001665001665001665
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hNP1,TPSAB1,F2RL1,False,4.0162,1.0,0.0968,0.4221,0.6236,0.0959,6.506,0.002997002997002997,True,Mast beta-tryptase -> DRG PAR2 (H1-refractory sting/itch),0.004495504495504495
+Mast_to_DRG_Histaminergic,Skin_Dermal_Mast,hNP2,HDC,HRH1,True,0.2981,0.2,1.1926,1.0,0.5963,0.0886,6.732,0.000999000999000999,True,Mast histamine proxy (HDC) -> DRG H1R (H1-sensitive),0.001665001665001665
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hPEP.KIT,KITLG,KIT,False,0.1437,0.0643,1.8773,1.0,0.5194,0.0776,6.691,0.000999000999000999,True,Eccrine/stromal SCF -> hPEP.KIT sensory neurons,0.001665001665001665
+Eccrine_to_DRG,Skin_Fibroblast,hPEP.KIT,KITLG,KIT,False,0.1161,0.076,1.8773,1.0,0.4668,0.0698,6.691,0.000999000999000999,True,Dermal fibroblast SCF -> hPEP.KIT,0.001665001665001665
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hNP1,EDN1,EDNRA,False,0.162,0.0755,1.1836,0.9675,0.4379,0.1425,3.073,0.000999000999000999,True,Peri-eccrine Endothelin-1 -> DRG EDNRA (itch/pain),0.001665001665001665
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hNP2,SAA1,TLR2,False,0.926,0.3542,0.073,0.4737,0.26,0.1579,1.647,0.21478521478521478,True,Proteotoxic SAA1 alarmin -> neuronal TLR2,0.21478521478521478
+DRG_to_Endo_Retrograde,hPEP.SST,Skin_Endothelial,CALCB,CALCRL_RAMP1,False,3.4246,1.0,0.0177,0.0178,0.2463,0.0792,3.11,0.000999000999000999,True,DRG CGRP-beta -> Vascular endothelial CALCRL+RAMP1,0.001665001665001665
+DRG_to_Endo_Retrograde,hPEP.TRPV1/A1.1,Skin_Endothelial,CALCA,CALCRL_RAMP1,False,3.3941,1.0,0.0177,0.0178,0.2452,0.07,3.501,0.000999000999000999,True,DRG CGRP-alpha -> Vascular endothelial CALCRL+RAMP1,0.001665001665001665
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hNP2,EDN1,EDNRB,False,0.162,0.0755,0.2028,0.7895,0.1813,0.1249,1.451,0.0969030969030969,True,Peri-eccrine Endothelin-1 -> DRG EDNRB,0.10382474668188954
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hPEP.TRPV1/A1.2,PTGS2,PTGER4,True,0.0872,0.1,0.3157,0.9545,0.1659,0.13,1.276,0.05194805194805195,True,Mast COX-2/PGE2 proxy (PTGS2) -> DRG EP4 sensitization,0.059940059940059943
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hPEP.TRPV1/A1.2,NGF,NTRK1,False,0.0242,0.012,1.9739,1.0,0.2184,0.0417,5.234,1.0,False,Eccrine NGF -> peptidergic nociceptor TrkA,
+Eccrine_to_DRG,Skin_Endothelial,hPEP.TRPV1/A1.2,IL33,IL1RL1,False,0.6357,0.4741,0.0503,0.0455,0.1789,0.0784,2.281,1.0,False,Dermal vascular endothelial IL-33 -> DRG ST2,
+Eccrine_to_DRG,Skin_Fibroblast,hPEP.TRPV1/A1.2,NGF,NTRK1,False,0.0148,0.0086,1.9739,1.0,0.1708,0.0326,5.234,1.0,False,Dermal fibroblast NGF -> DRG TrkA,
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hPEP.TRPV1/A1.2,IL33,IL1RL1,False,0.4209,0.1827,0.0503,0.0455,0.1456,0.0638,2.281,1.0,False,Eccrine/niche IL-33 alarmin -> DRG ST2,
+Eccrine_to_DRG,AIGA_Anhidrotic_Secretory,hPEP.SST,CXCL12,CXCR4,False,0.5374,0.2204,0.0273,0.0698,0.1212,0.0677,1.791,1.0,False,Peri-eccrine CXCL12 -> DRG CXCR4,
+Eccrine_to_DRG,Skin_Keratinocyte,hPEP.TRPV1/A1.2,IL33,IL1RL1,False,0.1368,0.1017,0.0503,0.0455,0.083,0.0364,2.281,1.0,False,Epidermal IL-33 -> DRG ST2,
+Eccrine_to_DRG,Skin_Eccrine_Duct,hNP1,KLK5,F2RL1,False,0.0262,0.0323,0.0968,0.4221,0.0503,0.0077,6.506,1.0,False,Acrosyringeal tryptic KLK5 protease -> DRG PAR2,
+Eccrine_to_DRG,Skin_Keratinocyte,hNP1,KLK5,F2RL1,False,0.0187,0.0185,0.0968,0.4221,0.0426,0.0065,6.506,1.0,False,Epidermal tryptic KLK5 protease -> DRG PAR2,
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hPEP.SST,HPGDS,PTGDR2,True,1.2819,0.5,0.0014,0.0233,0.0419,0.0255,1.641,1.0,False,Mast PGD2 proxy (HPGDS) -> DRG CRTH2 (PTGDR2),
+Eccrine_to_DRG,Skin_Keratinocyte,hNP1,KLK14,F2RL1,False,0.0,0.0,0.0968,0.4221,0.0,0.0,0.0,1.0,False,Epidermal tryptic KLK14 protease -> DRG PAR2,
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hNP1,TPSB2,F2RL1,False,0.0,0.0,0.0968,0.4221,0.0,0.0,0.0,1.0,False,Mast tryptase-B2 -> DRG PAR2 (H1-refractory),
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hNP1,OSM,OSMR,False,0.0,0.0,2.8736,1.0,0.0,0.0,0.0,1.0,False,Mast Oncostatin M -> DRG OSMR (hPEP.SST/hNP2),
+Mast_to_DRG_NonHist,Skin_Dermal_Mast,hPEP.TRPV1/A1.2,NGF,NTRK1,False,0.0,0.0,1.9739,1.0,0.0,0.0,0.0,1.0,False,Mast NGF -> DRG TrkA thermal sensitization,
+DRG_to_Mast_Retrograde,hPEP.TRPV1/A1.2,Skin_Dermal_Mast,TAC1,MRGPRX2,False,2.8514,1.0,0.0,0.0,0.0,0.0,0.0,1.0,False,DRG Substance P (TAC1) -> Mast MRGPRX2 (10x dropout),
+DRG_to_Mast_Retrograde,hPEP.SST,Skin_Dermal_Mast,VIP,MRGPRX2,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,False,DRG VIP -> Mast MRGPRX2 (10x dropout),
+DRG_to_Mast_Retrograde,hPEP.TRPV1/A1.2,Skin_Dermal_Mast,ADCYAP1,MRGPRX2,False,1.2563,1.0,0.0,0.0,0.0,0.0,0.0,1.0,False,DRG PACAP (ADCYAP1) -> Mast MRGPRX2 (10x dropout),
+DRG_to_Mast_Retrograde,hPEP.TRPV1/A1.1,Skin_Dermal_Mast,CALCA,CALCRL_RAMP1,False,3.3941,1.0,0.0,0.0,0.0,0.0,0.0,1.0,False,DRG CGRP-alpha -> Mast obligate CALCRL+RAMP1 (0/10),
+DRG_to_Mast_Retrograde,hPEP.SST,Skin_Dermal_Mast,CALCB,CALCRL_RAMP1,False,3.4246,1.0,0.0,0.0,0.0,0.0,0.0,1.0,False,DRG CGRP-beta -> Mast obligate CALCRL+RAMP1 (0/10),
+DRG_to_Mast_Retrograde,hPEP.TRPV1/A1.2,Skin_Dermal_Mast,TAC1,TACR1,False,2.8514,1.0,0.0,0.0,0.0,0.0,0.0,1.0,False,DRG Substance P -> Mast NK1R,
+DRG_to_Mast_Retrograde,hPEP.SST,Skin_Dermal_Mast,VIP,VIPR2,False,0.0,0.0,0.2631,0.2,0.0,0.0,0.0,1.0,False,DRG VIP -> Mast VPAC2,

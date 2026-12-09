@@ -1,0 +1,410 @@
+{
+  "schema": "09-eccrine-neuro-rescue-openmm-md-config-v1.0",
+  "prod_ns": 20.0,
+  "n_targets": 12,
+  "total_ns_planned": 240.0,
+  "targets": [
+    {
+      "job_id": "S2_MRGPRX2_EP262",
+      "suite": "Suite2_MRGPRX2_vs_CHRM3_Screen",
+      "receptor": "MRGPRX2",
+      "ligand_name": "EP262",
+      "chembl_id": "CID_169218300",
+      "role": "Clinical_MRGPRX2_Antagonist",
+      "smiles": "O=C(N[C@@H]1CCC[C@H](Nc2cc(C(F)(F)F)nc3ccc(Cl)cc23)C1)c1cn(CC(F)(F)F)nc1Cl",
+      "smiles_source": "PubChem_stereospecific_SMILES",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -1.506,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 554.32,
+      "selection_reason": "Stereospecific EP262 clinical antagonist (Subpocket-2 clash relaxation test)",
+      "monitor_residue_groups": {
+        "subpocket1_e164_d184": [
+          164,
+          184
+        ],
+        "subpocket2_f239_f257": [
+          239,
+          257
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_MRGPRX2_R_ZINC3573",
+      "suite": "Suite2_MRGPRX2_vs_CHRM3_Screen",
+      "receptor": "MRGPRX2",
+      "ligand_name": "R_ZINC3573",
+      "chembl_id": "CHEMBL4297528",
+      "role": "MRGPRX2_Cocrystal_Ctrl",
+      "smiles": "CN(C)[C@@H]1CCN(c2cc(-c3ccccc3)nc3ccnn23)C1",
+      "smiles_source": "PDB_7S8O_stereospecific",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -2.794,
+      "topical_viable": true,
+      "bbb_excluded": false,
+      "mw": 307.4,
+      "selection_reason": "Cryo-EM co-crystal positive control (R)-ZINC-3573 (PDB 7S8O)",
+      "monitor_residue_groups": {
+        "subpocket1_e164_d184": [
+          164,
+          184
+        ],
+        "subpocket2_f239_f257": [
+          239,
+          257
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_MRGPRX2_Saracatinib",
+      "suite": "Suite2_MRGPRX2_vs_CHRM3_Screen",
+      "receptor": "MRGPRX2",
+      "ligand_name": "Saracatinib",
+      "chembl_id": "CHEMBL217092",
+      "role": "LINCS_AxisB1_Reverser",
+      "smiles": "CN1CCN(CCOc2cc(OC3CCOCC3)c3c(Nc4c(Cl)ccc5c4OCO5)ncnc3c2)CC1",
+      "smiles_source": "ChEMBL",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -3.229,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 542.04,
+      "selection_reason": "Top CHRM3-clean Axis B MRGPRX2 candidate (LINCS_AxisB1_Reverser, pIC50=6.55, dM3=+0.48)",
+      "monitor_residue_groups": {
+        "subpocket1_e164_d184": [
+          164,
+          184
+        ],
+        "subpocket2_f239_f257": [
+          239,
+          257
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_MRGPRX2_Baricitinib",
+      "suite": "Suite2_MRGPRX2_vs_CHRM3_Screen",
+      "receptor": "MRGPRX2",
+      "ligand_name": "Baricitinib",
+      "chembl_id": "CHEMBL2105759",
+      "role": "JAK_Oral",
+      "smiles": "CCS(=O)(=O)N1CC(CC#N)(n2cc(-c3ncnc4[nH]ccc34)cn2)C1",
+      "smiles_source": "ChEMBL_canonical_smiles",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -4.208,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 371.43,
+      "selection_reason": "Top CHRM3-clean Axis B MRGPRX2 candidate (JAK_Oral, pIC50=6.52, dM3=+0.24)",
+      "monitor_residue_groups": {
+        "subpocket1_e164_d184": [
+          164,
+          184
+        ],
+        "subpocket2_f239_f257": [
+          239,
+          257
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_MRGPRX2_CHEMBL503688",
+      "suite": "Suite2_MRGPRX2_vs_CHRM3_Screen",
+      "receptor": "MRGPRX2",
+      "ligand_name": "CHEMBL503688",
+      "chembl_id": "CHEMBL503688",
+      "role": "ChEMBL_MRGPRX2_Benchmark",
+      "smiles": "CC(C)[C@H]1C(=O)Nc2ccc(NCc3ccccc3)cc2-c2nc3cc(C(=O)N(C)C4CCN(C)CC4)ccc3n21",
+      "smiles_source": "ChEMBL_canonical_smiles",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -2.081,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 550.71,
+      "selection_reason": "Top experimental ChEMBL MRGPRX2 active (CHEMBL503688, pIC50=7.12)",
+      "monitor_residue_groups": {
+        "subpocket1_e164_d184": [
+          164,
+          184
+        ],
+        "subpocket2_f239_f257": [
+          239,
+          257
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_MRGPRX2_Salicylic_acid",
+      "suite": "Suite2_MRGPRX2_vs_CHRM3_Screen",
+      "receptor": "MRGPRX2",
+      "ligand_name": "Salicylic acid",
+      "chembl_id": "CHEMBL424",
+      "role": "AxisB2_Keratolytic_Topical",
+      "smiles": "O=C(O)c1ccccc1O",
+      "smiles_source": "ChEMBL_canonical_smiles",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -2.788,
+      "topical_viable": false,
+      "bbb_excluded": false,
+      "mw": 138.12,
+      "selection_reason": "Negative non-binder decoy control in MRGPRX2 (Salicylic acid)",
+      "monitor_residue_groups": {
+        "subpocket1_e164_d184": [
+          164,
+          184
+        ],
+        "subpocket2_f239_f257": [
+          239,
+          257
+        ]
+      },
+      "ionizable_dermal_caveat": true
+    },
+    {
+      "job_id": "S1_CHRM2_LY2119620",
+      "suite": "Suite1_Ternary_Muscarinic_PAM",
+      "receptor": "CHRM2_dICL3",
+      "ligand_name": "LY2119620",
+      "chembl_id": "CID_57664406",
+      "role": "Positive_Ctrl_M2_PAM_4MQT",
+      "smiles": "Cc1c(Cl)c(OCC(=O)N2CCN(C)CC2)nc2sc(C(=O)NC3CC3)c(N)c12",
+      "smiles_source": "PubChem_stereospecific_SMILES",
+      "co_ligand_name": "Acetylcholine",
+      "co_ligand_smiles": "CC(=O)OCC[N+](C)(C)C",
+      "is_ternary": true,
+      "potts_guy_log_kp": -4.053,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 437.95,
+      "selection_reason": "Cryo-EM positive control ternary PAM (PDB 4MQT: CHRM2+ACh+LY2119620)",
+      "monitor_residue_groups": {
+        "cand_to_vestibule": [
+          60,
+          63,
+          152,
+          157,
+          161,
+          224,
+          228,
+          233,
+          236,
+          240
+        ],
+        "cand_to_orthosteric": [
+          83,
+          84,
+          218
+        ],
+        "ach_to_orthosteric": [
+          83,
+          84,
+          218
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S1_CHRM3_LY2119620",
+      "suite": "Suite1_Ternary_Muscarinic_PAM",
+      "receptor": "CHRM3_dICL3",
+      "ligand_name": "LY2119620",
+      "chembl_id": "CID_57664406",
+      "role": "Positive_Ctrl_M2_PAM_4MQT",
+      "smiles": "Cc1c(Cl)c(OCC(=O)N2CCN(C)CC2)nc2sc(C(=O)NC3CC3)c(N)c12",
+      "smiles_source": "PubChem_stereospecific_SMILES",
+      "co_ligand_name": "Acetylcholine",
+      "co_ligand_smiles": "CC(=O)OCC[N+](C)(C)C",
+      "is_ternary": true,
+      "potts_guy_log_kp": -4.053,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 437.95,
+      "selection_reason": "Paired CHRM3+ACh+LY2119620 ternary allosteric reference",
+      "monitor_residue_groups": {
+        "cand_to_vestibule": [
+          60,
+          63,
+          151,
+          157,
+          161,
+          226,
+          230,
+          235,
+          238,
+          242
+        ],
+        "cand_to_orthosteric": [
+          83,
+          84,
+          220
+        ],
+        "ach_to_orthosteric": [
+          83,
+          84,
+          220
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S1_CHRM3_CHEMBL149484",
+      "suite": "Suite1_Ternary_Muscarinic_PAM",
+      "receptor": "CHRM3_dICL3",
+      "ligand_name": "CHEMBL149484",
+      "chembl_id": "CHEMBL149484",
+      "role": "ChEMBL_CHRM3_selective",
+      "smiles": "COc1cccc(CN2CCC(NC(=O)[C@](O)(c3ccccc3)[C@@H]3CCC(F)(F)C3)CC2)c1",
+      "smiles_source": "ChEMBL_canonical_smiles",
+      "co_ligand_name": "Acetylcholine",
+      "co_ligand_smiles": "CC(=O)OCC[N+](C)(C)C",
+      "is_ternary": true,
+      "potts_guy_log_kp": -2.607,
+      "topical_viable": true,
+      "bbb_excluded": true,
+      "mw": 458.55,
+      "selection_reason": "Top vestibule-valid CHRM3-preferring ternary modulator (CHEMBL149484, dM3-M2=+0.27)",
+      "monitor_residue_groups": {
+        "cand_to_vestibule": [
+          60,
+          63,
+          151,
+          157,
+          161,
+          226,
+          230,
+          235,
+          238,
+          242
+        ],
+        "cand_to_orthosteric": [
+          83,
+          84,
+          220
+        ],
+        "ach_to_orthosteric": [
+          83,
+          84,
+          220
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S1_CHRM2_CHEMBL149484",
+      "suite": "Suite1_Ternary_Muscarinic_PAM",
+      "receptor": "CHRM2_dICL3",
+      "ligand_name": "CHEMBL149484",
+      "chembl_id": "CHEMBL149484",
+      "role": "ChEMBL_CHRM3_selective",
+      "smiles": "COc1cccc(CN2CCC(NC(=O)[C@](O)(c3ccccc3)[C@@H]3CCC(F)(F)C3)CC2)c1",
+      "smiles_source": "ChEMBL_canonical_smiles",
+      "co_ligand_name": "Acetylcholine",
+      "co_ligand_smiles": "CC(=O)OCC[N+](C)(C)C",
+      "is_ternary": true,
+      "potts_guy_log_kp": -2.607,
+      "topical_viable": true,
+      "bbb_excluded": true,
+      "mw": 458.55,
+      "selection_reason": "Paired cardiac CHRM2+ACh off-target trajectory (CHEMBL149484)",
+      "monitor_residue_groups": {
+        "cand_to_vestibule": [
+          60,
+          63,
+          152,
+          157,
+          161,
+          224,
+          228,
+          233,
+          236,
+          240
+        ],
+        "cand_to_orthosteric": [
+          83,
+          84,
+          218
+        ],
+        "ach_to_orthosteric": [
+          83,
+          84,
+          218
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_PAR2_AZ8838",
+      "suite": "Suite2B_PAR2_NeuroCutaneous",
+      "receptor": "PAR2_F2RL1",
+      "ligand_name": "AZ8838",
+      "chembl_id": "CID_132117112",
+      "role": "PAR2_Cocrystal_5NDD_Ctrl",
+      "smiles": "CCCc1cc(F)ccc1C(O)c1ncc[nH]1",
+      "smiles_source": "PubChem_stereospecific_SMILES",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -2.315,
+      "topical_viable": true,
+      "bbb_excluded": false,
+      "mw": 234.27,
+      "selection_reason": "Experimental X-ray co-crystal positive control (PDB 5NDD: AZ8838 @ PAR2)",
+      "monitor_residue_groups": {
+        "par2_allosteric_pocket": [
+          120,
+          192,
+          274,
+          275,
+          290
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    },
+    {
+      "job_id": "S2_PAR2_AZ3451",
+      "suite": "Suite2B_PAR2_NeuroCutaneous",
+      "receptor": "PAR2_F2RL1",
+      "ligand_name": "AZ3451",
+      "chembl_id": "CID_126961335",
+      "role": "PAR2_Allosteric_Antagonist",
+      "smiles": "C[C@@H](C1CCCCC1)n1c(-c2cc3c(cc2Br)OCO3)nc2cc(C(=O)Nc3ccc(C#N)cc3)ccc21",
+      "smiles_source": "PubChem_stereospecific_SMILES",
+      "co_ligand_name": null,
+      "co_ligand_smiles": null,
+      "is_ternary": false,
+      "potts_guy_log_kp": -0.91,
+      "topical_viable": false,
+      "bbb_excluded": true,
+      "mw": 571.48,
+      "selection_reason": "Allosteric PAR2 antagonist clinical benchmark (AZ3451)",
+      "monitor_residue_groups": {
+        "par2_allosteric_pocket": [
+          120,
+          192,
+          274,
+          275,
+          290
+        ]
+      },
+      "ionizable_dermal_caveat": false
+    }
+  ]
+}

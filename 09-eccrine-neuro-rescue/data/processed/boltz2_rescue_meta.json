@@ -1,0 +1,9 @@
+{
+  "boltz_version": "2.2.1",
+  "gpu_name": "NVIDIA L4",
+  "gpu_vram_gib": 22.03,
+  "gpu_compute_capability": "8.9",
+  "has_cuequivariance": true,
+  "use_no_kernels": false,
+  "pytorch_version": "2.14.1+cu130"
+}
