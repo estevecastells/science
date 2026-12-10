@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Interventions Audit in Urticaria (10, v2.0) — Evidence Pyramid, Oral PK Guillotine, FAERS Forensics &amp; 4-Target GPU Boltz-2</title>
+  <meta name="description" content="Multi-modal open-science audit of 41 accessible interventions in cholinergic and chronic spontaneous urticaria: live PubMed/adjudicated CT.gov evidence pyramid (164 PMIDs), unified Ki-priority Oral Bioavailability Guillotine & Cleek–Bunge/Higuchi dermal bypass (31 compounds), 21.05M openFDA FAERS + Union-Find 909-case hypohidrosis forensics, and 84 calibrated 4-target GPU Boltz-2 (--use_potentials) structures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F4F6;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --line: #E5E7EB;
+      --line-strong: #CBD5E1;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --danger: #BE123C;
+      --danger-soft: #FFE4E6;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand a { color: var(--ink-muted); text-decoration: none; font-size: 13px; font-weight: 500; }
+    .brand a:hover { color: var(--accent); }
+    .brand-sep { color: var(--line-strong); }
+    .brand-id { font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-link {
+      font-size: 12.5px; font-weight: 600; color: var(--ink); text-decoration: none;
+      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong);
+      background: var(--surface); transition: all 0.15s; cursor: pointer;
+    }
+    .btn-link:hover { background: var(--surface-alt); border-color: var(--ink-muted); }
+    .btn-link.primary { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .btn-link.primary:hover { background: #115E59; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 24px 72px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 2rem; line-height: 1.18; font-weight: 600; margin: 0 0 10px;
+      color: var(--ink); letter-spacing: -0.015em;
+    }
+    .hero-lead { color: var(--ink-muted); max-width: 960px; margin: 0 0 16px; font-size: 15px; }
+    .disclaimer {
+      background: var(--warn-soft); border: 1px solid #FCD34D; color: #78350F;
+      border-radius: 8px; padding: 10px 14px; font-size: 12.8px; margin-bottom: 18px;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    }
+    .kpi {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    }
+    .kpi-val {
+      font-family: "JetBrains Mono", monospace; font-size: 1.32rem; font-weight: 700;
+      color: var(--ink); display: block;
+    }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.danger { color: var(--danger); }
+    .kpi-lbl { font-size: 11.8px; color: var(--ink-muted); display: block; margin-top: 2px; line-height: 1.35; }
+
+    .tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--line-strong);
+      margin: 22px 0 20px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent; border: none; border-bottom: 2.5px solid transparent;
+      padding: 10px 14px; font-family: inherit; font-size: 13.5px; font-weight: 600;
+      color: var(--ink-muted); cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .card h2 {
+      font-family: "Newsreader", Georgia, serif; font-size: 1.36rem; margin: 0 0 8px; color: var(--ink);
+    }
+    .card h3 { font-size: 1rem; margin: 14px 0 8px; color: var(--ink); }
+    .muted { color: var(--ink-muted); font-size: 13.4px; }
+
+    .controls-row {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 14px;
+    }
+    input[type="text"], select {
+      padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 6px;
+      font-family: inherit; font-size: 13.2px; background: var(--surface); color: var(--ink);
+    }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+    th {
+      background: #0F172A; color: #FFF; font-weight: 600; text-align: left;
+      padding: 9px 10px; white-space: nowrap; position: sticky; top: 0;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    tbody tr:hover { background: #F0FDFA; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-teal { background: var(--accent-soft); color: var(--accent); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-amber { background: var(--warn-soft); color: var(--warn); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-slate { background: var(--surface-alt); color: #334155; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .sim-box {
+      background: #F8FAFC; border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px;
+    }
+    .sim-meter {
+      height: 12px; border-radius: 999px; background: #E2E8F0; overflow: hidden; margin: 6px 0 4px;
+    }
+    .sim-fill { height: 100%; transition: width 0.2s; }
+
+    #viewer3d {
+      width: 100%; height: 480px; position: relative; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: #0B1120; overflow: hidden;
+    }
+    .fig-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .fig-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+    }
+    .fig-card img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+    .fig-cap { font-size: 13px; color: var(--ink-muted); margin-top: 8px; }
+    a.pmid-link { color: var(--blue); text-decoration: none; font-family: "JetBrains Mono", monospace; font-size: 11.5px; }
+    a.pmid-link:hover { text-decoration: underline; }
+    footer {
+      margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px;
+      font-size: 12.5px; color: var(--ink-muted); text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../">&larr; Open Science Lab</a>
+        <span class="brand-sep">/</span>
+        <span class="brand-id">10-urticaria-accessible-interventions-audit · v2.0</span>
+      </div>
+      <div class="top-links">
+        <a class="btn-link primary" href="https://github.com/estevecastells/science/blob/main/10-urticaria-accessible-interventions-audit/Urticaria_Accessible_Interventions_Audit_Preprint.pdf" target="_blank" rel="noopener">Preprint PDF</a>
+        <a class="btn-link" href="https://github.com/estevecastells/science/tree/main/10-urticaria-accessible-interventions-audit" target="_blank" rel="noopener">GitHub Code &amp; Data</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">Open Science Investigation 10 · Clinical Pharmacology · PK Modeling · FAERS Forensics · GPU Boltz-2</div>
+      <h1>Accessible Interventions Audit in Cholinergic &amp; Chronic Spontaneous Urticaria</h1>
+      <p class="hero-lead">
+        A brutally honest, multi-modal open-science audit separating reproducible clinical &amp; pharmacokinetic signal from supplement marketing across
+        <strong>41 non-pharmacological protocols, micronutrients, dietary phytochemicals, herbal bioactives, and OTC/pharmacy drugs</strong>—combining live PubMed &amp; programmatically adjudicated ClinicalTrials.gov evidence synthesis,
+        the unified <code>Ki</code>-priority <strong>Oral Bioavailability Guillotine</strong> + Cleek–Bunge/Higuchi dermal bypass, a complete 909-case Union-Find <strong>openFDA FAERS</strong> duplicate-chain forensic audit,
+        and <strong>84 calibrated 4-target GPU <code>Boltz-2 v2.2.1</code> (<code>--use_potentials</code>)</strong> complexes.
+      </p>
+      <div class="disclaimer">
+        <strong>Research &amp; Educational Scope Only:</strong> This interactive atlas presents public biomedical datasets, computational pharmacokinetic calculations, pharmacovigilance disproportionality, and structural modeling. It is strictly open-science research software—not medical advice, diagnosis, or prescribing guidance.
+      </div>
+      <div class="kpi-grid" id="hero-kpis"></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-matrix">1. Master Research Matrix</button>
+      <button class="tab-btn" data-tab="tab-evidence">2. Evidence Pyramid (CSU vs. CholU)</button>
+      <button class="tab-btn" data-tab="tab-pk">3. Oral Guillotine &amp; Topical Simulator</button>
+      <button class="tab-btn" data-tab="tab-faers">4. Silent Aggravators &amp; CHRM3 Paradox</button>
+      <button class="tab-btn" data-tab="tab-3d">5. 3D Boltz-2 Atlas (4 Targets)</button>
+      <button class="tab-btn" data-tab="tab-figs">6. Publication Figures</button>
+    </nav>
+
+    <!-- TAB 1: MASTER MATRIX -->
+    <section id="tab-matrix" class="tab-panel active">
+      <div class="card">
+        <h2>Master 4-Modal Evidence &amp; PK Audit Matrix (n = 41 Interventions)</h2>
+        <p class="muted">Every intervention triangulated across live PubMed/adjudicated CT.gov human evidence, Oral &amp; Cleek–Bunge/Higuchi Topical PK exposure margins, live ChEMBL/FAERS sweat-safety forensics, and 4-target GPU Boltz-2 scores.</p>
+        <div class="controls-row">
+          <input type="text" id="m-search" placeholder="Filter by intervention name or mechanism..." style="min-width:260px;" />
+          <select id="m-cat"><option value="ALL">All Categories</option></select>
+          <select id="m-tier"><option value="ALL">All Research Tiers</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Intervention</th>
+                <th>Category</th>
+                <th>Research Tier (Non-Clinical)</th>
+                <th>CSU PubMed (RCT/MA)</th>
+                <th>CholU PubMed (RCT)</th>
+                <th>OEM Oral</th>
+                <th>OEM Top (Aq)</th>
+                <th>CHRM3 Ki</th>
+                <th>Key Flags &amp; Scope Notes</th>
+              </tr>
+            </thead>
+            <tbody id="master-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVIDENCE PYRAMID -->
+    <section id="tab-evidence" class="tab-panel">
+      <div class="card">
+        <h2>The Translational Chasm: Preclinical Mast-Cell Bench vs. Human CSU vs. Human CholU</h2>
+        <p class="muted" id="ev-summary-text"></p>
+        <div class="controls-row">
+          <input type="text" id="ev-search" placeholder="Search intervention or PMID..." style="min-width:260px;" />
+          <select id="ev-cat"><option value="ALL">All Categories</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Intervention</th>
+                <th>Category</th>
+                <th>Bench Mast-Cell / MRGPRX2</th>
+                <th>Human CSU (RCT/MA)</th>
+                <th>Human CholU (RCT)</th>
+                <th>Adjud. CT.gov (CSU / CholU)</th>
+                <th>Verified PubMed Citations</th>
+              </tr>
+            </thead>
+            <tbody id="ev-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ORAL GUILLOTINE & TOPICAL SIMULATOR -->
+    <section id="tab-pk" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Interactive Oral-vs.-Topical Exposure Simulator</h2>
+          <p class="muted">Strictly enforces <strong>Higuchi thermodynamic saturation</strong> (Delaney ESOL <code>S_aq</code>, activity ≤ 1) &amp; <strong>Cleek–Bunge</strong> series skin permeability (<code>Kp_sc + Kp_pol</code> in series with viable epidermis <code>Kp_ve</code>, skin <code>pH 5.5</code>, <code>CL_cap = 1.08 cm/h</code>). Also reports cosolvent-enhancer ceiling.</p>
+          <div class="sim-box">
+            <div class="controls-row" style="margin-top:0;">
+              <label for="sim-comp"><strong>Compound:</strong></label>
+              <select id="sim-comp" style="min-width:230px;"></select>
+            </div>
+            <div style="margin:10px 0;">
+              <label>Oral Exposure Multiplier: <strong class="mono" id="sim-oral-mult-lbl">1.0×</strong> (Ref: <span class="mono" id="sim-std-dose">—</span>)</label><br/>
+              <input type="range" id="sim-oral-mult" min="0.5" max="10" step="0.5" value="1" style="width:100%;" />
+            </div>
+            <div style="margin:10px 0;">
+              <label>Applied Topical Loading: <strong class="mono" id="sim-top-pct-lbl">1.0%</strong> w/v (strictly clamped at vehicle saturation!)</label><br/>
+              <input type="range" id="sim-top-pct" min="0.05" max="5.0" step="0.05" value="1.0" style="width:100%;" />
+            </div>
+            <div id="sim-output" style="margin-top:12px;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>PK Guillotine Statistical Summary</h2>
+          <div id="pk-stats-box" class="muted"></div>
+          <h3>Physicochemical Rules of the Dermal Bypass</h3>
+          <ul class="muted">
+            <li><strong>Oral Bioavailability Guillotine:</strong> Phase-II UGT/SULT gut-wall &amp; hepatic first-pass metabolism leaves unconjugated parent flavones/curcuminoids <code>80×–50,000×</code> below experimental mast-cell <code>IC50</code>.</li>
+            <li><strong>Cleek–Bunge + Higuchi Bypass:</strong> Neutral, low-MW (<code>&lt;250 Da</code>), low-TPSA (<code>&lt;60 Å²</code>) terpenes like <code>L-Menthol</code> leap <code>~349×</code> under pure aqueous equilibrium (<code>OEM_top,aq = 0.45</code>) and <code>~1,328×</code> in hydroalcoholic gel (<code>1.71</code>), while high-cLogP oral drugs (<code>Montelukast</code>, <code>EP262</code>) correctly remain oral-only.</li>
+            <li><strong>Dual-Route Barrier:</strong> 13/14 dietary phytochemicals &amp; herbals plus <code>Cromolyn</code> fail <em>both</em> oral and pure aqueous topical passive delivery.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Complete Oral &amp; Topical Pharmacokinetic Audit Table (n = 31 Compounds)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Compound</th>
+                <th>Target</th>
+                <th>Ki/IC50 (µM)</th>
+                <th>Oral Cmax,u (µM)</th>
+                <th>OEM Oral</th>
+                <th>OEM Top (Aq)</th>
+                <th>OEM Top (Enh.)</th>
+                <th>MW / TPSA</th>
+                <th>PAINS</th>
+                <th>PK Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="pk-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SILENT AGGRAVATORS & DUPLICATE-CHAIN FORENSICS -->
+    <section id="tab-faers" class="tab-panel">
+      <div class="card">
+        <h2>Silent Aggravator Atlas &amp; 909-Case FAERS Hypohidrosis Forensics (21.05M openFDA FAERS)</h2>
+        <div id="faers-headline" class="muted"></div>
+        <div class="controls-row">
+          <input type="text" id="faers-search" placeholder="Search everyday drug (e.g. codeine, ibuprofen, diphenhydramine, oxybutynin, bilastine)..." style="min-width:300px;" />
+          <select id="faers-grp"><option value="ALL">All Pharmacological Groups</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Drug</th>
+                <th>Group</th>
+                <th>FAERS N (pPS)</th>
+                <th>Urticaria ROR (95% CI)</th>
+                <th>Crude Hypo (a)</th>
+                <th>Dedup PS (Ther / OD)</th>
+                <th>Dry / Hyper ROR</th>
+                <th>ChEMBL CHRM3 Ki</th>
+                <th>Mechanistic Role</th>
+              </tr>
+            </thead>
+            <tbody id="faers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 3D BOLTZ-2 ATLAS -->
+    <section id="tab-3d" class="tab-panel">
+      <div class="grid-2" style="grid-template-columns: 1.35fr 1fr;">
+        <div class="card">
+          <h2>Interactive 3D Protein-Ligand Viewer (<code>Boltz-2 v2.2.1 --use_potentials</code>)</h2>
+          <p class="muted">Live atomic coordinates from our archived 84-complex Colab L4 GPU screen across 4 verified human receptors (<code>MRGPRX2</code>, <code>CHRM3_dICL3</code>, <code>HRH1_dICL3</code>, <code>TRPM8_TM</code>).</p>
+          <div class="controls-row">
+            <select id="sel-3d" style="flex:1; min-width:260px;"></select>
+            <button class="btn-link" id="btn-spin">Toggle Spin</button>
+            <button class="btn-link" id="btn-surf">Toggle Surface</button>
+            <button class="btn-link" id="btn-reset">Reset</button>
+          </div>
+          <div id="viewer3d"></div>
+          <div id="info-3d" class="muted" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <h2>ChEMBL Calibration &amp; 3D Stereochemistry Audit</h2>
+          <div id="boltz-cal-box" class="muted"></div>
+          <h3>Key Structural Takeaways</h3>
+          <ul class="muted" id="boltz-takeaways"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Complete 84-Complex 4-Target Boltz-2 Prediction &amp; Stereochemistry Table</h2>
+        <div class="controls-row">
+          <select id="b-rec"><option value="ALL">All 4 Receptors</option></select>
+          <input type="text" id="b-search" placeholder="Filter ligand..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Receptor</th>
+                <th>Ligand</th>
+                <th>Role</th>
+                <th>Boltz-2 pIC50</th>
+                <th>Bind Prob</th>
+                <th>ChEMBL Exp pAct</th>
+                <th>Ligand ipTM</th>
+                <th>Pocket Min (Å)</th>
+                <th>Clashes &lt;2Å</th>
+                <th>3D Stereo Audit</th>
+              </tr>
+            </thead>
+            <tbody id="boltz-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PUBLICATION FIGURES -->
+    <section id="tab-figs" class="tab-panel">
+      <div class="card">
+        <h2>Publication-Quality Figures (300 DPI)</h2>
+        <p class="muted">All 6 figures rendered directly from processed Modules 01–05 JSON outputs and embedded in the compiled Preprint PDF.</p>
+        <div class="fig-grid" id="figs-gallery"></div>
+      </div>
+    </section>
+
+    <footer>
+      Open Science Lab · <code>estevecastells/science</code> · Strictly research &amp; educational scope (MIT License) · All raw &amp; processed provenance verifiable on GitHub.
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+    let DATA = null;
+    let viewer = null;
+    let spinning = false;
+    let showSurface = false;
+
+    const TIER_BADGES = {
+      TIER_1_STRONG_CLINICAL_AND_PK: ["T1: Strong Clinical + PK", "b-green"],
+      TIER_1_STRONG_CSU_EXTRAPOLATED_CHOLU: ["T1: Strong CSU (Extrapol. CholU)", "b-teal"],
+      TIER_2_CSU_ADJUNCT_ZERO_CHOLU_RCT: ["T2: CSU Adjunct (0 CholU RCT)", "b-blue"],
+      TIER_2_MODEST_CSU_SUBSET_ZERO_CHOLU: ["T2: Modest CSU Subset (0 CholU)", "b-blue"],
+      TIER_2_ADJUNCT_WITH_SAFETY_CAVEAT: ["T2: Adjunct w/ Safety Caveat", "b-amber"],
+      TIER_3_CHOLU_OBSERVATIONAL_PROTOCOL: ["T3: CholU Observational Only", "b-blue"],
+      TIER_3_TOPICAL_PHYSICAL_BYPASS: ["T3: Topical / Physical Bypass", "b-teal"],
+      TIER_4_ORAL_GUILLOTINED_TOPICAL_HYPOTHESIS: ["T4: Oral Failed / Aq Top. Hypoth.", "b-amber"],
+      TIER_4_INSUFFICIENT_HUMAN_EVIDENCE: ["T4: Insufficient Human Evidence", "b-slate"],
+      TIER_5_PK_BARRIER_BENCHMARK: ["T5: PK Barrier Neg. Benchmark", "b-slate"],
+      TIER_5_ORAL_AND_TOPICAL_GUILLOTINED: ["T5: Dual-Route Guillotined Myth", "b-red"],
+      CAUTION_PARADOX_CHRM3_LIABILITY: ["CAUTION: High CHRM3 Occupancy", "b-red"],
+      REFERENCE_SPECIALIST_ANCHOR: ["Specialist Rx Reference Anchor", "b-slate"]
+    };
+
+    const FIG_CAPTIONS = {
+      "fig01_evidence_pyramid_csu_vs_cholu.png": "Figure 1. Live PubMed & programmatically adjudicated ClinicalTrials.gov evidence synthesis across 41 accessible urticaria interventions exposing the 14/14 phytochemical translational cliff (0 CSU/CholU RCTs, 0 CT.gov trials) and paired CSU > CholU gap.",
+      "fig02_oral_bioavailability_guillotine.png": "Figure 2. The Oral Bioavailability Guillotine: human unbound oral plasma Cmax vs. live ChEMBL Ki-priority target potency across 30 oral compounds (0/14 phytochemicals reach OEM_oral >= 0.1; 9/9 approved oral drugs >= 1.40; 6/14 phytochemicals trigger RDKit PAINS alerts).",
+      "fig03_oral_vs_topical_dermal_bypass.png": "Figure 3. Cleek–Bunge series skin permeability (stratum corneum + polar shunt + viable epidermis) and Higuchi thermodynamic aqueous equilibrium (Delaney ESOL S_aq, activity <= 1, CL_cap = 1.08 cm/h) quadrant.",
+      "fig04_silent_aggravators_and_sedating_paradox.png": "Figure 4. Silent Aggravator Atlas (MRGPRX2 & COX-1 primers vs. non-topiramate controls) and complete 909-case FAERS Union-Find duplicate-chain forensics (909→713 clusters) showing Pure M3 antimuscarinic sweat suppression (OR=21.9×; role-matched 18.8×) vs. honest null 1st-gen H1 therapeutic signal after collapsing the 10-manufacturer Phillips-2014 overdose chain.",
+      "fig05_boltz2_4target_structural_triangulation.png": "Figure 5. Calibrated 4-target GPU Boltz-2 v2.2.1 (--use_potentials) structural audit across 84 complexes: empirical ChEMBL calibration on HRH1 & CHRM3 (TRPM8_TM monomer exploratory, WS-12 9.23 Å off-pocket), HRH1 vs. CHRM3 regression-to-mean, and 4-target pIC50 matrix (exposing EP262 P=0.17 miss vs. Metformin).",
+      "fig06_master_accessible_research_matrix.png": "Figure 6. Master multi-modal research evidence matrix across all 41 accessible interventions integrating clinical tiers, oral/topical Higuchi PK margins, clinical CHRM3 occupancy, and safety/scope flags."
+    };
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function fmtNum(v, dec) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      return Number(v).toFixed(dec);
+    }
+
+    function fmtOem(v) {
+      if (v === null || v === undefined) return "—";
+      if (v >= 10) return v.toFixed(1);
+      if (v >= 0.01) return v.toFixed(2);
+      return v.toFixed(4);
+    }
+
+    function initTabs() {
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          const target = document.getElementById(btn.getAttribute("data-tab"));
+          if (target) target.classList.add("active");
+          if (btn.getAttribute("data-tab") === "tab-3d" && viewer) {
+            setTimeout(function () { viewer.resize(); viewer.render(); }, 80);
+          }
+        });
+      });
+    }
+
+    function renderHero() {
+      const hm = DATA.headline_metrics;
+      const eg = DATA.evidence_gap_stats;
+      const m3th = DATA.faers_stats.pure_m3_antimuscarinics_vs_second_gen_h1_therapeutic_all_role_denom;
+      const menth = DATA.pk_guillotine_stats.menthol_oral_vs_topical_oem;
+      const cards = [
+        { val: hm.n_interventions_audited + " / " + hm.n_verified_pmids, cls: "accent", lbl: "Accessible interventions audited & verified PubMed PMIDs" },
+        { val: "0 / " + eg.phytochemicals_n, cls: "danger", lbl: "Dietary phytochemicals passing Oral Guillotine (OEM >= 0.1) or CholU RCTs" },
+        { val: menth.topical_aq_bypass_fold_gain + "×", cls: "accent", lbl: "L-Menthol Higuchi aq dermal gain (" + menth.topical_enhancer_bypass_fold_gain + "× in hydroalcoholic gel)" },
+        { val: m3th.odds_ratio.toFixed(1) + "×", cls: "danger", lbl: "Pure M3 blockers vs. 2nd-Gen H1 therapeutic hypohidrosis OR (1st-gen H1 null after Phillips-2014 dedup!)" },
+        { val: hm.boltz2_complexes_audited + " CIFs", cls: "accent", lbl: "Calibrated 4-target GPU Boltz-2 (--use_potentials) structures archived" },
+        { val: hm.boltz2_stereo_preserved_pct.toFixed(1) + "%", cls: "accent", lbl: "3D stereochemistry preserved (" + hm.boltz2_stereo_preserved_n + "/" + hm.boltz2_stereo_total_n + " chiral complexes)" }
+      ];
+      document.getElementById("hero-kpis").innerHTML = cards.map(function (c) {
+        return '<div class="kpi"><span class="kpi-val ' + c.cls + '">' + esc(c.val) + '</span><span class="kpi-lbl">' + esc(c.lbl) + '</span></div>';
+      }).join("");
+    }
+
+    function renderMaster() {
+      const rows = DATA.master_interventions;
+      const cats = Array.from(new Set(rows.map(function (r) { return r.category; })));
+      const tiers = Array.from(new Set(rows.map(function (r) { return r.research_tier; })));
+      const catSel = document.getElementById("m-cat");
+      cats.forEach(function (c) { catSel.innerHTML += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+      const tierSel = document.getElementById("m-tier");
+      tiers.forEach(function (t) {
+        const meta = TIER_BADGES[t] || [t, "b-slate"];
+        tierSel.innerHTML += '<option value="' + esc(t) + '">' + esc(meta[0]) + '</option>';
+      });
+
+      function draw() {
+        const q = document.getElementById("m-search").value.toLowerCase();
+        const cf = catSel.value;
+        const tf = tierSel.value;
+        const filt = rows.filter(function (r) {
+          if (cf !== "ALL" && r.category !== cf) return false;
+          if (tf !== "ALL" && r.research_tier !== tf) return false;
+          if (q && !(r.name.toLowerCase().includes(q) || r.primary_mechanism.toLowerCase().includes(q) || r.research_rationale.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        document.getElementById("master-tbody").innerHTML = filt.map(function (r) {
+          const tb = TIER_BADGES[r.research_tier] || [r.research_tier, "b-slate"];
+          const ooCls = r.oem_oral == null ? "" : (r.oem_oral >= 1 ? "b-green" : (r.oem_oral >= 0.1 ? "b-amber" : "b-red"));
+          const otCls = r.oem_topical == null ? "" : (r.oem_topical >= 1 ? "b-teal" : (r.oem_topical >= 0.1 ? "b-amber" : "b-red"));
+          const flags = (r.safety_and_scope_flags || []).slice(0, 3).map(function (f) {
+            return '<span class="badge b-slate" style="margin:1px;">' + esc(f.replace(/_/g, " ")) + '</span>';
+          }).join(" ");
+          const m3Str = r.chembl_chrm3_nM == null ? "—" : (r.chembl_chrm3_nM.toFixed(1) + " nM" + (r.chrm3_unbound_occupancy_ratio != null ? " (" + ((r.chrm3_unbound_occupancy_ratio / (1 + r.chrm3_unbound_occupancy_ratio)) * 100).toFixed(1) + "% occ)" : ""));
+          return '<tr>' +
+            '<td><strong>' + esc(r.name) + '</strong><div class="muted" style="font-size:11.5px;">' + esc(r.primary_mechanism) + '</div></td>' +
+            '<td>' + esc(r.category) + '</td>' +
+            '<td><span class="badge ' + tb[1] + '">' + esc(tb[0]) + '</span></td>' +
+            '<td class="mono">' + r.pubmed_csu_total + ' (' + r.pubmed_csu_rct_ma + ')</td>' +
+            '<td class="mono">' + r.pubmed_cholu_total + ' (' + r.pubmed_cholu_rct + ')</td>' +
+            '<td class="mono">' + (r.oem_oral == null ? "—" : '<span class="badge ' + ooCls + '">' + fmtOem(r.oem_oral) + '</span>') + '</td>' +
+            '<td class="mono">' + (r.oem_topical == null ? "—" : '<span class="badge ' + otCls + '">' + fmtOem(r.oem_topical) + '</span>') + '</td>' +
+            '<td class="mono">' + m3Str + '</td>' +
+            '<td>' + flags + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+      document.getElementById("m-search").addEventListener("input", draw);
+      catSel.addEventListener("change", draw);
+      tierSel.addEventListener("change", draw);
+      draw();
+    }
+
+    function renderEvidence() {
+      const eg = DATA.evidence_gap_stats;
+      document.getElementById("ev-summary-text").innerHTML =
+        'Across <strong>' + DATA.headline_metrics.n_interventions_audited + '</strong> interventions (<strong>' + DATA.headline_metrics.n_verified_pmids + '</strong> unique live-verified PMIDs), ' +
+        'all <strong>14/14 dietary phytochemicals &amp; herbals</strong> accumulated <strong>' + eg.phytochemicals_bench_mastcell_papers_total + '</strong> mast-cell/MRGPRX2 bench papers (median ' + eg.phytochemicals_bench_mastcell_papers_median + ') yet <strong>0 CSU RCTs, 0 CholU RCTs, and 0 adjudicated ClinicalTrials.gov trials</strong>. ' +
+        'Paired CSU vs. CholU publication asymmetry is massive (two-sided Wilcoxon <code>p = ' + eg.csu_vs_cholu_total_pubs_wilcoxon_p_two_sided.toExponential(2) + '</code>). ClinicalTrials.gov entries are programmatically adjudicated as INTERVENTIONAL trials testing the target intervention (eliminating biologic and rescue-medication false positives).';
+
+      const rows = DATA.evidence_interventions;
+      const catSel = document.getElementById("ev-cat");
+      Array.from(new Set(rows.map(function (r) { return r.category; }))).forEach(function (c) {
+        catSel.innerHTML += '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+      });
+      function draw() {
+        const q = document.getElementById("ev-search").value.toLowerCase();
+        const cf = catSel.value;
+        const filt = rows.filter(function (r) {
+          if (cf !== "ALL" && r.category !== cf) return false;
+          if (q && !(r.name.toLowerCase().includes(q) || (r.top_pmids || []).join(" ").includes(q))) return false;
+          return true;
+        });
+        document.getElementById("ev-tbody").innerHTML = filt.map(function (r) {
+          const pmids = (r.verified_citations || []).slice(0, 3).map(function (c) {
+            return '<a class="pmid-link" href="https://pubmed.ncbi.nlm.nih.gov/' + esc(c.pmid) + '/" target="_blank" rel="noopener">PMID:' + esc(c.pmid) + '</a>';
+          }).join(" · ");
+          return '<tr>' +
+            '<td><strong>' + esc(r.name) + '</strong></td>' +
+            '<td>' + esc(r.category) + '</td>' +
+            '<td class="mono">' + r.pubmed_mastcell_mrgprx2 + '</td>' +
+            '<td class="mono">' + r.pubmed_csu_total + ' (' + r.pubmed_csu_rct_ma + ' RCT/MA)</td>' +
+            '<td class="mono">' + r.pubmed_cholu_total + ' (' + r.pubmed_cholu_rct + ' RCT)</td>' +
+            '<td class="mono">' + r.ctgov_csu_trials + ' / ' + r.ctgov_cholu_trials + '</td>' +
+            '<td>' + (pmids || '<span class="muted">None indexed</span>') + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+      document.getElementById("ev-search").addEventListener("input", draw);
+      catSel.addEventListener("change", draw);
+      draw();
+    }
+
+    function renderPK() {
+      const comps = DATA.pk_compounds;
+      const pkst = DATA.pk_guillotine_stats;
+      const menth = pkst.menthol_oral_vs_topical_oem;
+      document.getElementById("pk-stats-box").innerHTML =
+        '<p><strong>Approved Oral Urticaria Drugs (n=9):</strong> median <code>OEM_oral = ' + pkst.approved_oral_drugs_median_oem_oral.toFixed(2) + '</code> (9/9 &ge; 1.40).<br/>' +
+        '<strong>Dietary Phytochemicals &amp; Herbals (n=14):</strong> median <code>OEM_oral = ' + pkst.phytochemicals_median_oem_oral.toFixed(5) + '</code> (<strong>0/14</strong> reach &ge;0.1; two-sided Mann-Whitney <code>p = ' + pkst.mannwhitney_drug_vs_phyto_p_two_sided.toExponential(2) + '</code>; <strong>' + pkst.phytochemicals_pains_alerts_n + '/14</strong> RDKit PAINS alerts).<br/>' +
+        '<strong>Cleek–Bunge + Higuchi Topical Bypass (&ge;0.1):</strong> <code>L-Menthol</code> achieves <code>OEM_top,aq = ' + menth.oem_topical_aq.toFixed(2) + '</code> (' + menth.topical_aq_bypass_fold_gain + '× aq bypass; <code>' + menth.oem_topical_enhancer.toFixed(2) + '</code> / ' + menth.topical_enhancer_bypass_fold_gain + '× in hydroalcoholic gel). Only <strong>' + pkst.phytochemicals_topical_aq_ge_0p1_n + '/14</strong> phytochemicals (<code>Paeonol 0.12</code>) reach &ge;0.1 under pure aqueous thermodynamic equilibrium (' + pkst.phytochemicals_topical_enhancer_ge_0p1_n + '/14 with cosolvent enhancers including phototoxic <code>Imperatorin</code>).</p>';
+
+      const sel = document.getElementById("sim-comp");
+      comps.forEach(function (c) {
+        sel.innerHTML += '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + esc(c.primary_target) + ')</option>';
+      });
+      sel.value = "menthol";
+
+      function updateSim() {
+        const c = comps.find(function (x) { return x.id === sel.value; }) || comps[0];
+        const mult = parseFloat(document.getElementById("sim-oral-mult").value);
+        const pct = parseFloat(document.getElementById("sim-top-pct").value);
+        document.getElementById("sim-oral-mult-lbl").textContent = mult.toFixed(1) + "×";
+        document.getElementById("sim-std-dose").textContent = c.oral_dose_display || (c.oral_dose_mg + " mg");
+        document.getElementById("sim-top-pct-lbl").textContent = pct.toFixed(2) + "%";
+
+        const simOral = c.oem_oral * mult;
+        // Exact Higuchi thermodynamic clamping against Delaney ESOL S_aq AND cosolvent cap!
+        const cApplied_mM = (pct * 10000.0) / c.mw;
+        const cDonorAq_mM = Math.min(cApplied_mM, c.esol_aq_sol_mM);
+        const satAq = cApplied_mM >= c.esol_aq_sol_mM;
+        const simTopAq = c.c_donor_mM > 0 ? (c.oem_topical * (cDonorAq_mM / c.c_donor_mM)) : 0.0;
+
+        const enhCap_mM = Math.max(c.sol_vehicle_mM_cap, c.esol_aq_sol_mM);
+        const cDonorEnh_mM = Math.min(cApplied_mM, enhCap_mM);
+        const satEnh = cApplied_mM >= enhCap_mM;
+        const simTopEnh = c.c_donor_enhancer_mM > 0 ? (c.oem_topical_enhancer * (cDonorEnh_mM / c.c_donor_enhancer_mM)) : 0.0;
+
+        const barOral = Math.min(100, Math.max(2, (Math.log10(Math.max(simOral, 1e-5)) + 5) / 6 * 100));
+        const barTopAq = Math.min(100, Math.max(2, (Math.log10(Math.max(simTopAq, 1e-5)) + 5) / 6 * 100));
+        const barTopEnh = Math.min(100, Math.max(2, (Math.log10(Math.max(simTopEnh, 1e-5)) + 5) / 6 * 100));
+        const colOral = simOral >= 1 ? "#15803D" : (simOral >= 0.1 ? "#D97706" : "#BE123C");
+        const colTopAq = simTopAq >= 1 ? "#0F766E" : (simTopAq >= 0.1 ? "#EA580C" : "#BE123C");
+        const colTopEnh = simTopEnh >= 1 ? "#0F766E" : (simTopEnh >= 0.1 ? "#EA580C" : "#BE123C");
+
+        const aqTag = satAq ? ' <span class="badge b-amber">SATURATED at ' + c.sol_aq_sat_pct_wv + '% w/v (S_aq=' + c.esol_aq_sol_mM.toFixed(3) + ' mM)</span>' : ' <span class="badge b-teal">Sub-saturated</span>';
+        const enhTag = satEnh ? ' <span class="badge b-slate">Capped at ' + c.sol_enhancer_sat_pct_wv + '% w/v (' + c.sol_vehicle_mM_cap + ' mM)</span>' : '';
+
+        document.getElementById("sim-output").innerHTML =
+          '<div><strong>Simulated Oral OEM:</strong> <span class="mono" style="color:' + colOral + ';font-weight:700;">' + fmtOem(simOral) + '</span> (Target ' + esc(c.primary_target) + ' Ki/IC50 = ' + c.primary_ic50_uM + ' µM)</div>' +
+          '<div class="sim-meter"><div class="sim-fill" style="width:' + barOral + '%;background:' + colOral + ';"></div></div>' +
+          '<div style="margin-top:10px;"><strong>Higuchi Aqueous Topical OEM (' + pct.toFixed(2) + '% w/v):</strong> <span class="mono" style="color:' + colTopAq + ';font-weight:700;">' + fmtOem(simTopAq) + '</span>' + aqTag + '</div>' +
+          '<div class="sim-meter"><div class="sim-fill" style="width:' + barTopAq + '%;background:' + colTopAq + ';"></div></div>' +
+          '<div style="margin-top:8px;"><strong>Cosolvent / Enhancer Ceiling (' + pct.toFixed(2) + '% w/v):</strong> <span class="mono" style="color:' + colTopEnh + ';font-weight:700;">' + fmtOem(simTopEnh) + '</span>' + enhTag + '</div>' +
+          '<div class="sim-meter"><div class="sim-fill" style="width:' + barTopEnh + '%;background:' + colTopEnh + ';"></div></div>' +
+          '<div class="muted" style="font-size:12px;margin-top:8px;"><strong>MW:</strong> ' + c.mw + ' Da · <strong>cLogP:</strong> ' + c.clogp + ' · <strong>TPSA:</strong> ' + c.tpsa + ' Å² · <strong>f_neut(pH 5.5):</strong> ' + c.f_neutral_ph55 + ' · <strong>Kp,eff:</strong> ' + c.kp_eff_cm_h.toExponential(2) + ' cm/h · <strong>PAINS:</strong> ' + (c.has_pains ? '<span class="badge b-red">YES</span>' : '<span class="badge b-green">Clean</span>') + '<br/><strong>PK Source:</strong> ' + esc(c.pk_source) + '</div>';
+      }
+      sel.addEventListener("change", updateSim);
+      document.getElementById("sim-oral-mult").addEventListener("input", updateSim);
+      document.getElementById("sim-top-pct").addEventListener("input", updateSim);
+      updateSim();
+
+      document.getElementById("pk-tbody").innerHTML = comps.map(function (c) {
+        const vCls = c.pk_verdict === "ORAL_VIABLE" ? "b-green" : (c.pk_verdict.includes("TOPICAL_VIABLE") ? "b-teal" : (c.pk_verdict.includes("BORDERLINE") ? "b-amber" : "b-red"));
+        return '<tr>' +
+          '<td><strong>' + esc(c.name) + '</strong></td>' +
+          '<td class="mono">' + esc(c.primary_target) + '</td>' +
+          '<td class="mono">' + c.primary_ic50_uM + '</td>' +
+          '<td class="mono">' + c.cmax_unbound_oral_uM.toExponential(2) + '</td>' +
+          '<td class="mono"><strong>' + fmtOem(c.oem_oral) + '</strong></td>' +
+          '<td class="mono"><strong>' + fmtOem(c.oem_topical) + '</strong></td>' +
+          '<td class="mono">' + fmtOem(c.oem_topical_enhancer) + '</td>' +
+          '<td class="mono">' + c.mw + ' / ' + c.tpsa + '</td>' +
+          '<td>' + (c.has_pains ? '<span class="badge b-red">PAINS</span>' : '<span class="badge b-green">Clean</span>') + '</td>' +
+          '<td><span class="badge ' + vCls + '">' + esc(c.pk_verdict.replace(/_/g, " ")) + '</span></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderFAERS() {
+      const ft = DATA.faers_totals;
+      const fs = DATA.faers_stats;
+      const u = fs.urticaria_aggravators_vs_non_urticarial_controls_no_topiramate;
+      const s12All = fs.first_gen_vs_second_gen_h1_ps_dedup_all_context_all_role_denom;
+      const s12Th = fs.first_gen_vs_second_gen_h1_ps_dedup_therapeutic_only_all_role_denom;
+      const s12ThPs = fs.first_gen_vs_second_gen_h1_ps_dedup_therapeutic_only_ps_denom;
+      const m3Th = fs.pure_m3_antimuscarinics_vs_second_gen_h1_therapeutic_all_role_denom;
+      const m3ThPs = fs.pure_m3_antimuscarinics_vs_second_gen_h1_therapeutic_ps_denom;
+      const hm = DATA.faers_opposite_sign_hyperhidrosis_medians || {};
+      document.getElementById("faers-headline").innerHTML =
+        '<p>Audited across <strong>' + ft.total_reports.toLocaleString() + '</strong> live openFDA FAERS reports plus <strong>100% (' + ft.hypohidrosis_case_universe_fetched + '/' + ft.hypohidrosis_or_anhidrosis + ')</strong> Union-Find connected-component duplicate-chain deduplication &amp; empirical drug-level PS denominator estimation (all tests two-sided):<br/>' +
+        '• <strong>Non-Confounded Silent Aggravators (MRGPRX2 &amp; COX-1 primers):</strong> median Urticaria ROR = <code>' + u.aggravators_median_ror + '×</code> vs. strict non-topiramate controls <code>' + u.controls_median_ror + '×</code> (two-sided Mann-Whitney <code>p = ' + u.mannwhitney_p_two_sided.toFixed(4) + '</code>).<br/>' +
+        '• <strong>Replicated Therapeutic Pure M3 Antimuscarinic Sweat Suppression (Oxybutynin/Solifenacin/Scopolamine vs. 2nd-Gen H1):</strong> <strong>OR = ' + m3Th.odds_ratio + '×</strong> (all-role denom, <code>p = ' + m3Th.fisher_exact_p_two_sided.toExponential(2) + '</code>) and <strong>OR = ' + m3ThPs.odds_ratio + '×</strong> (role-matched PS denom, <code>p = ' + m3ThPs.fisher_exact_p_two_sided.toExponential(2) + '</code>); opposite-sign Hyperhidrosis median = <code>' + (hm.pure_m3_blockers_n3_oxy_sol_scop || 1.17) + '×</code> vs. 2nd-Gen <code>' + (hm.second_gen_h1_n4 || 1.96) + '×</code>.<br/>' +
+        '• <strong>Honest Null Result on 1st-Gen Sedating H1s in FAERS After Duplicate-Chain Collapse:</strong> Collapsing the 10-manufacturer <em>Phillips 2014</em> multi-drug suicide-attempt chain (<code>PMID:24798647</code>) overturns crude/naive diphenhydramine signals to <strong>NULL</strong>: all-context 1st-Gen vs. 2nd-Gen <code>OR = ' + s12All.odds_ratio + '×</code> (<code>p = ' + s12All.fisher_exact_p_two_sided.toFixed(3) + '</code>); therapeutic-only <code>OR = ' + s12Th.odds_ratio + '×</code> (<code>p = ' + s12Th.fisher_exact_p_two_sided.toFixed(3) + '</code>; PS-denom <code>OR = ' + s12ThPs.odds_ratio + '×</code>; <strong>0 therapeutic diphenhydramine cases</strong> in 21.05M reports!). Thus 1st-gen H1 sweat-suppression caution rests on <strong>live ChEMBL <code>CHRM3 Ki</code> (4–137 nM) &amp; CNS sedation</strong> rather than therapeutic-dose FAERS counts.</p>';
+
+      const rows = DATA.faers_drugs;
+      const gsel = document.getElementById("faers-grp");
+      Array.from(new Set(rows.map(function (r) { return r.group; }))).forEach(function (g) {
+        gsel.innerHTML += '<option value="' + esc(g) + '">' + esc(g) + '</option>';
+      });
+
+      function draw() {
+        const q = document.getElementById("faers-search").value.toLowerCase();
+        const gf = gsel.value;
+        const filt = rows.filter(function (r) {
+          if (gf !== "ALL" && r.group !== gf) return false;
+          if (q && !(r.name.toLowerCase().includes(q) || r.mrgprx2_role.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        document.getElementById("faers-tbody").innerHTML = filt.map(function (r) {
+          const indBadge = r.indication_confounded_urticaria ? ' <span class="badge b-amber" title="Prescribed FOR urticaria — reverse causality">Ind. Conf.</span>' : '';
+          const psCls = r.hypo_ps_therapeutic_rate_per_100k >= 5 ? "b-red" : (r.hypo_ps_therapeutic_rate_per_100k >= 2 ? "b-amber" : "b-teal");
+          return '<tr>' +
+            '<td><strong>' + esc(r.name) + '</strong></td>' +
+            '<td>' + esc(r.group) + '</td>' +
+            '<td class="mono">' + r.faers_n_reports.toLocaleString() + ' <span class="muted">(' + Math.round((r.faers_ps_fraction_est || 0) * 100) + '%)</span></td>' +
+            '<td class="mono">' + r.urticaria_ror.toFixed(2) + ' (' + r.urticaria_ci_lo.toFixed(2) + '–' + r.urticaria_ci_hi.toFixed(2) + ')' + indBadge + '</td>' +
+            '<td class="mono">' + r.hypohidrosis_a + (r.hypohidrosis_sparse_flag ? ' <span class="muted">(a&lt;3)</span>' : '') + '</td>' +
+            '<td class="mono"><span class="badge ' + psCls + '">' + r.hypo_ps_therapeutic_unique_patients + ' ther / ' + r.hypo_ps_overdose_unique_patients + ' OD</span> <span class="muted">(' + r.hypo_ps_therapeutic_rate_per_100k.toFixed(2) + '/100k)</span></td>' +
+            '<td class="mono">' + r.drymouth_ror.toFixed(2) + '× / ' + r.hyperhidrosis_ror.toFixed(2) + '×</td>' +
+            '<td class="mono">' + (r.chembl_chrm3_nM == null ? "—" : r.chembl_chrm3_nM.toFixed(1) + " nM") + '</td>' +
+            '<td style="font-size:12px;">' + esc(r.mrgprx2_role) + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+      document.getElementById("faers-search").addEventListener("input", draw);
+      gsel.addEventListener("change", draw);
+      draw();
+    }
+
+    function loadStructure3D(entry) {
+      if (!viewer || !entry) return;
+      document.getElementById("info-3d").innerHTML = "Loading <code>" + esc(entry.file) + "</code>...";
+      fetch(entry.file).then(function (r) { return r.text(); }).then(function (cif) {
+        viewer.clear();
+        viewer.addModel(cif, "cif");
+        viewer.setStyle({ chain: "A" }, { cartoon: { color: "spectrum", opacity: 0.88 } });
+        viewer.setStyle({ chain: "B" }, { stick: { colorscheme: "greenCarbon", radius: 0.24 }, sphere: { scale: 0.28, colorscheme: "greenCarbon" } });
+        if (showSurface) {
+          viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.22, color: "#94A3B8" }, { chain: "A" });
+        }
+        viewer.zoomTo({ chain: "B" });
+        viewer.zoom(0.82);
+        viewer.render();
+        const pkWarn = entry.pocket_primary_min_a != null && entry.pocket_primary_min_a >= 5.0 ? ' <span class="badge b-red">OFF-POCKET</span>' : '';
+        document.getElementById("info-3d").innerHTML =
+          '<strong>' + esc(entry.label) + '</strong><br/>' +
+          'Boltz-2 pIC50: <code>' + fmtNum(entry.boltz_pic50, 2) + '</code> · Bind Prob: <code>' + fmtNum(entry.affinity_prob, 3) + '</code> · Ligand ipTM: <code>' + fmtNum(entry.ligand_iptm, 3) + '</code> · Pocket Min Dist: <code>' + fmtNum(entry.pocket_primary_min_a, 2) + ' Å</code>' + pkWarn + ' · Clashes &lt;2.0 Å: <code>' + entry.n_clashes_lt_2p0a + '</code> · 3D Stereo: <span class="badge b-green">' + esc(entry.stereo_audit_status) + '</span>';
+      }).catch(function (err) {
+        document.getElementById("info-3d").textContent = "Failed to load structure: " + err;
+      });
+    }
+
+    function renderBoltz3D() {
+      const structs = DATA.structures_3d || [];
+      const sel = document.getElementById("sel-3d");
+      structs.forEach(function (s, idx) {
+        sel.innerHTML += '<option value="' + idx + '">' + esc(s.label) + '</option>';
+      });
+      if (typeof $3Dmol !== "undefined" && document.getElementById("viewer3d")) {
+        viewer = $3Dmol.createViewer("viewer3d", { backgroundColor: "#0B1120" });
+        if (structs.length > 0) loadStructure3D(structs[0]);
+      }
+      sel.addEventListener("change", function () { loadStructure3D(structs[parseInt(sel.value, 10)]); });
+      document.getElementById("btn-spin").addEventListener("click", function () {
+        if (!viewer) return;
+        spinning = !spinning;
+        viewer.spin(spinning ? "y" : false);
+      });
+      document.getElementById("btn-surf").addEventListener("click", function () {
+        showSurface = !showSurface;
+        loadStructure3D(structs[parseInt(sel.value, 10)]);
+      });
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        if (!viewer) return;
+        viewer.zoomTo({ chain: "B" });
+        viewer.zoom(0.82);
+        viewer.render();
+      });
+
+      const cal = DATA.boltz2_calibration || {};
+      const s = DATA.boltz2_summary;
+      let calHtml = '<p><strong>3D Quality Gate (<code>--use_potentials</code> ON, seed=42):</strong><br/>' +
+        '• <strong>' + s.n_cifs_verified_in_tarball + '/' + s.n_complexes_audited + '</strong> CIFs archived &amp; audited.<br/>' +
+        '• <strong>' + s.n_stereospecific_exact_preserved + '/' + s.n_stereospecific_complexes + ' (' + s.stereochemistry_preservation_pct + '%)</strong> stereospecific complexes preserved exact 3D R/S &amp; E/Z chirality (<code>FindPotentialStereo</code> also separates unspecified racemates from achiral ligands).<br/>' +
+        '• <strong>' + s.n_clash_free_lt_2p0a + '/' + s.n_complexes_audited + '</strong> complexes clash-free (&lt;2.0 Å); linker artifacts (&lt;5.0 Å) = <strong>' + s.n_linker_artifacts_lt_5a + '</strong>.</p>';
+      Object.keys(cal).forEach(function (k) {
+        const c = cal[k];
+        const statusBadge = k === "TRPM8_TM" ? ' <span class="badge b-amber">Exploratory Monomer (n.s.)</span>' : '';
+        calHtml += '<div style="margin:6px 0;padding:8px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;">' +
+          '<strong>' + esc(k) + '</strong>' + statusBadge + ' (n=' + c.n + '): Spearman <code>ρ = ' + c.spearman_rho.toFixed(3) + '</code> (<code>p = ' + c.spearman_p.toExponential(2) + '</code>), MAE = <code>' + c.mae_log_units.toFixed(2) + '</code> log units</div>';
+      });
+      document.getElementById("boltz-cal-box").innerHTML = calHtml;
+
+      document.getElementById("boltz-takeaways").innerHTML =
+        '<li><strong>Statistically Significant Active-Binder Calibration on GPCRs:</strong> Live ChEMBL Spearman <code>ρ = +0.809</code> (<code>p = 0.0026</code>) on <code>HRH1_dICL3</code> and <code>ρ = +0.767</code> (<code>p = 0.0159</code>, geometry-verified n=9; full n=10 <code>ρ = +0.624</code> due to strained epoxide–tropane distortion on <code>scopolamine</code>) on <code>CHRM3_dICL3</code>.</li>' +
+        '<li><strong>Three Brutally Honest AI Limits Exposed:</strong> (1) <code>TRPM8_TM</code> is a monomeric truncation lacking the native homotetramer pore, <code>PIP2</code>, and obligatory <code>Ca²⁺</code> (<code>n=4, p=0.20 n.s.</code>; cryo-EM agonist <code>WS-12</code> missed the VSLD pocket by <code>9.23 Å</code> onto the exposed N-terminal stump!); (2) on <code>MRGPRX2</code>, negative control <code>Metformin</code> (<code>pIC50=6.35, P=0.484, 2.58 Å</code>) outscored clinical antagonist <code>EP262</code> (<code>6.12, P=0.170, 5.42 Å</code>); and (3) on <code>CHRM3</code>, Boltz-2 regresses inactive 2nd-gen H1s upward (<code>5.65–6.78</code>).</li>' +
+        '<li><strong>Functional Polarity Blindness:</strong> Static affinity cannot separate <code>MRGPRX2</code> agonists (clinical median <code>4.88</code>; glucuronide <code>Baicalin 4.34</code>) from dietary phytochemicals (median <code>4.90</code>) — proving empirical ChEMBL <code>Ki</code> and FAERS forensics remain indispensable.</li>';
+
+      const preds = DATA.boltz2_predictions;
+      const rsel = document.getElementById("b-rec");
+      Array.from(new Set(preds.map(function (p) { return p.receptor; }))).forEach(function (r) {
+        rsel.innerHTML += '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+      });
+      function drawTable() {
+        const rf = rsel.value;
+        const q = document.getElementById("b-search").value.toLowerCase();
+        const filt = preds.filter(function (p) {
+          if (rf !== "ALL" && p.receptor !== rf) return false;
+          if (q && !(p.ligand_name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        document.getElementById("boltz-tbody").innerHTML = filt.map(function (p) {
+          const stCls = p.stereo_preserved ? "b-green" : "b-red";
+          return '<tr>' +
+            '<td class="mono">' + esc(p.receptor) + '</td>' +
+            '<td><strong>' + esc(p.ligand_name) + '</strong></td>' +
+            '<td>' + esc(p.role) + '</td>' +
+            '<td class="mono"><strong>' + fmtNum(p.boltz_pic50, 2) + '</strong></td>' +
+            '<td class="mono">' + fmtNum(p.affinity_prob, 3) + '</td>' +
+            '<td class="mono">' + fmtNum(p.chembl_exp_pActivity, 2) + '</td>' +
+            '<td class="mono">' + fmtNum(p.ligand_iptm, 3) + '</td>' +
+            '<td class="mono">' + fmtNum(p.pocket_primary_min_a, 2) + '</td>' +
+            '<td class="mono">' + p.n_clashes_lt_2p0a + '</td>' +
+            '<td><span class="badge ' + stCls + '">' + esc(p.stereo_audit_status) + '</span></td>' +
+          '</tr>';
+        }).join("");
+      }
+      rsel.addEventListener("change", drawTable);
+      document.getElementById("b-search").addEventListener("input", drawTable);
+      drawTable();
+    }
+
+    function renderFigures() {
+      const figs = DATA.figures || [];
+      document.getElementById("figs-gallery").innerHTML = figs.map(function (fn) {
+        return '<div class="fig-card"><img src="figures/' + esc(fn) + '" alt="' + esc(fn) + '" loading="lazy" /><div class="fig-cap">' + esc(FIG_CAPTIONS[fn] || fn) + '</div></div>';
+      }).join("");
+    }
+
+    initTabs();
+    fetch("data/urticaria_accessible_audit_v1.json")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        DATA = d;
+        renderHero();
+        renderMaster();
+        renderEvidence();
+        renderPK();
+        renderFAERS();
+        renderBoltz3D();
+        renderFigures();
+      })
+      .catch(function (err) {
+        document.getElementById("hero-kpis").innerHTML = '<div class="disclaimer">Failed to load dataset JSON: ' + esc(err) + '</div>';
+      });
+  })();
+  </script>
+</body>
+</html>

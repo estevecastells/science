@@ -1,0 +1,42 @@
+id,name,category,route,research_tier,pubmed_csu_total,pubmed_csu_rct_ma,pubmed_cholu_total,pubmed_cholu_rct,pubmed_mastcell_mrgprx2,ctgov_csu_trials,ctgov_cholu_trials,oem_oral,oem_topical,oem_topical_enhancer,has_pains,pk_verdict,chembl_chrm3_nM,chrm3_unbound_occupancy_ratio,chembl_hrh1_nM,faers_urticaria_ror,faers_hypo_ps_unique,faers_hypo_ps_therapeutic,faers_hypo_ps_rate_100k,boltz_mrgprx2_pic50,boltz_chrm3_pic50,boltz_hrh1_pic50,boltz_trpm8_pic50
+sweat_therapy,Controlled Sweat Therapy / Desensitization,Non-Pharmacological,Behavioral / Specialist Protocol,TIER_3_CHOLU_OBSERVATIONAL_PROTOCOL,2,0,19,0,3,0,0,,,,,,,,,,,,,,,,
+barrier_keratolytic,Barrier & Keratolytic Pore Care (Urea/Salicylic),Non-Pharmacological,Topical Dermocosmetic,TIER_3_TOPICAL_PHYSICAL_BYPASS,19,0,1,0,223,0,0,,,,,,,,,,,,,,,,
+cooling_trpm8,Local Cooling / Cold Application,Non-Pharmacological,Physical (Non-Chemical),TIER_3_TOPICAL_PHYSICAL_BYPASS,1,0,1,0,24,0,0,,,,,,,,,,,,,,,,
+low_pseudoallergen_diet,Low-Pseudoallergen Diet (Charite Protocol),Non-Pharmacological,Dietary,TIER_2_MODEST_CSU_SUBSET_ZERO_CHOLU,23,2,0,0,3,2,0,,,,,,,,,,,,,,,,
+low_histamine_diet,Low-Histamine Diet,Non-Pharmacological,Dietary,TIER_2_MODEST_CSU_SUBSET_ZERO_CHOLU,13,2,0,0,29,3,0,,,,,,,,,,,,,,,,
+vitamin_d3,Vitamin D3 (Cholecalciferol),Micronutrient / Supplement,Oral,TIER_2_CSU_ADJUNCT_ZERO_CHOLU_RCT,70,7,0,0,65,4,0,0.000315,0.27846,1.16511,False,ORAL_GUILLOTINED__TOPICAL_BORDERLINE,,,,,,,,,,,
+vitamin_c,Vitamin C (Ascorbic Acid),Micronutrient / Supplement,Oral,TIER_4_INSUFFICIENT_HUMAN_EVIDENCE,2,0,0,0,50,0,0,0.16,0.00126,0.00126,False,ORAL_BORDERLINE,,,,,,,,,,,
+omega3,Omega-3 Fatty Acids (EPA/DHA),Micronutrient / Supplement,Oral,TIER_4_INSUFFICIENT_HUMAN_EVIDENCE,3,0,0,0,67,0,0,,,,,,,,,,,,,,,,
+probiotics_butyrate,Probiotics / Prebiotics (Butyrate Axis),Micronutrient / Supplement,Oral,TIER_2_MODEST_CSU_SUBSET_ZERO_CHOLU,20,2,0,0,185,0,0,0.02,0.0866,0.0866,False,DUAL_ROUTE_BARRIER,,,,,,,,,,,
+dao_enzyme,Diamine Oxidase (DAO) Supplement,Micronutrient / Supplement,Oral (Gut Lumen),TIER_2_MODEST_CSU_SUBSET_ZERO_CHOLU,3,1,0,0,5,0,0,,,,,,,,,,,,,,,,
+zinc_magnesium_theanine,Magnesium / L-Theanine / Zinc,Micronutrient / Supplement,Oral,TIER_4_INSUFFICIENT_HUMAN_EVIDENCE,0,0,0,0,1,0,0,,,,,,,,,,,,,,,,
+quercetin,Quercetin,Dietary Phytochemical,Oral (Diet/Supplement),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,3,0,0,0,123,0,0,9e-06,0.00011,0.00058,True,DUAL_ROUTE_BARRIER,,,,,,,,5.2679,5.6274,5.3663,4.7778
+luteolin,Luteolin,Dietary Phytochemical,Oral (Diet/Supplement),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,2,0,0,0,67,0,0,4.8e-05,0.00089,0.00473,True,DUAL_ROUTE_BARRIER,,,,,,,,5.2065,5.632,5.6977,4.8252
+apigenin,Apigenin,Dietary Phytochemical,Oral (Diet/Supplement),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,25,0,0,4.8e-05,0.00091,0.00421,False,DUAL_ROUTE_BARRIER,,,,,,,,4.9819,,,
+kaempferol,Kaempferol,Dietary Phytochemical,Oral (Diet/Supplement),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,1,0,0,0,29,0,0,1.5e-05,0.00037,0.00197,False,DUAL_ROUTE_BARRIER,,,,,,,,4.3893,,,
+egcg,EGCG (Green Tea Catechin),Dietary Phytochemical,Oral (Diet/Supplement),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,32,0,0,0.00325,3e-05,0.01149,True,DUAL_ROUTE_BARRIER,,,,,,,,6.3018,7.0152,5.8118,
+osthole,Osthole (Cnidium monnieri),Herbal Bioactive,Topical / Preclinical Lead,TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,5,0,0,0.000417,0.0036,0.16211,False,DUAL_ROUTE_BARRIER,,,,,,,,4.8147,5.7822,,5.06
+paeoniflorin,Paeoniflorin (Paeonia lactiflora),Herbal Bioactive,Oral (Herbal Extract),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,1,0,0,0,14,0,0,0.00368,0.0021,0.0021,False,DUAL_ROUTE_BARRIER,,,,,,,,4.6637,,,
+paeonol,Paeonol (Paeonia suffruticosa),Herbal Bioactive,Topical / Oral,TIER_4_ORAL_GUILLOTINED_TOPICAL_HYPOTHESIS,1,0,0,0,7,0,0,0.0126,0.12409,0.4075,False,ORAL_GUILLOTINED__TOPICAL_BORDERLINE,,,,,,,,4.4144,3.9021,3.7557,3.8532
+shikonin,Shikonin (Lithospermum),Herbal Bioactive,Preclinical Only (Toxicity Flag),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,5,0,0,0.001,0.0208,0.05914,True,DUAL_ROUTE_BARRIER,,,,,,,,5.1441,,,
+rosmarinic_acid,Rosmarinic Acid (Perilla/Rosemary),Dietary Phytochemical,Oral / Topical,TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,15,0,0,0.00015,2e-05,0.00044,True,DUAL_ROUTE_BARRIER,,,,,,,,4.7393,,,
+curcumin,Curcumin (Turmeric),Dietary Phytochemical,Oral (Negative PK Benchmark),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,40,0,0,1e-05,0.00108,0.01209,False,DUAL_ROUTE_BARRIER,,,,,,,,4.6111,5.3148,,
+resveratrol,Resveratrol,Dietary Phytochemical,Oral (Diet/Supplement),TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,1,0,0,0,47,0,0,8e-05,0.0021,0.03466,False,DUAL_ROUTE_BARRIER,,,,,,,,4.6258,,,
+baicalein,Baicalein (Scutellaria baicalensis),Herbal Bioactive,Oral / Topical,TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,13,0,0,0.000125,0.00142,0.01315,True,DUAL_ROUTE_BARRIER,,,,,,,,5.3681,,,
+imperatorin,Imperatorin (Angelica dahurica),Herbal Bioactive,Topical / Preclinical,TIER_5_ORAL_AND_TOPICAL_GUILLOTINED,0,0,0,0,9,0,0,0.001,0.00729,0.64212,False,DUAL_ROUTE_BARRIER,,,,,,,,5.3932,,,5.3212
+bilastine,Bilastine (2nd-gen H1),Existing Drug (OTC/Rx),Oral,TIER_1_STRONG_CSU_EXTRAPOLATED_CHOLU,65,16,0,0,4,4,0,1.403409,0.00085,2.36174,False,ORAL_VIABLE,,,,44.216,0,0,0.0,4.8205,5.6538,5.7296,
+cetirizine,Cetirizine (2nd-gen H1),Existing Drug (OTC/Rx),Oral,TIER_1_STRONG_CLINICAL_AND_PK,165,49,5,2,88,3,0,1.771031,0.00406,0.88149,False,ORAL_VIABLE,,,31.62,7.048,2,2,1.08,4.4334,5.6506,6.9461,
+fexofenadine,Fexofenadine (2nd-gen H1),Existing Drug (OTC/Rx),Oral,TIER_1_STRONG_CSU_EXTRAPOLATED_CHOLU,88,20,1,0,31,2,0,12.768519,0.0013,17.04669,False,ORAL_VIABLE,,,27.0,3.331,1,1,2.25,5.5612,6.7567,7.143,
+rupatadine,Rupatadine (Dual H1 + PAF),Existing Drug (OTC/Rx),Oral,TIER_1_STRONG_CSU_EXTRAPOLATED_CHOLU,40,18,0,0,15,3,0,3.769624,0.00043,8.21615,False,ORAL_VIABLE,,,3.981,,,,,,6.5532,7.6172,
+ketotifen,Ketotifen (H1 + Mast-Cell Stabilizer),Existing Drug (OTC/Rx),Oral,TIER_2_ADJUNCT_WITH_SAFETY_CAVEAT,26,2,7,1,413,0,0,10.135135,1.05023,477.37847,False,ORAL_VIABLE,468.0,0.0032,0.148,4.205,0,0,0.0,5.4757,6.7184,8.5451,
+cromolyn,Sodium Cromoglicate (Cromolyn),Existing Drug (OTC/Rx),Oral / Topical,TIER_5_PK_BARRIER_BENCHMARK,8,3,2,0,1130,0,0,0.000133,0.0,0.0009,False,DUAL_ROUTE_BARRIER,,,,,,,,4.776,,,
+famotidine,Famotidine (H2 Antagonist),Existing Drug (OTC/Rx),Oral,TIER_2_CSU_ADJUNCT_ZERO_CHOLU_RCT,2,1,1,0,34,0,0,4.44,4.60479,4.60479,False,ORAL_VIABLE,,,,,,,,,,,
+montelukast,Montelukast (CysLT1 Antagonist),Existing Drug (OTC/Rx),Oral,TIER_2_ADJUNCT_WITH_SAFETY_CAVEAT,75,17,4,0,74,0,0,5.748031,0.0,1828.22131,False,ORAL_VIABLE,1404.0,0.0047,,,,,,,6.0658,,
+menthol_topical,Topical Menthol (1-2% OTC),Existing Drug (OTC/Rx),Topical,TIER_3_TOPICAL_PHYSICAL_BYPASS,1,0,0,0,4,0,0,0.001284,0.44777,1.70545,False,ORAL_GUILLOTINED__TOPICAL_BORDERLINE,,,,,,,,4.5656,4.4053,,4.0444
+pramoxine_topical,Topical Pramoxine (1% OTC),Existing Drug (OTC/Rx),Topical,TIER_3_TOPICAL_PHYSICAL_BYPASS,0,0,0,0,1,0,0,0.0,0.00031,0.0108,False,DUAL_ROUTE_BARRIER,,,,,,,,,6.7422,,4.4181
+doxepin_topical,Doxepin (Topical / Oral H1+H2),Existing Drug (OTC/Rx),Topical / Oral (CHRM3 Flag),CAUTION_PARADOX_CHRM3_LIABILITY,27,5,2,0,7,0,0,41.797753,1.06191,521.66887,False,ORAL_VIABLE,15.0,0.496,0.178,3.809,1,0,5.91,,7.4504,8.6115,
+capsaicin_topical,Capsaicin (Topical TRPV1 vs Oral Trigger),Existing Drug (OTC/Rx),Topical (Dual-Edge Benchmark),TIER_3_TOPICAL_PHYSICAL_BYPASS,0,0,0,0,245,0,0,0.000724,0.18281,2.39892,False,ORAL_GUILLOTINED__TOPICAL_BORDERLINE,,,,,,,,,,,6.7981
+diphenhydramine,Diphenhydramine (1st-gen H1 Control),Existing Drug (OTC/Rx),Oral (Aggravator/Sedation Control),CAUTION_PARADOX_CHRM3_LIABILITY,22,8,1,0,146,0,0,2.669733,0.03168,3.21024,False,ORAL_VIABLE,137.0,0.339,17.395,5.24,3,0,1.43,,6.9952,7.8669,
+omalizumab,Omalizumab (Specialist Anti-IgE Anchor),Specialist Reference Anchor,Subcutaneous Biologic (Rx),REFERENCE_SPECIALIST_ANCHOR,1219,87,27,4,307,32,1,,,,,,,,,,,,,,,,
+dupilumab,Dupilumab (Specialist Anti-IL-4Ra Anchor),Specialist Reference Anchor,Subcutaneous Biologic (Rx),REFERENCE_SPECIALIST_ANCHOR,153,10,5,0,71,5,1,,,,,,,,,,,,,,,,
+remibrutinib,Remibrutinib (Specialist Oral BTKi Anchor),Specialist Reference Anchor,Oral Small Molecule (Rx),REFERENCE_SPECIALIST_ANCHOR,79,12,2,0,33,10,2,,,,,,,,,,,,,,,,

@@ -1,0 +1,42 @@
+id,name,category,route,pubmed_cholu_total,pubmed_cholu_rct,ctgov_cholu_trials,ctgov_cholu_raw_hits,tier_cholu_num,pubmed_csu_total,pubmed_csu_rct_ma,ctgov_csu_trials,ctgov_csu_raw_hits,tier_csu_num,pubmed_mastcell_mrgprx2,top_pmids
+sweat_therapy,Controlled Sweat Therapy / Desensitization,Non-Pharmacological,Behavioral / Specialist Protocol,19,0,0,0,3,2,0,0,1,5,3,32975301;27584969;32565175;40715731
+barrier_keratolytic,Barrier & Keratolytic Pore Care (Urea/Salicylic),Non-Pharmacological,Topical Dermocosmetic,1,0,0,0,4,19,0,0,2,3,223,38060717;2572105;3218900;33892348
+cooling_trpm8,Local Cooling / Cold Application,Non-Pharmacological,Physical (Non-Chemical),1,0,0,0,4,1,0,0,0,4,24,20934218;17925991;7165339;42634109
+low_pseudoallergen_diet,Low-Pseudoallergen Diet (Charite Protocol),Non-Pharmacological,Dietary,0,0,0,0,5,23,2,2,3,2,3,30085322;9860240;25981032;8651031
+low_histamine_diet,Low-Histamine Diet,Non-Pharmacological,Dietary,0,0,0,0,4,13,2,3,3,1,29,30085322;39236849;17490952;39796463
+vitamin_d3,Vitamin D3 (Cholecalciferol),Micronutrient / Supplement,Oral,0,0,0,0,4,70,7,4,5,1,65,40663028;40745339;29392757;25155458
+vitamin_c,Vitamin C (Ascorbic Acid),Micronutrient / Supplement,Oral,0,0,0,0,4,2,0,0,0,4,50,7365537;1444020;6131752;33816537
+omega3,Omega-3 Fatty Acids (EPA/DHA),Micronutrient / Supplement,Oral,0,0,0,0,4,3,0,0,0,3,67,37822881;34564936;29899324;36471964
+probiotics_butyrate,Probiotics / Prebiotics (Butyrate Axis),Micronutrient / Supplement,Oral,0,0,0,0,4,20,2,0,0,2,185,33939347;35103305;34826140;41277234
+dao_enzyme,Diamine Oxidase (DAO) Supplement,Micronutrient / Supplement,Oral (Gut Lumen),0,0,0,0,5,3,1,0,1,2,5,29698966;17490952;39796463;2115814
+zinc_magnesium_theanine,Magnesium / L-Theanine / Zinc,Micronutrient / Supplement,Oral,0,0,0,0,5,0,0,0,0,5,1,24049087;17125826;1119830
+quercetin,Quercetin,Dietary Phytochemical,Oral (Diet/Supplement),0,0,0,0,4,3,0,0,0,3,123,39398230;40309955;33296106;40676786
+luteolin,Luteolin,Dietary Phytochemical,Oral (Diet/Supplement),0,0,0,0,4,2,0,0,0,4,67,33368702;30574737;23570274;28480804
+apigenin,Apigenin,Dietary Phytochemical,Oral (Diet/Supplement),0,0,0,0,4,0,0,0,0,4,25,30000866;32202321;42437846
+kaempferol,Kaempferol,Dietary Phytochemical,Oral (Diet/Supplement),0,0,0,0,4,1,0,0,0,4,29,35427369;32557699;35126124;40676786
+egcg,EGCG (Green Tea Catechin),Dietary Phytochemical,Oral (Diet/Supplement),0,0,0,0,4,0,0,0,0,4,32,36494586;38526450;34106718
+osthole,Osthole (Cnidium monnieri),Herbal Bioactive,Topical / Preclinical Lead,0,0,0,0,5,0,0,0,0,5,5,32391014;42177541;41890827
+paeoniflorin,Paeoniflorin (Paeonia lactiflora),Herbal Bioactive,Oral (Herbal Extract),0,0,0,0,4,1,0,0,0,4,14,35668942;31667930;33884028;40490797
+paeonol,Paeonol (Paeonia suffruticosa),Herbal Bioactive,Topical / Oral,0,0,0,0,5,1,0,0,0,5,7,38749484;37224634;39187315
+shikonin,Shikonin (Lithospermum),Herbal Bioactive,Preclinical Only (Toxicity Flag),0,0,0,0,5,0,0,0,0,5,5,32032836;42653120;25451590
+rosmarinic_acid,Rosmarinic Acid (Perilla/Rosemary),Dietary Phytochemical,Oral / Topical,0,0,0,0,4,0,0,0,0,4,15,36931000;38270683;36677846
+curcumin,Curcumin (Turmeric),Dietary Phytochemical,Oral (Negative PK Benchmark),0,0,0,0,4,0,0,0,0,4,40,17150169;36105411;41305557
+resveratrol,Resveratrol,Dietary Phytochemical,Oral (Diet/Supplement),0,0,0,0,4,1,0,0,0,4,47,33550032;35598149;30469326;25454037
+baicalein,Baicalein (Scutellaria baicalensis),Herbal Bioactive,Oral / Topical,0,0,0,0,4,0,0,0,0,4,13,39258628;28713616;10718847
+imperatorin,Imperatorin (Angelica dahurica),Herbal Bioactive,Topical / Preclinical,0,0,0,0,5,0,0,0,0,5,9,41692310;33387483;33098052
+bilastine,Bilastine (2nd-gen H1),Existing Drug (OTC/Rx),Oral,0,0,0,0,5,65,16,4,5,1,4,38557589;36380619;39351222;31919579
+cetirizine,Cetirizine (2nd-gen H1),Existing Drug (OTC/Rx),Oral,5,2,0,0,2,165,49,3,7,1,88,8993958;7604646;37088368;35593100
+fexofenadine,Fexofenadine (2nd-gen H1),Existing Drug (OTC/Rx),Oral,1,0,0,0,4,88,20,2,4,1,31,32916325;33030434;25397904;42887704
+rupatadine,Rupatadine (Dual H1 + PAF),Existing Drug (OTC/Rx),Oral,0,0,0,0,4,40,18,3,3,1,15,32916325;17478385;29392757;22035879
+ketotifen,Ketotifen (H1 + Mast-Cell Stabilizer),Existing Drug (OTC/Rx),Oral,7,1,0,0,2,26,2,0,0,2,413,3905713;2650586;19753736;3810106
+cromolyn,Sodium Cromoglicate (Cromolyn),Existing Drug (OTC/Rx),Oral / Topical,2,0,0,0,4,8,3,0,0,2,1130,31295369;6770707;6798902;32491405
+famotidine,Famotidine (H2 Antagonist),Existing Drug (OTC/Rx),Oral,1,0,0,0,4,2,1,0,0,2,34,22419335;33031494;42130137;42927275
+montelukast,Montelukast (CysLT1 Antagonist),Existing Drug (OTC/Rx),Oral,4,0,0,0,3,75,17,0,0,1,74,38852861;16880585;28656910;24195758
+menthol_topical,Topical Menthol (1-2% OTC),Existing Drug (OTC/Rx),Topical,0,0,0,0,5,1,0,0,0,5,4,36524912;25861788;22778855;14162561
+pramoxine_topical,Topical Pramoxine (1% OTC),Existing Drug (OTC/Rx),Topical,0,0,0,0,5,0,0,0,0,5,1,38809527;16856675;37038684
+doxepin_topical,Doxepin (Topical / Oral H1+H2),Existing Drug (OTC/Rx),Topical / Oral (CHRM3 Flag),2,0,0,0,5,27,5,0,0,1,7,3886724;2858420;2903876;41884965
+capsaicin_topical,Capsaicin (Topical TRPV1 vs Oral Trigger),Existing Drug (OTC/Rx),Topical (Dual-Edge Benchmark),0,0,0,0,4,0,0,0,0,4,245,29568995;20628673;8879322
+diphenhydramine,Diphenhydramine (1st-gen H1 Control),Existing Drug (OTC/Rx),Oral (Aggravator/Sedation Control),1,0,0,0,4,22,8,0,2,1,146,38420865;22419335;15701213;40718182
+omalizumab,Omalizumab (Specialist Anti-IgE Anchor),Specialist Reference Anchor,Subcutaneous Biologic (Rx),27,4,1,1,2,1219,87,32,50,1,307,29438771;28751232;30654196;38008109
+dupilumab,Dupilumab (Specialist Anti-IL-4Ra Anchor),Specialist Reference Anchor,Subcutaneous Biologic (Rx),5,0,1,1,2,153,10,5,9,1,71,37189381;40663028;41706458;36448493
+remibrutinib,Remibrutinib (Specialist Oral BTKi Anchor),Specialist Reference Anchor,Oral Small Molecule (Rx),2,0,2,2,2,79,12,10,18,1,33,36096203;41115533;40663028;40074986

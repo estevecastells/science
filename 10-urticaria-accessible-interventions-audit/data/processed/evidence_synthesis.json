@@ -1,0 +1,2758 @@
+{
+  "schema": "10-urticaria-accessible-interventions-audit-m01-v2",
+  "sources": {
+    "pubmed": "NCBI E-utilities esearch + esummary (live)",
+    "clinicaltrials": "ClinicalTrials.gov REST API v2 (live, programmatically adjudicated INTERVENTIONAL trials)"
+  },
+  "n_interventions": 41,
+  "n_verified_pmids": 164,
+  "interventions": [
+    {
+      "id": "sweat_therapy",
+      "name": "Controlled Sweat Therapy / Desensitization",
+      "category": "Non-Pharmacological",
+      "route": "Behavioral / Specialist Protocol",
+      "primary_mechanism": "Behavioral daily sweating (hypohidrotic CholU pore clearance) vs specialist subcutaneous autologous-sweat desensitization (sweat-allergic CholU)",
+      "pubmed_cholu_total": 19,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 2,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 3,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 1,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 3,
+      "tier_cholu_label": "Tier 3: Observational / Case Series Only",
+      "top_pmids": [
+        "32975301",
+        "27584969",
+        "32565175",
+        "40715731"
+      ],
+      "curated_evidence_note": "Strictly distinguishes TWO protocols: (1) behavioral daily controlled sweating/bathing cohorts in hypohidrotic CholU (Kobayashi/Fukunaga/Tokura; observational/case series only, 0 registered interventional CT.gov RCTs) vs (2) specialist subcutaneous autologous-sweat rapid desensitization (Kozaru et al. Allergol Int 2011 PMID:21364312) for sweat-allergic CholU, where uncontrolled thermal sweating risks anaphylaxis.",
+      "verified_citations": [
+        {
+          "pmid": "32975301",
+          "title": "Chronic inducible urticaria: classification and prominent features of physical and non-physical types.",
+          "journal": "Acta dermatovenerologica Alpina, Pannonica, et Adriatica",
+          "pubdate": "2020 Sep",
+          "first_author": "Pozderac I"
+        },
+        {
+          "pmid": "27584969",
+          "title": "Sweat Allergy.",
+          "journal": "Current problems in dermatology",
+          "pubdate": "2016",
+          "first_author": "Hiragun T"
+        },
+        {
+          "pmid": "32565175",
+          "title": "Direct and indirect action modes of acetylcholine in cholinergic urticaria.",
+          "journal": "Allergology international : official journal of the Japanese Society of Allergology",
+          "pubdate": "2021 Jan",
+          "first_author": "Tokura Y"
+        },
+        {
+          "pmid": "40715731",
+          "title": "Use of the Rash Appearance to Distinguish Cholinergic Urticaria Subtypes: A Retrospective Cohort Study.",
+          "journal": "American journal of clinical dermatology",
+          "pubdate": "2025 Nov",
+          "first_author": "Nagai M"
+        }
+      ]
+    },
+    {
+      "id": "barrier_keratolytic",
+      "name": "Barrier & Keratolytic Pore Care (Urea/Salicylic)",
+      "category": "Non-Pharmacological",
+      "route": "Topical Dermocosmetic",
+      "primary_mechanism": "Stratum corneum hydration & keratolysis of follicular/acrosyringial keratin plugs",
+      "pubmed_cholu_total": 1,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 19,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 223,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 2,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 3,
+      "tier_csu_label": "Tier 3: Observational / Case Series Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "38060717",
+        "2572105",
+        "3218900",
+        "33892348"
+      ],
+      "curated_evidence_note": "Mechanistically grounded for follicular/porokeratotic hypohidrotic CholU (keratin plugging of eccrine ducts documented histologically); human evidence is observational/histological with no dedicated CholU RCT.",
+      "verified_citations": [
+        {
+          "pmid": "38060717",
+          "title": "Intradermal Immunoglobulin E (IgE) Injection in a Specific Interval With Emollient in the Control of Chronic Idiopathic Urticaria and Allergic Rhinitis.",
+          "journal": "Cureus",
+          "pubdate": "2023 Nov",
+          "first_author": "Sumi FR"
+        },
+        {
+          "pmid": "2572105",
+          "title": "Expression of CD36 (OKM5) antigen on epidermal cells in normal and diseased skin.",
+          "journal": "Acta dermato-venereologica",
+          "pubdate": "1989",
+          "first_author": "Juhlin L"
+        },
+        {
+          "pmid": "3218900",
+          "title": "The sauna, skin and skin diseases.",
+          "journal": "Annals of clinical research",
+          "pubdate": "1988",
+          "first_author": "Hannuksela M"
+        },
+        {
+          "pmid": "33892348",
+          "title": "Autoreactive T cells and their role in atopic dermatitis.",
+          "journal": "Journal of autoimmunity",
+          "pubdate": "2021 Jun",
+          "first_author": "De Bruyn Carlier T"
+        }
+      ]
+    },
+    {
+      "id": "cooling_trpm8",
+      "name": "Local Cooling / Cold Application",
+      "category": "Non-Pharmacological",
+      "route": "Physical (Non-Chemical)",
+      "primary_mechanism": "TRPM8 cold-fiber activation inhibiting spinal pruriceptive & TRPV1/MRGPRX2 itch transmission; stops core/skin thermal drive",
+      "pubmed_cholu_total": 1,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 1,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 24,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "20934218",
+        "17925991",
+        "7165339",
+        "42634109"
+      ],
+      "curated_evidence_note": "Rapid acute physical symptom mitigation in CholU (reversing thermal stimulus + TRPM8 spinal itch gating); avoid only if comorbid cold urticaria is present; zero formal CholU RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "20934218",
+          "title": "TRPM8 mediates cold and menthol allergies associated with mast cell activation.",
+          "journal": "Cell calcium",
+          "pubdate": "2010 Oct",
+          "first_author": "Cho Y"
+        },
+        {
+          "pmid": "17925991",
+          "title": "Recent advances in pathophysiology and current management of itch.",
+          "journal": "Annals of the Academy of Medicine, Singapore",
+          "pubdate": "2007 Sep",
+          "first_author": "Greaves MW"
+        },
+        {
+          "pmid": "7165339",
+          "title": "Reflex heating of the skin and telethermography.",
+          "journal": "Archives of dermatological research",
+          "pubdate": "1982",
+          "first_author": "St\u00fcttgen G"
+        },
+        {
+          "pmid": "42634109",
+          "title": "The Perioperative Management of Cold-Induced Urticaria in Cardiac Surgery With Hypothermia on Cardiopulmonary Bypass.",
+          "journal": "Seminars in cardiothoracic and vascular anesthesia",
+          "pubdate": "2026 Dec",
+          "first_author": "Bell A"
+        }
+      ]
+    },
+    {
+      "id": "low_pseudoallergen_diet",
+      "name": "Low-Pseudoallergen Diet (Charite Protocol)",
+      "category": "Non-Pharmacological",
+      "route": "Dietary",
+      "primary_mechanism": "Removal of dietary salicylates, aromatic compounds, food additives & biogenic triggers that prime non-IgE mast-cell activation",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 23,
+      "pubmed_csu_rct_ma": 2,
+      "pubmed_mastcell_mrgprx2": 3,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 2,
+      "ctgov_csu_raw_hits": 3,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT00163839",
+        "NCT07632040"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT00163839",
+          "title": "The Efficacy of a Pseudoallergen-Free Diet in the Treatment of Chronic Idiopathic Urticaria and/or Angioedema",
+          "status": "UNKNOWN",
+          "phases": [
+            "NA"
+          ],
+          "enrollment": 50,
+          "interventions": [
+            "Dietary Therapy"
+          ]
+        },
+        {
+          "nct_id": "NCT07632040",
+          "title": "Pseudoallergen-Free and Low-Histamine Diet in Adolescents With Chronic Spontaneous Urticaria",
+          "status": "ENROLLING_BY_INVITATION",
+          "phases": [
+            "NA"
+          ],
+          "enrollment": 120,
+          "interventions": [
+            "Intervention Name: Low-histamine and pseudoallergen-free diet",
+            "General healthy eating advice"
+          ]
+        }
+      ],
+      "tier_csu_num": 2,
+      "tier_csu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "30085322",
+        "9860240",
+        "25981032",
+        "8651031"
+      ],
+      "curated_evidence_note": "Controlled prospective human trials (Magerl et al. Allergy 2010 PMID:19796222; review Yeung et al. JAAD 2015 PMID:25981032) showed ~30-50% responder rates in CSU after 3-4 weeks; ZERO dedicated CholU RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "30085322",
+          "title": "Effect of Diet in Chronic Spontaneous Urticaria: A Systematic Review.",
+          "journal": "Acta dermato-venereologica",
+          "pubdate": "2019 Feb 1",
+          "first_author": "Cornillier H"
+        },
+        {
+          "pmid": "9860240",
+          "title": "Role of nonallergic hypersensitivity reactions in children with chronic urticaria.",
+          "journal": "Allergy",
+          "pubdate": "1998 Nov",
+          "first_author": "Ehlers I"
+        },
+        {
+          "pmid": "25981032",
+          "title": "Evidence on pseudoallergen-free diet for chronic urticaria.",
+          "journal": "Journal of the American Academy of Dermatology",
+          "pubdate": "2015 Jun",
+          "first_author": "Yeung H"
+        },
+        {
+          "pmid": "8651031",
+          "title": "Pseudoallergen-free diet in the treatment of chronic urticaria. A prospective study.",
+          "journal": "Acta dermato-venereologica",
+          "pubdate": "1995 Nov",
+          "first_author": "Zuberbier T"
+        }
+      ]
+    },
+    {
+      "id": "low_histamine_diet",
+      "name": "Low-Histamine Diet",
+      "category": "Non-Pharmacological",
+      "route": "Dietary",
+      "primary_mechanism": "Reduction of exogenous dietary histamine load (aged cheese, fermented foods, alcohol, cured meats)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 13,
+      "pubmed_csu_rct_ma": 2,
+      "pubmed_mastcell_mrgprx2": 29,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 3,
+      "ctgov_csu_raw_hits": 3,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT02047136",
+        "NCT07765979",
+        "NCT07632040"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT02047136",
+          "title": "Dietary Treatment for Chronic Urticaria",
+          "status": "TERMINATED",
+          "phases": [
+            "NA"
+          ],
+          "enrollment": 8,
+          "interventions": [
+            "Treatment group (on low histamine diet)",
+            "Well-balanced diet"
+          ]
+        },
+        {
+          "nct_id": "NCT07765979",
+          "title": "Mediterranean and Low-Histamine Diets for Pediatric Chronic Spontaneous Urticaria",
+          "status": "RECRUITING",
+          "phases": [
+            "NA"
+          ],
+          "enrollment": 63,
+          "interventions": [
+            "Low-Histamine Diet",
+            "Mediterranean Diet"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "30085322",
+        "39236849",
+        "17490952",
+        "39796463"
+      ],
+      "curated_evidence_note": "Small open/prospective CSU studies show modest UAS7 reduction in a subset; systematic reviews (PMID:30085322, PMID:39236849) grade certainty as low/subset-only; ZERO CholU RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "30085322",
+          "title": "Effect of Diet in Chronic Spontaneous Urticaria: A Systematic Review.",
+          "journal": "Acta dermato-venereologica",
+          "pubdate": "2019 Feb 1",
+          "first_author": "Cornillier H"
+        },
+        {
+          "pmid": "39236849",
+          "title": "Naturally Occurring Food Chemical Components and Extraintestinal and Gastrointestinal Symptoms in Adults: A\u00a0Systematic Review.",
+          "journal": "Clinical and experimental allergy : journal of the British Society for Allergy and Clinical Immunology",
+          "pubdate": "2024 Nov",
+          "first_author": "Cooke Z"
+        },
+        {
+          "pmid": "17490952",
+          "title": "Histamine and histamine intolerance.",
+          "journal": "The American journal of clinical nutrition",
+          "pubdate": "2007 May",
+          "first_author": "Maintz L"
+        },
+        {
+          "pmid": "39796463",
+          "title": "Study Protocol for a Prospective, Unicentric, Double-Blind, Randomized, and Placebo-Controlled Trial on the Efficacy of a Low-Histamine Diet and DAO Enzyme Supplementation in Patients with Histamine Intolerance.",
+          "journal": "Nutrients",
+          "pubdate": "2024 Dec 25",
+          "first_author": "Duelo A"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_d3",
+      "name": "Vitamin D3 (Cholecalciferol)",
+      "category": "Micronutrient / Supplement",
+      "route": "Oral",
+      "primary_mechanism": "Nuclear VDR signaling (calcitriol ~0.1 nM) downregulating Fc\u03b5RI/Th2 cytokines and stabilizing mast-cell maturation",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 70,
+      "pubmed_csu_rct_ma": 7,
+      "pubmed_mastcell_mrgprx2": 65,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 4,
+      "ctgov_csu_raw_hits": 5,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT03991845",
+        "NCT05497596",
+        "NCT01371877",
+        "NCT02873364"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT03991845",
+          "title": "A Trial to Evaluate the Effect of Vitamin D Supplementation in Patients With Chronic Urticaria",
+          "status": "UNKNOWN",
+          "phases": [
+            "PHASE4"
+          ],
+          "enrollment": 262,
+          "interventions": [
+            "Vit D"
+          ]
+        },
+        {
+          "nct_id": "NCT05497596",
+          "title": "The Association Between Human Microbiome and Vitamin D in Chronic Urticaria",
+          "status": "UNKNOWN",
+          "phases": [
+            "NA"
+          ],
+          "enrollment": 150,
+          "interventions": [
+            "Vitamin D",
+            "Placebo"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "40663028",
+        "40745339",
+        "29392757",
+        "25155458"
+      ],
+      "curated_evidence_note": "Strongest supplement evidence in CSU: multiple RCTs & meta-analyses show significant UAS7 reduction as add-on therapy specifically in Vitamin D-deficient patients; no CholU-specific RCT yet.",
+      "verified_citations": [
+        {
+          "pmid": "40663028",
+          "title": "Comparative efficacy and safety of biologics and systemic immunomodulatory treatments for chronic urticaria: Systematic review and network meta-analysis.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2025 Oct",
+          "first_author": "Chu AWL"
+        },
+        {
+          "pmid": "40745339",
+          "title": "Chronic urticaria and vitamin D supplementations: a systematic review.",
+          "journal": "European journal of medical research",
+          "pubdate": "2025 Jul 31",
+          "first_author": "Siddiqui A"
+        },
+        {
+          "pmid": "29392757",
+          "title": "Chronic spontaneous urticaria in children - a systematic review on interventions and comorbidities.",
+          "journal": "Pediatric allergy and immunology : official publication of the European Society of Pediatric Allergy and Immunology",
+          "pubdate": "2018 May",
+          "first_author": "Cornillier H"
+        },
+        {
+          "pmid": "25155458",
+          "title": "Vitamin D supplementation: a potential booster for urticaria therapy.",
+          "journal": "Expert review of clinical immunology",
+          "pubdate": "2014 Oct",
+          "first_author": "Rorie A"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_c",
+      "name": "Vitamin C (Ascorbic Acid)",
+      "category": "Micronutrient / Supplement",
+      "route": "Oral",
+      "primary_mechanism": "Antioxidant cofactor associated with faster plasma histamine degradation in small human PK studies",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 2,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 50,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "7365537",
+        "1444020",
+        "6131752",
+        "33816537"
+      ],
+      "curated_evidence_note": "Small human studies show reduced blood histamine with 1-2 g/day ascorbate, but virtually NO blinded RCTs in CSU or CholU.",
+      "verified_citations": [
+        {
+          "pmid": "7365537",
+          "title": "Histamine and ascorbic acid in human blood.",
+          "journal": "The Journal of nutrition",
+          "pubdate": "1980 Apr",
+          "first_author": "Clemetson CA"
+        },
+        {
+          "pmid": "1444020",
+          "title": "Antioxidant vitamins and prevention of lung disease.",
+          "journal": "Annals of the New York Academy of Sciences",
+          "pubdate": "1992 Sep 30",
+          "first_author": "Menzel DB"
+        },
+        {
+          "pmid": "6131752",
+          "title": "Genotoxicity of nitrosated ranitidine.",
+          "journal": "Carcinogenesis",
+          "pubdate": "1983",
+          "first_author": "De Flora S"
+        },
+        {
+          "pmid": "33816537",
+          "title": "Behavior of Nutritional Supplements Use in Association With Inflammatory Skin Diseases in Chinese College Students.",
+          "journal": "Frontiers in nutrition",
+          "pubdate": "2021",
+          "first_author": "Yuan Y"
+        }
+      ]
+    },
+    {
+      "id": "omega3",
+      "name": "Omega-3 Fatty Acids (EPA/DHA)",
+      "category": "Micronutrient / Supplement",
+      "route": "Oral",
+      "primary_mechanism": "Shifts eicosanoid synthesis away from arachidonic-derived PGD2/LTC4 toward resolvins/protectins",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 3,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 67,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 3,
+      "tier_csu_label": "Tier 3: Observational / Case Series Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "37822881",
+        "34564936",
+        "29899324",
+        "36471964"
+      ],
+      "curated_evidence_note": "Mechanistically plausible lipid-mediator modulation, but human clinical evidence in CSU/CholU is minimal (isolated small studies, no confirmatory RCTs).",
+      "verified_citations": [
+        {
+          "pmid": "37822881",
+          "title": "Alleviation of allergic conjunctivitis by (\u00b1)5(6)-dihydroxy-8Z,11Z,14Z,17Z-eicosatetraenoic acid in mice.",
+          "journal": "Frontiers in pharmacology",
+          "pubdate": "2023",
+          "first_author": "Nagata N"
+        },
+        {
+          "pmid": "34564936",
+          "title": "Role of nutritional supplements in selected dermatological disorders: A review.",
+          "journal": "Journal of cosmetic dermatology",
+          "pubdate": "2022 Jan",
+          "first_author": "Sardana K"
+        },
+        {
+          "pmid": "29899324",
+          "title": "Atopic dermatitis-like skin lesions are suppressed in fat-1 transgenic mice through the inhibition of inflammasomes.",
+          "journal": "Experimental & molecular medicine",
+          "pubdate": "2018 Jun 13",
+          "first_author": "Jang HY"
+        },
+        {
+          "pmid": "36471964",
+          "title": "[Mechanism of pathogenesis of Jingfang Mixture in intervention of chronic spontaneous urticaria based on serum metabolomics].",
+          "journal": "Zhongguo Zhong yao za zhi = Zhongguo zhongyao zazhi = China journal of Chinese materia medica",
+          "pubdate": "2022 Oct",
+          "first_author": "Xiao H"
+        }
+      ]
+    },
+    {
+      "id": "probiotics_butyrate",
+      "name": "Probiotics / Prebiotics (Butyrate Axis)",
+      "category": "Micronutrient / Supplement",
+      "route": "Oral",
+      "primary_mechanism": "Gut-skin axis & SCFA butyrate HDAC inhibition suppressing mast-cell KIT/Fc\u03b5RI signaling (ex vivo/murine)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 20,
+      "pubmed_csu_rct_ma": 2,
+      "pubmed_mastcell_mrgprx2": 185,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 2,
+      "tier_csu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "33939347",
+        "35103305",
+        "34826140",
+        "41277234"
+      ],
+      "curated_evidence_note": "Emerging small RCTs in CSU (adjunct Lactobacillus/Bifidobacterium synbiotics) show modest/mixed UAS7 signals; butyrate mast-cell HDAC inhibition is strong ex vivo/murine; ZERO CholU RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "33939347",
+          "title": "Probiotic as an adjuvant therapy in chronic urticaria: a blinded randomized controlled clinical trial.",
+          "journal": "European annals of allergy and clinical immunology",
+          "pubdate": "2022 May",
+          "first_author": "Atefi N"
+        },
+        {
+          "pmid": "35103305",
+          "title": "Roles of gut-microbiota and probiotics in chronic urticaria: A systematic review and meta-analysis.",
+          "journal": "The Australasian journal of dermatology",
+          "pubdate": "2022 May",
+          "first_author": "Liu CW"
+        },
+        {
+          "pmid": "34826140",
+          "title": "Dietary strategies for chronic spontaneous urticaria: an evidence-based review.",
+          "journal": "International journal of dermatology",
+          "pubdate": "2023 Feb",
+          "first_author": "Podder I"
+        },
+        {
+          "pmid": "41277234",
+          "title": "Gut microbiota dysbiosis at the interface of neuropsychiatric disorders and their dermatological comorbidities.",
+          "journal": "Gut microbes",
+          "pubdate": "2025 Dec 31",
+          "first_author": "Hawkins B"
+        }
+      ]
+    },
+    {
+      "id": "dao_enzyme",
+      "name": "Diamine Oxidase (DAO) Supplement",
+      "category": "Micronutrient / Supplement",
+      "route": "Oral (Gut Lumen)",
+      "primary_mechanism": "Intraluminal degradation of dietary histamine prior to absorption (does NOT act systemically on dermal mast cells)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 3,
+      "pubmed_csu_rct_ma": 1,
+      "pubmed_mastcell_mrgprx2": 5,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 1,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 2,
+      "tier_csu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "29698966",
+        "17490952",
+        "39796463",
+        "2115814"
+      ],
+      "curated_evidence_note": "Small open/pilot CSU studies in patients with low baseline serum DAO; acts only on dietary histamine in the gut lumen, NOT on endogenous dermal mast-cell degranulation during CholU flares.",
+      "verified_citations": [
+        {
+          "pmid": "29698966",
+          "title": "Diamine Oxidase Supplementation in Chronic Spontaneous Urticaria: A Randomized, Double-Blind Placebo-Controlled Study.",
+          "journal": "International archives of allergy and immunology",
+          "pubdate": "2018",
+          "first_author": "Yacoub MR"
+        },
+        {
+          "pmid": "17490952",
+          "title": "Histamine and histamine intolerance.",
+          "journal": "The American journal of clinical nutrition",
+          "pubdate": "2007 May",
+          "first_author": "Maintz L"
+        },
+        {
+          "pmid": "39796463",
+          "title": "Study Protocol for a Prospective, Unicentric, Double-Blind, Randomized, and Placebo-Controlled Trial on the Efficacy of a Low-Histamine Diet and DAO Enzyme Supplementation in Patients with Histamine Intolerance.",
+          "journal": "Nutrients",
+          "pubdate": "2024 Dec 25",
+          "first_author": "Duelo A"
+        },
+        {
+          "pmid": "2115814",
+          "title": "Diamine oxidase, urticaria and intestinal oedema.",
+          "journal": "Clinical and experimental allergy : journal of the British Society for Allergy and Clinical Immunology",
+          "pubdate": "1990 Jul",
+          "first_author": "MacDonald BR"
+        }
+      ]
+    },
+    {
+      "id": "zinc_magnesium_theanine",
+      "name": "Magnesium / L-Theanine / Zinc",
+      "category": "Micronutrient / Supplement",
+      "route": "Oral",
+      "primary_mechanism": "Putative autonomic stress dampening (L-theanine/Mg) or zinc mast-cell granule stabilization",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 1,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "24049087",
+        "17125826",
+        "1119830"
+      ],
+      "curated_evidence_note": "Observational serum zinc deficiency associations exist in CSU, but essentially ZERO rigorous human RCTs in CSU or CholU; commonly overclaimed online.",
+      "verified_citations": [
+        {
+          "pmid": "24049087",
+          "title": "An unexpected positive hypersensitive reaction to eugenol.",
+          "journal": "BMJ case reports",
+          "pubdate": "2013 Sep 18",
+          "first_author": "Tammannavar P"
+        },
+        {
+          "pmid": "17125826",
+          "title": "Significant association of FcepsilonRIalpha promoter polymorphisms with aspirin-intolerant chronic urticaria.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2007 Feb",
+          "first_author": "Bae JS"
+        },
+        {
+          "pmid": "1119830",
+          "title": "Chronic urticaria from isophane insulin therapy; sensitivity associated with noninsulin components in commercial preparations.",
+          "journal": "Archives of dermatology",
+          "pubdate": "1975 Jan",
+          "first_author": "Shore RN"
+        }
+      ]
+    },
+    {
+      "id": "quercetin",
+      "name": "Quercetin",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Diet/Supplement)",
+      "primary_mechanism": "In vitro mast-cell degranulation & MRGPRX2/NF-kB inhibition (onion, capers, apple peel)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 3,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 123,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 3,
+      "tier_csu_label": "Tier 3: Observational / Case Series Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "39398230",
+        "40309955",
+        "33296106",
+        "40676786"
+      ],
+      "curated_evidence_note": "Robust in vitro inhibition of human mast cells (IC50 ~10-50 uM), yet heavily conjugated (>95% glucuronide/sulfate) upon oral dosing so unbound plasma aglycone is nanomolar; NO confirmed CSU/CholU RCT.",
+      "verified_citations": [
+        {
+          "pmid": "39398230",
+          "title": "Quercetin Attenuates MRGPRX2-Mediated Mast Cell Degranulation via the MyD88/IKK/NF-\u03baB and PI3K/AKT/ Rac1/Cdc42 Pathway.",
+          "journal": "Journal of inflammation research",
+          "pubdate": "2024",
+          "first_author": "Zhao C"
+        },
+        {
+          "pmid": "40309955",
+          "title": "Quercetin Alleviates Chronic Urticaria by Negatively Regulating IgE-Mediated Mast Cell Activation Through CD300f.",
+          "journal": "Phytotherapy research : PTR",
+          "pubdate": "2025 Jul",
+          "first_author": "Zhao C"
+        },
+        {
+          "pmid": "33296106",
+          "title": "COVID-19, microthromboses, inflammation, and platelet activating factor.",
+          "journal": "BioFactors (Oxford, England)",
+          "pubdate": "2020 Nov",
+          "first_author": "Demopoulos C"
+        },
+        {
+          "pmid": "40676786",
+          "title": "Elucidating the Mechanism of Xiaoqinglong Decoction in Chronic Urticaria Treatment: An Integrated Approach of Network Pharmacology, Bioinformatics Analysis, Molecular Docking, and Molecular Dynamics Simulations.",
+          "journal": "Current computer-aided drug design",
+          "pubdate": "2026",
+          "first_author": "Zhu Z"
+        }
+      ]
+    },
+    {
+      "id": "luteolin",
+      "name": "Luteolin",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Diet/Supplement)",
+      "primary_mechanism": "In vitro human mast-cell & MRGPRX2 inhibition (celery, parsley, chamomile; Theoharides studies)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 2,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 67,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "33368702",
+        "30574737",
+        "23570274",
+        "28480804"
+      ],
+      "curated_evidence_note": "Potent in vitro inhibitor of human LAD2/primary mast cells (IC50 ~5-20 uM), but severe oral first-pass glucuronidation limits free plasma levels; ZERO urticaria RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "33368702",
+          "title": "Luteolin as a modulator of skin aging and inflammation.",
+          "journal": "BioFactors (Oxford, England)",
+          "pubdate": "2021 Mar",
+          "first_author": "Gendrisch F"
+        },
+        {
+          "pmid": "30574737",
+          "title": "Stress, inflammation and natural treatments.",
+          "journal": "Journal of biological regulators and homeostatic agents",
+          "pubdate": "2018 Nov-Dec",
+          "first_author": "Theoharides TC"
+        },
+        {
+          "pmid": "23570274",
+          "title": "Focal brain inflammation and autism.",
+          "journal": "Journal of neuroinflammation",
+          "pubdate": "2013 Apr 9",
+          "first_author": "Theoharides TC"
+        },
+        {
+          "pmid": "28480804",
+          "title": "Tolerability and benefit of a tetramethoxyluteolin-containing skin lotion.",
+          "journal": "International journal of immunopathology and pharmacology",
+          "pubdate": "2017 Jun",
+          "first_author": "Theoharides TC"
+        }
+      ]
+    },
+    {
+      "id": "apigenin",
+      "name": "Apigenin",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Diet/Supplement)",
+      "primary_mechanism": "Flavone suppressing basophil/mast-cell IL-4/histamine release in vitro (chamomile, parsley)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 25,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "30000866",
+        "32202321",
+        "42437846"
+      ],
+      "curated_evidence_note": "Preclinical mast-cell activity only; very low oral solubility and free plasma exposure; ZERO human urticaria trials.",
+      "verified_citations": [
+        {
+          "pmid": "30000866",
+          "title": "Chasteberry.",
+          "journal": "",
+          "pubdate": "2006",
+          "first_author": ""
+        },
+        {
+          "pmid": "32202321",
+          "title": "Anti-atopic dermatitis effects of hydrolyzed celery extract in mice.",
+          "journal": "Journal of food biochemistry",
+          "pubdate": "2020 Jun",
+          "first_author": "Che DN"
+        },
+        {
+          "pmid": "42437846",
+          "title": "The inhibition of pathological IgE in allergic diseases by natural compounds.",
+          "journal": "Natural products and bioprospecting",
+          "pubdate": "2026 Jul 13",
+          "first_author": "Carnazza M"
+        }
+      ]
+    },
+    {
+      "id": "kaempferol",
+      "name": "Kaempferol",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Diet/Supplement)",
+      "primary_mechanism": "Flavonol inhibiting Fc\u03b5RI/MRGPRX2 mast-cell activation in vitro (kale, tea, broccoli)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 1,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 29,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "35427369",
+        "32557699",
+        "35126124",
+        "40676786"
+      ],
+      "curated_evidence_note": "Preclinical/in vitro mast-cell studies only; extensive oral conjugation; ZERO human urticaria trials.",
+      "verified_citations": [
+        {
+          "pmid": "35427369",
+          "title": "LC-MS/MS metabolomics-facilitated identification of the active compounds responsible for anti-allergic activity of the ethanol extract of Xenostegia tridentata.",
+          "journal": "PloS one",
+          "pubdate": "2022",
+          "first_author": "Suntivich R"
+        },
+        {
+          "pmid": "32557699",
+          "title": "Kaempferol ameliorates secretagogue-induced pseudo-allergic reactions via inhibiting intracellular calcium fluctuation.",
+          "journal": "The Journal of pharmacy and pharmacology",
+          "pubdate": "2020 Sep",
+          "first_author": "Cao J"
+        },
+        {
+          "pmid": "35126124",
+          "title": "Anti-Allergic Properties of Propolis: Evidence From Preclinical and Clinical Studies.",
+          "journal": "Frontiers in pharmacology",
+          "pubdate": "2021",
+          "first_author": "Liew KY"
+        },
+        {
+          "pmid": "40676786",
+          "title": "Elucidating the Mechanism of Xiaoqinglong Decoction in Chronic Urticaria Treatment: An Integrated Approach of Network Pharmacology, Bioinformatics Analysis, Molecular Docking, and Molecular Dynamics Simulations.",
+          "journal": "Current computer-aided drug design",
+          "pubdate": "2026",
+          "first_author": "Zhu Z"
+        }
+      ]
+    },
+    {
+      "id": "egcg",
+      "name": "EGCG (Green Tea Catechin)",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Diet/Supplement)",
+      "primary_mechanism": "Polyphenol inhibiting mast-cell Fc\u03b5RI/MRGPRX2 signaling in vitro (green tea)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 32,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "36494586",
+        "38526450",
+        "34106718"
+      ],
+      "curated_evidence_note": "High MW (458 Da) & polar TPSA (197 A^2) restrict BOTH oral absorption and skin permeation; catechol PAINS alert; ZERO human urticaria RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "36494586",
+          "title": "Bioactivity-boosting strategy based on combination of anti-allergic O-methylated catechin with a Citrus flavanone, hesperetin.",
+          "journal": "Journal of natural medicines",
+          "pubdate": "2023 Mar",
+          "first_author": "Fujimura Y"
+        },
+        {
+          "pmid": "38526450",
+          "title": "A Supramolecular Assembly of EGCG for Long-Term Treatment of Allergic Rhinitis.",
+          "journal": "ACS biomaterials science & engineering",
+          "pubdate": "2024 Apr 8",
+          "first_author": "Zhang FZ"
+        },
+        {
+          "pmid": "34106718",
+          "title": "Eriodictyol-Amplified 67-kDa Laminin Receptor Signaling Potentiates the Antiallergic Effect of O-Methylated Catechin.",
+          "journal": "Journal of natural products",
+          "pubdate": "2021 Jun 25",
+          "first_author": "Fujimura Y"
+        }
+      ]
+    },
+    {
+      "id": "osthole",
+      "name": "Osthole (Cnidium monnieri)",
+      "category": "Herbal Bioactive",
+      "route": "Topical / Preclinical Lead",
+      "primary_mechanism": "Published allosteric/competitive MRGPRX2 antagonist in human LAD2/primary mast cells (Callahan et al. 2020)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 5,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "32391014",
+        "42177541",
+        "41890827"
+      ],
+      "curated_evidence_note": "Direct peer-reviewed human MRGPRX2 antagonism (~10-20 uM) & excellent topical physicochemical profile (MW 244, LogP 3.6, TPSA 39 A^2), but NO human clinical trials or safety clearance yet.",
+      "verified_citations": [
+        {
+          "pmid": "32391014",
+          "title": "Osthole, a Natural Plant Derivative Inhibits MRGPRX2 Induced Mast Cell Responses.",
+          "journal": "Frontiers in immunology",
+          "pubdate": "2020",
+          "first_author": "Callahan BN"
+        },
+        {
+          "pmid": "42177541",
+          "title": "Mast cell-specific receptor MrgprB2 selectively mediates oxaliplatin-induced neuropathic pain.",
+          "journal": "Journal of translational medicine",
+          "pubdate": "2026 May 23",
+          "first_author": "Guan LC"
+        },
+        {
+          "pmid": "41890827",
+          "title": "Mast cell specific receptor Mrgprb2/X2 regulates bladder immunity during urinary tract infections.",
+          "journal": "Research square",
+          "pubdate": "2026 Mar 18",
+          "first_author": "Khuwaja WM"
+        }
+      ]
+    },
+    {
+      "id": "paeoniflorin",
+      "name": "Paeoniflorin (Paeonia lactiflora)",
+      "category": "Herbal Bioactive",
+      "route": "Oral (Herbal Extract)",
+      "primary_mechanism": "Monoterpene glycoside inhibiting MRGPRX2/pseudoallergy in vitro & murine models",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 1,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 14,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "35668942",
+        "31667930",
+        "33884028",
+        "40490797"
+      ],
+      "curated_evidence_note": "Preclinical MRGPRX2 signal (and total glucosides of paeony small open CSU studies in China), but extremely poor oral bioavailability (~3-4%) and polar MW 480 / TPSA 164 A^2 block dermal entry.",
+      "verified_citations": [
+        {
+          "pmid": "35668942",
+          "title": "Corrigendum: Circadian Pharmacological Effects of Paeoniflorin on Mice With Urticaria-like Lesions.",
+          "journal": "Frontiers in pharmacology",
+          "pubdate": "2022",
+          "first_author": "Peng L"
+        },
+        {
+          "pmid": "31667930",
+          "title": "Paeoniflorin inhibits MRGPRX2-mediated pseudo-allergic reaction via calcium signaling pathway.",
+          "journal": "Phytotherapy research : PTR",
+          "pubdate": "2020 Feb",
+          "first_author": "Wang J"
+        },
+        {
+          "pmid": "33884028",
+          "title": "Paeoniflorin suppresses allergic and inflammatory responses by promoting autophagy in rats with urticaria.",
+          "journal": "Experimental and therapeutic medicine",
+          "pubdate": "2021 Jun",
+          "first_author": "Guo J"
+        },
+        {
+          "pmid": "40490797",
+          "title": "Unveiling the immunopharmacological mechanisms of Danggui Yinzi (DGYZ) in treating chronic urticaria: insights from network pharmacology and experimental validation.",
+          "journal": "Chinese medicine",
+          "pubdate": "2025 Jun 9",
+          "first_author": "Wang XR"
+        }
+      ]
+    },
+    {
+      "id": "paeonol",
+      "name": "Paeonol (Paeonia suffruticosa)",
+      "category": "Herbal Bioactive",
+      "route": "Topical / Oral",
+      "primary_mechanism": "Small phenolic acetophenone inhibiting mast-cell/MRGPRX2 degranulation in preclinical studies",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 1,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 7,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "38749484",
+        "37224634",
+        "39187315"
+      ],
+      "curated_evidence_note": "Rapid oral metabolism/clearance limits systemic dosing, but tiny lipophilic scaffold (MW 166, LogP 1.9, TPSA 46 A^2) has high Potts-Guy skin permeability; ZERO western human urticaria RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "38749484",
+          "title": "Sustained-Release Hydrogen-Powered Bilateral Microneedles Integrating CD-MOFs for In Situ Treating Allergic Rhinitis.",
+          "journal": "Advanced healthcare materials",
+          "pubdate": "2024 Sep",
+          "first_author": "Ruan H"
+        },
+        {
+          "pmid": "37224634",
+          "title": "Paeonol attenuates Substance P-induced urticaria by inhibiting Src kinase phosphorylation in mast cells.",
+          "journal": "Cellular immunology",
+          "pubdate": "2023 Jul",
+          "first_author": "Ding Y"
+        },
+        {
+          "pmid": "39187315",
+          "title": "Raepenol\u2122 Cream, a Complex of Natural Compounds, Promotes Wound Healing and Relieves Pruritus In Vivo.",
+          "journal": "In vivo (Athens, Greece)",
+          "pubdate": "2024 Sep-Oct",
+          "first_author": "Kim E"
+        }
+      ]
+    },
+    {
+      "id": "shikonin",
+      "name": "Shikonin (Lithospermum)",
+      "category": "Herbal Bioactive",
+      "route": "Preclinical Only (Toxicity Flag)",
+      "primary_mechanism": "Naphthoquinone reported as MRGPRX2 inhibitor in vitro (Wang et al. 2020)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 5,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "32032836",
+        "42653120",
+        "25451590"
+      ],
+      "curated_evidence_note": "Active against MRGPRX2 in vitro (~2-10 uM), BUT reactive quinone PAINS/cytotoxicity alert and zero human urticaria trials \u2014 classic red-flag preclinical hit.",
+      "verified_citations": [
+        {
+          "pmid": "32032836",
+          "title": "Inhibitory function of Shikonin on MRGPRX2-mediated pseudo-allergic reactions induced by the secretagogue.",
+          "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+          "pubdate": "2020 Mar",
+          "first_author": "Wang J"
+        },
+        {
+          "pmid": "42653120",
+          "title": "Shikonin-Loaded Nanoparticles Ameliorate DEHP-Exacerbated Psoriasis Skin Injury via Targeted Inhibition of the p38 MAPK Signaling Pathway.",
+          "journal": "International journal of molecular sciences",
+          "pubdate": "2026 Aug 8",
+          "first_author": "Tang Q"
+        },
+        {
+          "pmid": "25451590",
+          "title": "Shikonin, a constituent of Lithospermum erythrorhizon exhibits anti-allergic effects by suppressing orphan nuclear receptor Nr4a family gene expression as a new prototype of calcineurin inhibitors in mast cells.",
+          "journal": "Chemico-biological interactions",
+          "pubdate": "2014 Dec 5",
+          "first_author": "Wang X"
+        }
+      ]
+    },
+    {
+      "id": "rosmarinic_acid",
+      "name": "Rosmarinic Acid (Perilla/Rosemary)",
+      "category": "Dietary Phytochemical",
+      "route": "Oral / Topical",
+      "primary_mechanism": "Polyphenolic ester inhibiting mast-cell mediators & allergic inflammation (allergic rhinitis RCTs exist)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 15,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "36931000",
+        "38270683",
+        "36677846"
+      ],
+      "curated_evidence_note": "Small human RCTs exist in seasonal allergic rhinoconjunctivitis, NOT in CSU/CholU; low oral unbound Cmax (~0.1-0.5 uM) and catechol PAINS alert.",
+      "verified_citations": [
+        {
+          "pmid": "36931000",
+          "title": "Rosmarinic acid ameliorates skin inflammation and pruritus in allergic contact dermatitis by inhibiting mast cell-mediated MRGPRX2/PLC\u03b31 signaling pathway.",
+          "journal": "International immunopharmacology",
+          "pubdate": "2023 Apr",
+          "first_author": "Ding Y"
+        },
+        {
+          "pmid": "38270683",
+          "title": "Inhibitory effect of rosmarinic acid on IgE-trigged mast cell degranulation in vitro and in vivo.",
+          "journal": "Molecular biology reports",
+          "pubdate": "2024 Jan 25",
+          "first_author": "Jia B"
+        },
+        {
+          "pmid": "36677846",
+          "title": "Hepatoprotective Effects of Rosmarinic Acid on Ovalbumin-Induced Intestinal Food Allergy Mouse Model.",
+          "journal": "Molecules (Basel, Switzerland)",
+          "pubdate": "2023 Jan 12",
+          "first_author": "Jia B"
+        }
+      ]
+    },
+    {
+      "id": "curcumin",
+      "name": "Curcumin (Turmeric)",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Negative PK Benchmark)",
+      "primary_mechanism": "Broad in vitro SYK/mast-cell inhibition; classic PAINS/IMP & extreme oral bioavailability failure benchmark",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 40,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "17150169",
+        "36105411",
+        "41305557"
+      ],
+      "curated_evidence_note": "Textbook negative control: potent in Petri dishes (~5-20 uM) but near-zero free unconjugated plasma Cmax (<0.05 uM even at multi-gram doses) + PAINS alert; ZERO CSU/CholU RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "17150169",
+          "title": "Contact urticaria from curcumin.",
+          "journal": "Dermatitis : contact, atopic, occupational, drug",
+          "pubdate": "2006 Dec",
+          "first_author": "Liddle M"
+        },
+        {
+          "pmid": "36105411",
+          "title": "Green Synthesis-Mediated Nanoparticles and Their Curative Character Against Post COVID-19 Skin Diseases.",
+          "journal": "Current pharmacology reports",
+          "pubdate": "2022",
+          "first_author": "Kabeerdass N"
+        },
+        {
+          "pmid": "41305557",
+          "title": "Dietary Bioactive Compounds and Their Role in Allergy Prevention: A Comprehensive Review.",
+          "journal": "Nutrients",
+          "pubdate": "2025 Nov 9",
+          "first_author": "Zafrilla P"
+        }
+      ]
+    },
+    {
+      "id": "resveratrol",
+      "name": "Resveratrol",
+      "category": "Dietary Phytochemical",
+      "route": "Oral (Diet/Supplement)",
+      "primary_mechanism": "Stilbene inhibiting mast-cell/MRGPRX2/SYK in vitro (grapes, peanuts)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 1,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 47,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "33550032",
+        "35598149",
+        "30469326",
+        "25454037"
+      ],
+      "curated_evidence_note": "Strong in vitro mast-cell inhibition (~10-50 uM), yet >98% first-pass glucuronidation/sulfation keeps unbound parent Cmax <0.1 uM; ZERO CSU/CholU RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "33550032",
+          "title": "Resveratrol inhibits MRGPRX2-mediated mast cell activation via Nrf2 pathway.",
+          "journal": "International immunopharmacology",
+          "pubdate": "2021 Apr",
+          "first_author": "Wang J"
+        },
+        {
+          "pmid": "35598149",
+          "title": "Resveratrol Attenuates Mast Cell Mediated Allergic Reactions: Potential for Use as a Nutraceutical in Allergic Diseases?",
+          "journal": "Molecular nutrition & food research",
+          "pubdate": "2022 Aug",
+          "first_author": "Civelek M"
+        },
+        {
+          "pmid": "30469326",
+          "title": "Beneficial Effects of Resveratrol Administration-Focus on Potential Biochemical Mechanisms in Cardiovascular Conditions.",
+          "journal": "Nutrients",
+          "pubdate": "2018 Nov 21",
+          "first_author": "Wici\u0144ski M"
+        },
+        {
+          "pmid": "25454037",
+          "title": "Diet in dermatology: Part II. Melanoma, chronic urticaria, and psoriasis.",
+          "journal": "Journal of the American Academy of Dermatology",
+          "pubdate": "2014 Dec",
+          "first_author": "Murzaku EC"
+        }
+      ]
+    },
+    {
+      "id": "baicalein",
+      "name": "Baicalein (Scutellaria baicalensis)",
+      "category": "Herbal Bioactive",
+      "route": "Oral / Topical",
+      "primary_mechanism": "Flavone reported to inhibit MRGPRX2/mast-cell degranulation in vitro",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 13,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "39258628",
+        "28713616",
+        "10718847"
+      ],
+      "curated_evidence_note": "Preclinical MRGPRX2/mast-cell activity; pyrogallol PAINS alert & heavy oral glucuronidation; ZERO human urticaria RCTs.",
+      "verified_citations": [
+        {
+          "pmid": "39258628",
+          "title": "Camel Whey Protein and Baicalein Suppressed Mast Cell Degranulation in Mice Models of IgE- and Non-IgE-Mediated Anaphylaxes: Potential Mechanisms on Downstream Cell Signaling of Mast Cells.",
+          "journal": "Immunological investigations",
+          "pubdate": "2024 Nov",
+          "first_author": "Abbas H"
+        },
+        {
+          "pmid": "28713616",
+          "title": "Baicalein, wogonin, and Scutellaria baicalensis ethanol extract alleviate ovalbumin-induced allergic airway inflammation and mast cell-mediated anaphylactic shock by regulation of Th1/Th2 imbalance and histamine release.",
+          "journal": "Anatomy & cell biology",
+          "pubdate": "2017 Jun",
+          "first_author": "Bui TT"
+        },
+        {
+          "pmid": "10718847",
+          "title": "Effects of luteolin, quercetin and baicalein on immunoglobulin E-mediated mediator release from human cultured mast cells.",
+          "journal": "Clinical and experimental allergy : journal of the British Society for Allergy and Clinical Immunology",
+          "pubdate": "2000 Apr",
+          "first_author": "Kimata M"
+        }
+      ]
+    },
+    {
+      "id": "imperatorin",
+      "name": "Imperatorin (Angelica dahurica)",
+      "category": "Herbal Bioactive",
+      "route": "Topical / Preclinical",
+      "primary_mechanism": "Furanocoumarin reported to inhibit MRGPRX2 in vitro (phototoxicity caution!)",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 9,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "41692310",
+        "33387483",
+        "33098052"
+      ],
+      "curated_evidence_note": "Published MRGPRX2 in vitro antagonist, BUT furanocoumarin phototoxicity risk precludes casual topical sun-exposed use; ZERO human urticaria trials.",
+      "verified_citations": [
+        {
+          "pmid": "41692310",
+          "title": "Furanocoumarin derivatives inhibit MRGPRX2-mediated pseudo-allergy.",
+          "journal": "Bioorganic & medicinal chemistry letters",
+          "pubdate": "2026 Jun",
+          "first_author": "Yang W"
+        },
+        {
+          "pmid": "33387483",
+          "title": "Imperatorin ameliorates mast cell-mediated allergic airway inflammation by inhibiting MRGPRX2 and CamKII/ERK signaling pathway.",
+          "journal": "Biochemical pharmacology",
+          "pubdate": "2021 Feb",
+          "first_author": "Wang N"
+        },
+        {
+          "pmid": "33098052",
+          "title": "Imperatorin Relieved Ulcerative Colitis by Regulating the Nrf-2/ARE/HO-1 Pathway in Rats.",
+          "journal": "Inflammation",
+          "pubdate": "2021 Apr",
+          "first_author": "Luo M"
+        }
+      ]
+    },
+    {
+      "id": "bilastine",
+      "name": "Bilastine (2nd-gen H1)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Selective peripheral HRH1 inverse agonist; minimal brain penetration & zero CHRM3 anticholinergic load",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 65,
+      "pubmed_csu_rct_ma": 16,
+      "pubmed_mastcell_mrgprx2": 4,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 4,
+      "ctgov_csu_raw_hits": 5,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT01081574",
+        "NCT07365683",
+        "NCT00421109",
+        "NCT02213367"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT01081574",
+          "title": "Pharmacokinetic Study of Bilastine in Children From 2 to < 12 Years of Age With Either Allergic Rhinoconjunctivitis (AR) or Chronic Urticaria (CU)",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "enrollment": 36,
+          "interventions": [
+            "Bilastine"
+          ]
+        },
+        {
+          "nct_id": "NCT07365683",
+          "title": "Efficacy of Bilastine Up-dosing (40 mg ) Versus Combination of Bilastine (20 mg )With Levocitirizine (5 mg) in the Treatment of Chronic Spontaneous Urticaria",
+          "status": "COMPLETED",
+          "phases": [
+            "NA"
+          ],
+          "enrollment": 60,
+          "interventions": [
+            "tab bilastine 20 mg",
+            "tab bilastine 20 mg + tab levocetrizine 5 mg"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "38557589",
+        "36380619",
+        "39351222",
+        "31919579"
+      ],
+      "curated_evidence_note": "Guideline first-line H1 antihistamine (1x-4x updosing); strong CSU RCTs and sweat-sparing CHRM3 profile.",
+      "verified_citations": [
+        {
+          "pmid": "38557589",
+          "title": "Efficacy and safety of bilastine vs. levocetirizine for the treatment of chronic idiopathic urticaria: A multicenter, double-blind, double-dummy, phase III, non-inferiority, randomized clinical trial.",
+          "journal": "Chinese medical journal",
+          "pubdate": "2024 Jun 20",
+          "first_author": "Chen X"
+        },
+        {
+          "pmid": "36380619",
+          "title": "Effect of Bilastine on Chronic Urticaria: A Systematic Review and Meta-Analysis.",
+          "journal": "International archives of allergy and immunology",
+          "pubdate": "2023",
+          "first_author": "Xue X"
+        },
+        {
+          "pmid": "39351222",
+          "title": "Efficacy and safety of switching to bilastine, an H1-antihistamine, in patients with refractory chronic spontaneous urticaria (H1-SWITCH): a multicenter, open-label, randomized, parallel-group comparative study.",
+          "journal": "Frontiers in immunology",
+          "pubdate": "2024",
+          "first_author": "Fukunaga A"
+        },
+        {
+          "pmid": "31919579",
+          "title": "Pharmacokinetics and safety of bilastine in children aged 6 to 11\u00a0years with allergic rhinoconjunctivitis or chronic urticaria.",
+          "journal": "European journal of pediatrics",
+          "pubdate": "2020 May",
+          "first_author": "Rodr\u00edguez M"
+        }
+      ]
+    },
+    {
+      "id": "cetirizine",
+      "name": "Cetirizine (2nd-gen H1)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Selective HRH1 inverse agonist with validated CholU RCT data (Zuberbier et al. 1995)",
+      "pubmed_cholu_total": 5,
+      "pubmed_cholu_rct": 2,
+      "pubmed_csu_total": 165,
+      "pubmed_csu_rct_ma": 49,
+      "pubmed_mastcell_mrgprx2": 88,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 3,
+      "ctgov_csu_raw_hits": 7,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT00751166",
+        "NCT00751218",
+        "NCT07947147"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT00751166",
+          "title": "A Comparative Double-blind, Double-dummy Study of Desloratadine (DL) 5 mg Once Daily, Cetirizine 10 mg Once Daily, and Placebo Once Daily in Patients With Chronic Idiopathic Urticaria (Study P03736)",
+          "status": "TERMINATED",
+          "phases": [
+            "PHASE4"
+          ],
+          "enrollment": 149,
+          "interventions": [
+            "Desloratadine",
+            "Cetirizine",
+            "placebo"
+          ]
+        },
+        {
+          "nct_id": "NCT00751218",
+          "title": "A Comparative Double-Blind, Double- Dummy Study of Desloratadine (DL) 5 MG Once Daily, Cetirizine 10 MG Once Daily, and Placebo Once Daily in Patients With Chronic Idiopathic Urticaria (Study P03735)",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE4"
+          ],
+          "enrollment": 174,
+          "interventions": [
+            "desloratadine",
+            "placebo",
+            "cetirizine"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 2,
+      "tier_cholu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "top_pmids": [
+        "8993958",
+        "7604646",
+        "37088368",
+        "35593100"
+      ],
+      "curated_evidence_note": "Direct double-blind RCT evidence in CholU (Zuberbier et al. 1995) and CSU; minimal CHRM3 affinity.",
+      "verified_citations": [
+        {
+          "pmid": "8993958",
+          "title": "Double-blind crossover study of high-dose cetirizine in cholinergic urticaria.",
+          "journal": "Dermatology (Basel, Switzerland)",
+          "pubdate": "1996",
+          "first_author": "Zuberbier T"
+        },
+        {
+          "pmid": "7604646",
+          "title": "Efficacy of cetirizine in cholinergic urticaria.",
+          "journal": "Acta dermato-venereologica",
+          "pubdate": "1995 Mar",
+          "first_author": "Zuberbier T"
+        },
+        {
+          "pmid": "37088368",
+          "title": "Comparative Safety Profiles of Individual Second-Generation H1-Antihistamines for the Treatment of Chronic Urticaria: A Systematic Review and Network Meta-Analysis of Randomized Controlled Trials.",
+          "journal": "The journal of allergy and clinical immunology. In practice",
+          "pubdate": "2023 Aug",
+          "first_author": "Chaichan W"
+        },
+        {
+          "pmid": "35593100",
+          "title": "The Impact of Bilastine on Symptoms of Allergic Rhinitis and Chronic Urticaria: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+          "journal": "American journal of rhinology & allergy",
+          "pubdate": "2022 Sep",
+          "first_author": "Abdelshafy AM"
+        }
+      ]
+    },
+    {
+      "id": "fexofenadine",
+      "name": "Fexofenadine (2nd-gen H1)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Ultra-selective non-sedating HRH1 inverse agonist; P-gp excluded; zero CHRM3 sweat suppression",
+      "pubmed_cholu_total": 1,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 88,
+      "pubmed_csu_rct_ma": 20,
+      "pubmed_mastcell_mrgprx2": 31,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 2,
+      "ctgov_csu_raw_hits": 4,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT01586091",
+        "NCT05461456"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT01586091",
+          "title": "Safety Study of Levocetirizine and Fexofenadine",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE4"
+          ],
+          "enrollment": 18,
+          "interventions": [
+            "Levocetirizine Oral Tablet",
+            "Fexofenadine 60 Mg Oral Tablet",
+            "Placebo Oral Tablet"
+          ]
+        },
+        {
+          "nct_id": "NCT05461456",
+          "title": "Bioavailability and Tolerability of Fexofenadine Hydrochloride Topical Lotion 1%",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE1"
+          ],
+          "enrollment": 12,
+          "interventions": [
+            "Fexofenadine Hydrochloride Topical Lotion 1% (OP2101)"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "32916325",
+        "33030434",
+        "25397904",
+        "42887704"
+      ],
+      "curated_evidence_note": "Guideline first-line 2nd-gen H1 in CSU/CIndU; non-sedating and sweat-sparing.",
+      "verified_citations": [
+        {
+          "pmid": "32916325",
+          "title": "Comparative Efficacy and Acceptability of Licensed Dose Second-Generation Antihistamines in Chronic Spontaneous Urticaria: A Network Meta-Analysis.",
+          "journal": "The journal of allergy and clinical immunology. In practice",
+          "pubdate": "2021 Feb",
+          "first_author": "Phinyo P"
+        },
+        {
+          "pmid": "33030434",
+          "title": "Efficacy and Safety of Up-dosing Antihistamines in Chronic Spontaneous Urticaria: A Systematic Review of the Literature.",
+          "journal": "Journal of investigational allergology & clinical immunology",
+          "pubdate": "2021 Jul 26",
+          "first_author": "Iriarte Sot\u00e9s P"
+        },
+        {
+          "pmid": "25397904",
+          "title": "H1-antihistamines for chronic spontaneous urticaria.",
+          "journal": "The Cochrane database of systematic reviews",
+          "pubdate": "2014 Nov 14",
+          "first_author": "Sharma M"
+        },
+        {
+          "pmid": "42887704",
+          "title": "Comparative efficacy and safety of antihistamines, increased antihistamine dosing (updosing), and antihistamine adjuncts for chronic urticaria: Systematic review, dose-response, and network meta-analysis of randomized trials.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2026 Oct 17",
+          "first_author": "Chu AWL"
+        }
+      ]
+    },
+    {
+      "id": "rupatadine",
+      "name": "Rupatadine (Dual H1 + PAF)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Dual HRH1 + platelet-activating factor (PAF) receptor antagonist",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 40,
+      "pubmed_csu_rct_ma": 18,
+      "pubmed_mastcell_mrgprx2": 15,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 3,
+      "ctgov_csu_raw_hits": 3,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [
+        "NCT02358265",
+        "NCT00199251",
+        "NCT00199238"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT02358265",
+          "title": "Chronic Urticaria - Long Term Assessment of Effects of Rupatadine",
+          "status": "TERMINATED",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 192,
+          "interventions": [
+            "10 mg Rupatadine on demand",
+            "10 mg Rupatadine",
+            "20 mg Rupatadine",
+            "10 mg Rupatadine on demand (sham updosing to 20 mg)"
+          ]
+        },
+        {
+          "nct_id": "NCT00199251",
+          "title": "Efficacy and Safety of Rupatadine 10 and 20 Mg in Chronic Idiopathic Urticaria",
+          "status": "TERMINATED",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 300,
+          "interventions": [
+            "RUPATADINE"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "32916325",
+        "17478385",
+        "29392757",
+        "22035879"
+      ],
+      "curated_evidence_note": "Strong CSU RCTs + specific prospective clinical data in inducible urticarias including CholU/cold urticaria.",
+      "verified_citations": [
+        {
+          "pmid": "32916325",
+          "title": "Comparative Efficacy and Acceptability of Licensed Dose Second-Generation Antihistamines in Chronic Spontaneous Urticaria: A Network Meta-Analysis.",
+          "journal": "The journal of allergy and clinical immunology. In practice",
+          "pubdate": "2021 Feb",
+          "first_author": "Phinyo P"
+        },
+        {
+          "pmid": "17478385",
+          "title": "Once-daily rupatadine improves the symptoms of chronic idiopathic urticaria: a randomised, double-blind, placebo-controlled study.",
+          "journal": "European journal of dermatology : EJD",
+          "pubdate": "2007 May-Jun",
+          "first_author": "Dubertret L"
+        },
+        {
+          "pmid": "29392757",
+          "title": "Chronic spontaneous urticaria in children - a systematic review on interventions and comorbidities.",
+          "journal": "Pediatric allergy and immunology : official publication of the European Society of Pediatric Allergy and Immunology",
+          "pubdate": "2018 May",
+          "first_author": "Cornillier H"
+        },
+        {
+          "pmid": "22035879",
+          "title": "Histamine and H1-antihistamines: celebrating a century of progress.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2011 Dec",
+          "first_author": "Simons FE"
+        }
+      ]
+    },
+    {
+      "id": "ketotifen",
+      "name": "Ketotifen (H1 + Mast-Cell Stabilizer)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Potent HRH1 antagonist + mast-cell stabilization; check sedation & CHRM3 anticholinergic liability!",
+      "pubmed_cholu_total": 7,
+      "pubmed_cholu_rct": 1,
+      "pubmed_csu_total": 26,
+      "pubmed_csu_rct_ma": 2,
+      "pubmed_mastcell_mrgprx2": 413,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 2,
+      "tier_csu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "tier_cholu_num": 2,
+      "tier_cholu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "top_pmids": [
+        "3905713",
+        "2650586",
+        "19753736",
+        "3810106"
+      ],
+      "curated_evidence_note": "Historical CholU & CSU clinical trials exist (often used in refractory cases), but carries sedation and moderate muscarinic/anticholinergic weight-gain profile.",
+      "verified_citations": [
+        {
+          "pmid": "3905713",
+          "title": "[Effect of ketotifen in urticaria factitia and urticaria cholinergica in a crossover double-blind trial].",
+          "journal": "Der Hautarzt; Zeitschrift fur Dermatologie, Venerologie, und verwandte Gebiete",
+          "pubdate": "1985 Sep",
+          "first_author": "Cap JP"
+        },
+        {
+          "pmid": "2650586",
+          "title": "Clinical evaluation of ketotifen for chronic urticaria: multicenter double-blind comparative study with clemastine.",
+          "journal": "Annals of allergy",
+          "pubdate": "1989 Apr",
+          "first_author": "Kamide R"
+        },
+        {
+          "pmid": "19753736",
+          "title": "Levothyroxine versus ketotifen in the treatment of patients with chronic urticaria and thyroid autoimmunity.",
+          "journal": "The Journal of dermatological treatment",
+          "pubdate": "2002 Dec",
+          "first_author": "Karaayvaz M"
+        },
+        {
+          "pmid": "3810106",
+          "title": "[Exertion-induced anaphylaxis].",
+          "journal": "Schweizerische medizinische Wochenschrift",
+          "pubdate": "1987 Jan 3",
+          "first_author": "Pichler WJ"
+        }
+      ]
+    },
+    {
+      "id": "cromolyn",
+      "name": "Sodium Cromoglicate (Cromolyn)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral / Topical",
+      "primary_mechanism": "Classic mast-cell stabilizer (GPR35/chloride channel); <1% oral absorption & poor intact skin permeation",
+      "pubmed_cholu_total": 2,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 8,
+      "pubmed_csu_rct_ma": 3,
+      "pubmed_mastcell_mrgprx2": 1130,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 2,
+      "tier_csu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "31295369",
+        "6770707",
+        "6798902",
+        "32491405"
+      ],
+      "curated_evidence_note": "Classic PK lesson: despite mast-cell stabilization, <1% oral bioavailability and polar diacid structure (MW 468, TPSA 159 A^2) resulted in poor/inconsistent efficacy in chronic urticaria trials.",
+      "verified_citations": [
+        {
+          "pmid": "31295369",
+          "title": "Influence of prolonged treatment with omalizumab on the development of solid epithelial cancer in patients with atopic asthma and chronic idiopathic urticaria: A systematic review and meta-analysis.",
+          "journal": "Clinical and experimental allergy : journal of the British Society for Allergy and Clinical Immunology",
+          "pubdate": "2019 Oct",
+          "first_author": "Johnston A"
+        },
+        {
+          "pmid": "6770707",
+          "title": "Oral sodium cromoglycate in chronic urticaria.",
+          "journal": "Allergy",
+          "pubdate": "1980 Mar",
+          "first_author": "Thormann J"
+        },
+        {
+          "pmid": "6798902",
+          "title": "Sodium cromoglycate and provocation tests in chronic urticaria.",
+          "journal": "Annals of allergy",
+          "pubdate": "1982 Jan",
+          "first_author": "Ortolani C"
+        },
+        {
+          "pmid": "32491405",
+          "title": "Cromolyn Sodium.",
+          "journal": "",
+          "pubdate": "2024 Jan",
+          "first_author": "Minutello K"
+        }
+      ]
+    },
+    {
+      "id": "famotidine",
+      "name": "Famotidine (H2 Antagonist)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Selective dermal vascular HRH2 antagonist (adjunct to H1; 15% of cutaneous histamine receptors are H2)",
+      "pubmed_cholu_total": 1,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 2,
+      "pubmed_csu_rct_ma": 1,
+      "pubmed_mastcell_mrgprx2": 34,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 2,
+      "tier_csu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "22419335",
+        "33031494",
+        "42130137",
+        "42927275"
+      ],
+      "curated_evidence_note": "Modest vascular/erythema add-on benefit in older CSU/H2 studies (including ranitidine/cimetidine class trials), though downgraded in recent EAACI guidelines due to limited incremental efficacy over 4x H1.",
+      "verified_citations": [
+        {
+          "pmid": "22419335",
+          "title": "Histamine H2-receptor antagonists for urticaria.",
+          "journal": "The Cochrane database of systematic reviews",
+          "pubdate": "2012 Mar 14",
+          "first_author": "Fedorowicz Z"
+        },
+        {
+          "pmid": "33031494",
+          "title": "Infusion-related angioedema associated with infliximab-abda: Case report.",
+          "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+          "pubdate": "2021 Jan 5",
+          "first_author": "Herndon K"
+        },
+        {
+          "pmid": "42130137",
+          "title": "The Elevated Eosinophil Counts and Neutrophils/Lymphocytes Ratio as Predicting Biomarkers in Non-responders, Chronic Spontaneous Urticarial Patients to Cetirizine/Famotidine Treatment.",
+          "journal": "Iranian journal of allergy, asthma, and immunology",
+          "pubdate": "2026 Apr 22",
+          "first_author": "Khalili A"
+        },
+        {
+          "pmid": "42927275",
+          "title": "Allergic to Exercise: A Case of Exercise-Induced Urticaria and Angioedema.",
+          "journal": "Cureus",
+          "pubdate": "2026 Oct",
+          "first_author": "Patel P"
+        }
+      ]
+    },
+    {
+      "id": "montelukast",
+      "name": "Montelukast (CysLT1 Antagonist)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral",
+      "primary_mechanism": "Selective CYSLTR1 leukotriene receptor antagonist (blocks LTC4/LTD4 mast-cell lipid mediators)",
+      "pubmed_cholu_total": 4,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 75,
+      "pubmed_csu_rct_ma": 17,
+      "pubmed_mastcell_mrgprx2": 74,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 3,
+      "tier_cholu_label": "Tier 3: Observational / Case Series Only",
+      "top_pmids": [
+        "38852861",
+        "16880585",
+        "28656910",
+        "24195758"
+      ],
+      "curated_evidence_note": "Multiple CSU add-on RCTs (especially helpful in NSAID-exacerbated CSU), limited CholU data; FDA boxed neuropsychiatric warning requires specialist risk-benefit weighing.",
+      "verified_citations": [
+        {
+          "pmid": "38852861",
+          "title": "Leukotriene receptor antagonists as add-on therapy to antihistamines for urticaria: Systematic review and meta-analysis of randomized clinical trials.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2024 Oct",
+          "first_author": "Rayner DG"
+        },
+        {
+          "pmid": "16880585",
+          "title": "Oral montelukast monotherapy is ineffective in chronic idiopathic urticaria: a comparison with oral cetirizine.",
+          "journal": "Indian journal of dermatology, venereology and leprology",
+          "pubdate": "2006 Jul-Aug",
+          "first_author": "Godse KV"
+        },
+        {
+          "pmid": "28656910",
+          "title": "Effectiveness and safety of levocetirizine 10 mg versus a combination of levocetirizine 5 mg and montelukast 10 mg in chronic urticaria resistant to levocetirizine 5 mg: A double-blind, randomized, controlled trial.",
+          "journal": "Indian journal of dermatology, venereology and leprology",
+          "pubdate": "2017 Sep-Oct",
+          "first_author": "Sarkar TK"
+        },
+        {
+          "pmid": "24195758",
+          "title": "Pharmacotherapy of chronic spontaneous urticaria.",
+          "journal": "Expert opinion on pharmacotherapy",
+          "pubdate": "2013 Dec",
+          "first_author": "Makris M"
+        }
+      ]
+    },
+    {
+      "id": "menthol_topical",
+      "name": "Topical Menthol (1-2% OTC)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Topical",
+      "primary_mechanism": "Direct TRPM8 cooling-channel agonist activating spinal B5-I itch-inhibitory interneurons",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 1,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 4,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "36524912",
+        "25861788",
+        "22778855",
+        "14162561"
+      ],
+      "curated_evidence_note": "Human experimental histamine/pruritus trials confirm rapid antipruritic TRPM8 gating; tiny lipophilic terpene (MW 156) easily crosses stratum corneum; zero CholU-specific RCT yet.",
+      "verified_citations": [
+        {
+          "pmid": "36524912",
+          "title": "Do products containing menthol exacerbate allergic rhinitis? A narrative review.",
+          "journal": "European review for medical and pharmacological sciences",
+          "pubdate": "2022 Dec",
+          "first_author": "Azizli E"
+        },
+        {
+          "pmid": "25861788",
+          "title": "Current topical and systemic therapies for itch.",
+          "journal": "Handbook of experimental pharmacology",
+          "pubdate": "2015",
+          "first_author": "Leslie TA"
+        },
+        {
+          "pmid": "22778855",
+          "title": "Chemosensory properties of the trigeminal system.",
+          "journal": "ACS chemical neuroscience",
+          "pubdate": "2011 Jan 19",
+          "first_author": "Viana F"
+        },
+        {
+          "pmid": "14162561",
+          "title": "MENTHOL HYPERSENSITIVITY; DIAGNOSTIC BASOPHIL RESPONSE IN A PATIENT WITH CHRONIC URTICARIA, FLUSHING, AND HEADACHES.",
+          "journal": "JAMA",
+          "pubdate": "1964 Aug 17",
+          "first_author": "PAPA CM"
+        }
+      ]
+    },
+    {
+      "id": "pramoxine_topical",
+      "name": "Topical Pramoxine (1% OTC)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Topical",
+      "primary_mechanism": "Cutaneous sensory Nav-channel local anesthetic blocking C-fiber pruriceptor firing without CHRM3/sedation",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 1,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 5,
+      "tier_csu_label": "Tier 5: Minimal / Theoretical Only",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "38809527",
+        "16856675",
+        "37038684"
+      ],
+      "curated_evidence_note": "Human RCTs confirm rapid symptomatic itch reduction in pruritic dermatoses (uremic/histamine-induced itch) with non-anticholinergic safety; symptomatic relief only (does not prevent wheals).",
+      "verified_citations": [
+        {
+          "pmid": "38809527",
+          "title": "Chronic Pruritus: A Review.",
+          "journal": "JAMA",
+          "pubdate": "2024 Jun 25",
+          "first_author": "Butler DC"
+        },
+        {
+          "pmid": "16856675",
+          "title": "Treating itch in psoriasis.",
+          "journal": "Dermatology nursing",
+          "pubdate": "2006 Jun",
+          "first_author": "Dawn A"
+        },
+        {
+          "pmid": "37038684",
+          "title": "Bed Bug Infestation: An Updated Review.",
+          "journal": "Current pediatric reviews",
+          "pubdate": "2024",
+          "first_author": "Leung AKC"
+        }
+      ]
+    },
+    {
+      "id": "doxepin_topical",
+      "name": "Doxepin (Topical / Oral H1+H2)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Topical / Oral (CHRM3 Flag)",
+      "primary_mechanism": "Ultra-potent HRH1 (Ki ~0.2 nM) + HRH2 antagonist, BUT nanomolar CHRM3 anticholinergic & sedative liability",
+      "pubmed_cholu_total": 2,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 27,
+      "pubmed_csu_rct_ma": 5,
+      "pubmed_mastcell_mrgprx2": 7,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 5,
+      "tier_cholu_label": "Tier 5: Minimal / Theoretical Only",
+      "top_pmids": [
+        "3886724",
+        "2858420",
+        "2903876",
+        "41884965"
+      ],
+      "curated_evidence_note": "Proven antipruritic/CSU efficacy, BUT severe systemic sedation, contact sensitization, and potent CHRM3 blockade (sweat suppression) create a major paradox for hypohidrotic CholU.",
+      "verified_citations": [
+        {
+          "pmid": "3886724",
+          "title": "Double-blind crossover study comparing doxepin with diphenhydramine for the treatment of chronic urticaria.",
+          "journal": "Journal of the American Academy of Dermatology",
+          "pubdate": "1985 Apr",
+          "first_author": "Greene SL"
+        },
+        {
+          "pmid": "2858420",
+          "title": "Doxepin in the treatment of chronic urticaria.",
+          "journal": "Dermatologica",
+          "pubdate": "1985",
+          "first_author": "Harto A"
+        },
+        {
+          "pmid": "2903876",
+          "title": "Duration of the suppressive effect of tricyclic antidepressants on histamine-induced wheal-and-flare reactions in human skin.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "1988 Nov",
+          "first_author": "Rao KS"
+        },
+        {
+          "pmid": "41884965",
+          "title": "Local therapeutic strategies for neurocutaneous dysesthesia: from capsaicin to cannabinoids.",
+          "journal": "The Journal of dermatological treatment",
+          "pubdate": "2026 Dec",
+          "first_author": "Logger J"
+        }
+      ]
+    },
+    {
+      "id": "capsaicin_topical",
+      "name": "Capsaicin (Topical TRPV1 vs Oral Trigger)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Topical (Dual-Edge Benchmark)",
+      "primary_mechanism": "TRPV1 agonist: ORAL ingestion triggers CholU flares via heat/TRPV1; repeated TOPICAL dosing desensitizes C-fibers",
+      "pubmed_cholu_total": 0,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 0,
+      "pubmed_csu_rct_ma": 0,
+      "pubmed_mastcell_mrgprx2": 245,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 0,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 4,
+      "tier_csu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "29568995",
+        "20628673",
+        "8879322"
+      ],
+      "curated_evidence_note": "Bidirectional benchmark: spicy food (oral capsaicin) is a classic CholU trigger, whereas controlled topical capsaicin desensitizes TRPV1+ pruriceptors in chronic pruritus (burning side effect limits adherence).",
+      "verified_citations": [
+        {
+          "pmid": "29568995",
+          "title": "[Chronic prurigo].",
+          "journal": "Der Hautarzt; Zeitschrift fur Dermatologie, Venerologie, und verwandte Gebiete",
+          "pubdate": "2018 Apr",
+          "first_author": "Pereira MP"
+        },
+        {
+          "pmid": "20628673",
+          "title": "Pruritus ani.",
+          "journal": "Australian family physician",
+          "pubdate": "2010 Jun",
+          "first_author": "MacLean J"
+        },
+        {
+          "pmid": "8879322",
+          "title": "Uremic pruritus.",
+          "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+          "pubdate": "1996 Sep 15",
+          "first_author": "Robertson KE"
+        }
+      ]
+    },
+    {
+      "id": "diphenhydramine",
+      "name": "Diphenhydramine (1st-gen H1 Control)",
+      "category": "Existing Drug (OTC/Rx)",
+      "route": "Oral (Aggravator/Sedation Control)",
+      "primary_mechanism": "1st-gen HRH1 antagonist with strong CNS sedation and potent CHRM3 antimuscarinic sweat suppression",
+      "pubmed_cholu_total": 1,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 22,
+      "pubmed_csu_rct_ma": 8,
+      "pubmed_mastcell_mrgprx2": 146,
+      "ctgov_cholu_trials": 0,
+      "ctgov_cholu_raw_hits": 0,
+      "ctgov_csu_trials": 0,
+      "ctgov_csu_raw_hits": 2,
+      "ctgov_cholu_ncts": [],
+      "ctgov_csu_ncts": [],
+      "ctgov_samples": [],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 4,
+      "tier_cholu_label": "Tier 4: Preclinical / Mast-Cell In Vitro Only",
+      "top_pmids": [
+        "38420865",
+        "22419335",
+        "15701213",
+        "40718182"
+      ],
+      "curated_evidence_note": "Negative/aggravator benchmark: guidelines discourage 1st-gen sedating H1s due to CNS impairment AND potent CHRM3 blockade that suppresses eccrine sweating.",
+      "verified_citations": [
+        {
+          "pmid": "38420865",
+          "title": "Treatment of acute urticaria: A systematic review.",
+          "journal": "Journal of the European Academy of Dermatology and Venereology : JEADV",
+          "pubdate": "2024 Nov",
+          "first_author": "Badloe FMS"
+        },
+        {
+          "pmid": "22419335",
+          "title": "Histamine H2-receptor antagonists for urticaria.",
+          "journal": "The Cochrane database of systematic reviews",
+          "pubdate": "2012 Mar 14",
+          "first_author": "Fedorowicz Z"
+        },
+        {
+          "pmid": "15701213",
+          "title": "Safety of desloratadine syrup in children.",
+          "journal": "Current medical research and opinion",
+          "pubdate": "2004 Dec",
+          "first_author": "Bloom M"
+        },
+        {
+          "pmid": "40718182",
+          "title": "Food-Dependent Exercise-Induced Anaphylaxis on a Nontraditional Timeline.",
+          "journal": "Cureus",
+          "pubdate": "2025 Jun",
+          "first_author": "Patel RR"
+        }
+      ]
+    },
+    {
+      "id": "omalizumab",
+      "name": "Omalizumab (Specialist Anti-IgE Anchor)",
+      "category": "Specialist Reference Anchor",
+      "route": "Subcutaneous Biologic (Rx)",
+      "primary_mechanism": "Anti-IgE mAb downregulating Fc\u03b5RI density on mast cells/basophils",
+      "pubmed_cholu_total": 27,
+      "pubmed_cholu_rct": 4,
+      "pubmed_csu_total": 1219,
+      "pubmed_csu_rct_ma": 87,
+      "pubmed_mastcell_mrgprx2": 307,
+      "ctgov_cholu_trials": 1,
+      "ctgov_cholu_raw_hits": 1,
+      "ctgov_csu_trials": 32,
+      "ctgov_csu_raw_hits": 50,
+      "ctgov_cholu_ncts": [
+        "NCT02012387"
+      ],
+      "ctgov_csu_ncts": [
+        "NCT04180488",
+        "NCT00481676",
+        "NCT03111628",
+        "NCT06042478",
+        "NCT01803763"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT02012387",
+          "title": "Efficacy Study of Omalizumab in Cholinergic Urticaria",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollment": 24,
+          "interventions": [
+            "Active",
+            "Placebo",
+            "Open labeled"
+          ]
+        },
+        {
+          "nct_id": "NCT04180488",
+          "title": "Dupilumab for the Treatment of Chronic Spontaneous Urticaria in Patients Who Remain Symptomatic Despite the Use of H1 Antihistamine and Who Are na\u00efve to, Intolerant of, or Incomplete Responders to Omalizumab (LIBERTY-CSU CUPID)",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 397,
+          "interventions": [
+            "Dupilumab SAR231893",
+            "Placebo",
+            "non sedating H1-antihistamine"
+          ]
+        },
+        {
+          "nct_id": "NCT00481676",
+          "title": "Efficacy and Safety of Omalizumab in Adults (18-70 Years) With Moderate to Severe Chronic Urticaria",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollment": 49,
+          "interventions": [
+            "Omalizumab 75-375 mg",
+            "Placebo to omalizumab",
+            "Loratadine",
+            "Clemastine"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 2,
+      "tier_cholu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "top_pmids": [
+        "29438771",
+        "28751232",
+        "30654196",
+        "38008109"
+      ],
+      "curated_evidence_note": "Gold-standard specialist 2nd-line therapy for antihistamine-refractory CSU (Phase III) with strong clinical cohort & trial support in refractory CholU.",
+      "verified_citations": [
+        {
+          "pmid": "29438771",
+          "title": "Chronic inducible urticaria: A\u00a0systematic review of treatment options.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2018 May",
+          "first_author": "Dressler C"
+        },
+        {
+          "pmid": "28751232",
+          "title": "Omalizumab treatment in patients with chronic inducible urticaria: A\u00a0systematic review of published evidence.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2018 Feb",
+          "first_author": "Maurer M"
+        },
+        {
+          "pmid": "30654196",
+          "title": "Efficacy and Safety of Omalizumab (Xolair) for Cholinergic Urticaria in Patients Unresponsive to a Double Dose of Antihistamines: A Randomized Mixed Double-Blind and Open-Label Placebo-Controlled Clinical Trial.",
+          "journal": "The journal of allergy and clinical immunology. In practice",
+          "pubdate": "2019 May-Jun",
+          "first_author": "Gastaminza G"
+        },
+        {
+          "pmid": "38008109",
+          "title": "Efficacy and safety of ligelizumab in adults and adolescents with chronic spontaneous urticaria: results of two phase 3 randomised controlled trials.",
+          "journal": "Lancet (London, England)",
+          "pubdate": "2024 Jan 13",
+          "first_author": "Maurer M"
+        }
+      ]
+    },
+    {
+      "id": "dupilumab",
+      "name": "Dupilumab (Specialist Anti-IL-4Ra Anchor)",
+      "category": "Specialist Reference Anchor",
+      "route": "Subcutaneous Biologic (Rx)",
+      "primary_mechanism": "Anti-IL-4Ra mAb blocking IL-4/IL-13 type-2 inflammation & sensory itch sensitization",
+      "pubmed_cholu_total": 5,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 153,
+      "pubmed_csu_rct_ma": 10,
+      "pubmed_mastcell_mrgprx2": 71,
+      "ctgov_cholu_trials": 1,
+      "ctgov_cholu_raw_hits": 1,
+      "ctgov_csu_trials": 5,
+      "ctgov_csu_raw_hits": 9,
+      "ctgov_cholu_ncts": [
+        "NCT03749148"
+      ],
+      "ctgov_csu_ncts": [
+        "NCT04180488",
+        "NCT05526521",
+        "NCT06868212",
+        "NCT04681729",
+        "NCT03749135"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT03749148",
+          "title": "Cholinergic Urticaria - Efficacy of Dupilumab",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollment": 48,
+          "interventions": [
+            "Dupilumab",
+            "Placebo"
+          ]
+        },
+        {
+          "nct_id": "NCT04180488",
+          "title": "Dupilumab for the Treatment of Chronic Spontaneous Urticaria in Patients Who Remain Symptomatic Despite the Use of H1 Antihistamine and Who Are na\u00efve to, Intolerant of, or Incomplete Responders to Omalizumab (LIBERTY-CSU CUPID)",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 397,
+          "interventions": [
+            "Dupilumab SAR231893",
+            "Placebo",
+            "non sedating H1-antihistamine"
+          ]
+        },
+        {
+          "nct_id": "NCT05526521",
+          "title": "A Study to Investigate the Pharmacokinetics and Safety of Dupilumab in Participants \u22652 Years to <12 Years of Age With Uncontrolled Chronic Spontaneous Urticaria (CSU) (LIBERTY-CSU CUPIDKids)",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 15,
+          "interventions": [
+            "Dupilumab"
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 2,
+      "tier_cholu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "top_pmids": [
+        "37189381",
+        "40663028",
+        "41706458",
+        "36448493"
+      ],
+      "curated_evidence_note": "Positive Phase III CSU trials (LIBERTY-CSU CUPID) + active clinical evaluation in cholinergic urticaria (CUPID-CholU / case series).",
+      "verified_citations": [
+        {
+          "pmid": "37189381",
+          "title": "Dupilumab in Inflammatory Skin Diseases: A Systematic Review.",
+          "journal": "Biomolecules",
+          "pubdate": "2023 Mar 31",
+          "first_author": "Olbrich H"
+        },
+        {
+          "pmid": "40663028",
+          "title": "Comparative efficacy and safety of biologics and systemic immunomodulatory treatments for chronic urticaria: Systematic review and network meta-analysis.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2025 Oct",
+          "first_author": "Chu AWL"
+        },
+        {
+          "pmid": "41706458",
+          "title": "Dupilumab in Patients With Chronic Spontaneous Urticaria: Phase 3 LIBERTY-CSU CUPID Randomized Clinical Trials.",
+          "journal": "JAMA dermatology",
+          "pubdate": "2026 Apr 1",
+          "first_author": "Casale TB"
+        },
+        {
+          "pmid": "36448493",
+          "title": "Chronic spontaneous urticaria: Focus on pathophysiology to unlock treatment advances.",
+          "journal": "Allergy",
+          "pubdate": "2023 Feb",
+          "first_author": "Kaplan A"
+        }
+      ]
+    },
+    {
+      "id": "remibrutinib",
+      "name": "Remibrutinib (Specialist Oral BTKi Anchor)",
+      "category": "Specialist Reference Anchor",
+      "route": "Oral Small Molecule (Rx)",
+      "primary_mechanism": "Selective covalent BTK inhibitor blocking Fc\u03b5RI-mediated mast-cell/basophil degranulation",
+      "pubmed_cholu_total": 2,
+      "pubmed_cholu_rct": 0,
+      "pubmed_csu_total": 79,
+      "pubmed_csu_rct_ma": 12,
+      "pubmed_mastcell_mrgprx2": 33,
+      "ctgov_cholu_trials": 2,
+      "ctgov_cholu_raw_hits": 2,
+      "ctgov_csu_trials": 10,
+      "ctgov_csu_raw_hits": 18,
+      "ctgov_cholu_ncts": [
+        "NCT05976243",
+        "NCT06865651"
+      ],
+      "ctgov_csu_ncts": [
+        "NCT06042478",
+        "NCT05030311",
+        "NCT05048342",
+        "NCT05513001",
+        "NCT06868212"
+      ],
+      "ctgov_samples": [
+        {
+          "nct_id": "NCT05976243",
+          "title": "A Study to Investigate Efficacy, Safety, and Tolerability of Remibrutinib Compared With Placebo in Adults With CINDU Inadequately Controlled by H1-antihistamines",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 362,
+          "interventions": [
+            "Remibrutinib",
+            "Placebo"
+          ]
+        },
+        {
+          "nct_id": "NCT06865651",
+          "title": "Study of Remibrutinib (LOU064) Efficacy and Safety and Exploration of Its Mechanism of Action in Participants With Chronic Urticaria",
+          "status": "RECRUITING",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollment": 44,
+          "interventions": [
+            "Remibrutinib",
+            "Placebo"
+          ]
+        },
+        {
+          "nct_id": "NCT06042478",
+          "title": "Phase 3b Study to Assess the Efficacy, Safety, and Tolerability of Remibrutinib in Comparison to Placebo, With Omalizumab as Active Control, in Adult CSU Patients, Followed by an Open-label 52-week Optional Extension.",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 470,
+          "interventions": [
+            "Remibrutinib",
+            "Placebo to remibrutinib",
+            "Placebo to omalizumab",
+            "Omalizumab"
+          ]
+        },
+        {
+          "nct_id": "NCT05030311",
+          "title": "A Phase 3 Study of Efficacy and Safety of Remibrutinib in the Treatment of CSU in Adults Inadequately Controlled by H1 Antihistamines",
+          "status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollment": 470,
+          "interventions": [
+            "LOU064 25 mg (b.i.d)",
+            "Placebo",
+            "LOU064 25 mg (b.i.d) as a tablet."
+          ]
+        }
+      ],
+      "tier_csu_num": 1,
+      "tier_csu_label": "Tier 1: Multi-RCT / Meta-Analysis",
+      "tier_cholu_num": 2,
+      "tier_cholu_label": "Tier 2: Limited Human RCT / Registered Trial",
+      "top_pmids": [
+        "36096203",
+        "41115533",
+        "40663028",
+        "40074986"
+      ],
+      "curated_evidence_note": "Positive Phase III CSU trials (REMIX-1 / REMIX-2) and active Phase III evaluation in CIndU including CholU.",
+      "verified_citations": [
+        {
+          "pmid": "36096203",
+          "title": "Remibrutinib, a novel BTK inhibitor, demonstrates promising efficacy and safety in chronic spontaneous urticaria.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2022 Dec",
+          "first_author": "Maurer M"
+        },
+        {
+          "pmid": "41115533",
+          "title": "Remibrutinib in chronic spontaneous urticaria: 52-week results from two phase 3 studies.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2026 Jan",
+          "first_author": "Gim\u00e9nez-Arnau AM"
+        },
+        {
+          "pmid": "40663028",
+          "title": "Comparative efficacy and safety of biologics and systemic immunomodulatory treatments for chronic urticaria: Systematic review and network meta-analysis.",
+          "journal": "The Journal of allergy and clinical immunology",
+          "pubdate": "2025 Oct",
+          "first_author": "Chu AWL"
+        },
+        {
+          "pmid": "40074986",
+          "title": "Update on the Treatment of Chronic Spontaneous Urticaria.",
+          "journal": "Drugs",
+          "pubdate": "2025 Apr",
+          "first_author": "Kolkhir P"
+        }
+      ]
+    }
+  ]
+}
