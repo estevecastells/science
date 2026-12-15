@@ -1,0 +1,565 @@
+{
+  "target_id": "CHEMBL5849",
+  "n_raw_activities": 248,
+  "n_unique_compounds": 58,
+  "n_agonists": 23,
+  "n_chembl_antagonists": 7,
+  "published_antagonist_anchors": [
+    {
+      "id": "ep262",
+      "name": "EP262 (Clinical Phase 2 Antagonist)",
+      "smiles": "O=C(N[C@@H]1CCC[C@H](Nc2cc(C(F)(F)F)nc3ccc(Cl)cc23)C1)c1cn(CC(F)(F)F)nc1Cl",
+      "pIC50": 8.3,
+      "polarity": "ANTAGONIST",
+      "source": "Escient/Incyte WO2021092266 / clinical Phase 2 MRGPRX2 antagonist (~5 nM)"
+    },
+    {
+      "id": "c9_mrgprx2",
+      "name": "Compound C9 (Bawazir 2022 MRGPRX2 Antagonist)",
+      "smiles": "COc1ccc(-c2nc3ccc(Cl)cc3[nH]2)cc1NC(=O)c1ccc(F)cc1",
+      "pIC50": 6.48,
+      "polarity": "ANTAGONIST",
+      "source": "Bawazir et al. Front Immunol 2022 PMID:36275683 (C9, IC50 ~0.33 uM)"
+    },
+    {
+      "id": "ogasawara_cpd1",
+      "name": "Ogasawara Cpd 1 (2019 MRGPRX2 Antagonist)",
+      "smiles": "Cc1ccc(NC(=O)c2ccc3c(c2)OCO3)cc1C(=O)Nc1ccccc1",
+      "pIC50": 6.2,
+      "polarity": "ANTAGONIST",
+      "source": "Ogasawara et al. J Allergy Clin Immunol 2019 PMID:30552928 (IC50 ~0.6 uM)"
+    },
+    {
+      "id": "psb172656",
+      "name": "PSB-172656 (Al Hamwi 2022 Potent Antagonist)",
+      "smiles": "O=c1c2ccccc2nc2n1CC(c1ccc(Cl)cc1)C2",
+      "pIC50": 7.5,
+      "polarity": "ANTAGONIST",
+      "source": "Al Hamwi et al. J Med Chem 2022 / Muller group benzimidazole MRGPRX2 antagonist benchmark"
+    }
+  ],
+  "compounds": [
+    {
+      "inchikey": "AAFZADQDVVGAJJ-UHFFFAOYSA-N",
+      "smiles": "N#Cc1cnn(C2(CNc3cc(C(F)(F)F)nc4ccc(Cl)cc34)CN(C(N)=O)C2)c1",
+      "scaffold": "c1ccc2c(NCC3(n4cccn4)CNC3)ccnc2c1",
+      "chembl_id": "CHEMBL6176922",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 10.0,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "BQJCRHHNABKAKU-KBQPJGBKSA-N",
+      "smiles": "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL70",
+      "pEC50_agonist": 5.185,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "BQJCRHHNABKAKU-QHQPWPDESA-N",
+      "smiles": "CN1CC[C@@]23c4c5ccc(O)c4O[C@@H]2[C@H](O)C=C[C@@H]3[C@@H]1C5",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL5665374",
+      "pEC50_agonist": 5.385,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "CBERWKKQXZDPGS-AKGGLISVSA-N",
+      "smiles": "C[C@@H]1C[C@H]2Cc3ncc(-c4ccc5c(n4)C[C@@H]4C[C@@H](C)C[C@]56NCCC[C@H]46)cc3[C@]3(C1)NCCC[C@H]23",
+      "scaffold": "c1nc2c(cc1-c1ccc3c(n1)CC1CCCC34NCCCC14)C13CCCC(C2)C1CCCN3",
+      "chembl_id": "CHEMBL1644379",
+      "pEC50_agonist": 4.75,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "CRWVOYRJXPDBPM-HSCJLHHPSA-N",
+      "smiles": "COc1ccc2c3c1O[C@H]1[C@@H](O[C@@H]4O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]4O)C=C[C@H]4[C@@H](C2)N(C)CC[C@@]341",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(O5)C1OC1CCCCO1",
+      "chembl_id": "CHEMBL5665426",
+      "pEC50_agonist": 4.36,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "CZWWJMLXKYUVTQ-VCZUSBFASA-N",
+      "smiles": "CC[C@H](C)[C@H](NC(=O)[C@H](CCCN=C(N)N)NC(=O)[C@H](CCCN=C(N)N)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](Cc1ccccc1)NC(=O)CNC(=O)CNC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)N[C@@H](CCCN=C(N)N)C(=O)O",
+      "scaffold": "O=C(CCc1ccccc1)NCC(=O)NCC(=O)NCCc1ccccc1",
+      "chembl_id": "CHEMBL407832",
+      "pEC50_agonist": 4.89,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "DEQANNDTNATYII-OULOTJBUSA-N",
+      "smiles": "C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccccc2)NC(=O)[C@@H](NC(=O)[C@H](N)Cc2ccccc2)CSSC[C@@H](C(=O)N[C@H](CO)[C@@H](C)O)NC1=O",
+      "scaffold": "O=C1CNC(=O)CNC(=O)C(Cc2c[nH]c3ccccc23)NC(=O)C(Cc2ccccc2)NC(=O)C(NC(=O)CCc2ccccc2)CSSCCN1",
+      "chembl_id": "CHEMBL1680",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "DFIKCNHQDMMSAC-CKLFPEKLSA-N",
+      "smiles": "C[C@H]1[C@H]2Cc3ccc(O)cc3[C@@]1(C)CN2",
+      "scaffold": "c1ccc2c(c1)CC1CC2CN1",
+      "chembl_id": "CHEMBL5665438",
+      "pEC50_agonist": 4.3,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "DFIKCNHQDMMSAC-OXHMUOHRSA-N",
+      "smiles": "C[C@@H]1[C@@H]2Cc3ccc(O)cc3[C@]1(C)CN2",
+      "scaffold": "c1ccc2c(c1)CC1CC2CN1",
+      "chembl_id": "CHEMBL5665367",
+      "pEC50_agonist": 4.855,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "DMLQNGTVSVONJR-JBSZFOKHSA-N",
+      "smiles": "CN1CC[C@]23c4c5ccc(O[C@@H]6O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]6O)c4O[C@@]2(O)[C@@H](O)C=C[C@H]3[C@H]1C5",
+      "scaffold": "C1=CC2C3Cc4ccc(OC5CCCCO5)c5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL5665418",
+      "pEC50_agonist": 4.555,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "FABPRXSRWADJSP-MEDUHNTESA-N",
+      "smiles": "COc1c(N2C[C@@H]3CCCN[C@@H]3C2)c(F)cc2c(=O)c(C(=O)O)cn(C3CC3)c12",
+      "scaffold": "O=c1ccn(C2CC2)c2cc(N3CC4CCCNC4C3)ccc12",
+      "chembl_id": "CHEMBL32",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "FAYLESWWEBZCNO-NMBPHSMGSA-N",
+      "smiles": "CCC(C)[C@H]1C(=O)Nc2ccc(NCCN3CCCCC3)cc2-c2nc3cc(C(=O)NCc4cccc(C(F)(F)F)c4)ccc3n21",
+      "scaffold": "O=C1Cn2c(nc3cc(C(=O)NCc4ccccc4)ccc32)-c2cc(NCCN3CCCCC3)ccc2N1",
+      "chembl_id": "CHEMBL505263",
+      "pEC50_agonist": 5.7,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "FNLDJFVOPARNLY-PRTIIRGTSA-N",
+      "smiles": "CCC(C)[C@H]1C(=O)Nc2ccc(NCCCN(C)C)cc2-c2nc3cc(C(=O)NCc4cccc(C(F)(F)F)c4)ccc3n21",
+      "scaffold": "O=C1Cn2c(nc3cc(C(=O)NCc4ccccc4)ccc32)-c2ccccc2N1",
+      "chembl_id": "CHEMBL502132",
+      "pEC50_agonist": 6.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "FQXXSQDCDRQNQE-AGRHKRQWSA-N",
+      "smiles": "COC1=CC=C2[C@@H]3Cc4ccc(OC)c5c4[C@@]2(CCN3C)[C@H]1O5",
+      "scaffold": "C1=CC2Oc3cccc4c3C23CCNC(C4)C3=C1",
+      "chembl_id": "CHEMBL5665378",
+      "pEC50_agonist": 4.55,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "FRESYUFSEKMXTR-UHFFFAOYSA-N",
+      "smiles": "Cc1csc(C2(CNc3cc(C(F)(F)F)nc4ccc(Cl)cc34)CN(S(N)(=O)=O)C2)n1",
+      "scaffold": "c1ccc2c(NCC3(c4nccs4)CNC3)ccnc2c1",
+      "chembl_id": "CHEMBL6170821",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 10.0,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "FYSKZKQBTVLYEQ-FSLKYBNLSA-N",
+      "smiles": "NCCCC[C@H](N)C(=O)N[C@@H](CCCN=C(N)N)C(=O)N1CCC[C@H]1C(=O)N1CCC[C@H]1C(=O)NCC(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CCCN=C(N)N)C(=O)O",
+      "scaffold": "O=C(CNC(=O)C1CCCN1C(=O)C1CCCN1)NC(Cc1ccccc1)C(=O)NCC(=O)N1CCCC1C(=O)NCCc1ccccc1",
+      "chembl_id": "CHEMBL5665421",
+      "pEC50_agonist": 4.94,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "GFIJNRVAKGFPGQ-LIJARHBVSA-N",
+      "smiles": "CCNC(=O)[C@@H]1CCCN1C(=O)[C@H](CCCNC(=N)N)NC(=O)[C@H](CC(C)C)NC(=O)[C@@H](CC(C)C)NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H](CO)NC(=O)[C@H](Cc1c[nH]c2ccccc12)NC(=O)[C@H](Cc1c[nH]cn1)NC(=O)[C@@H]1CCC(=O)N1",
+      "scaffold": "O=C(CNC(=O)CNC(=O)C(Cc1ccccc1)NC(=O)CNC(=O)C(Cc1c[nH]c2ccccc12)NC(=O)C(Cc1c[nH]cn1)NC(=O)C1CCC(=O)N1)NCC(=O)N1CCCC1",
+      "chembl_id": "CHEMBL1201199",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "GLKQJMFNFORNFC-RXQDXVOQSA-N",
+      "smiles": "CCC(C)[C@H]1C(=O)Nc2ccc(N3CCC(NC(C)=O)C3)cc2-c2nc3cc(C(=O)NCc4cccc(C(F)(F)F)c4)ccc3n21",
+      "scaffold": "O=C1Cn2c(nc3cc(C(=O)NCc4ccccc4)ccc32)-c2cc(N3CCCC3)ccc2N1",
+      "chembl_id": "CHEMBL503202",
+      "pEC50_agonist": 5.9,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "GNJCUHZOSOYIEC-GAROZEBRSA-N",
+      "smiles": "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O[C@@H]2O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]2O)C=C[C@H]3[C@H]1C5",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(O5)C1OC1CCCCO1",
+      "chembl_id": "CHEMBL1330",
+      "pEC50_agonist": 4.72,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "GSDSWSVVBLHKDQ-JTQLQIEISA-N",
+      "smiles": "C[C@H]1COc2c(N3CCN(C)CC3)c(F)cc3c(=O)c(C(=O)O)cn1c23",
+      "scaffold": "O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCC2",
+      "chembl_id": "CHEMBL33",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "GSDSWSVVBLHKDQ-UHFFFAOYSA-N",
+      "smiles": "CC1COc2c(N3CCN(C)CC3)c(F)cc3c(=O)c(C(=O)O)cn1c23",
+      "scaffold": "O=c1ccn2c3c(c(N4CCNCC4)ccc13)OCC2",
+      "chembl_id": "CHEMBL4",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "HKOIXWVRNLGFOR-KOFBORESSA-N",
+      "smiles": "COc1ccc2c3c1O[C@H]1[C@@H](O)C=C[C@H]4[C@@H](C2)NCC[C@@]341",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL1908321",
+      "pEC50_agonist": 4.79,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "IGVOAWIBXANWKY-UHFFFAOYSA-N",
+      "smiles": "Cc1cc2nc(-c3ccccc3)cc(N3CCC(N(C)C)C3)n2n1",
+      "scaffold": "c1ccc(-c2cc(N3CCCC3)n3nccc3n2)cc1",
+      "chembl_id": "CHEMBL5665388",
+      "pEC50_agonist": 5.52,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "INYYVPJSBIVGPH-QHRIQVFBSA-N",
+      "smiles": "COC1=C[C@@H]2[C@@H]3Cc4ccc(OC)c(O)c4[C@]2(CCN3C)CC1=O",
+      "scaffold": "O=C1C=CC2C3Cc4ccccc4C2(CCN3)C1",
+      "chembl_id": "CHEMBL248095",
+      "pEC50_agonist": 5.335,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "JAQUASYNZVUNQP-PVAVHDDUSA-N",
+      "smiles": "CN1CC[C@@]23CCCC[C@@H]2[C@@H]1Cc1ccc(O)cc13",
+      "scaffold": "c1ccc2c(c1)CC1NCCC23CCCCC13",
+      "chembl_id": "CHEMBL1254766",
+      "pEC50_agonist": 5.375,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "JAQUASYNZVUNQP-USXIJHARSA-N",
+      "smiles": "CN1CC[C@]23CCCC[C@H]2[C@H]1Cc1ccc(O)cc13",
+      "scaffold": "c1ccc2c(c1)CC1NCCC23CCCCC13",
+      "chembl_id": "CHEMBL592",
+      "pEC50_agonist": 4.75,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "KIOWLTJIXUKRBR-UHFFFAOYSA-N",
+      "smiles": "NC(=O)N1CCC(CNc2cc(C(F)(F)F)nc3ccc(Cl)cc23)(c2ccc(F)cn2)C1",
+      "scaffold": "c1ccc(C2(CNc3ccnc4ccccc34)CCNC2)nc1",
+      "chembl_id": "CHEMBL6174680",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 10.0,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "KPKMBGVNFQCKEV-UHFFFAOYSA-N",
+      "smiles": "COC1=CC2CN(C)CCC2C=C1",
+      "scaffold": "C1=CC2CCNCC2C=C1",
+      "chembl_id": "CHEMBL5665430",
+      "pEC50_agonist": 5.79,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "LEPBHAAYNPPRRA-AUSIDOKSSA-N",
+      "smiles": "CN1CC[C@]2(c3cccc(O)c3)Cc3nc4ccccc4cc3C[C@@H]2C1",
+      "scaffold": "c1ccc(C23CCNCC2Cc2cc4ccccc4nc2C3)cc1",
+      "chembl_id": "CHEMBL5184932",
+      "pEC50_agonist": 6.54,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "LEPBHAAYNPPRRA-UHFFFAOYSA-N",
+      "smiles": "CN1CCC2(c3cccc(O)c3)Cc3nc4ccccc4cc3CC2C1",
+      "scaffold": "c1ccc(C23CCNCC2Cc2cc4ccccc4nc2C3)cc1",
+      "chembl_id": "CHEMBL5665379",
+      "pEC50_agonist": 6.13,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "LEPBHAAYNPPRRA-WMZHIEFXSA-N",
+      "smiles": "CN1CC[C@]2(c3cccc(O)c3)Cc3nc4ccccc4cc3C[C@H]2C1",
+      "scaffold": "c1ccc(C23CCNCC2Cc2cc4ccccc4nc2C3)cc1",
+      "chembl_id": "CHEMBL327745",
+      "pEC50_agonist": 6.54,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "LIPVCPUZWNTQHV-SAIUNTKASA-N",
+      "smiles": "Cc1cc(C[C@@H](NC(=O)N2CCC3(CC2)OC(=O)Nc2ncccc23)C(=O)N[C@@H](CC2CCNCC2)C(=O)N2CCN(c3ccncc3)CC2)cc2cn[nH]c12",
+      "scaffold": "O=C1Nc2ncccc2C2(CCN(C(=O)NC(Cc3ccc4[nH]ncc4c3)C(=O)NC(CC3CCNCC3)C(=O)N3CCN(c4ccncc4)CC3)CC2)O1",
+      "chembl_id": "CHEMBL4635331",
+      "pEC50_agonist": 6.05,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "LLPOLZWFYMWNKH-CMKMFDCUSA-N",
+      "smiles": "COc1ccc2c3c1O[C@H]1C(=O)CC[C@H]4[C@@H](C2)N(C)CC[C@]314",
+      "scaffold": "O=C1CCC2C3Cc4cccc5c4C2(CCN3)C1O5",
+      "chembl_id": "CHEMBL1457",
+      "pEC50_agonist": 4.845,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "MKXZASYAUGDDCJ-NJAFHUGGSA-N",
+      "smiles": "COc1ccc2c(c1)[C@]13CCCC[C@@H]1[C@H](C2)N(C)CC3",
+      "scaffold": "c1ccc2c(c1)CC1NCCC23CCCCC13",
+      "chembl_id": "CHEMBL52440",
+      "pEC50_agonist": 5.36,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "MMYAHWMMNIFPHT-GKZIKETMSA-N",
+      "smiles": "CC(=O)[C@]1(O)C=C[C@H]2[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3C)[C@H]1O5",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL5665375",
+      "pEC50_agonist": 4.8,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "MOVMJQSRRWFXKX-UHFFFAOYSA-N",
+      "smiles": "NS(=O)(=O)N1CC(CNc2cc(C(F)(F)F)nc3ccc(Br)cc23)(c2ccc(F)cc2)C1",
+      "scaffold": "c1ccc(C2(CNc3ccnc4ccccc34)CNC2)cc1",
+      "chembl_id": "CHEMBL6176658",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 10.0,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "MYSWGUAQZAJSOK-UHFFFAOYSA-N",
+      "smiles": "O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+      "scaffold": "O=c1ccn(C2CC2)c2cc(N3CCNCC3)ccc12",
+      "chembl_id": "CHEMBL8",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "MZUNJRMUTJBHGB-LJAQVGFWSA-N",
+      "smiles": "CC(C)[C@H]1C(=O)Nc2ccc(NC3CCCCCC3)cc2-c2nc3cc(C(=O)N4CCCN(C)CC4)ccc3n21",
+      "scaffold": "O=C1Cn2c(nc3cc(C(=O)N4CCCNCC4)ccc32)-c2cc(NC3CCCCCC3)ccc2N1",
+      "chembl_id": "CHEMBL463274",
+      "pEC50_agonist": 6.5,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "NFXFNBIPWUYEIM-WXFUMESZSA-N",
+      "smiles": "CN1CC[C@]23Cc4nc5ccccc5cc4C[C@@]2(O)[C@H]1Cc1ccc(O)cc13",
+      "scaffold": "c1ccc2c(c1)CC1NCCC23Cc2nc4ccccc4cc2CC13",
+      "chembl_id": "CHEMBL1270282",
+      "pEC50_agonist": 4.73,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "NNUBDNXUIZJKCN-UHFFFAOYSA-N",
+      "smiles": "NS(=O)(=O)N1CC(CNc2cc(C(F)(F)F)nc3ccc(Cl)cc23)(c2ccc3ccccc3n2)C1",
+      "scaffold": "c1ccc2nc(C3(CNc4ccnc5ccccc45)CNC3)ccc2c1",
+      "chembl_id": "CHEMBL6161999",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 10.0,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "OPIKUXLJQFYMSC-UHFFFAOYSA-N",
+      "smiles": "CCN(CC)C(=O)c1ccc(C2=CC3(CCNCC3)Oc3cccc(O)c32)cc1",
+      "scaffold": "C1=C(c2ccccc2)c2ccccc2OC12CCNCC2",
+      "chembl_id": "CHEMBL494480",
+      "pEC50_agonist": 5.29,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "OROGSEYTTFOCAN-DNJOTXNNSA-N",
+      "smiles": "COc1ccc2c3c1O[C@H]1[C@@H](O)C=C[C@H]4[C@@H](C2)N(C)CC[C@@]341",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL485",
+      "pEC50_agonist": 5.085,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "OROGSEYTTFOCAN-KIHUKQFUSA-N",
+      "smiles": "COc1ccc2c3c1O[C@@H]1[C@H](O)C=C[C@@H]4[C@H](C2)N(C)CC[C@]341",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL5665410",
+      "pEC50_agonist": 5.06,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "PKXKCWSYPLCFKQ-PMERELPUSA-N",
+      "smiles": "CC(C)[C@H]1C(=O)Nc2ccc(NCc3ccccc3)cc2-c2nc3cc(C(=O)N(C)C4CCN(C)CC4)ccc3n21",
+      "scaffold": "O=C1Cn2c(nc3cc(C(=O)NC4CCNCC4)ccc32)-c2cc(NCc3ccccc3)ccc2N1",
+      "chembl_id": "CHEMBL503688",
+      "pEC50_agonist": 6.8,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "RRPRMHXXHAGMLB-UHFFFAOYSA-N",
+      "smiles": "NS(=O)(=O)N1CCC(CNc2cc(C(F)(F)F)nc3ccc(Cl)cc23)(c2ccc(F)cn2)CC1",
+      "scaffold": "c1ccc(C2(CNc3ccnc4ccccc34)CCNCC2)nc1",
+      "chembl_id": "CHEMBL6172954",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 10.0,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "UOCITXUZOXOHLH-WMLDXEAASA-N",
+      "smiles": "C[C@@H](C(=O)Nc1cnc(Oc2ccc(F)cc2F)cn1)N1CCC(F)(F)[C@@H](c2cc[n+]([O-])cc2)C1",
+      "scaffold": "O=C(CN1CCCC(c2cc[nH+]cc2)C1)Nc1cnc(Oc2ccccc2)cn1",
+      "chembl_id": "CHEMBL5184300",
+      "pEC50_agonist": null,
+      "pIC50_antagonist": 8.6,
+      "polarity_class": "ANTAGONIST"
+    },
+    {
+      "inchikey": "USSIQXCVUWKGNF-UHFFFAOYSA-N",
+      "smiles": "CCC(=O)C(CC(C)N(C)C)(c1ccccc1)c1ccccc1",
+      "scaffold": "c1ccc(Cc2ccccc2)cc1",
+      "chembl_id": "CHEMBL651",
+      "pEC50_agonist": 4.36,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "VWGBZQIJWXMOED-UMSFTDKQSA-N",
+      "smiles": "CC(C)[C@H]1C(=O)Nc2ccc(N3CCN(Cc4ccccc4)CC3)cc2-c2nc3cc(C(=O)N(C)C4CCN(C)CC4)ccc3n21",
+      "scaffold": "O=C1Cn2c(nc3cc(C(=O)NC4CCNCC4)ccc32)-c2cc(N3CCN(Cc4ccccc4)CC3)ccc2N1",
+      "chembl_id": "CHEMBL502480",
+      "pEC50_agonist": 6.4,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "WRPLGMBDXVBPEG-VGXZEHLRSA-N",
+      "smiles": "CC[C@H](C)[C@H](NC(=O)[C@H](CCCN=C(N)N)NC(=O)[C@H](CCCN=C(N)N)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](Cc1ccccc1)NC(=O)CNC(=O)CNC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)O",
+      "scaffold": "O=C(CCc1ccccc1)NCC(=O)NCC(=O)NCCc1ccccc1",
+      "chembl_id": "CHEMBL217379",
+      "pEC50_agonist": 4.24,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "XKBSPAZCFAIBJL-HNNXBMFYSA-N",
+      "smiles": "CN(C)[C@H]1CCN(c2cc(-c3ccccc3)nc3ccnn23)C1",
+      "scaffold": "c1ccc(-c2cc(N3CCCC3)n3nccc3n2)cc1",
+      "chembl_id": "CHEMBL4534980",
+      "pEC50_agonist": 3.7,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "XKBSPAZCFAIBJL-OAHLLOKOSA-N",
+      "smiles": "CN(C)[C@@H]1CCN(c2cc(-c3ccccc3)nc3ccnn23)C1",
+      "scaffold": "c1ccc(-c2cc(N3CCCC3)n3nccc3n2)cc1",
+      "chembl_id": "CHEMBL4520293",
+      "pEC50_agonist": 6.065,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "XLMALTXPSGQGBX-PGRDOPGGSA-N",
+      "smiles": "CCC(=O)O[C@@](Cc1ccccc1)(c1ccccc1)[C@@H](C)CN(C)C",
+      "scaffold": "c1ccc(CCc2ccccc2)cc1",
+      "chembl_id": "CHEMBL1738990",
+      "pEC50_agonist": 4.66,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "YGSVZRIZCHZUHB-COLVAYQJSA-N",
+      "smiles": "C[C@H]1[C@H]2Cc3ccc(O)cc3[C@]1(C)CCN2C",
+      "scaffold": "c1ccc2c(c1)CC1CC2CCN1",
+      "chembl_id": "CHEMBL323503",
+      "pEC50_agonist": 4.77,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "YGSVZRIZCHZUHB-LKTVYLICSA-N",
+      "smiles": "C[C@H]1[C@@H]2Cc3ccc(O)cc3[C@@]1(C)CCN2C",
+      "scaffold": "c1ccc2c(c1)CC1CC2CCN1",
+      "chembl_id": "CHEMBL3307199",
+      "pEC50_agonist": 5.085,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "YKCYOSYZVIDJSI-UNHORJANSA-N",
+      "smiles": "CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)CNC(=O)CNC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",
+      "scaffold": "O=C(CCc1ccccc1)NCC(=O)NCC(=O)NC(Cc1ccccc1)C(=O)NCC(=O)NCC(=O)NCC(=O)NCCc1ccccc1",
+      "chembl_id": "CHEMBL5665408",
+      "pEC50_agonist": 5.37,
+      "pIC50_antagonist": null,
+      "polarity_class": "AGONIST"
+    },
+    {
+      "inchikey": "YNOZGOFZPAFTSR-VCCNMJPESA-N",
+      "smiles": "COc1ccc2c3c1O[C@@H]1[C@]34CCN(C)[C@H](C2)[C@@H]4C=C[C@@]1(O)C(C)=O",
+      "scaffold": "C1=CC2C3Cc4cccc5c4C2(CCN3)C(C1)O5",
+      "chembl_id": "CHEMBL5665368",
+      "pEC50_agonist": 4.66,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "YXRDKMPIGHSVRX-OOJCLDBCSA-N",
+      "smiles": "C=CC[N+]1([C@H]2C[C@H]3[C@@H]4CC[C@H]5C[C@H](O)[C@@H](N6CCOCC6)C[C@]5(C)[C@H]4CC[C@]3(C)[C@H]2OC(C)=O)CCCC1",
+      "scaffold": "C1CC[NH+](C2CC3CCC4C5CC(N6CCOCC6)CCC5CCC4C3C2)C1",
+      "chembl_id": "CHEMBL1201244",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    },
+    {
+      "inchikey": "YXSLJKQTIDHPOT-UHFFFAOYSA-N",
+      "smiles": "COc1ccc(CC2c3cc(OC)c(OC)cc3CC[N+]2(C)CCC(=O)OCCCCCOC(=O)CC[N+]2(C)CCc3cc(OC)c(OC)cc3C2Cc2ccc(OC)c(OC)c2)cc1OC",
+      "scaffold": "O=C(CC[NH+]1CCc2ccccc2C1Cc1ccccc1)OCCCCCOC(=O)CC[NH+]1CCc2ccccc2C1Cc1ccccc1",
+      "chembl_id": "CHEMBL1360",
+      "pEC50_agonist": 4.2,
+      "pIC50_antagonist": null,
+      "polarity_class": "WEAK_OR_INACTIVE"
+    }
+  ]
+}

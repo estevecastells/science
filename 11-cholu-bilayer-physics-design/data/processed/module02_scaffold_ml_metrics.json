@@ -1,0 +1,475 @@
+{
+  "schema": "11-cholu-bilayer-physics-design-module02-v2-zero-leakage",
+  "device": "NVIDIA L4",
+  "dataset_totals": {
+    "sum_task_rows": 15493,
+    "unique_compound_target_pairs": 15392,
+    "unique_compounds_across_targets": 14812,
+    "trpm8_shared_between_polarity_and_pec50": 101
+  },
+  "tasks": {
+    "TRPM8_POLARITY": {
+      "task_name": "TRPM8_POLARITY_AGONIST_VS_ANTAGONIST",
+      "task_type": "binary",
+      "n_compounds": 673,
+      "n_murcko_scaffolds": 267,
+      "acyclic_butina_tanimoto_cutoff": 0.4,
+      "zero_shared_scaffolds_verified": true,
+      "inner_val_checkpoint_selection_verified": true,
+      "ensemble_weights": "unweighted_1_3_1_3_1_3",
+      "gbdt_feature_dim": 3254,
+      "gnn_oof": {
+        "auroc": 0.9287,
+        "pr_auc": 0.7479,
+        "bal_acc": 0.8287,
+        "mcc": 0.6196,
+        "brier": 0.0774
+      },
+      "lgb_oof": {
+        "auroc": 0.9916,
+        "pr_auc": 0.9629,
+        "bal_acc": 0.9147,
+        "mcc": 0.8622,
+        "brier": 0.0252
+      },
+      "xgb_oof": {
+        "auroc": 0.9871,
+        "pr_auc": 0.9538,
+        "bal_acc": 0.9155,
+        "mcc": 0.868,
+        "brier": 0.0262
+      },
+      "ensemble_oof": {
+        "auroc": 0.9816,
+        "pr_auc": 0.942,
+        "bal_acc": 0.9129,
+        "mcc": 0.8509,
+        "brier": 0.0308
+      },
+      "mean_epistemic_std": 0.0457,
+      "elapsed_sec": 40.8,
+      "ensemble_bootstrap_95ci": [
+        0.9685,
+        0.9932
+      ],
+      "bootstrap_type": "500x_stratified",
+      "label_permutation_null_control": {
+        "auroc": 0.4482,
+        "pr_auc": 0.1326,
+        "bal_acc": 0.4889,
+        "mcc": -0.0266,
+        "brier": 0.1717
+      },
+      "label_permutation_null_model": "full_3model_ensemble_unweighted"
+    },
+    "TRPM8_AGONIST_pEC50": {
+      "task_name": "TRPM8_AGONIST_pEC50",
+      "task_type": "regression",
+      "n_compounds": 137,
+      "n_murcko_scaffolds": 65,
+      "acyclic_butina_tanimoto_cutoff": 0.4,
+      "zero_shared_scaffolds_verified": true,
+      "inner_val_checkpoint_selection_verified": true,
+      "ensemble_weights": "unweighted_1_3_1_3_1_3",
+      "gbdt_feature_dim": 3254,
+      "gnn_oof": {
+        "rmse": 1.558,
+        "r2": 0.0688,
+        "spearman_rho": 0.3221,
+        "pearson_r": 0.2689
+      },
+      "lgb_oof": {
+        "rmse": 1.3972,
+        "r2": 0.2511,
+        "spearman_rho": 0.5209,
+        "pearson_r": 0.5394
+      },
+      "xgb_oof": {
+        "rmse": 1.1634,
+        "r2": 0.4808,
+        "spearman_rho": 0.677,
+        "pearson_r": 0.704
+      },
+      "ensemble_oof": {
+        "rmse": 1.2338,
+        "r2": 0.416,
+        "spearman_rho": 0.6379,
+        "pearson_r": 0.6698
+      },
+      "mean_epistemic_std": 0.5239,
+      "elapsed_sec": 13.6,
+      "ensemble_bootstrap_95ci": [
+        0.5214,
+        0.7342
+      ],
+      "bootstrap_type": "500x_unstratified",
+      "label_permutation_null_control": {
+        "rmse": 1.6935,
+        "r2": -0.1003,
+        "spearman_rho": 0.0496,
+        "pearson_r": 0.0455
+      },
+      "label_permutation_null_model": "full_3model_ensemble_unweighted"
+    },
+    "CHRM3_pKi": {
+      "task_name": "CHRM3_pKi_REGRESSION",
+      "task_type": "regression",
+      "n_compounds": 2757,
+      "n_murcko_scaffolds": 1248,
+      "acyclic_butina_tanimoto_cutoff": 0.4,
+      "zero_shared_scaffolds_verified": true,
+      "inner_val_checkpoint_selection_verified": true,
+      "ensemble_weights": "unweighted_1_3_1_3_1_3",
+      "gbdt_feature_dim": 3254,
+      "gnn_oof": {
+        "rmse": 1.1196,
+        "r2": 0.5928,
+        "spearman_rho": 0.7929,
+        "pearson_r": 0.7888
+      },
+      "lgb_oof": {
+        "rmse": 0.8914,
+        "r2": 0.7418,
+        "spearman_rho": 0.8667,
+        "pearson_r": 0.8613
+      },
+      "xgb_oof": {
+        "rmse": 0.8912,
+        "r2": 0.7419,
+        "spearman_rho": 0.8666,
+        "pearson_r": 0.8615
+      },
+      "ensemble_oof": {
+        "rmse": 0.9013,
+        "r2": 0.736,
+        "spearman_rho": 0.8629,
+        "pearson_r": 0.8585
+      },
+      "mean_epistemic_std": 0.2907,
+      "elapsed_sec": 115.0,
+      "ensemble_bootstrap_95ci": [
+        0.8501,
+        0.8734
+      ],
+      "bootstrap_type": "500x_unstratified",
+      "label_permutation_null_control": {
+        "rmse": 1.7956,
+        "r2": -0.0476,
+        "spearman_rho": 0.0199,
+        "pearson_r": 0.0333
+      },
+      "label_permutation_null_model": "full_3model_ensemble_unweighted",
+      "binary_pKi_ge_6p5_auroc": 0.9348
+    },
+    "HRH1_pKi": {
+      "task_name": "HRH1_pKi_REGRESSION",
+      "task_type": "regression",
+      "n_compounds": 1860,
+      "n_murcko_scaffolds": 947,
+      "acyclic_butina_tanimoto_cutoff": 0.4,
+      "zero_shared_scaffolds_verified": true,
+      "inner_val_checkpoint_selection_verified": true,
+      "ensemble_weights": "unweighted_1_3_1_3_1_3",
+      "gbdt_feature_dim": 3254,
+      "gnn_oof": {
+        "rmse": 1.5704,
+        "r2": 0.4541,
+        "spearman_rho": 0.7173,
+        "pearson_r": 0.6742
+      },
+      "lgb_oof": {
+        "rmse": 1.1681,
+        "r2": 0.698,
+        "spearman_rho": 0.7746,
+        "pearson_r": 0.8361
+      },
+      "xgb_oof": {
+        "rmse": 1.1207,
+        "r2": 0.722,
+        "spearman_rho": 0.7942,
+        "pearson_r": 0.85
+      },
+      "ensemble_oof": {
+        "rmse": 1.1691,
+        "r2": 0.6975,
+        "spearman_rho": 0.7951,
+        "pearson_r": 0.8408
+      },
+      "mean_epistemic_std": 0.3454,
+      "elapsed_sec": 85.6,
+      "ensemble_bootstrap_95ci": [
+        0.7737,
+        0.8126
+      ],
+      "bootstrap_type": "500x_unstratified",
+      "label_permutation_null_control": {
+        "rmse": 2.2026,
+        "r2": -0.0738,
+        "spearman_rho": 0.0305,
+        "pearson_r": -0.0018
+      },
+      "label_permutation_null_model": "full_3model_ensemble_unweighted"
+    },
+    "hERG_pIC50": {
+      "task_name": "hERG_pIC50_REGRESSION",
+      "task_type": "regression",
+      "n_compounds": 10066,
+      "n_murcko_scaffolds": 5019,
+      "acyclic_butina_tanimoto_cutoff": 0.4,
+      "zero_shared_scaffolds_verified": true,
+      "inner_val_checkpoint_selection_verified": true,
+      "ensemble_weights": "unweighted_1_3_1_3_1_3",
+      "gbdt_feature_dim": 3254,
+      "gnn_oof": {
+        "rmse": 0.7849,
+        "r2": 0.3899,
+        "spearman_rho": 0.635,
+        "pearson_r": 0.6351
+      },
+      "lgb_oof": {
+        "rmse": 0.6893,
+        "r2": 0.5295,
+        "spearman_rho": 0.7052,
+        "pearson_r": 0.7294
+      },
+      "xgb_oof": {
+        "rmse": 0.6971,
+        "r2": 0.5189,
+        "spearman_rho": 0.7013,
+        "pearson_r": 0.7266
+      },
+      "ensemble_oof": {
+        "rmse": 0.6959,
+        "r2": 0.5204,
+        "spearman_rho": 0.7088,
+        "pearson_r": 0.7258
+      },
+      "mean_epistemic_std": 0.1567,
+      "elapsed_sec": 332.1,
+      "ensemble_bootstrap_95ci": [
+        0.6976,
+        0.7195
+      ],
+      "bootstrap_type": "500x_unstratified",
+      "label_permutation_null_control": {
+        "rmse": 1.0153,
+        "r2": -0.0209,
+        "spearman_rho": 0.0101,
+        "pearson_r": 0.0117
+      },
+      "label_permutation_null_model": "full_3model_ensemble_unweighted",
+      "binary_pIC50_ge_5p5_auroc": 0.8646
+    }
+  },
+  "trpm8_agonist_vs_antagonist_physchem_signature": {
+    "MW": {
+      "agonist_median": 317.454,
+      "antagonist_median": 472.546,
+      "mannwhitney_p_two_sided": 5.868804787122692e-25
+    },
+    "cLogP": {
+      "agonist_median": 3.924,
+      "antagonist_median": 5.227,
+      "mannwhitney_p_two_sided": 2.0780629377103265e-13
+    },
+    "TPSA": {
+      "agonist_median": 42.43,
+      "antagonist_median": 87.57,
+      "mannwhitney_p_two_sided": 3.2174754639599177e-27
+    },
+    "Fsp3": {
+      "agonist_median": 0.333,
+      "antagonist_median": 0.185,
+      "mannwhitney_p_two_sided": 3.514692067593128e-18
+    },
+    "AromaticRings": {
+      "agonist_median": 2.0,
+      "antagonist_median": 4.0,
+      "mannwhitney_p_two_sided": 1.349441493052536e-22
+    },
+    "AliphaticRings": {
+      "agonist_median": 0.0,
+      "antagonist_median": 0.0,
+      "mannwhitney_p_two_sided": 3.5158072744731406e-09
+    },
+    "HBA": {
+      "agonist_median": 4.0,
+      "antagonist_median": 4.0,
+      "mannwhitney_p_two_sided": 0.013492125272822583
+    }
+  },
+  "trpm8_out_of_cluster_benchmark_calibration": [
+    {
+      "id": "BM_L_MENTHOL",
+      "name": "(-)-L-Menthol",
+      "role": "agonist",
+      "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C",
+      "inchikey": "NOOLISFMXDJSKH-KXUCPTDWSA-N",
+      "pred_mean": 0.7156,
+      "pred_sd": 0.1784,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.364
+    },
+    {
+      "id": "BM_WS12",
+      "name": "WS-12 (1R,2S,5R)",
+      "role": "agonist",
+      "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)C(=O)Nc2ccc(cc2)OC)C(C)C",
+      "inchikey": "HNSGVPAAXJJOPQ-XOKHGSTOSA-N",
+      "pred_mean": 0.2078,
+      "pred_sd": 0.0,
+      "n_clean_folds_used": 1,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": true,
+      "max_train_tanimoto": 0.636
+    },
+    {
+      "id": "BM_WS3",
+      "name": "WS-3 (1R,2S,5R)",
+      "role": "agonist",
+      "smiles": "CCNC(=O)[C@@H]1C[C@H](C)CC[C@H]1C(C)C",
+      "inchikey": "VUNOFAIHSALQQH-GRYCIOLGSA-N",
+      "pred_mean": 0.8481,
+      "pred_sd": 0.1029,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.446
+    },
+    {
+      "id": "BM_WS23",
+      "name": "WS-23",
+      "role": "agonist",
+      "smiles": "CNC(=O)C(C)(C(C)C)C(C)C",
+      "inchikey": "RWAXQWRDVUOOGG-UHFFFAOYSA-N",
+      "pred_mean": 0.5506,
+      "pred_sd": 0.1974,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.145
+    },
+    {
+      "id": "BM_ICILIN",
+      "name": "Icilin (7WRF KX7)",
+      "role": "agonist_ca_ood",
+      "smiles": "O=C1NC(c2cccc([N+](=O)[O-])c2)=CCN1c1ccccc1O",
+      "inchikey": "RCEFMOGVOYEGJN-UHFFFAOYSA-N",
+      "pred_mean": 0.0049,
+      "pred_sd": 0.0027,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.269
+    },
+    {
+      "id": "BM_CRYOSIM1",
+      "name": "Cryosim-1",
+      "role": "agonist",
+      "smiles": "CCCCCCCCP(=O)(C(C)C)C(C)C",
+      "inchikey": "NKWBJIISHMGTKA-UHFFFAOYSA-N",
+      "pred_mean": 0.3619,
+      "pred_sd": 0.0,
+      "n_clean_folds_used": 1,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": true,
+      "max_train_tanimoto": 1.0
+    },
+    {
+      "id": "BM_COOLING10",
+      "name": "Cooling Agent 10 (TK-10)",
+      "role": "agonist",
+      "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)OCC(O)CO)C(C)C",
+      "inchikey": "MDVYIGJINBYKOM-IBSWDFHHSA-N",
+      "pred_mean": 0.8227,
+      "pred_sd": 0.1011,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.343
+    },
+    {
+      "id": "BM_MENTHYL_LACTATE",
+      "name": "(-)-Menthyl L-lactate",
+      "role": "agonist",
+      "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)OC(=O)[C@H](C)O)C(C)C",
+      "inchikey": "UJNOLBSYLSYIBM-NOOOWODRSA-N",
+      "pred_mean": 0.661,
+      "pred_sd": 0.2002,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.354
+    },
+    {
+      "id": "BM_QUERCETIN",
+      "name": "Quercetin [Decoy]",
+      "role": "decoy",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "inchikey": "REFJWTPEDVJJIY-UHFFFAOYSA-N",
+      "pred_mean": 0.0211,
+      "pred_sd": 0.0055,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.185
+    },
+    {
+      "id": "BM_LUTEOLIN",
+      "name": "Luteolin [Decoy]",
+      "role": "decoy",
+      "smiles": "O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "inchikey": "IQPNAANSBPBGFQ-UHFFFAOYSA-N",
+      "pred_mean": 0.0175,
+      "pred_sd": 0.0048,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.176
+    },
+    {
+      "id": "BM_METFORMIN",
+      "name": "Metformin [Decoy]",
+      "role": "decoy",
+      "smiles": "CN(C)C(=N)NC(=N)N",
+      "inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "pred_mean": 0.2313,
+      "pred_sd": 0.1354,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.114
+    },
+    {
+      "id": "BM_CAFFEINE",
+      "name": "Caffeine [Decoy]",
+      "role": "decoy",
+      "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "pred_mean": 0.153,
+      "pred_sd": 0.1448,
+      "n_clean_folds_used": 5,
+      "strict_out_of_cluster": true,
+      "in_chembl_train_cluster": false,
+      "max_train_tanimoto": 0.149
+    }
+  ],
+  "mrgprx2_honest_small_n_diagnostic": {
+    "n_agonists_raw": 23,
+    "n_antagonists_raw": 11,
+    "pct_agonists_raw_cationic_basic_n": 95.7,
+    "pct_antagonists_raw_cationic_basic_n": 9.1,
+    "fisher_exact_raw_p_two_sided": 8.878084190522847e-07,
+    "series_clustering_method": "Butina_ECFP4_Tanimoto_ge_0p40",
+    "n_agonist_unique_series": 9,
+    "n_antagonist_unique_series": 6,
+    "n_agonist_series_cationic": 9,
+    "n_antagonist_series_cationic": 1,
+    "pct_agonist_series_cationic": 100.0,
+    "pct_antagonist_series_cationic": 16.7,
+    "fisher_exact_series_p_two_sided": 0.0019980019980019984,
+    "methodological_note": "ChEMBL CHEMBL5849 contains only n=7 antagonists (6 of which cluster into a single congeneric Butina ECFP4 Tanimoto>=0.40 chemical series) plus 4 clinical/literature anchors = 6 unique antagonist chemical series total (vs 9 unique agonist series). Accordingly, we explicitly refuse to train an overfit small-N MRGPRX2 ML classifier and report both raw (p=8.88e-7) and Butina-deduplicated chemical-series (p=2.00e-3) two-sided Fisher exact statistics transparently."
+  }
+}

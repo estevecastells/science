@@ -1,0 +1,4106 @@
+{
+  "schema": "11-cholu-bilayer-physics-design-module06-v2",
+  "module01_counts": {
+    "trpm8_wt_unique": 915,
+    "trpm8_agonists": 101,
+    "trpm8_antagonists": 572,
+    "trpm8_mutants": 13,
+    "mrgprx2_unique": 58,
+    "mrgprx2_agonists": 23,
+    "mrgprx2_chembl_antagonists": 7,
+    "chrm3_unique": 2757,
+    "hrh1_unique": 1860,
+    "herg_unique": 10066,
+    "fda_approved_small_mols": 2346
+  },
+  "module02_dataset_totals": {
+    "sum_task_rows": 15493,
+    "unique_compound_target_pairs": 15392,
+    "unique_compounds_across_targets": 14812,
+    "trpm8_shared_between_polarity_and_pec50": 101
+  },
+  "module02_ml_summary": {
+    "TRPM8_POLARITY": {
+      "n_compounds": 673,
+      "n_murcko_scaffolds": 267,
+      "ensemble_oof": {
+        "auroc": 0.9816,
+        "pr_auc": 0.942,
+        "bal_acc": 0.9129,
+        "mcc": 0.8509,
+        "brier": 0.0308
+      },
+      "bootstrap_95ci": [
+        0.9685,
+        0.9932
+      ],
+      "null_control": {
+        "auroc": 0.4482,
+        "pr_auc": 0.1326,
+        "bal_acc": 0.4889,
+        "mcc": -0.0266,
+        "brier": 0.1717
+      }
+    },
+    "TRPM8_AGONIST_pEC50": {
+      "n_compounds": 137,
+      "n_murcko_scaffolds": 65,
+      "ensemble_oof": {
+        "rmse": 1.2338,
+        "r2": 0.416,
+        "spearman_rho": 0.6379,
+        "pearson_r": 0.6698
+      },
+      "bootstrap_95ci": [
+        0.5214,
+        0.7342
+      ],
+      "null_control": {
+        "rmse": 1.6935,
+        "r2": -0.1003,
+        "spearman_rho": 0.0496,
+        "pearson_r": 0.0455
+      }
+    },
+    "CHRM3_pKi": {
+      "n_compounds": 2757,
+      "n_murcko_scaffolds": 1248,
+      "ensemble_oof": {
+        "rmse": 0.9013,
+        "r2": 0.736,
+        "spearman_rho": 0.8629,
+        "pearson_r": 0.8585
+      },
+      "bootstrap_95ci": [
+        0.8501,
+        0.8734
+      ],
+      "null_control": {
+        "rmse": 1.7956,
+        "r2": -0.0476,
+        "spearman_rho": 0.0199,
+        "pearson_r": 0.0333
+      }
+    },
+    "HRH1_pKi": {
+      "n_compounds": 1860,
+      "n_murcko_scaffolds": 947,
+      "ensemble_oof": {
+        "rmse": 1.1691,
+        "r2": 0.6975,
+        "spearman_rho": 0.7951,
+        "pearson_r": 0.8408
+      },
+      "bootstrap_95ci": [
+        0.7737,
+        0.8126
+      ],
+      "null_control": {
+        "rmse": 2.2026,
+        "r2": -0.0738,
+        "spearman_rho": 0.0305,
+        "pearson_r": -0.0018
+      }
+    },
+    "hERG_pIC50": {
+      "n_compounds": 10066,
+      "n_murcko_scaffolds": 5019,
+      "ensemble_oof": {
+        "rmse": 0.6959,
+        "r2": 0.5204,
+        "spearman_rho": 0.7088,
+        "pearson_r": 0.7258
+      },
+      "bootstrap_95ci": [
+        0.6976,
+        0.7195
+      ],
+      "null_control": {
+        "rmse": 1.0153,
+        "r2": -0.0209,
+        "spearman_rho": 0.0101,
+        "pearson_r": 0.0117
+      }
+    }
+  },
+  "module03_enumeration_counts": {
+    "track_a_enumerated_clean": 12085,
+    "track_b_enumerated_clean": 13522,
+    "total_enumerated_clean": 25607,
+    "track_a_passed_safety_sa_filter": 627,
+    "track_b_passed_safety_sa_filter": 11591,
+    "track_a_pareto_novel": 148,
+    "track_b_pareto_novel": 774,
+    "track_a_docked_9pb5": 100,
+    "track_b_docked_7s8o_and_9wvx": 119,
+    "fda_total_scored": 2299,
+    "fda_docked_9pb5": 50,
+    "fda_docked_7s8o": 31
+  },
+  "module03_redocking_validation": {
+    "TRPM8_9PB5_WT": {
+      "top1_cnn_rmsd_A": 2.449,
+      "top1_cnn_score": 0.8627,
+      "top1_cnn_vina_kcal": -6.266,
+      "top1_vina_rmsd_A": 4.568,
+      "best_of_9_rmsd_A": 1.386,
+      "pass_lt_2p0A": true
+    },
+    "MRGPRX2_7S8O": {
+      "top1_cnn_rmsd_A": 4.862,
+      "top1_cnn_score": 0.5415,
+      "top1_cnn_vina_kcal": -5.389,
+      "top1_vina_rmsd_A": 6.311,
+      "best_of_9_rmsd_A": 4.862,
+      "pass_lt_2p0A": false
+    },
+    "CHRM3_4U15": {
+      "top1_cnn_rmsd_A": 1.423,
+      "top1_cnn_score": 0.9773,
+      "top1_cnn_vina_kcal": -9.846,
+      "top1_vina_rmsd_A": 1.423,
+      "best_of_9_rmsd_A": 1.423,
+      "pass_lt_2p0A": true
+    }
+  },
+  "module04_boltz2_2026_summary": {
+    "n_complexes": 21,
+    "n_zero_clash": 21,
+    "n_chiral_preserved": 8,
+    "n_chiral_total": 8,
+    "results": [
+      {
+        "job_name": "TRPM8_MONO_INTACT__menthol",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_MONO_INTACT__menthol/predictions/TRPM8_MONO_INTACT__menthol/TRPM8_MONO_INTACT__menthol_model_0.cif",
+        "confidence_score": 0.8059,
+        "iptm": 0.851,
+        "ligand_iptm": 0.851,
+        "affinity_prob_binary": 0.2767,
+        "affinity_pred_value_log10uM": 2.2819,
+        "ca_rmsd_vs_cryoem_A": 5.17,
+        "ca_rmsd_5sample_mean_A": 5.35,
+        "ca_rmsd_5sample_sd_A": 0.21,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.82,
+        "pocket_com_dist_A": 2.43,
+        "lig_com_shift_vs_cryoem_A": 4.24,
+        "lig_com_shift_best_of_5_A": 4.07,
+        "lig_com_shift_5sample_mean_A": 4.63,
+        "lig_com_shift_5sample_sd_A": 0.68,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": 4.49,
+        "exact_heavy_atom_rmsd_best_of_5_A": 4.49,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ARG842(2.82A)",
+          "TYR1005(2.91A)",
+          "ARG1008(3.35A)",
+          "PHE1013(3.50A)",
+          "TYR745(3.68A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8059,
+            "ca_rmsd_A": 5.17,
+            "lig_shift_A": 4.24,
+            "heavy_rmsd_A": 4.49,
+            "nearest": [
+              "ARG842(2.82A)",
+              "TYR1005(2.91A)",
+              "ARG1008(3.35A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8016,
+            "ca_rmsd_A": 5.11,
+            "lig_shift_A": 4.11,
+            "heavy_rmsd_A": 4.85,
+            "nearest": [
+              "ARG842(2.46A)",
+              "ARG1008(2.80A)",
+              "TYR1005(3.07A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.7962,
+            "ca_rmsd_A": 5.29,
+            "lig_shift_A": 4.07,
+            "heavy_rmsd_A": 4.94,
+            "nearest": [
+              "ARG842(2.76A)",
+              "GLU782(2.96A)",
+              "ARG1008(3.34A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.7916,
+            "ca_rmsd_A": 5.51,
+            "lig_shift_A": 4.85,
+            "heavy_rmsd_A": 5.43,
+            "nearest": [
+              "ARG851(2.47A)",
+              "ARG842(2.54A)",
+              "GLU782(3.08A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.7868,
+            "ca_rmsd_A": 5.68,
+            "lig_shift_A": 5.87,
+            "heavy_rmsd_A": 6.55,
+            "nearest": [
+              "GLU782(2.41A)",
+              "ASP802(2.98A)",
+              "TYR745(3.12A)"
+            ]
+          }
+        ],
+        "ligand_label": "(-)-L-Menthol (Monomer Intact pre-S1)",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_TETRA_TRUNC__menthol",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_TRUNC__menthol/predictions/TRPM8_TETRA_TRUNC__menthol/TRPM8_TETRA_TRUNC__menthol_model_0.cif",
+        "confidence_score": 0.8397,
+        "iptm": 0.924,
+        "ligand_iptm": 0.5516,
+        "affinity_prob_binary": 0.2523,
+        "affinity_pred_value_log10uM": 2.2242,
+        "ca_rmsd_vs_cryoem_A": 3.3,
+        "ca_rmsd_5sample_mean_A": 3.38,
+        "ca_rmsd_5sample_sd_A": 0.11,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.88,
+        "pocket_com_dist_A": 3.12,
+        "lig_com_shift_vs_cryoem_A": 2.48,
+        "lig_com_shift_best_of_5_A": 2.37,
+        "lig_com_shift_5sample_mean_A": 11.57,
+        "lig_com_shift_5sample_sd_A": 7.48,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": 4.26,
+        "exact_heavy_atom_rmsd_best_of_5_A": 2.65,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ARG1008(2.88A)",
+          "TYR745(2.92A)",
+          "ARG842(3.19A)",
+          "PHE1013(3.22A)",
+          "ASN741(3.47A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8397,
+            "ca_rmsd_A": 3.3,
+            "lig_shift_A": 2.48,
+            "heavy_rmsd_A": 4.26,
+            "nearest": [
+              "ARG1008(2.88A)",
+              "TYR745(2.92A)",
+              "ARG842(3.19A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8348,
+            "ca_rmsd_A": 3.55,
+            "lig_shift_A": 2.37,
+            "heavy_rmsd_A": 2.65,
+            "nearest": [
+              "ASP781(2.63A)",
+              "LEU778(2.97A)",
+              "TYR1005(3.04A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8335,
+            "ca_rmsd_A": 3.34,
+            "lig_shift_A": 17.03,
+            "heavy_rmsd_A": 17.53,
+            "nearest": [
+              "MET801(2.66A)",
+              "LEU860(3.40A)",
+              "GLN861(3.54A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8335,
+            "ca_rmsd_A": 3.26,
+            "lig_shift_A": 18.43,
+            "heavy_rmsd_A": 18.5,
+            "nearest": [
+              "LEU860(2.96A)",
+              "MET801(2.97A)",
+              "LEU864(3.00A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8324,
+            "ca_rmsd_A": 3.45,
+            "lig_shift_A": 17.52,
+            "heavy_rmsd_A": 18.03,
+            "nearest": [
+              "LEU797(3.48A)",
+              "MET801(3.71A)",
+              "TRP798(3.72A)"
+            ]
+          }
+        ],
+        "ligand_label": "(-)-L-Menthol (4-Chain Truncated aa 725-1016)",
+        "construct": "TRUNC_725_1016",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT__menthol",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT__menthol/predictions/TRPM8_TETRA_INTACT__menthol/TRPM8_TETRA_INTACT__menthol_model_0.cif",
+        "confidence_score": 0.8563,
+        "iptm": 0.927,
+        "ligand_iptm": 0.5504,
+        "affinity_prob_binary": 0.1829,
+        "affinity_pred_value_log10uM": 2.3466,
+        "ca_rmsd_vs_cryoem_A": 3.09,
+        "ca_rmsd_5sample_mean_A": 3.13,
+        "ca_rmsd_5sample_sd_A": 0.04,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.73,
+        "pocket_com_dist_A": 3.12,
+        "lig_com_shift_vs_cryoem_A": 3.06,
+        "lig_com_shift_best_of_5_A": 3.06,
+        "lig_com_shift_5sample_mean_A": 8.79,
+        "lig_com_shift_5sample_sd_A": 4.61,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": 4.81,
+        "exact_heavy_atom_rmsd_best_of_5_A": 4.13,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "PHE1013(2.58A)",
+          "ARG1008(2.73A)",
+          "TYR745(3.15A)",
+          "ASP802(3.40A)",
+          "ARG842(3.87A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8563,
+            "ca_rmsd_A": 3.09,
+            "lig_shift_A": 3.06,
+            "heavy_rmsd_A": 4.81,
+            "nearest": [
+              "PHE1013(2.58A)",
+              "ARG1008(2.73A)",
+              "TYR745(3.15A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8546,
+            "ca_rmsd_A": 3.2,
+            "lig_shift_A": 12.29,
+            "heavy_rmsd_A": 12.85,
+            "nearest": [
+              "SER739(3.18A)",
+              "ILE846(3.18A)",
+              "ILE696(3.19A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8538,
+            "ca_rmsd_A": 3.1,
+            "lig_shift_A": 3.23,
+            "heavy_rmsd_A": 4.13,
+            "nearest": [
+              "ARG842(2.46A)",
+              "GLU782(2.89A)",
+              "ASN741(3.11A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8534,
+            "ca_rmsd_A": 3.15,
+            "lig_shift_A": 12.5,
+            "heavy_rmsd_A": 12.95,
+            "nearest": [
+              "SER739(3.41A)",
+              "PHE735(3.50A)",
+              "PHE738(3.63A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.853,
+            "ca_rmsd_A": 3.11,
+            "lig_shift_A": 12.85,
+            "heavy_rmsd_A": 13.31,
+            "nearest": [
+              "PHE738(3.31A)",
+              "VAL849(3.53A)",
+              "ILE696(3.55A)"
+            ]
+          }
+        ],
+        "ligand_label": "(-)-L-Menthol (4-Chain Intact pre-S1 aa 680-1020)",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT_R842A__menthol",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT_R842A__menthol/predictions/TRPM8_TETRA_INTACT_R842A__menthol/TRPM8_TETRA_INTACT_R842A__menthol_model_0.cif",
+        "confidence_score": 0.8579,
+        "iptm": 0.9225,
+        "ligand_iptm": 0.5716,
+        "affinity_prob_binary": 0.21,
+        "affinity_pred_value_log10uM": 2.274,
+        "ca_rmsd_vs_cryoem_A": 3.03,
+        "ca_rmsd_5sample_mean_A": 3.13,
+        "ca_rmsd_5sample_sd_A": 0.11,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 3.08,
+        "pocket_com_dist_A": 2.78,
+        "lig_com_shift_vs_cryoem_A": 3.26,
+        "lig_com_shift_best_of_5_A": 3.26,
+        "lig_com_shift_5sample_mean_A": 12.35,
+        "lig_com_shift_5sample_sd_A": 7.41,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": 3.98,
+        "exact_heavy_atom_rmsd_best_of_5_A": 3.98,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ASP802(3.08A)",
+          "TYR745(3.30A)",
+          "GLU782(3.41A)",
+          "HIS845(3.49A)",
+          "ILE846(3.60A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8579,
+            "ca_rmsd_A": 3.03,
+            "lig_shift_A": 3.26,
+            "heavy_rmsd_A": 3.98,
+            "nearest": [
+              "ASP802(3.08A)",
+              "TYR745(3.30A)",
+              "GLU782(3.41A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8562,
+            "ca_rmsd_A": 3.09,
+            "lig_shift_A": 3.37,
+            "heavy_rmsd_A": 5.08,
+            "nearest": [
+              "GLU782(2.50A)",
+              "ASP781(3.13A)",
+              "ASP802(3.13A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8503,
+            "ca_rmsd_A": 3.11,
+            "lig_shift_A": 17.44,
+            "heavy_rmsd_A": 17.68,
+            "nearest": [
+              "GLN861(3.41A)",
+              "ILE857(3.74A)",
+              "TRP798(3.77A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8501,
+            "ca_rmsd_A": 3.34,
+            "lig_shift_A": 18.09,
+            "heavy_rmsd_A": 18.53,
+            "nearest": [
+              "MET801(3.47A)",
+              "ILE844(3.64A)",
+              "TRP798(3.65A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8499,
+            "ca_rmsd_A": 3.1,
+            "lig_shift_A": 19.58,
+            "heavy_rmsd_A": 19.6,
+            "nearest": [
+              "TRP798(3.56A)",
+              "ILE844(3.59A)",
+              "LEU860(3.98A)"
+            ]
+          }
+        ],
+        "ligand_label": "(-)-L-Menthol in R842A Mutant (Intact pre-S1)",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_MONO_INTACT__ws12",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_MONO_INTACT__ws12/predictions/TRPM8_MONO_INTACT__ws12/TRPM8_MONO_INTACT__ws12_model_0.cif",
+        "confidence_score": 0.8159,
+        "iptm": 0.8382,
+        "ligand_iptm": 0.8382,
+        "affinity_prob_binary": 0.4085,
+        "affinity_pred_value_log10uM": -0.0368,
+        "ca_rmsd_vs_cryoem_A": 4.11,
+        "ca_rmsd_5sample_mean_A": 4.77,
+        "ca_rmsd_5sample_sd_A": 0.52,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.59,
+        "pocket_com_dist_A": 2.35,
+        "lig_com_shift_vs_cryoem_A": 5.68,
+        "lig_com_shift_best_of_5_A": 4.92,
+        "lig_com_shift_5sample_mean_A": 5.52,
+        "lig_com_shift_5sample_sd_A": 0.57,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ARG842(2.59A)",
+          "ASN799(2.62A)",
+          "ARG1008(2.72A)",
+          "ASP802(2.99A)",
+          "GLU1004(3.09A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8159,
+            "ca_rmsd_A": 4.11,
+            "lig_shift_A": 5.68,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG842(2.59A)",
+              "ASN799(2.62A)",
+              "ARG1008(2.72A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8017,
+            "ca_rmsd_A": 4.87,
+            "lig_shift_A": 4.92,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG1008(2.95A)",
+              "GLU782(3.08A)",
+              "ASP796(3.13A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.7997,
+            "ca_rmsd_A": 5.37,
+            "lig_shift_A": 5.1,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASN741(3.05A)",
+              "PHE744(3.09A)",
+              "PHE839(3.19A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.7962,
+            "ca_rmsd_A": 5.29,
+            "lig_shift_A": 6.54,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP802(2.60A)",
+              "ARG851(2.60A)",
+              "ARG842(2.61A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.793,
+            "ca_rmsd_A": 4.23,
+            "lig_shift_A": 5.35,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG842(2.71A)",
+              "ARG1008(2.85A)",
+              "ASP802(2.88A)"
+            ]
+          }
+        ],
+        "ligand_label": "WS-12 (1R,2S,5R) Monomer Intact pre-S1",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)C(=O)Nc2ccc(cc2)OC)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_TETRA_TRUNC__ws12",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_TRUNC__ws12/predictions/TRPM8_TETRA_TRUNC__ws12/TRPM8_TETRA_TRUNC__ws12_model_0.cif",
+        "confidence_score": 0.8357,
+        "iptm": 0.9268,
+        "ligand_iptm": 0.5705,
+        "affinity_prob_binary": 0.3181,
+        "affinity_pred_value_log10uM": 0.4758,
+        "ca_rmsd_vs_cryoem_A": 3.29,
+        "ca_rmsd_5sample_mean_A": 3.28,
+        "ca_rmsd_5sample_sd_A": 0.06,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.69,
+        "pocket_com_dist_A": 3.52,
+        "lig_com_shift_vs_cryoem_A": 4.24,
+        "lig_com_shift_best_of_5_A": 4.09,
+        "lig_com_shift_5sample_mean_A": 11.14,
+        "lig_com_shift_5sample_sd_A": 5.92,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "TYR745(2.69A)",
+          "PHE839(2.87A)",
+          "ASP802(2.90A)",
+          "ARG842(3.01A)",
+          "ASN741(3.12A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8357,
+            "ca_rmsd_A": 3.29,
+            "lig_shift_A": 4.24,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TYR745(2.69A)",
+              "PHE839(2.87A)",
+              "ASP802(2.90A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8349,
+            "ca_rmsd_A": 3.17,
+            "lig_shift_A": 18.62,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP798(2.93A)",
+              "LEU797(3.40A)",
+              "LEU860(3.72A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8319,
+            "ca_rmsd_A": 3.28,
+            "lig_shift_A": 13.63,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "SER739(2.77A)",
+              "VAL742(3.93A)",
+              "VAL743(4.06A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8305,
+            "ca_rmsd_A": 3.35,
+            "lig_shift_A": 15.11,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "SER739(3.27A)",
+              "PHE730(3.94A)",
+              "PHE738(4.01A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8301,
+            "ca_rmsd_A": 3.31,
+            "lig_shift_A": 4.09,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.53A)",
+              "ASN741(2.57A)",
+              "ARG1008(2.57A)"
+            ]
+          }
+        ],
+        "ligand_label": "WS-12 (1R,2S,5R) 4-Chain Truncated (Ablation)",
+        "construct": "TRUNC_725_1016",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)C(=O)Nc2ccc(cc2)OC)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT__ws12",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT__ws12/predictions/TRPM8_TETRA_INTACT__ws12/TRPM8_TETRA_INTACT__ws12_model_0.cif",
+        "confidence_score": 0.8593,
+        "iptm": 0.9209,
+        "ligand_iptm": 0.595,
+        "affinity_prob_binary": 0.498,
+        "affinity_pred_value_log10uM": 0.2351,
+        "ca_rmsd_vs_cryoem_A": 3.01,
+        "ca_rmsd_5sample_mean_A": 3.05,
+        "ca_rmsd_5sample_sd_A": 0.03,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 3.89,
+        "pocket_com_dist_A": 13.75,
+        "lig_com_shift_vs_cryoem_A": 13.27,
+        "lig_com_shift_best_of_5_A": 3.76,
+        "lig_com_shift_5sample_mean_A": 11.38,
+        "lig_com_shift_5sample_sd_A": 3.83,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "PHE847(2.93A)",
+          "PHE735(2.95A)",
+          "ILE696(3.04A)",
+          "VAL742(3.46A)",
+          "PHE738(3.47A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 3,
+          "n_preserved": 3
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8593,
+            "ca_rmsd_A": 3.01,
+            "lig_shift_A": 13.27,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE847(2.93A)",
+              "PHE735(2.95A)",
+              "ILE696(3.04A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.857,
+            "ca_rmsd_A": 3.05,
+            "lig_shift_A": 12.86,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE738(2.68A)",
+              "ILE846(3.39A)",
+              "SER739(3.62A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8547,
+            "ca_rmsd_A": 3.1,
+            "lig_shift_A": 13.9,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ILE696(3.23A)",
+              "PHE847(3.29A)",
+              "SER739(3.44A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8544,
+            "ca_rmsd_A": 3.07,
+            "lig_shift_A": 13.12,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ILE696(3.00A)",
+              "PHE847(3.03A)",
+              "PHE735(3.15A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8527,
+            "ca_rmsd_A": 3.02,
+            "lig_shift_A": 3.76,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP802(2.54A)",
+              "ASN741(2.55A)",
+              "GLU1004(2.59A)"
+            ]
+          }
+        ],
+        "ligand_label": "WS-12 (1R,2S,5R) 4-Chain Intact pre-S1",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "C[C@@H]1CC[C@H]([C@@H](C1)C(=O)Nc2ccc(cc2)OC)C(C)C"
+      },
+      {
+        "job_name": "TRPM8_MONO_INTACT__quercetin",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_MONO_INTACT__quercetin/predictions/TRPM8_MONO_INTACT__quercetin/TRPM8_MONO_INTACT__quercetin_model_0.cif",
+        "confidence_score": 0.8433,
+        "iptm": 0.9115,
+        "ligand_iptm": 0.9115,
+        "affinity_prob_binary": 0.4932,
+        "affinity_pred_value_log10uM": 1.034,
+        "ca_rmsd_vs_cryoem_A": 4.51,
+        "ca_rmsd_5sample_mean_A": 8.0,
+        "ca_rmsd_5sample_sd_A": 3.76,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.77,
+        "pocket_com_dist_A": 3.84,
+        "lig_com_shift_vs_cryoem_A": 5.13,
+        "lig_com_shift_best_of_5_A": 5.13,
+        "lig_com_shift_5sample_mean_A": 6.88,
+        "lig_com_shift_5sample_sd_A": 1.93,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "GLU782(2.49A)",
+          "PHE1013(2.70A)",
+          "TYR745(2.77A)",
+          "PHE839(3.05A)",
+          "ASN741(3.19A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8433,
+            "ca_rmsd_A": 4.51,
+            "lig_shift_A": 5.13,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.49A)",
+              "PHE1013(2.70A)",
+              "TYR745(2.77A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8413,
+            "ca_rmsd_A": 5.72,
+            "lig_shift_A": 5.44,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TYR1005(2.41A)",
+              "GLU782(2.61A)",
+              "PHE1013(2.86A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8258,
+            "ca_rmsd_A": 12.7,
+            "lig_shift_A": 9.35,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.60A)",
+              "ASP781(2.74A)",
+              "PHE839(2.95A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8203,
+            "ca_rmsd_A": 4.6,
+            "lig_shift_A": 5.36,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG1008(2.72A)",
+              "GLU782(2.72A)",
+              "TYR745(3.06A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8168,
+            "ca_rmsd_A": 12.45,
+            "lig_shift_A": 9.14,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.69A)",
+              "ASN741(2.87A)",
+              "ARG1008(2.90A)"
+            ]
+          }
+        ],
+        "ligand_label": "Quercetin Decoy (Monomer Intact)",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT__quercetin",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT__quercetin/predictions/TRPM8_TETRA_INTACT__quercetin/TRPM8_TETRA_INTACT__quercetin_model_0.cif",
+        "confidence_score": 0.8582,
+        "iptm": 0.9188,
+        "ligand_iptm": 0.5953,
+        "affinity_prob_binary": 0.3862,
+        "affinity_pred_value_log10uM": 1.2607,
+        "ca_rmsd_vs_cryoem_A": 3.08,
+        "ca_rmsd_5sample_mean_A": 3.13,
+        "ca_rmsd_5sample_sd_A": 0.05,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 3.0,
+        "pocket_com_dist_A": 4.12,
+        "lig_com_shift_vs_cryoem_A": 3.57,
+        "lig_com_shift_best_of_5_A": 3.57,
+        "lig_com_shift_5sample_mean_A": 3.95,
+        "lig_com_shift_5sample_sd_A": 0.22,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ASN741(2.46A)",
+          "GLU782(2.56A)",
+          "PHE839(2.94A)",
+          "ASP802(3.00A)",
+          "ARG1008(3.14A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8582,
+            "ca_rmsd_A": 3.08,
+            "lig_shift_A": 3.57,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASN741(2.46A)",
+              "GLU782(2.56A)",
+              "PHE839(2.94A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8552,
+            "ca_rmsd_A": 3.2,
+            "lig_shift_A": 4.25,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.42A)",
+              "PHE1013(2.72A)",
+              "TYR745(2.93A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8539,
+            "ca_rmsd_A": 3.07,
+            "lig_shift_A": 3.93,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASN741(2.43A)",
+              "ARG842(2.46A)",
+              "ARG1008(2.64A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8536,
+            "ca_rmsd_A": 3.13,
+            "lig_shift_A": 4.06,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.44A)",
+              "TYR1005(2.48A)",
+              "ASN741(2.57A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8527,
+            "ca_rmsd_A": 3.16,
+            "lig_shift_A": 3.93,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.43A)",
+              "TYR1005(2.46A)",
+              "ASN741(2.79A)"
+            ]
+          }
+        ],
+        "ligand_label": "Quercetin Decoy (4-Chain Intact)",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12"
+      },
+      {
+        "job_name": "TRPM8_9P8Y_TETRA_INTACT__apo",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_9P8Y_TETRA_INTACT__apo/predictions/TRPM8_9P8Y_TETRA_INTACT__apo/TRPM8_9P8Y_TETRA_INTACT__apo_model_0.cif",
+        "confidence_score": 0.8605,
+        "iptm": 0.9182,
+        "ligand_iptm": 0.0,
+        "affinity_prob_binary": null,
+        "affinity_pred_value_log10uM": null,
+        "ca_rmsd_vs_cryoem_A": 3.77,
+        "ca_rmsd_5sample_mean_A": 3.74,
+        "ca_rmsd_5sample_sd_A": 0.11,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": null,
+        "pocket_com_dist_A": null,
+        "lig_com_shift_vs_cryoem_A": null,
+        "lig_com_shift_best_of_5_A": null,
+        "lig_com_shift_5sample_mean_A": null,
+        "lig_com_shift_5sample_sd_A": null,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [],
+        "stereo_3d": {
+          "status": "APO_OR_PEPTIDE"
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8605,
+            "ca_rmsd_A": 3.77,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 1,
+            "conf": 0.8591,
+            "ca_rmsd_A": 3.67,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 2,
+            "conf": 0.8576,
+            "ca_rmsd_A": 3.64,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 3,
+            "conf": 0.857,
+            "ca_rmsd_A": 3.69,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 4,
+            "conf": 0.8536,
+            "ca_rmsd_A": 3.94,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          }
+        ],
+        "ligand_label": "9P8Y (2026-03-25) Human TRPM8 Closed Apo Homotetramer",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": null
+      },
+      {
+        "job_name": "MRGPRX2_9WVX__dkd2_peptide",
+        "n_protein_chains": 2,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_9WVX__dkd2_peptide/predictions/MRGPRX2_9WVX__dkd2_peptide/MRGPRX2_9WVX__dkd2_peptide_model_0.cif",
+        "confidence_score": 0.9486,
+        "iptm": 0.975,
+        "ligand_iptm": 0.0,
+        "affinity_prob_binary": null,
+        "affinity_pred_value_log10uM": null,
+        "ca_rmsd_vs_cryoem_A": 1.51,
+        "ca_rmsd_5sample_mean_A": 1.46,
+        "ca_rmsd_5sample_sd_A": 0.04,
+        "peptide_ca_rmsd_vs_cryoem_A": 3.73,
+        "peptide_ca_rmsd_best_of_5_A": 2.88,
+        "pocket_min_dist_A": null,
+        "pocket_com_dist_A": null,
+        "lig_com_shift_vs_cryoem_A": null,
+        "lig_com_shift_best_of_5_A": null,
+        "lig_com_shift_5sample_mean_A": null,
+        "lig_com_shift_5sample_sd_A": null,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [],
+        "stereo_3d": {
+          "status": "APO_OR_PEPTIDE"
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9486,
+            "ca_rmsd_A": 1.51,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 1,
+            "conf": 0.9481,
+            "ca_rmsd_A": 1.44,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 2,
+            "conf": 0.9474,
+            "ca_rmsd_A": 1.4,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 3,
+            "conf": 0.9388,
+            "ca_rmsd_A": 1.46,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          },
+          {
+            "model": 4,
+            "conf": 0.9364,
+            "ca_rmsd_A": 1.47,
+            "lig_shift_A": null,
+            "heavy_rmsd_A": null,
+            "nearest": []
+          }
+        ],
+        "ligand_label": "9WVX (2026-09-30) Human MRGPRX2 + DKD2 Peptide Agonist",
+        "construct": "FULL_TM_29_285",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": null
+      },
+      {
+        "job_name": "TRPM8_TETRA_TRUNC__T8COOL_001",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_TRUNC__T8COOL_001/predictions/TRPM8_TETRA_TRUNC__T8COOL_001/TRPM8_TETRA_TRUNC__T8COOL_001_model_0.cif",
+        "confidence_score": 0.8424,
+        "iptm": 0.9262,
+        "ligand_iptm": 0.6045,
+        "affinity_prob_binary": 0.3713,
+        "affinity_pred_value_log10uM": -0.1171,
+        "ca_rmsd_vs_cryoem_A": 3.32,
+        "ca_rmsd_5sample_mean_A": 3.31,
+        "ca_rmsd_5sample_sd_A": 0.06,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.67,
+        "pocket_com_dist_A": 3.62,
+        "lig_com_shift_vs_cryoem_A": 4.46,
+        "lig_com_shift_best_of_5_A": 4.21,
+        "lig_com_shift_5sample_mean_A": 4.45,
+        "lig_com_shift_5sample_sd_A": 0.28,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "GLU782(2.50A)",
+          "TYR745(2.67A)",
+          "ASN741(2.77A)",
+          "ARG842(2.77A)",
+          "TYR1005(2.83A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8424,
+            "ca_rmsd_A": 3.32,
+            "lig_shift_A": 4.46,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU782(2.50A)",
+              "TYR745(2.67A)",
+              "ASN741(2.77A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.839,
+            "ca_rmsd_A": 3.26,
+            "lig_shift_A": 4.25,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG1008(2.57A)",
+              "ASP796(2.57A)",
+              "ASN741(2.59A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8359,
+            "ca_rmsd_A": 3.31,
+            "lig_shift_A": 4.34,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASN799(2.51A)",
+              "ARG1008(2.52A)",
+              "ARG842(2.56A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8338,
+            "ca_rmsd_A": 3.42,
+            "lig_shift_A": 4.98,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP802(2.48A)",
+              "GLU1004(2.48A)",
+              "HIS845(2.52A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8294,
+            "ca_rmsd_A": 3.26,
+            "lig_shift_A": 4.21,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU1004(2.41A)",
+              "ARG1008(2.59A)",
+              "ASN741(2.63A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo Coolant #1 (T8COOL_001) Truncated Ablation",
+        "construct": "TRUNC_725_1016",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "Cc1ccc(C(C)C)c(OCC(=O)Nc2cc(C)on2)c1"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT__T8COOL_001",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT__T8COOL_001/predictions/TRPM8_TETRA_INTACT__T8COOL_001/TRPM8_TETRA_INTACT__T8COOL_001_model_0.cif",
+        "confidence_score": 0.8541,
+        "iptm": 0.9198,
+        "ligand_iptm": 0.5432,
+        "affinity_prob_binary": 0.3903,
+        "affinity_pred_value_log10uM": 0.0457,
+        "ca_rmsd_vs_cryoem_A": 3.08,
+        "ca_rmsd_5sample_mean_A": 3.18,
+        "ca_rmsd_5sample_sd_A": 0.12,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.44,
+        "pocket_com_dist_A": 1.9,
+        "lig_com_shift_vs_cryoem_A": 5.17,
+        "lig_com_shift_best_of_5_A": 3.98,
+        "lig_com_shift_5sample_mean_A": 4.43,
+        "lig_com_shift_5sample_sd_A": 0.46,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ARG842(2.44A)",
+          "ARG1008(2.46A)",
+          "HIS845(2.57A)",
+          "ASP796(2.59A)",
+          "TYR745(2.65A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8541,
+            "ca_rmsd_A": 3.08,
+            "lig_shift_A": 5.17,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG842(2.44A)",
+              "ARG1008(2.46A)",
+              "HIS845(2.57A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8539,
+            "ca_rmsd_A": 3.14,
+            "lig_shift_A": 4.78,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG842(2.54A)",
+              "ASN741(2.54A)",
+              "GLU1004(2.58A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8523,
+            "ca_rmsd_A": 3.14,
+            "lig_shift_A": 3.98,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG1008(2.45A)",
+              "ASP802(2.47A)",
+              "ARG842(2.48A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8523,
+            "ca_rmsd_A": 3.12,
+            "lig_shift_A": 4.17,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLU1004(2.57A)",
+              "ASN741(2.60A)",
+              "ARG842(2.63A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8467,
+            "ca_rmsd_A": 3.42,
+            "lig_shift_A": 4.06,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ARG1008(2.57A)",
+              "ASN741(2.58A)",
+              "GLU1004(2.58A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo Coolant #1 (T8COOL_001) Intact pre-S1",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "Cc1ccc(C(C)C)c(OCC(=O)Nc2cc(C)on2)c1"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT__T8COOL_011",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT__T8COOL_011/predictions/TRPM8_TETRA_INTACT__T8COOL_011/TRPM8_TETRA_INTACT__T8COOL_011_model_0.cif",
+        "confidence_score": 0.8591,
+        "iptm": 0.9263,
+        "ligand_iptm": 0.5487,
+        "affinity_prob_binary": 0.066,
+        "affinity_pred_value_log10uM": 1.4817,
+        "ca_rmsd_vs_cryoem_A": 3.03,
+        "ca_rmsd_5sample_mean_A": 3.13,
+        "ca_rmsd_5sample_sd_A": 0.06,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 5.08,
+        "pocket_com_dist_A": 13.3,
+        "lig_com_shift_vs_cryoem_A": 13.32,
+        "lig_com_shift_best_of_5_A": 12.99,
+        "lig_com_shift_5sample_mean_A": 13.35,
+        "lig_com_shift_5sample_sd_A": 0.21,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "PHE738(3.33A)",
+          "ILE696(3.69A)",
+          "SER739(3.71A)",
+          "SER850(3.80A)",
+          "PHE847(3.82A)"
+        ],
+        "stereo_3d": {
+          "status": "UNSPECIFIED_STEREO",
+          "n_specified": 0,
+          "n_unspecified": 2,
+          "n_preserved": 0,
+          "boltz2_generated_3d_isomer": "trans-1,4 (5/5 diffusion samples; RTIHRSSQAOSKDV-HAQNSBGRSA-N)"
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8591,
+            "ca_rmsd_A": 3.03,
+            "lig_shift_A": 13.32,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE738(3.33A)",
+              "ILE696(3.69A)",
+              "SER739(3.71A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8562,
+            "ca_rmsd_A": 3.1,
+            "lig_shift_A": 13.34,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE735(2.66A)",
+              "VAL849(2.88A)",
+              "ILE696(3.39A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.855,
+            "ca_rmsd_A": 3.18,
+            "lig_shift_A": 13.61,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE735(2.90A)",
+              "ILE696(3.11A)",
+              "VAL849(3.34A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8544,
+            "ca_rmsd_A": 3.2,
+            "lig_shift_A": 13.49,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASN692(2.88A)",
+              "VAL742(3.04A)",
+              "VAL849(3.32A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8518,
+            "ca_rmsd_A": 3.13,
+            "lig_shift_A": 12.99,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE735(2.92A)",
+              "VAL849(2.92A)",
+              "ILE696(3.00A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo Coolant #2 (T8COOL_011) Intact pre-S1",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "CC(C)C1CCC(C(=O)N(C)C2COC2)CC1"
+      },
+      {
+        "job_name": "TRPM8_TETRA_INTACT__T8COOL_032",
+        "n_protein_chains": 4,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_TRPM8_TETRA_INTACT__T8COOL_032/predictions/TRPM8_TETRA_INTACT__T8COOL_032/TRPM8_TETRA_INTACT__T8COOL_032_model_0.cif",
+        "confidence_score": 0.8631,
+        "iptm": 0.9118,
+        "ligand_iptm": 0.4849,
+        "affinity_prob_binary": 0.0885,
+        "affinity_pred_value_log10uM": 1.8092,
+        "ca_rmsd_vs_cryoem_A": 3.15,
+        "ca_rmsd_5sample_mean_A": 3.13,
+        "ca_rmsd_5sample_sd_A": 0.03,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.56,
+        "pocket_com_dist_A": 1.93,
+        "lig_com_shift_vs_cryoem_A": 3.43,
+        "lig_com_shift_best_of_5_A": 3.43,
+        "lig_com_shift_5sample_mean_A": 11.13,
+        "lig_com_shift_5sample_sd_A": 3.86,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "TYR1005(2.56A)",
+          "ARG1008(2.57A)",
+          "ARG842(2.60A)",
+          "GLU1004(2.67A)",
+          "LEU778(2.76A)"
+        ],
+        "stereo_3d": {
+          "status": "UNSPECIFIED_STEREO",
+          "n_specified": 0,
+          "n_unspecified": 2,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.8631,
+            "ca_rmsd_A": 3.15,
+            "lig_shift_A": 3.43,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TYR1005(2.56A)",
+              "ARG1008(2.57A)",
+              "ARG842(2.60A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.8623,
+            "ca_rmsd_A": 3.13,
+            "lig_shift_A": 13.5,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "SER739(3.12A)",
+              "ILE696(3.21A)",
+              "VAL849(3.34A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.8613,
+            "ca_rmsd_A": 3.15,
+            "lig_shift_A": 12.88,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE735(3.44A)",
+              "VAL743(3.48A)",
+              "ILE846(3.52A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.8604,
+            "ca_rmsd_A": 3.08,
+            "lig_shift_A": 12.91,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "VAL742(3.02A)",
+              "PHE738(3.15A)",
+              "PHE847(3.16A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8582,
+            "ca_rmsd_A": 3.13,
+            "lig_shift_A": 12.92,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ILE846(3.28A)",
+              "PHE735(3.29A)",
+              "VAL743(3.47A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo Coolant #3 (T8COOL_032) Intact pre-S1",
+        "construct": "INTACT_680_1020",
+        "temporal_split": "POST_CUTOFF_2026",
+        "smiles": "CC(C)C1CCCC1C(=O)N(C)C1COC1"
+      },
+      {
+        "job_name": "MRGPRX2_7S8O__ep262",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_7S8O__ep262/predictions/MRGPRX2_7S8O__ep262/MRGPRX2_7S8O__ep262_model_0.cif",
+        "confidence_score": 0.9353,
+        "iptm": 0.9337,
+        "ligand_iptm": 0.9337,
+        "affinity_prob_binary": 0.2519,
+        "affinity_pred_value_log10uM": -0.2652,
+        "ca_rmsd_vs_cryoem_A": 1.71,
+        "ca_rmsd_5sample_mean_A": 1.66,
+        "ca_rmsd_5sample_sd_A": 0.05,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 3.18,
+        "pocket_com_dist_A": 10.93,
+        "lig_com_shift_vs_cryoem_A": 13.6,
+        "lig_com_shift_best_of_5_A": 10.81,
+        "lig_com_shift_5sample_mean_A": 12.69,
+        "lig_com_shift_5sample_sd_A": 1.18,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "THR110(2.56A)",
+          "PHE239(2.82A)",
+          "HIS261(2.99A)",
+          "MET109(3.06A)",
+          "ILE37(3.16A)"
+        ],
+        "stereo_3d": {
+          "status": "PRESERVED",
+          "n_specified": 2,
+          "n_preserved": 2
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9353,
+            "ca_rmsd_A": 1.71,
+            "lig_shift_A": 13.6,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "THR110(2.56A)",
+              "PHE239(2.82A)",
+              "HIS261(2.99A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.9342,
+            "ca_rmsd_A": 1.66,
+            "lig_shift_A": 13.62,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE239(2.49A)",
+              "PHE257(2.86A)",
+              "CYS86(3.00A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.9323,
+            "ca_rmsd_A": 1.64,
+            "lig_shift_A": 10.81,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.43A)",
+              "TRP248(2.43A)",
+              "GLN82(3.10A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.9314,
+            "ca_rmsd_A": 1.58,
+            "lig_shift_A": 13.64,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE239(2.49A)",
+              "HIS261(2.95A)",
+              "THR30(3.08A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.9156,
+            "ca_rmsd_A": 1.72,
+            "lig_shift_A": 11.79,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE257(2.83A)",
+              "TRP243(3.12A)",
+              "PRO262(3.29A)"
+            ]
+          }
+        ],
+        "ligand_label": "EP262 (Clinical Phase 2 Antagonist)",
+        "construct": "FULL_TM_27_285",
+        "temporal_split": "PRE_CUTOFF_2021",
+        "smiles": "O=C(N[C@@H]1CCC[C@H](Nc2cc(C(F)(F)F)nc3ccc(Cl)cc23)C1)c1cn(CC(F)(F)F)nc1Cl"
+      },
+      {
+        "job_name": "MRGPRX2_7S8O__metformin_neutral",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_7S8O__metformin_neutral/predictions/MRGPRX2_7S8O__metformin_neutral/MRGPRX2_7S8O__metformin_neutral_model_0.cif",
+        "confidence_score": 0.9543,
+        "iptm": 0.9594,
+        "ligand_iptm": 0.9594,
+        "affinity_prob_binary": 0.6195,
+        "affinity_pred_value_log10uM": -0.8119,
+        "ca_rmsd_vs_cryoem_A": 1.68,
+        "ca_rmsd_5sample_mean_A": 1.67,
+        "ca_rmsd_5sample_sd_A": 0.02,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.72,
+        "pocket_com_dist_A": 6.12,
+        "lig_com_shift_vs_cryoem_A": 3.57,
+        "lig_com_shift_best_of_5_A": 3.41,
+        "lig_com_shift_5sample_mean_A": 3.47,
+        "lig_com_shift_5sample_sd_A": 0.06,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ASP184(2.72A)",
+          "GLU164(2.99A)",
+          "TRP243(3.02A)",
+          "CYS168(3.23A)",
+          "PHE170(3.30A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9543,
+            "ca_rmsd_A": 1.68,
+            "lig_shift_A": 3.57,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.72A)",
+              "GLU164(2.99A)",
+              "TRP243(3.02A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.954,
+            "ca_rmsd_A": 1.66,
+            "lig_shift_A": 3.47,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.52A)",
+              "GLU164(2.72A)",
+              "ASP184(2.99A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.9534,
+            "ca_rmsd_A": 1.7,
+            "lig_shift_A": 3.43,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.52A)",
+              "GLU164(2.76A)",
+              "ASP184(3.00A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.9516,
+            "ca_rmsd_A": 1.65,
+            "lig_shift_A": 3.49,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.89A)",
+              "ASP184(2.95A)",
+              "CYS168(3.01A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.9474,
+            "ca_rmsd_A": 1.64,
+            "lig_shift_A": 3.41,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.58A)",
+              "GLU164(2.79A)",
+              "ASP184(2.84A)"
+            ]
+          }
+        ],
+        "ligand_label": "Metformin Neutral (False-Positive Control)",
+        "construct": "FULL_TM_27_285",
+        "temporal_split": "PRE_CUTOFF_2021",
+        "smiles": "CN(C)C(=N)NC(=N)N"
+      },
+      {
+        "job_name": "MRGPRX2_7S8O__metformin_p1",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_7S8O__metformin_p1/predictions/MRGPRX2_7S8O__metformin_p1/MRGPRX2_7S8O__metformin_p1_model_0.cif",
+        "confidence_score": 0.9543,
+        "iptm": 0.9592,
+        "ligand_iptm": 0.9592,
+        "affinity_prob_binary": 0.6195,
+        "affinity_pred_value_log10uM": -0.8119,
+        "ca_rmsd_vs_cryoem_A": 1.68,
+        "ca_rmsd_5sample_mean_A": 1.67,
+        "ca_rmsd_5sample_sd_A": 0.02,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.72,
+        "pocket_com_dist_A": 6.12,
+        "lig_com_shift_vs_cryoem_A": 3.57,
+        "lig_com_shift_best_of_5_A": 3.41,
+        "lig_com_shift_5sample_mean_A": 3.47,
+        "lig_com_shift_5sample_sd_A": 0.06,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ASP184(2.72A)",
+          "GLU164(2.99A)",
+          "TRP243(3.02A)",
+          "CYS168(3.23A)",
+          "PHE170(3.30A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9543,
+            "ca_rmsd_A": 1.68,
+            "lig_shift_A": 3.57,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.72A)",
+              "GLU164(2.99A)",
+              "TRP243(3.02A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.954,
+            "ca_rmsd_A": 1.66,
+            "lig_shift_A": 3.47,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.52A)",
+              "GLU164(2.72A)",
+              "ASP184(2.99A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.9534,
+            "ca_rmsd_A": 1.7,
+            "lig_shift_A": 3.43,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.52A)",
+              "GLU164(2.76A)",
+              "ASP184(3.00A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.9516,
+            "ca_rmsd_A": 1.65,
+            "lig_shift_A": 3.49,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.89A)",
+              "ASP184(2.95A)",
+              "CYS168(3.01A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.9474,
+            "ca_rmsd_A": 1.64,
+            "lig_shift_A": 3.41,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "TRP243(2.58A)",
+              "GLU164(2.79A)",
+              "ASP184(2.84A)"
+            ]
+          }
+        ],
+        "ligand_label": "Metformin +1 Monocation (pH 7.4 Control)",
+        "construct": "FULL_TM_27_285",
+        "temporal_split": "PRE_CUTOFF_2021",
+        "smiles": "CN(C)C(=[NH2+])NC(=N)N"
+      },
+      {
+        "job_name": "MRGPRX2_7S8O__MRGANT_089",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_7S8O__MRGANT_089/predictions/MRGPRX2_7S8O__MRGANT_089/MRGPRX2_7S8O__MRGANT_089_model_0.cif",
+        "confidence_score": 0.9238,
+        "iptm": 0.9011,
+        "ligand_iptm": 0.9011,
+        "affinity_prob_binary": 0.1219,
+        "affinity_pred_value_log10uM": 2.1449,
+        "ca_rmsd_vs_cryoem_A": 1.72,
+        "ca_rmsd_5sample_mean_A": 1.74,
+        "ca_rmsd_5sample_sd_A": 0.06,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 2.5,
+        "pocket_com_dist_A": 9.19,
+        "lig_com_shift_vs_cryoem_A": 0.38,
+        "lig_com_shift_best_of_5_A": 0.2,
+        "lig_com_shift_5sample_mean_A": 0.5,
+        "lig_com_shift_5sample_sd_A": 0.32,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "ASP184(2.50A)",
+          "TRP243(2.69A)",
+          "LEU247(3.54A)",
+          "GLU164(3.54A)",
+          "TRP248(3.59A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9238,
+            "ca_rmsd_A": 1.72,
+            "lig_shift_A": 0.38,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.50A)",
+              "TRP243(2.69A)",
+              "LEU247(3.54A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.9221,
+            "ca_rmsd_A": 1.77,
+            "lig_shift_A": 0.2,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.43A)",
+              "LEU247(3.42A)",
+              "TRP248(3.59A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.9145,
+            "ca_rmsd_A": 1.71,
+            "lig_shift_A": 1.08,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.46A)",
+              "TRP243(2.54A)",
+              "SER177(3.38A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.9081,
+            "ca_rmsd_A": 1.85,
+            "lig_shift_A": 0.61,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.46A)",
+              "TRP243(2.97A)",
+              "GLU164(3.36A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.8995,
+            "ca_rmsd_A": 1.66,
+            "lig_shift_A": 0.25,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "ASP184(2.47A)",
+              "TRP243(2.99A)",
+              "GLU164(3.58A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo MRGPRX2 Lead #1 (MRGANT_089)",
+        "construct": "FULL_TM_27_285",
+        "temporal_split": "PRE_CUTOFF_2021",
+        "smiles": "O=C(NCCO)c1cccc(Oc2ccccc2)c1"
+      },
+      {
+        "job_name": "MRGPRX2_7S8O__MRGANT_077",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_7S8O__MRGANT_077/predictions/MRGPRX2_7S8O__MRGANT_077/MRGPRX2_7S8O__MRGANT_077_model_0.cif",
+        "confidence_score": 0.9419,
+        "iptm": 0.9513,
+        "ligand_iptm": 0.9513,
+        "affinity_prob_binary": 0.08,
+        "affinity_pred_value_log10uM": 1.1553,
+        "ca_rmsd_vs_cryoem_A": 1.79,
+        "ca_rmsd_5sample_mean_A": 1.75,
+        "ca_rmsd_5sample_sd_A": 0.05,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 3.94,
+        "pocket_com_dist_A": 8.87,
+        "lig_com_shift_vs_cryoem_A": 13.24,
+        "lig_com_shift_best_of_5_A": 12.95,
+        "lig_com_shift_5sample_mean_A": 13.41,
+        "lig_com_shift_5sample_sd_A": 0.39,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "THR110(2.85A)",
+          "PHE239(3.13A)",
+          "ASN85(3.26A)",
+          "PHE78(3.44A)",
+          "MET109(3.58A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9419,
+            "ca_rmsd_A": 1.79,
+            "lig_shift_A": 13.24,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "THR110(2.85A)",
+              "PHE239(3.13A)",
+              "ASN85(3.26A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.9408,
+            "ca_rmsd_A": 1.7,
+            "lig_shift_A": 13.21,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "THR110(2.83A)",
+              "PHE239(3.14A)",
+              "ASN85(3.42A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.9402,
+            "ca_rmsd_A": 1.83,
+            "lig_shift_A": 12.95,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "THR106(3.01A)",
+              "PHE239(3.05A)",
+              "THR110(3.05A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.9392,
+            "ca_rmsd_A": 1.72,
+            "lig_shift_A": 13.58,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "THR110(2.91A)",
+              "PHE239(3.04A)",
+              "MET109(3.53A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.9379,
+            "ca_rmsd_A": 1.72,
+            "lig_shift_A": 14.07,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "THR110(2.63A)",
+              "GLN82(2.94A)",
+              "PHE239(3.10A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo MRGPRX2 Lead #2 (MRGANT_077)",
+        "construct": "FULL_TM_27_285",
+        "temporal_split": "PRE_CUTOFF_2021",
+        "smiles": "O=C(NCCO)c1cc2cc(F)ccc2o1"
+      },
+      {
+        "job_name": "MRGPRX2_7S8O__MRGANT_050",
+        "n_protein_chains": 1,
+        "n_diffusion_samples": 5,
+        "cif_path": "data/processed/boltz2_2026_benchmark_v2/boltz_results_MRGPRX2_7S8O__MRGANT_050/predictions/MRGPRX2_7S8O__MRGANT_050/MRGPRX2_7S8O__MRGANT_050_model_0.cif",
+        "confidence_score": 0.9322,
+        "iptm": 0.9025,
+        "ligand_iptm": 0.9025,
+        "affinity_prob_binary": 0.199,
+        "affinity_pred_value_log10uM": 0.8904,
+        "ca_rmsd_vs_cryoem_A": 1.61,
+        "ca_rmsd_5sample_mean_A": 1.66,
+        "ca_rmsd_5sample_sd_A": 0.05,
+        "peptide_ca_rmsd_vs_cryoem_A": null,
+        "peptide_ca_rmsd_best_of_5_A": null,
+        "pocket_min_dist_A": 3.31,
+        "pocket_com_dist_A": 8.77,
+        "lig_com_shift_vs_cryoem_A": 11.62,
+        "lig_com_shift_best_of_5_A": 11.47,
+        "lig_com_shift_5sample_mean_A": 12.27,
+        "lig_com_shift_5sample_sd_A": 1.23,
+        "exact_heavy_atom_rmsd_vs_cryoem_A": null,
+        "exact_heavy_atom_rmsd_best_of_5_A": null,
+        "clashes_lt_2p0a": 0,
+        "nearest_residues_model0": [
+          "PHE239(3.00A)",
+          "GLN82(3.08A)",
+          "THR110(3.18A)",
+          "TRP243(3.31A)",
+          "PHE170(3.49A)"
+        ],
+        "stereo_3d": {
+          "status": "ACHIRAL",
+          "n_specified": 0,
+          "n_preserved": 0
+        },
+        "all_samples_summary": [
+          {
+            "model": 0,
+            "conf": 0.9322,
+            "ca_rmsd_A": 1.61,
+            "lig_shift_A": 11.62,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE239(3.00A)",
+              "GLN82(3.08A)",
+              "THR110(3.18A)"
+            ]
+          },
+          {
+            "model": 1,
+            "conf": 0.9309,
+            "ca_rmsd_A": 1.71,
+            "lig_shift_A": 11.64,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE239(3.02A)",
+              "THR110(3.13A)",
+              "GLN82(3.14A)"
+            ]
+          },
+          {
+            "model": 2,
+            "conf": 0.9302,
+            "ca_rmsd_A": 1.7,
+            "lig_shift_A": 11.47,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLN82(3.00A)",
+              "PHE239(3.04A)",
+              "THR110(3.18A)"
+            ]
+          },
+          {
+            "model": 3,
+            "conf": 0.929,
+            "ca_rmsd_A": 1.59,
+            "lig_shift_A": 11.9,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "PHE239(2.97A)",
+              "GLN82(3.11A)",
+              "THR110(3.18A)"
+            ]
+          },
+          {
+            "model": 4,
+            "conf": 0.918,
+            "ca_rmsd_A": 1.7,
+            "lig_shift_A": 14.71,
+            "heavy_rmsd_A": null,
+            "nearest": [
+              "GLN82(2.75A)",
+              "PHE239(3.11A)",
+              "HIS261(3.48A)"
+            ]
+          }
+        ],
+        "ligand_label": "De Novo MRGPRX2 Lead #3 (MRGANT_050)",
+        "construct": "FULL_TM_27_285",
+        "temporal_split": "PRE_CUTOFF_2021",
+        "smiles": "CCOC(=O)c1cccc(NC(=O)c2cnn3cccnc23)c1"
+      }
+    ]
+  },
+  "module05_explicit_popc_md_summary": {
+    "n_systems": 19,
+    "n_total_replicas": 29,
+    "total_production_ns": 580.0,
+    "total_equilibration_ns": 14.5,
+    "total_smd_ns": 42.5,
+    "total_wall_simulation_ns": 637.0,
+    "total_subunit_equiv_prod_ns": 820.0,
+    "global_min_periodic_image_dist_A": 16.66,
+    "sensitivity_checks": {
+      "metformin_ambertools_am1bcc_only": {
+        "n_am1bcc_replicas": 2,
+        "non_am1bcc_fallback_replicas": [
+          "MRGPRX2_7S8O__METFORMIN__r1"
+        ],
+        "metformin_am1bcc_dGs": [
+          -8.55,
+          -8.44
+        ],
+        "metformin_am1bcc_mean_kcal_mol": -8.5,
+        "metformin_am1bcc_sd_kcal_mol": 0.08,
+        "delta_delta_G_kcal_mol": 20.87,
+        "welch_t": -40.59,
+        "welch_p": 0.00052707
+      },
+      "trpm8_pos842_independent_replica_means_n2": {
+        "wt_replica_means_pct": [
+          75.0,
+          88.42
+        ],
+        "r842a_replica_means_pct": [
+          28.65,
+          15.85
+        ],
+        "welch_t": 6.41,
+        "welch_p": 0.0236
+      }
+    },
+    "systems": {
+      "CHRM3_4U15__BM_ACETAMINOPHEN": {
+        "receptor_key": "CHRM3_4U15",
+        "ligand_id": "BM_ACETAMINOPHEN",
+        "ligand_name": "Acetaminophen (Neutral Non-CHRM3 Neg Ctrl)",
+        "role": "chrm3_neg_control",
+        "n_replicas": 2,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 40.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.51,
+        "protein_ca_rmsd_sd_A": 0.24,
+        "ligand_rmsd_mean_A": 3.06,
+        "ligand_rmsd_sd_A": 0.37,
+        "ligand_com_drift_mean_A": 2.12,
+        "ligand_com_drift_sd_A": 0.35,
+        "mmgbsa_dG_mean_kcal_mol": -22.23,
+        "mmgbsa_dG_sd_kcal_mol": 3.26,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.41,
+        "smd_work_mean_kcal_mol": 47.78,
+        "smd_work_sd_kcal_mol": 26.78,
+        "smd_fmax_mean_pN": 406.2,
+        "smd_delta_z_mean_A": 18.79,
+        "smd_n_extracted": 2,
+        "smd_n_completed": 2,
+        "membrane_thickness_P_P_mean_A": 37.43,
+        "box_area_per_lipid_gross_mean_A2": 85.05,
+        "min_periodic_image_dist_A": 17.18,
+        "min_z_periodic_image_dist_A": 22.61,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "147": 0.0,
+          "148": 0.927,
+          "151": 0.378,
+          "152": 0.451,
+          "503": 0.988,
+          "506": 0.964,
+          "507": 0.988,
+          "529": 0.146,
+          "533": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "147_OD1/OD2": 8.23,
+          "148_OH": 4.56,
+          "506_OH": 5.12,
+          "507_OD1/ND2": 3.03,
+          "529_OH": 7.42
+        },
+        "canonical_chrm3_contacts": {
+          "147": {
+            "occ": 0.0,
+            "mean_dmin_A": 6.92
+          },
+          "148": {
+            "occ": 0.927,
+            "mean_dmin_A": 3.37
+          },
+          "151": {
+            "occ": 0.378,
+            "mean_dmin_A": 5.27
+          },
+          "152": {
+            "occ": 0.451,
+            "mean_dmin_A": 5.65
+          },
+          "503": {
+            "occ": 0.988,
+            "mean_dmin_A": 3.5
+          },
+          "506": {
+            "occ": 0.964,
+            "mean_dmin_A": 3.54
+          },
+          "507": {
+            "occ": 0.988,
+            "mean_dmin_A": 3.03
+          },
+          "529": {
+            "occ": 0.146,
+            "mean_dmin_A": 6.04
+          },
+          "533": {
+            "occ": 0.0,
+            "mean_dmin_A": 8.15
+          }
+        },
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "CHRM3_4U15__BM_ACETAMINOPHEN__r1",
+          "CHRM3_4U15__BM_ACETAMINOPHEN__r2"
+        ],
+        "replica_dGs": [
+          -24.54,
+          -19.93
+        ],
+        "replica_drifts": [
+          1.87,
+          2.36
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "CHRM3_4U15__MRGANT_077": {
+        "receptor_key": "CHRM3_4U15",
+        "ligand_id": "MRGANT_077",
+        "ligand_name": "MRGANT_077 (CHRM3 Counter-MD)",
+        "role": "chrm3_counterscreen",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.43,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 2.09,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 0.83,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -23.62,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.61,
+        "smd_work_mean_kcal_mol": 36.69,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": 374.5,
+        "smd_delta_z_mean_A": 17.95,
+        "smd_n_extracted": 1,
+        "smd_n_completed": 1,
+        "membrane_thickness_P_P_mean_A": 36.78,
+        "box_area_per_lipid_gross_mean_A2": 86.87,
+        "min_periodic_image_dist_A": 19.01,
+        "min_z_periodic_image_dist_A": 22.21,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "147": 0.195,
+          "148": 0.805,
+          "151": 0.902,
+          "152": 1.0,
+          "503": 1.0,
+          "506": 1.0,
+          "507": 1.0,
+          "529": 0.976,
+          "533": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "147_OD1/OD2": 4.92,
+          "148_OH": 4.73,
+          "506_OH": 5.48,
+          "507_OD1/ND2": 3.1,
+          "529_OH": 4.28
+        },
+        "canonical_chrm3_contacts": {
+          "147": {
+            "occ": 0.195,
+            "mean_dmin_A": 4.82
+          },
+          "148": {
+            "occ": 0.805,
+            "mean_dmin_A": 3.71
+          },
+          "151": {
+            "occ": 0.902,
+            "mean_dmin_A": 3.65
+          },
+          "152": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.09
+          },
+          "503": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.51
+          },
+          "506": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.5
+          },
+          "507": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.1
+          },
+          "529": {
+            "occ": 0.976,
+            "mean_dmin_A": 3.4
+          },
+          "533": {
+            "occ": 0.0,
+            "mean_dmin_A": 5.52
+          }
+        },
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "CHRM3_4U15__MRGANT_077__r1"
+        ],
+        "replica_dGs": [
+          -23.62
+        ],
+        "replica_drifts": [
+          0.83
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "CHRM3_4U15__T8COOL_001": {
+        "receptor_key": "CHRM3_4U15",
+        "ligand_id": "T8COOL_001",
+        "ligand_name": "T8COOL_001 (CHRM3 Counter-MD)",
+        "role": "chrm3_counterscreen",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.4,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 1.42,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 1.01,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -37.08,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.19,
+        "smd_work_mean_kcal_mol": 67.12,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": 432.4,
+        "smd_delta_z_mean_A": 17.52,
+        "smd_n_extracted": 1,
+        "smd_n_completed": 1,
+        "membrane_thickness_P_P_mean_A": 36.69,
+        "box_area_per_lipid_gross_mean_A2": 87.44,
+        "min_periodic_image_dist_A": 19.11,
+        "min_z_periodic_image_dist_A": 23.5,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "147": 0.0,
+          "148": 0.902,
+          "151": 1.0,
+          "152": 0.829,
+          "503": 1.0,
+          "506": 0.976,
+          "507": 1.0,
+          "529": 0.024,
+          "533": 0.146
+        },
+        "mean_polar_contact_distances_A": {
+          "147_OD1/OD2": 6.33,
+          "148_OH": 6.95,
+          "506_OH": 5.27,
+          "507_OD1/ND2": 3.06,
+          "529_OH": 7.15
+        },
+        "canonical_chrm3_contacts": {
+          "147": {
+            "occ": 0.0,
+            "mean_dmin_A": 5.71
+          },
+          "148": {
+            "occ": 0.902,
+            "mean_dmin_A": 3.64
+          },
+          "151": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.28
+          },
+          "152": {
+            "occ": 0.829,
+            "mean_dmin_A": 3.73
+          },
+          "503": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.18
+          },
+          "506": {
+            "occ": 0.976,
+            "mean_dmin_A": 3.39
+          },
+          "507": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.0
+          },
+          "529": {
+            "occ": 0.024,
+            "mean_dmin_A": 5.9
+          },
+          "533": {
+            "occ": 0.146,
+            "mean_dmin_A": 4.65
+          }
+        },
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "CHRM3_4U15__T8COOL_001__r1"
+        ],
+        "replica_dGs": [
+          -37.08
+        ],
+        "replica_drifts": [
+          1.01
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "CHRM3_4U15__T8COOL_011": {
+        "receptor_key": "CHRM3_4U15",
+        "ligand_id": "T8COOL_011",
+        "ligand_name": "T8COOL_011 (cis-1,4 TRPM8 Coolant #2)",
+        "role": "chrm3_counterscreen",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.49,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 1.37,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 0.7,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -34.58,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.46,
+        "smd_work_mean_kcal_mol": 51.13,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": 394.4,
+        "smd_delta_z_mean_A": 18.37,
+        "smd_n_extracted": 1,
+        "smd_n_completed": 1,
+        "membrane_thickness_P_P_mean_A": 36.98,
+        "box_area_per_lipid_gross_mean_A2": 86.25,
+        "min_periodic_image_dist_A": 18.83,
+        "min_z_periodic_image_dist_A": 24.54,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "147": 0.024,
+          "148": 0.537,
+          "151": 1.0,
+          "152": 0.171,
+          "503": 1.0,
+          "506": 0.829,
+          "507": 1.0,
+          "529": 0.366,
+          "533": 0.341
+        },
+        "mean_polar_contact_distances_A": {
+          "147_OD1/OD2": 6.08,
+          "148_OH": 7.79,
+          "506_OH": 5.92,
+          "507_OD1/ND2": 2.99,
+          "529_OH": 6.9
+        },
+        "canonical_chrm3_contacts": {
+          "147": {
+            "occ": 0.024,
+            "mean_dmin_A": 5.81
+          },
+          "148": {
+            "occ": 0.537,
+            "mean_dmin_A": 4.01
+          },
+          "151": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.7
+          },
+          "152": {
+            "occ": 0.171,
+            "mean_dmin_A": 4.36
+          },
+          "503": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.59
+          },
+          "506": {
+            "occ": 0.829,
+            "mean_dmin_A": 3.85
+          },
+          "507": {
+            "occ": 1.0,
+            "mean_dmin_A": 2.96
+          },
+          "529": {
+            "occ": 0.366,
+            "mean_dmin_A": 4.26
+          },
+          "533": {
+            "occ": 0.341,
+            "mean_dmin_A": 4.38
+          }
+        },
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "CHRM3_4U15__T8COOL_011__r1"
+        ],
+        "replica_dGs": [
+          -34.58
+        ],
+        "replica_drifts": [
+          0.7
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "CHRM3_4U15__TIOTROPIUM": {
+        "receptor_key": "CHRM3_4U15",
+        "ligand_id": "TIOTROPIUM",
+        "ligand_name": "Tiotropium (Native CHRM3 Pos Ctrl)",
+        "role": "chrm3_pos_control",
+        "n_replicas": 2,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 40.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.53,
+        "protein_ca_rmsd_sd_A": 0.28,
+        "ligand_rmsd_mean_A": 0.78,
+        "ligand_rmsd_sd_A": 0.16,
+        "ligand_com_drift_mean_A": 0.35,
+        "ligand_com_drift_sd_A": 0.0,
+        "mmgbsa_dG_mean_kcal_mol": -49.16,
+        "mmgbsa_dG_sd_kcal_mol": 0.61,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.42,
+        "smd_work_mean_kcal_mol": 122.15,
+        "smd_work_sd_kcal_mol": 12.95,
+        "smd_fmax_mean_pN": 800.8,
+        "smd_delta_z_mean_A": 17.33,
+        "smd_n_extracted": 2,
+        "smd_n_completed": 2,
+        "membrane_thickness_P_P_mean_A": 37.72,
+        "box_area_per_lipid_gross_mean_A2": 84.39,
+        "min_periodic_image_dist_A": 18.57,
+        "min_z_periodic_image_dist_A": 25.14,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "147": 1.0,
+          "148": 1.0,
+          "151": 1.0,
+          "152": 0.61,
+          "503": 1.0,
+          "506": 0.891,
+          "507": 1.0,
+          "529": 1.0,
+          "533": 0.988
+        },
+        "mean_polar_contact_distances_A": {
+          "147_OD1/OD2": 4.45,
+          "148_OH": 4.88,
+          "506_OH": 5.8,
+          "507_OD1/ND2": 2.71,
+          "529_OH": 4.14
+        },
+        "canonical_chrm3_contacts": {
+          "147": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.13
+          },
+          "148": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.33
+          },
+          "151": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.16
+          },
+          "152": {
+            "occ": 0.61,
+            "mean_dmin_A": 3.92
+          },
+          "503": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.54
+          },
+          "506": {
+            "occ": 0.891,
+            "mean_dmin_A": 3.7
+          },
+          "507": {
+            "occ": 1.0,
+            "mean_dmin_A": 2.71
+          },
+          "529": {
+            "occ": 1.0,
+            "mean_dmin_A": 3.31
+          },
+          "533": {
+            "occ": 0.988,
+            "mean_dmin_A": 3.52
+          }
+        },
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "CHRM3_4U15__TIOTROPIUM__r1",
+          "CHRM3_4U15__TIOTROPIUM__r2"
+        ],
+        "replica_dGs": [
+          -48.73,
+          -49.59
+        ],
+        "replica_drifts": [
+          0.35,
+          0.35
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__BM_C9": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "BM_C9",
+        "ligand_name": "C9 (Bawazir 2022 Antagonist)",
+        "role": "lit_antagonist",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 1,
+        "protein_ca_rmsd_mean_A": 1.75,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 10.32,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 9.1,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -28.78,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 1.28,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.11,
+        "box_area_per_lipid_gross_mean_A2": 82.53,
+        "min_periodic_image_dist_A": 21.62,
+        "min_z_periodic_image_dist_A": 30.63,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 0.0,
+          "170": 0.0,
+          "184": 0.0,
+          "243": 0.927,
+          "244": 0.0,
+          "247": 0.0,
+          "248": 0.0,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 12.71,
+          "184_OD1/OD2": 13.72
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__BM_C9__r1"
+        ],
+        "replica_dGs": [
+          -28.78
+        ],
+        "replica_drifts": [
+          9.1
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__BM_EP262": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "BM_EP262",
+        "ligand_name": "EP262 (Phase 2 Clinical Antagonist)",
+        "role": "clinical_antagonist",
+        "n_replicas": 2,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 40.0,
+        "n_dissociated": 1,
+        "protein_ca_rmsd_mean_A": 2.02,
+        "protein_ca_rmsd_sd_A": 0.3,
+        "ligand_rmsd_mean_A": 8.04,
+        "ligand_rmsd_sd_A": 3.77,
+        "ligand_com_drift_mean_A": 6.0,
+        "ligand_com_drift_sd_A": 3.13,
+        "mmgbsa_dG_mean_kcal_mol": -21.1,
+        "mmgbsa_dG_sd_kcal_mol": 5.23,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.71,
+        "smd_work_mean_kcal_mol": 17.69,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": 248.5,
+        "smd_delta_z_mean_A": 19.65,
+        "smd_n_extracted": 1,
+        "smd_n_completed": 1,
+        "membrane_thickness_P_P_mean_A": 38.13,
+        "box_area_per_lipid_gross_mean_A2": 82.61,
+        "min_periodic_image_dist_A": 20.1,
+        "min_z_periodic_image_dist_A": 29.11,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 0.0,
+          "170": 0.561,
+          "184": 0.0,
+          "243": 0.732,
+          "244": 0.0,
+          "247": 0.061,
+          "248": 0.403,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 9.97,
+          "184_OD1/OD2": 11.96
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__BM_EP262__r1",
+          "MRGPRX2_7S8O__BM_EP262__r2"
+        ],
+        "replica_dGs": [
+          -17.4,
+          -24.8
+        ],
+        "replica_drifts": [
+          3.79,
+          8.21
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__METFORMIN": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "METFORMIN",
+        "ligand_name": "Metformin (+1 pH 7.4 False-Pos Ctrl)",
+        "role": "neg_decoy_boltz2",
+        "n_replicas": 3,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 60.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.64,
+        "protein_ca_rmsd_sd_A": 0.19,
+        "ligand_rmsd_mean_A": 2.48,
+        "ligand_rmsd_sd_A": 1.09,
+        "ligand_com_drift_mean_A": 1.91,
+        "ligand_com_drift_sd_A": 1.02,
+        "mmgbsa_dG_mean_kcal_mol": -6.62,
+        "mmgbsa_dG_sd_kcal_mol": 3.25,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.91,
+        "smd_work_mean_kcal_mol": 81.28,
+        "smd_work_sd_kcal_mol": 20.76,
+        "smd_fmax_mean_pN": 818.0,
+        "smd_delta_z_mean_A": 20.03,
+        "smd_n_extracted": 3,
+        "smd_n_completed": 3,
+        "membrane_thickness_P_P_mean_A": 38.09,
+        "box_area_per_lipid_gross_mean_A2": 82.54,
+        "min_periodic_image_dist_A": 19.27,
+        "min_z_periodic_image_dist_A": 27.98,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 1.0,
+          "170": 0.032,
+          "184": 1.0,
+          "243": 0.789,
+          "244": 0.13,
+          "247": 0.203,
+          "248": 0.862,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 2.63,
+          "184_OD1/OD2": 2.66
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__METFORMIN__r1",
+          "MRGPRX2_7S8O__METFORMIN__r2",
+          "MRGPRX2_7S8O__METFORMIN__r3"
+        ],
+        "replica_dGs": [
+          -2.86,
+          -8.55,
+          -8.44
+        ],
+        "replica_drifts": [
+          3.08,
+          1.4,
+          1.25
+        ],
+        "charge_methods_used": [
+          "openff_nagl_am1bcc",
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__MRGANT_050": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "MRGANT_050",
+        "ligand_name": "MRGANT_050 (Soft-Drug Ethyl Ester)",
+        "role": "denovo_mrgprx2_soft",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 2.06,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 5.42,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 4.81,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -18.51,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.27,
+        "smd_work_mean_kcal_mol": 48.09,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": 470.9,
+        "smd_delta_z_mean_A": 20.81,
+        "smd_n_extracted": 1,
+        "smd_n_completed": 1,
+        "membrane_thickness_P_P_mean_A": 38.0,
+        "box_area_per_lipid_gross_mean_A2": 82.77,
+        "min_periodic_image_dist_A": 20.4,
+        "min_z_periodic_image_dist_A": 32.23,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 0.0,
+          "170": 0.073,
+          "184": 0.488,
+          "243": 0.951,
+          "244": 0.024,
+          "247": 1.0,
+          "248": 0.976,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 8.9,
+          "184_OD1/OD2": 5.23
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__MRGANT_050__r1"
+        ],
+        "replica_dGs": [
+          -18.51
+        ],
+        "replica_drifts": [
+          4.81
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__MRGANT_073": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "MRGANT_073",
+        "ligand_name": "MRGANT_073 (5-OMe-Indole Cyclopropylamide)",
+        "role": "denovo_mrgprx2_neutral",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 1,
+        "protein_ca_rmsd_mean_A": 1.93,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 9.01,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 8.44,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -17.57,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.38,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.0,
+        "box_area_per_lipid_gross_mean_A2": 82.98,
+        "min_periodic_image_dist_A": 19.8,
+        "min_z_periodic_image_dist_A": 31.22,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 0.0,
+          "170": 0.585,
+          "184": 0.0,
+          "243": 0.0,
+          "244": 0.0,
+          "247": 0.0,
+          "248": 0.0,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 9.33,
+          "184_OD1/OD2": 11.31
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__MRGANT_073__r1"
+        ],
+        "replica_dGs": [
+          -17.57
+        ],
+        "replica_drifts": [
+          8.44
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__MRGANT_077": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "MRGANT_077",
+        "ligand_name": "MRGANT_077 (5-F-Benzofuran Ethanolamide)",
+        "role": "denovo_mrgprx2",
+        "n_replicas": 2,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 40.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.62,
+        "protein_ca_rmsd_sd_A": 0.04,
+        "ligand_rmsd_mean_A": 3.5,
+        "ligand_rmsd_sd_A": 2.16,
+        "ligand_com_drift_mean_A": 2.74,
+        "ligand_com_drift_sd_A": 1.88,
+        "mmgbsa_dG_mean_kcal_mol": -13.59,
+        "mmgbsa_dG_sd_kcal_mol": 5.42,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.75,
+        "smd_work_mean_kcal_mol": 28.91,
+        "smd_work_sd_kcal_mol": 1.8,
+        "smd_fmax_mean_pN": 306.4,
+        "smd_delta_z_mean_A": 19.49,
+        "smd_n_extracted": 2,
+        "smd_n_completed": 2,
+        "membrane_thickness_P_P_mean_A": 38.23,
+        "box_area_per_lipid_gross_mean_A2": 82.71,
+        "min_periodic_image_dist_A": 20.16,
+        "min_z_periodic_image_dist_A": 28.36,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 0.353,
+          "170": 0.317,
+          "184": 0.512,
+          "243": 0.841,
+          "244": 0.305,
+          "247": 0.915,
+          "248": 0.768,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 6.2,
+          "184_OD1/OD2": 4.98
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__MRGANT_077__r1",
+          "MRGPRX2_7S8O__MRGANT_077__r2"
+        ],
+        "replica_dGs": [
+          -17.42,
+          -9.76
+        ],
+        "replica_drifts": [
+          1.41,
+          4.07
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "MRGPRX2_7S8O__ZINC3573": {
+        "receptor_key": "MRGPRX2_7S8O",
+        "ligand_id": "ZINC3573",
+        "ligand_name": "(R)-ZINC-3573 (Cryo-EM Agonist)",
+        "role": "cryoem_agonist",
+        "n_replicas": 3,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 60.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 1.62,
+        "protein_ca_rmsd_sd_A": 0.1,
+        "ligand_rmsd_mean_A": 2.18,
+        "ligand_rmsd_sd_A": 0.8,
+        "ligand_com_drift_mean_A": 1.77,
+        "ligand_com_drift_sd_A": 0.78,
+        "mmgbsa_dG_mean_kcal_mol": -29.37,
+        "mmgbsa_dG_sd_kcal_mol": 0.89,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.47,
+        "smd_work_mean_kcal_mol": 48.28,
+        "smd_work_sd_kcal_mol": 3.22,
+        "smd_fmax_mean_pN": 547.3,
+        "smd_delta_z_mean_A": 19.05,
+        "smd_n_extracted": 3,
+        "smd_n_completed": 3,
+        "membrane_thickness_P_P_mean_A": 37.89,
+        "box_area_per_lipid_gross_mean_A2": 83.0,
+        "min_periodic_image_dist_A": 20.21,
+        "min_z_periodic_image_dist_A": 30.26,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "164": 1.0,
+          "170": 0.073,
+          "184": 1.0,
+          "243": 1.0,
+          "244": 0.569,
+          "247": 0.959,
+          "248": 1.0,
+          "250": 0.0,
+          "279": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "164_OE1/OE2": 4.77,
+          "184_OD1/OD2": 2.74
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": null,
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "MRGPRX2_7S8O__ZINC3573__r1",
+          "MRGPRX2_7S8O__ZINC3573__r2",
+          "MRGPRX2_7S8O__ZINC3573__r3"
+        ],
+        "replica_dGs": [
+          -30.19,
+          -28.43,
+          -29.48
+        ],
+        "replica_drifts": [
+          1.2,
+          2.66,
+          1.46
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_R842A__MENTHOL": {
+        "receptor_key": "TRPM8_9PB5_R842A",
+        "ligand_id": "MENTHOL",
+        "ligand_name": "(-)-L-Menthol in R842A Mutant (4x)",
+        "role": "cryoem_mutant_ctrl",
+        "n_replicas": 2,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 40.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 3.73,
+        "protein_ca_rmsd_sd_A": 0.18,
+        "ligand_rmsd_mean_A": 3.74,
+        "ligand_rmsd_sd_A": 1.29,
+        "ligand_com_drift_mean_A": 3.27,
+        "ligand_com_drift_sd_A": 1.86,
+        "mmgbsa_dG_mean_kcal_mol": -28.48,
+        "mmgbsa_dG_sd_kcal_mol": 3.66,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.41,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.1,
+        "box_area_per_lipid_gross_mean_A2": 88.34,
+        "min_periodic_image_dist_A": 18.27,
+        "min_z_periodic_image_dist_A": 18.27,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 0.903,
+          "799": 0.0,
+          "802": 0.232,
+          "842": 0.036,
+          "845": 0.0,
+          "846": 0.671,
+          "1005": 0.988,
+          "1008": 0.841
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 2.86,
+          "745_OH": 9.16,
+          "799_OD1/ND2": 10.36,
+          "802_OD1/OD2": 9.17
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 8,
+          "n_replicas_analyzed": 2,
+          "canonical_trpm8_occ": {
+            "745": 0.832,
+            "799": 0.006,
+            "802": 0.22,
+            "842": 0.222,
+            "845": 0.0,
+            "846": 0.524,
+            "1005": 0.732,
+            "1008": 0.717
+          },
+          "mean_Y745_occ": 0.832,
+          "mean_pos842_occ": 0.222,
+          "mean_Y1005_occ": 0.732,
+          "mean_R1008_occ": 0.717,
+          "all_subunit_ligO_to_Y745OH_A": [
+            8.49,
+            9.22,
+            8.7,
+            2.92,
+            9.82,
+            8.23,
+            9.13,
+            9.28
+          ],
+          "mean_ligO_to_Y745OH_A": 8.22,
+          "sd_ligO_to_Y745OH_A": 2.2
+        },
+        "four_subunit_summaries": [
+          {
+            "subunits": [
+              {
+                "subunit": "A",
+                "ligand_rmsd_mean_2nd_A": 4.65,
+                "ligand_com_drift_mean_2nd_A": 4.58,
+                "contacts_745_842_1005": {
+                  "745": 1.0,
+                  "842": 0.073,
+                  "1005": 0.976
+                },
+                "mmgbsa_dG_mean_kcal_mol": -31.07
+              },
+              {
+                "subunit": "B",
+                "ligand_rmsd_mean_2nd_A": 2.64,
+                "ligand_com_drift_mean_2nd_A": 2.07,
+                "contacts_745_842_1005": {
+                  "745": 0.878,
+                  "842": 0.293,
+                  "1005": 1.0
+                },
+                "mmgbsa_dG_mean_kcal_mol": -29.66
+              },
+              {
+                "subunit": "C",
+                "ligand_rmsd_mean_2nd_A": 3.74,
+                "ligand_com_drift_mean_2nd_A": 3.04,
+                "contacts_745_842_1005": {
+                  "745": 0.659,
+                  "842": 0.0,
+                  "1005": 1.0
+                },
+                "mmgbsa_dG_mean_kcal_mol": -27.48
+              },
+              {
+                "subunit": "D",
+                "ligand_rmsd_mean_2nd_A": 6.03,
+                "ligand_com_drift_mean_2nd_A": 5.05,
+                "contacts_745_842_1005": {
+                  "745": 1.0,
+                  "842": 0.78,
+                  "1005": 0.0
+                },
+                "mmgbsa_dG_mean_kcal_mol": -26.55
+              }
+            ],
+            "four_subunit_mean_com_drift_A": 3.69,
+            "four_subunit_sd_com_drift_A": 1.38,
+            "four_subunit_mean_rmsd_A": 4.27,
+            "four_subunit_mean_mmgbsa_dG_kcal_mol": -28.69
+          },
+          {
+            "subunits": [
+              {
+                "subunit": "A",
+                "ligand_rmsd_mean_2nd_A": 2.82,
+                "ligand_com_drift_mean_2nd_A": 1.95,
+                "contacts_745_842_1005": {
+                  "745": 0.805,
+                  "842": 0.0,
+                  "1005": 1.0
+                },
+                "mmgbsa_dG_mean_kcal_mol": -25.89
+              },
+              {
+                "subunit": "B",
+                "ligand_rmsd_mean_2nd_A": 2.62,
+                "ligand_com_drift_mean_2nd_A": 2.41,
+                "contacts_745_842_1005": {
+                  "745": 0.732,
+                  "842": 0.634,
+                  "1005": 0.049
+                },
+                "mmgbsa_dG_mean_kcal_mol": -34.31
+              },
+              {
+                "subunit": "C",
+                "ligand_rmsd_mean_2nd_A": 1.69,
+                "ligand_com_drift_mean_2nd_A": 1.52,
+                "contacts_745_842_1005": {
+                  "745": 0.902,
+                  "842": 0.0,
+                  "1005": 1.0
+                },
+                "mmgbsa_dG_mean_kcal_mol": -29.61
+              },
+              {
+                "subunit": "D",
+                "ligand_rmsd_mean_2nd_A": 2.63,
+                "ligand_com_drift_mean_2nd_A": 2.49,
+                "contacts_745_842_1005": {
+                  "745": 0.683,
+                  "842": 0.0,
+                  "1005": 0.829
+                },
+                "mmgbsa_dG_mean_kcal_mol": -29.79
+              }
+            ],
+            "four_subunit_mean_com_drift_A": 2.09,
+            "four_subunit_sd_com_drift_A": 0.45,
+            "four_subunit_mean_rmsd_A": 2.44,
+            "four_subunit_mean_mmgbsa_dG_kcal_mol": -29.9
+          }
+        ],
+        "replica_ids": [
+          "TRPM8_9PB5_R842A__MENTHOL__r1",
+          "TRPM8_9PB5_R842A__MENTHOL__r2"
+        ],
+        "replica_dGs": [
+          -31.07,
+          -25.89
+        ],
+        "replica_drifts": [
+          4.58,
+          1.95
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_WT__BM_QUERCETIN": {
+        "receptor_key": "TRPM8_9PB5_WT",
+        "ligand_id": "BM_QUERCETIN",
+        "ligand_name": "Quercetin (Non-Clashing Best-Vina Decoy)",
+        "role": "neg_decoy_trpm8",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 4.14,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 2.48,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 2.34,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -51.82,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.46,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.9,
+        "box_area_per_lipid_gross_mean_A2": 86.93,
+        "min_periodic_image_dist_A": 18.41,
+        "min_z_periodic_image_dist_A": 18.83,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 1.0,
+          "799": 0.927,
+          "802": 1.0,
+          "842": 1.0,
+          "845": 1.0,
+          "846": 0.976,
+          "1005": 0.976,
+          "1008": 1.0
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 3.27,
+          "745_OH": 6.14,
+          "799_OD1/ND2": 3.56,
+          "802_OD1/OD2": 2.62,
+          "842_NE/NH1/NH2": 3.58
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 1,
+          "n_replicas_analyzed": 1,
+          "canonical_trpm8_occ": {
+            "745": 1.0,
+            "799": 0.927,
+            "802": 1.0,
+            "842": 1.0,
+            "845": 1.0,
+            "846": 0.976,
+            "1005": 0.976,
+            "1008": 1.0
+          },
+          "mean_Y745_occ": 1.0,
+          "mean_pos842_occ": 1.0,
+          "mean_Y1005_occ": 0.976,
+          "mean_R1008_occ": 1.0,
+          "all_subunit_ligO_to_Y745OH_A": [
+            6.14
+          ],
+          "mean_ligO_to_Y745OH_A": 6.14,
+          "sd_ligO_to_Y745OH_A": null
+        },
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "TRPM8_9PB5_WT__BM_QUERCETIN__r1"
+        ],
+        "replica_dGs": [
+          -51.82
+        ],
+        "replica_drifts": [
+          2.34
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_WT__BM_WS12": {
+        "receptor_key": "TRPM8_9PB5_WT",
+        "ligand_id": "BM_WS12",
+        "ligand_name": "WS-12 (1R,2S,5R; 6NR2 Cryo-EM Pose)",
+        "role": "clinical_pos_ws12",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 3.81,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 3.63,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 3.01,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -51.83,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.75,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.51,
+        "box_area_per_lipid_gross_mean_A2": 87.12,
+        "min_periodic_image_dist_A": 18.79,
+        "min_z_periodic_image_dist_A": 18.79,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 0.634,
+          "799": 0.195,
+          "802": 0.0,
+          "842": 1.0,
+          "845": 0.488,
+          "846": 0.878,
+          "1005": 1.0,
+          "1008": 0.0
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 4.46,
+          "745_OH": 6.6,
+          "799_OD1/ND2": 5.66,
+          "802_OD1/OD2": 6.35,
+          "842_NE/NH1/NH2": 2.9
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 1,
+          "n_replicas_analyzed": 1,
+          "canonical_trpm8_occ": {
+            "745": 0.634,
+            "799": 0.195,
+            "802": 0.0,
+            "842": 1.0,
+            "845": 0.488,
+            "846": 0.878,
+            "1005": 1.0,
+            "1008": 0.0
+          },
+          "mean_Y745_occ": 0.634,
+          "mean_pos842_occ": 1.0,
+          "mean_Y1005_occ": 1.0,
+          "mean_R1008_occ": 0.0,
+          "all_subunit_ligO_to_Y745OH_A": [
+            6.6
+          ],
+          "mean_ligO_to_Y745OH_A": 6.6,
+          "sd_ligO_to_Y745OH_A": null
+        },
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "TRPM8_9PB5_WT__BM_WS12__r1"
+        ],
+        "replica_dGs": [
+          -51.83
+        ],
+        "replica_drifts": [
+          3.01
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_WT__MENTHOL": {
+        "receptor_key": "TRPM8_9PB5_WT",
+        "ligand_id": "MENTHOL",
+        "ligand_name": "(-)-L-Menthol (2026 9PB5 Native, 4x)",
+        "role": "cryoem_pos_wt",
+        "n_replicas": 2,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 40.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 4.04,
+        "protein_ca_rmsd_sd_A": 0.54,
+        "ligand_rmsd_mean_A": 3.5,
+        "ligand_rmsd_sd_A": 1.66,
+        "ligand_com_drift_mean_A": 3.29,
+        "ligand_com_drift_sd_A": 1.59,
+        "mmgbsa_dG_mean_kcal_mol": -34.3,
+        "mmgbsa_dG_sd_kcal_mol": 1.87,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.31,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.53,
+        "box_area_per_lipid_gross_mean_A2": 80.14,
+        "min_periodic_image_dist_A": 16.96,
+        "min_z_periodic_image_dist_A": 16.96,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 0.683,
+          "799": 0.0,
+          "802": 0.0,
+          "842": 1.0,
+          "845": 0.0,
+          "846": 0.451,
+          "1005": 0.342,
+          "1008": 0.914
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 6.44,
+          "745_OH": 6.25,
+          "799_OD1/ND2": 9.97,
+          "802_OD1/OD2": 6.55,
+          "842_NE/NH1/NH2": 3.0
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 8,
+          "n_replicas_analyzed": 2,
+          "canonical_trpm8_occ": {
+            "745": 0.833,
+            "799": 0.0,
+            "802": 0.0,
+            "842": 0.817,
+            "845": 0.0,
+            "846": 0.591,
+            "1005": 0.607,
+            "1008": 0.734
+          },
+          "mean_Y745_occ": 0.833,
+          "mean_pos842_occ": 0.817,
+          "mean_Y1005_occ": 0.607,
+          "mean_R1008_occ": 0.734,
+          "all_subunit_ligO_to_Y745OH_A": [
+            6.16,
+            9.33,
+            5.61,
+            5.5,
+            6.33,
+            5.74,
+            5.67,
+            7.63
+          ],
+          "mean_ligO_to_Y745OH_A": 6.5,
+          "sd_ligO_to_Y745OH_A": 1.34
+        },
+        "four_subunit_summaries": [
+          {
+            "subunits": [
+              {
+                "subunit": "A",
+                "ligand_rmsd_mean_2nd_A": 2.33,
+                "ligand_com_drift_mean_2nd_A": 2.16,
+                "contacts_745_842_1005": {
+                  "745": 0.829,
+                  "842": 1.0,
+                  "1005": 0.488
+                },
+                "mmgbsa_dG_mean_kcal_mol": -32.98
+              },
+              {
+                "subunit": "B",
+                "ligand_rmsd_mean_2nd_A": 3.98,
+                "ligand_com_drift_mean_2nd_A": 3.25,
+                "contacts_745_842_1005": {
+                  "745": 0.829,
+                  "842": 0.0,
+                  "1005": 1.0
+                },
+                "mmgbsa_dG_mean_kcal_mol": -23.65
+              },
+              {
+                "subunit": "C",
+                "ligand_rmsd_mean_2nd_A": 3.12,
+                "ligand_com_drift_mean_2nd_A": 3.08,
+                "contacts_745_842_1005": {
+                  "745": 0.951,
+                  "842": 1.0,
+                  "1005": 0.707
+                },
+                "mmgbsa_dG_mean_kcal_mol": -26.77
+              },
+              {
+                "subunit": "D",
+                "ligand_rmsd_mean_2nd_A": 2.41,
+                "ligand_com_drift_mean_2nd_A": 2.06,
+                "contacts_745_842_1005": {
+                  "745": 0.878,
+                  "842": 1.0,
+                  "1005": 0.732
+                },
+                "mmgbsa_dG_mean_kcal_mol": -25.01
+              }
+            ],
+            "four_subunit_mean_com_drift_A": 2.64,
+            "four_subunit_sd_com_drift_A": 0.61,
+            "four_subunit_mean_rmsd_A": 2.96,
+            "four_subunit_mean_mmgbsa_dG_kcal_mol": -27.1
+          },
+          {
+            "subunits": [
+              {
+                "subunit": "A",
+                "ligand_rmsd_mean_2nd_A": 4.68,
+                "ligand_com_drift_mean_2nd_A": 4.41,
+                "contacts_745_842_1005": {
+                  "745": 0.537,
+                  "842": 1.0,
+                  "1005": 0.195
+                },
+                "mmgbsa_dG_mean_kcal_mol": -35.63
+              },
+              {
+                "subunit": "B",
+                "ligand_rmsd_mean_2nd_A": 3.96,
+                "ligand_com_drift_mean_2nd_A": 3.93,
+                "contacts_745_842_1005": {
+                  "745": 0.683,
+                  "842": 1.0,
+                  "1005": 0.537
+                },
+                "mmgbsa_dG_mean_kcal_mol": -28.45
+              },
+              {
+                "subunit": "C",
+                "ligand_rmsd_mean_2nd_A": 2.55,
+                "ligand_com_drift_mean_2nd_A": 2.19,
+                "contacts_745_842_1005": {
+                  "745": 0.951,
+                  "842": 0.683,
+                  "1005": 0.22
+                },
+                "mmgbsa_dG_mean_kcal_mol": -29.66
+              },
+              {
+                "subunit": "D",
+                "ligand_rmsd_mean_2nd_A": 4.16,
+                "ligand_com_drift_mean_2nd_A": 3.86,
+                "contacts_745_842_1005": {
+                  "745": 1.0,
+                  "842": 0.854,
+                  "1005": 0.976
+                },
+                "mmgbsa_dG_mean_kcal_mol": -34.01
+              }
+            ],
+            "four_subunit_mean_com_drift_A": 3.6,
+            "four_subunit_sd_com_drift_A": 0.97,
+            "four_subunit_mean_rmsd_A": 3.84,
+            "four_subunit_mean_mmgbsa_dG_kcal_mol": -31.94
+          }
+        ],
+        "replica_ids": [
+          "TRPM8_9PB5_WT__MENTHOL__r1",
+          "TRPM8_9PB5_WT__MENTHOL__r2"
+        ],
+        "replica_dGs": [
+          -32.98,
+          -35.63
+        ],
+        "replica_drifts": [
+          2.16,
+          4.41
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc",
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_WT__T8COOL_001": {
+        "receptor_key": "TRPM8_9PB5_WT",
+        "ligand_id": "T8COOL_001",
+        "ligand_name": "T8COOL_001 (Top De Novo Coolant #1)",
+        "role": "denovo_trpm8",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 3.31,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 2.47,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 2.26,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -37.8,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.53,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.46,
+        "box_area_per_lipid_gross_mean_A2": 88.66,
+        "min_periodic_image_dist_A": 19.33,
+        "min_z_periodic_image_dist_A": 19.33,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 1.0,
+          "799": 0.927,
+          "802": 0.0,
+          "842": 0.537,
+          "845": 0.39,
+          "846": 1.0,
+          "1005": 1.0,
+          "1008": 0.927
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 3.38,
+          "745_OH": 7.14,
+          "799_OD1/ND2": 3.26,
+          "802_OD1/OD2": 4.94,
+          "842_NE/NH1/NH2": 5.18
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 1,
+          "n_replicas_analyzed": 1,
+          "canonical_trpm8_occ": {
+            "745": 1.0,
+            "799": 0.927,
+            "802": 0.0,
+            "842": 0.537,
+            "845": 0.39,
+            "846": 1.0,
+            "1005": 1.0,
+            "1008": 0.927
+          },
+          "mean_Y745_occ": 1.0,
+          "mean_pos842_occ": 0.537,
+          "mean_Y1005_occ": 1.0,
+          "mean_R1008_occ": 0.927,
+          "all_subunit_ligO_to_Y745OH_A": [
+            7.14
+          ],
+          "mean_ligO_to_Y745OH_A": 7.14,
+          "sd_ligO_to_Y745OH_A": null
+        },
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "TRPM8_9PB5_WT__T8COOL_001__r1"
+        ],
+        "replica_dGs": [
+          -37.8
+        ],
+        "replica_drifts": [
+          2.26
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_WT__T8COOL_011": {
+        "receptor_key": "TRPM8_9PB5_WT",
+        "ligand_id": "T8COOL_011",
+        "ligand_name": "T8COOL_011 (cis-1,4 Top De Novo Coolant #2)",
+        "role": "denovo_trpm8",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 3.37,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 1.89,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 1.56,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -40.57,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.37,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.29,
+        "box_area_per_lipid_gross_mean_A2": 88.22,
+        "min_periodic_image_dist_A": 16.66,
+        "min_z_periodic_image_dist_A": 16.66,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 0.829,
+          "799": 0.0,
+          "802": 0.0,
+          "842": 0.195,
+          "845": 0.0,
+          "846": 0.732,
+          "1005": 1.0,
+          "1008": 0.683
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 2.81,
+          "745_OH": 8.27,
+          "799_OD1/ND2": 11.47,
+          "802_OD1/OD2": 10.72,
+          "842_NE/NH1/NH2": 6.48
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 1,
+          "n_replicas_analyzed": 1,
+          "canonical_trpm8_occ": {
+            "745": 0.829,
+            "799": 0.0,
+            "802": 0.0,
+            "842": 0.195,
+            "845": 0.0,
+            "846": 0.732,
+            "1005": 1.0,
+            "1008": 0.683
+          },
+          "mean_Y745_occ": 0.829,
+          "mean_pos842_occ": 0.195,
+          "mean_Y1005_occ": 1.0,
+          "mean_R1008_occ": 0.683,
+          "all_subunit_ligO_to_Y745OH_A": [
+            8.83
+          ],
+          "mean_ligO_to_Y745OH_A": 8.83,
+          "sd_ligO_to_Y745OH_A": null
+        },
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "TRPM8_9PB5_WT__T8COOL_011__r1"
+        ],
+        "replica_dGs": [
+          -40.57
+        ],
+        "replica_drifts": [
+          1.56
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      },
+      "TRPM8_9PB5_WT__T8COOL_020": {
+        "receptor_key": "TRPM8_9PB5_WT",
+        "ligand_id": "T8COOL_020",
+        "ligand_name": "T8COOL_020 ((1S,2S,5R)-Menthyl Chiral Lead)",
+        "role": "denovo_trpm8_chiral",
+        "n_replicas": 1,
+        "prod_ns_per_rep": 20.0,
+        "total_prod_ns": 20.0,
+        "n_dissociated": 0,
+        "protein_ca_rmsd_mean_A": 3.76,
+        "protein_ca_rmsd_sd_A": null,
+        "ligand_rmsd_mean_A": 1.91,
+        "ligand_rmsd_sd_A": null,
+        "ligand_com_drift_mean_A": 1.61,
+        "ligand_com_drift_sd_A": null,
+        "mmgbsa_dG_mean_kcal_mol": -36.22,
+        "mmgbsa_dG_sd_kcal_mol": null,
+        "mmgbsa_dG_block_sem_mean_kcal_mol": 0.5,
+        "smd_work_mean_kcal_mol": null,
+        "smd_work_sd_kcal_mol": null,
+        "smd_fmax_mean_pN": null,
+        "smd_delta_z_mean_A": null,
+        "smd_n_extracted": 0,
+        "smd_n_completed": 0,
+        "membrane_thickness_P_P_mean_A": 38.47,
+        "box_area_per_lipid_gross_mean_A2": 87.51,
+        "min_periodic_image_dist_A": 18.66,
+        "min_z_periodic_image_dist_A": 18.66,
+        "max_clashes_lt_2p0a": 0,
+        "mean_pocket_contact_occupancy": {
+          "745": 0.805,
+          "799": 0.268,
+          "802": 0.122,
+          "842": 1.0,
+          "845": 0.244,
+          "846": 0.854,
+          "1005": 0.415,
+          "1008": 0.976
+        },
+        "mean_polar_contact_distances_A": {
+          "1005_OH": 6.72,
+          "745_OH": 7.23,
+          "799_OD1/ND2": 6.97,
+          "802_OD1/OD2": 6.3,
+          "842_NE/NH1/NH2": 3.74
+        },
+        "canonical_chrm3_contacts": null,
+        "trpm8_4subunit_geometry": {
+          "n_occupied_subunits_total": 1,
+          "n_replicas_analyzed": 1,
+          "canonical_trpm8_occ": {
+            "745": 0.805,
+            "799": 0.268,
+            "802": 0.122,
+            "842": 1.0,
+            "845": 0.244,
+            "846": 0.854,
+            "1005": 0.415,
+            "1008": 0.976
+          },
+          "mean_Y745_occ": 0.805,
+          "mean_pos842_occ": 1.0,
+          "mean_Y1005_occ": 0.415,
+          "mean_R1008_occ": 0.976,
+          "all_subunit_ligO_to_Y745OH_A": [
+            7.7
+          ],
+          "mean_ligO_to_Y745OH_A": 7.7,
+          "sd_ligO_to_Y745OH_A": null
+        },
+        "four_subunit_summaries": [],
+        "replica_ids": [
+          "TRPM8_9PB5_WT__T8COOL_020__r1"
+        ],
+        "replica_dGs": [
+          -36.22
+        ],
+        "replica_drifts": [
+          1.61
+        ],
+        "charge_methods_used": [
+          "ambertools_am1bcc"
+        ]
+      }
+    }
+  },
+  "generated_figures": [
+    "fig01_scaffold_ml_polarity_oracle.png",
+    "fig02_denovo_reaction_pareto_and_fda_gap.png",
+    "fig03_2026_postcutoff_boltz2_homotetramer_audit.png",
+    "fig04_mrgprx2_metformin_vs_zinc3573_bilayer.png",
+    "fig05_mrgprx2_denovo_antagonists_bilayer_md.png",
+    "fig06_trpm8_2026_homotetramer_wt_r842a_coolants.png",
+    "fig07_chrm3_sweat_sparing_counter_md.png",
+    "fig08_integrated_leads_synthesis_scorecard.png"
+  ]
+}

@@ -417,6 +417,36 @@
       </div>
     </article>
 
+    <article class="card">
+      <span class="tag">Investigation 11 &middot; Membrane Biophysics, 2026 Cryo-EM Benchmarks, Zero-Defect v4 POPC MD &amp; De Novo Design (v2.0 + Preprint PDF)</span>
+      <h2>Beyond Static Co-Folding &mdash; Explicit-Bilayer MD, 2026 <code>9PB5</code>/<code>9P8Y</code>/<code>9WVX</code> Benchmarks &amp; Topical CholU Leads</h2>
+      <p>
+        Peer-review hardened v2.0 audit testing <strong>21&times;5 = 105 <code>Boltz-2 v2.2.1</code> pre-S1 &amp; protonation models</strong> against post-cutoff <strong>2026 human cryo-EM</strong> (<code>9PB5</code>/<code>9P8Y</code> <code>TRPM8</code>, <code>9WVX</code> <code>MRGPRX2</code>),
+        pairing <strong>nested Murcko + Butina (&ge;0.40) ML</strong> (<code>14,812</code> unique compounds / <code>15,493</code> rows; <code>TRPM8</code> polarity <code>AUROC = 0.9816</code>, <code>CHRM3 &rho; = 0.8629</code>, full 3-model nulls)
+        with <strong>25,607 1-step de novo leads</strong> &amp; a <strong>2,299-drug FDA audit</strong> (0 safe OTC hits), and validating
+        <strong>19 systems / 29 zero-defect v4 explicit-<code>POPC</code> OpenMM trajectories</strong> (<code>580.0 ns</code> prod / <code>637.0 ns</code> wall / <code>820.0 ns</code> sub-equiv; <code>min_img &ge; 16.66 &Aring;</code>; 0 clashes; 100% stereo).
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <strong>iPTM Illusion &amp; +1 Metformin</strong>
+          <span><code>iPTM 0.921</code> masks 13.3 &Aring; <code>WS-12</code> miss; +1 <code>Metformin</code> collapses &minus;6.6 (AM1-BCC &minus;8.5, p=5.27&times;10<sup>&minus;4</sup>) vs. &minus;29.4 kcal/mol</span>
+        </div>
+        <div class="stat">
+          <strong>T8COOL_001 / 011 / 020</strong>
+          <span><code>&minus;36.2</code> to <code>&minus;40.6 kcal/mol</code> in 4-chain <code>9PB5</code> (<code>cis-1,4</code> 011); <code>R842A</code> collapses 81.7%&rarr;22.2% (8-sub p=3.16&times;10<sup>&minus;3</sup>; n=2 p=0.024)</span>
+        </div>
+        <div class="stat">
+          <strong>MRGANT_050 &amp; 077 (M3 Floor)</strong>
+          <span>Soft-drug <code>050</code> &minus;18.51 (SMD 48.1); <code>077</code> matches neutral <code>Acetaminophen</code> (&minus;22.23) in <code>CHRM3</code> (&minus;23.6 / SMD 36.7 vs. <code>Tiotropium</code> &minus;49.2)</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./cholu-bilayer-physics-design/">Open Bilayer Physics &amp; De Novo Atlas v2.0 (7 Tabs + 3D)</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/blob/main/11-cholu-bilayer-physics-design/CholU_Bilayer_Physics_Design_Preprint.pdf">Read Preprint PDF (v2.0)</a>
+        <a class="btn btn-ghost" href="https://github.com/estevecastells/science/tree/main/11-cholu-bilayer-physics-design">Code, 29 v4 POPC MD Runs &amp; 8 Figures</a>
+      </div>
+    </article>
+
     <footer>
       Research &amp; educational open-source software (MIT License). Never substitutes for medical advice or clinical evaluation.
       &middot; <a class="link" href="https://github.com/estevecastells/science">github.com/estevecastells/science</a>

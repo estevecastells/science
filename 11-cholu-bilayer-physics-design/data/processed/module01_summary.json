@@ -1,0 +1,118 @@
+{
+  "schema": "11-cholu-bilayer-physics-design-module01-v2",
+  "pdb_structures": [
+    {
+      "pdb_id": "9PB5",
+      "release_date": "2026-03-25",
+      "resolution_A": 3.5,
+      "post_boltz2_cutoff_2026": true,
+      "description": "Human TRPM8 + (-)-L-Menthol (2026-03-25 in-cell vesicle cryo-EM, 3.5 A)",
+      "rcsb_title": "Human TRPM8 menthol bound structure at 4 degrees Celsius resolved in cell vesicles using cryo-EM",
+      "cif_path": "data/raw/pdb/9PB5.cif",
+      "size_kb": 5633.2
+    },
+    {
+      "pdb_id": "9P8Y",
+      "release_date": "2026-03-25",
+      "resolution_A": 3.0,
+      "post_boltz2_cutoff_2026": true,
+      "description": "Human TRPM8 closed apo (2026-03-25 cryo-EM, 3.0 A)",
+      "rcsb_title": "Human TRPM8 closed, ligand-free structure resolved in GDN using cryo-EM",
+      "cif_path": "data/raw/pdb/9P8Y.cif",
+      "size_kb": 5571.7
+    },
+    {
+      "pdb_id": "7WRF",
+      "release_date": "2022-06-22",
+      "resolution_A": 3.04,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Mouse TRPM8 lipid nanodisc + Ca2+ + Icilin + PI(4,5)P2 (3.04 A)",
+      "rcsb_title": "Mouse TRPM8 in lipid nanodiscs in the presence of calcium, icilin and PI(4,5)P2",
+      "cif_path": "data/raw/pdb/7WRF.cif",
+      "size_kb": 3095.6
+    },
+    {
+      "pdb_id": "8E4L",
+      "release_date": "2022-10-26",
+      "resolution_A": 3.32,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Mouse TRPM8 open state + C3 + AITC + PI(4,5)P2 (3.32 A)",
+      "rcsb_title": "The open state mouse TRPM8 structure in complex with the cooling agonist C3, AITC, and PI(4,5)P2",
+      "cif_path": "data/raw/pdb/8E4L.cif",
+      "size_kb": 5565.9
+    },
+    {
+      "pdb_id": "7S8O",
+      "release_date": "2021-11-17",
+      "resolution_A": 2.58,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Human MRGPRX2 Gi-coupled + (R)-ZINC-3573 (2.58 A)",
+      "rcsb_title": "CryoEM structure of Gi-coupled MRGPRX2 with small molecule agonist (R)-Zinc-3573",
+      "cif_path": "data/raw/pdb/7S8O.cif",
+      "size_kb": 908.8
+    },
+    {
+      "pdb_id": "9WVX",
+      "release_date": "2026-09-30",
+      "resolution_A": 2.8,
+      "post_boltz2_cutoff_2026": true,
+      "description": "Human MRGPRX2 + peptide agonist DKD2 (2026-09-30 cryo-EM, 2.8 A)",
+      "rcsb_title": "CryoEM structure of MRGPRX2 with peptide agonist DKD2",
+      "cif_path": "data/raw/pdb/9WVX.cif",
+      "size_kb": 890.8
+    },
+    {
+      "pdb_id": "4U15",
+      "release_date": "2014-11-26",
+      "resolution_A": 2.8,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Inactive rat CHRM3 + Tiotropium (2.8 A)",
+      "rcsb_title": "M3-mT4L receptor bound to tiotropium",
+      "cif_path": "data/raw/pdb/4U15.cif",
+      "size_kb": 682.4
+    },
+    {
+      "pdb_id": "8E9Z",
+      "release_date": "2022-11-30",
+      "resolution_A": 2.69,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Active human CHRM3 + Iperoxo (2.69 A)",
+      "rcsb_title": "CryoEM structure of miniGq-coupled hM3R in complex with Iperoxo",
+      "cif_path": "data/raw/pdb/8E9Z.cif",
+      "size_kb": 944.0
+    },
+    {
+      "pdb_id": "3RZE",
+      "release_date": "2011-06-15",
+      "resolution_A": 3.1,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Inactive human HRH1 + Doxepin (3.1 A)",
+      "rcsb_title": "Structure of the human histamine H1 receptor in complex with doxepin",
+      "cif_path": "data/raw/pdb/3RZE.cif",
+      "size_kb": 694.0
+    },
+    {
+      "pdb_id": "6NR2",
+      "release_date": "2019-02-20",
+      "resolution_A": 4.0,
+      "post_boltz2_cutoff_2026": false,
+      "description": "Avian TRPM8 + WS-12 (CCD KXS) + PI(4,5)P2 cryo-EM (Yin et al. Science 2019, 4.0 A)",
+      "rcsb_title": "Cryo-EM structure of TRPM8 in complex with cooling agonist WS-12 and PIP2",
+      "cif_path": "data/raw/pdb/6NR2.cif",
+      "size_kb": 2847.9
+    }
+  ],
+  "dataset_counts": {
+    "trpm8_wt_unique": 915,
+    "trpm8_agonists": 101,
+    "trpm8_antagonists": 572,
+    "trpm8_mutants": 13,
+    "mrgprx2_unique": 58,
+    "mrgprx2_agonists": 23,
+    "mrgprx2_chembl_antagonists": 7,
+    "chrm3_unique": 2757,
+    "hrh1_unique": 1860,
+    "herg_unique": 10066,
+    "fda_approved_small_mols": 2346
+  }
+}

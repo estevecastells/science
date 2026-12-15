@@ -1,0 +1,307 @@
+{
+  "trpm8_2026_9pb5": {
+    "pmid": "41882351",
+    "doi": "10.1038/s41586-026-10276-2",
+    "first_author": "Choi KY",
+    "pubdate": "2026 May",
+    "journal": "Nature",
+    "title": "Structural energetics of cold sensitivity."
+  },
+  "trpm8_8e4l": {
+    "pmid": "36227998",
+    "doi": "10.1126/science.add1268",
+    "first_author": "Yin Y",
+    "pubdate": "2022 Oct 14",
+    "journal": "Science",
+    "title": "Activation mechanism of the mouse cold-sensing TRPM8 channel by cooling agonist and PIP(2)."
+  },
+  "hrh1_3rze": {
+    "pmid": "21697825",
+    "doi": "10.1038/nature10236",
+    "first_author": "Shimamura T",
+    "pubdate": "2011 Jun 22",
+    "journal": "Nature",
+    "title": "Structure of the human histamine H1 receptor complex with doxepin."
+  },
+  "openmm8_2024": {
+    "pmid": "38154096",
+    "doi": "10.1021/acs.jpcb.3c06662",
+    "first_author": "Eastman P",
+    "pubdate": "2024 Jan 11",
+    "journal": "J Phys Chem B",
+    "title": "OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials."
+  },
+  "openff_sage": {
+    "pmid": "37167319",
+    "doi": "10.1021/acs.jctc.3c00039",
+    "first_author": "Boothroyd S",
+    "pubdate": "2023 Jun 13",
+    "journal": "J Chem Theory Comput",
+    "title": "Development and Benchmarking of Open Force Field 2.0.0: The Sage Small Molecule Force Field."
+  },
+  "potts_guy_1992": {
+    "pmid": "1608900",
+    "doi": "10.1023/a:1015810312465",
+    "first_author": "Potts RO",
+    "pubdate": "1992 May",
+    "journal": "Pharm Res",
+    "title": "Predicting skin permeability."
+  },
+  "delaney_esol": {
+    "pmid": "15154768",
+    "doi": "10.1021/ci034243x",
+    "first_author": "Delaney JS",
+    "pubdate": "2004 May-Jun",
+    "journal": "J Chem Inf Comput Sci",
+    "title": "ESOL: estimating aqueous solubility directly from molecular structure."
+  },
+  "sawada_chrm3_cholu": {
+    "pmid": "23748235",
+    "doi": "10.1038/jid.2013.244",
+    "first_author": "Sawada Y",
+    "pubdate": "2014 Jan",
+    "journal": "J Invest Dermatol",
+    "title": "Decreased expression of acetylcholine esterase in cholinergic urticaria with hypohidrosis or anhidrosis."
+  },
+  "bawazir_c9_mrgprx2": {
+    "pmid": "39581296",
+    "doi": "10.1016/j.jaci.2024.11.021",
+    "first_author": "Bawazir M",
+    "pubdate": "2025 Mar",
+    "journal": "J Allergy Clin Immunol",
+    "title": "MRGPRX2 facilitates IgE-mediated systemic anaphylaxis in a newly established knock-in mouse model."
+  },
+  "mrgprx2_7s8o": {
+    "pmid": "34789874",
+    "first_author": "Cao C",
+    "pubdate": "2021 Dec",
+    "journal": "Nature",
+    "title": "Structure, function and pharmacology of human itch GPCRs.",
+    "doi": "10.1038/s41586-021-04126-6"
+  },
+  "chrm3_4u15": {
+    "pmid": "25450769",
+    "doi": "10.1016/j.str.2014.08.022",
+    "first_author": "Thorsen TS",
+    "pubdate": "2014 Nov 4",
+    "journal": "Structure",
+    "title": "Modified T4 Lysozyme Fusion Proteins Facilitate G Protein-Coupled Receptor Crystallogenesis."
+  },
+  "gnina_2021": {
+    "pmid": "34108002",
+    "doi": "10.1186/s13321-021-00522-2",
+    "first_author": "McNutt AT",
+    "pubdate": "2021 Jun 9",
+    "journal": "J Cheminform",
+    "title": "GNINA 1.0: molecular docking with deep learning."
+  },
+  "cleek_bunge_1993": {
+    "pmid": "7494817",
+    "doi": "10.1023/a:1016298012408",
+    "first_author": "Bunge AL",
+    "pubdate": "1995 Jul",
+    "journal": "Pharm Res",
+    "title": "A new method for estimating dermal absorption from chemical exposure. 3. Compared with steady-state methods for prediction and data analysis."
+  },
+  "ertl_sa_2009": {
+    "pmid": "20298526",
+    "doi": "10.1186/1758-2946-1-8",
+    "first_author": "Ertl P",
+    "pubdate": "2009 Jun 10",
+    "journal": "J Cheminform",
+    "title": "Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions."
+  },
+  "fukunaga_cholu": {
+    "pmid": "36107396",
+    "doi": "10.1007/s40257-022-00728-6",
+    "first_author": "Fukunaga A",
+    "pubdate": "2023 Jan",
+    "journal": "Am J Clin Dermatol",
+    "title": "Cholinergic Urticaria: Subtype Classification and Clinical Approach."
+  },
+  "ogasawara_mrgprx2": {
+    "pmid": "34831128",
+    "doi": "10.3390/cells10112906",
+    "first_author": "Ogasawara H",
+    "pubdate": "2021 Oct 27",
+    "journal": "Cells",
+    "title": "Therapeutic Potential of MRGPRX2 Inhibitors on Mast Cells."
+  },
+  "acoltremon_trpm8": {
+    "pmid": "43094840",
+    "doi": "10.3389/fphar.2026.2017619",
+    "first_author": "Liu W",
+    "pubdate": "2026",
+    "journal": "Front Pharmacol",
+    "title": "Transient receptor potential ion channels in dry eye disease: mechanisms, pharmacological targeting, and clinical translation."
+  },
+  "trpm8_7wrf": {
+    "pmid": "35662242",
+    "doi": "10.1038/s41467-022-30919-y",
+    "first_author": "Zhao C",
+    "pubdate": "2022 Jun 3",
+    "journal": "Nat Commun",
+    "title": "Structures of a mammalian TRPM8 in closed state."
+  },
+  "obc2_2004": {
+    "pmid": "15048829",
+    "doi": "10.1002/prot.20033",
+    "first_author": "Onufriev A",
+    "pubdate": "2004 May 1",
+    "journal": "Proteins",
+    "title": "Exploring protein native states and large-scale conformational changes with a modified generalized born model."
+  },
+  "lipid17_2022": {
+    "pmid": "35113553",
+    "doi": "10.1021/acs.jctc.1c01217",
+    "first_author": "Dickson CJ",
+    "pubdate": "2022 Mar 8",
+    "journal": "J Chem Theory Comput",
+    "title": "Lipid21: Complex Lipid Membrane Simulations with AMBER."
+  },
+  "kruse_chrm3_2012": {
+    "pmid": "22358844",
+    "doi": "10.1038/nature10867",
+    "first_author": "Kruse AC",
+    "pubdate": "2012 Feb 22",
+    "journal": "Nature",
+    "title": "Structure and dynamics of the M3 muscarinic acetylcholine receptor."
+  },
+  "bawazir_c9_2022": {
+    "pmid": "36275683",
+    "doi": "10.3389/fimmu.2022.1033794",
+    "first_author": "Bawazir M",
+    "pubdate": "2022 Oct 6",
+    "journal": "Front Immunol",
+    "title": "Inhibition of MRGPRX2 but not FceRI or MrgprB2-mediated mast cell degranulation by a small molecule inverse receptor agonist."
+  },
+  "ep262_phase2_2026": {
+    "pmid": "42629547",
+    "doi": "10.1007/s13555-026-01883-y",
+    "first_author": "Dehn S",
+    "pubdate": "2026 Oct",
+    "journal": "Dermatol Ther (Heidelb)",
+    "title": "EP262, an MRGPRX2 Antagonist for the Treatment of Atopic Dermatitis: Results From the Phase 2 Randomized EASE Study."
+  },
+  "mrgprx2_paradigm_2026": {
+    "pmid": "42058742",
+    "doi": "10.5414/ALX02618E",
+    "first_author": "Wu K",
+    "pubdate": "2026",
+    "journal": "Allergol Select",
+    "title": "The MRGPRX2 paradigm shift: Redefining mast cell activation pathways in chronic urticaria."
+  },
+  "nguyen_mrgprx2_2026": {
+    "pmid": "43042160",
+    "doi": "10.1021/acsmedchemlett.6c00376",
+    "first_author": "Nguyen MH",
+    "pubdate": "2026 Nov 12",
+    "journal": "ACS Med Chem Lett",
+    "title": "Discovery of Pyrazolopyrimidines as Potent and Orally Bioavailable MRGPRX2 Antagonists."
+  },
+  "bemis_murcko_1996": {
+    "pmid": "8709122",
+    "doi": "10.1021/jm9602928",
+    "first_author": "Bemis GW",
+    "pubdate": "1996 Jul 19",
+    "journal": "J Med Chem",
+    "title": "The properties of known drugs. 1. Molecular frameworks."
+  },
+  "lipid14_2014": {
+    "pmid": "24803855",
+    "doi": "10.1021/ct4010307",
+    "first_author": "Dickson CJ",
+    "pubdate": "2014 Feb 11",
+    "journal": "J Chem Theory Comput",
+    "title": "Lipid14: The Amber Lipid Force Field."
+  },
+  "mrgprx2_9wvx_rcsb": {
+    "pmid": null,
+    "doi": "10.2210/pdb9WVX/pdb",
+    "first_author": "Fang GX",
+    "pubdate": "2026 Sep 30",
+    "journal": "RCSB PDB 9WVX",
+    "title": "CryoEM structure of MRGPRX2 with peptide agonist DKD2."
+  },
+  "bandell_2006_trpm8": {
+    "pmid": "16520735",
+    "doi": "10.1038/nn1665",
+    "first_author": "Bandell M",
+    "pubdate": "2006 Apr",
+    "journal": "Nat Neurosci",
+    "title": "High-throughput random mutagenesis screen reveals TRPM8 residues specifically required for activation by menthol."
+  },
+  "voets_2007_trpm8_r842": {
+    "pmid": "17293875",
+    "doi": "10.1038/nchembio862",
+    "first_author": "Voets T",
+    "pubdate": "2007 Mar",
+    "journal": "Nat Chem Biol",
+    "title": "TRPM8 voltage sensor mutants reveal a mechanism for integrating thermal and chemical stimuli."
+  },
+  "maier_2015_ff14sb": {
+    "pmid": "26574453",
+    "doi": "10.1021/acs.jctc.5b00255",
+    "first_author": "Maier JA",
+    "pubdate": "2015 Aug 11",
+    "journal": "J Chem Theory Comput",
+    "title": "ff14SB: Improving the Accuracy of Protein Side Chain and Backbone Parameters from ff99SB."
+  },
+  "bodor_softdrug_2000": {
+    "pmid": "10608921",
+    "doi": "10.1002/(sici)1098-1128(200001)20:1<58::aid-med3>3.0.co;2-x",
+    "first_author": "Bodor N",
+    "pubdate": "2000 Jan",
+    "journal": "Med Res Rev",
+    "title": "Soft drug design: general principles and recent applications."
+  },
+  "xu_2020_trpm8_r842": {
+    "pmid": "43102094",
+    "doi": "10.1002/prp2.70354",
+    "first_author": "Weiner S",
+    "pubdate": "2026 Dec",
+    "journal": "Pharmacol Res Perspect",
+    "title": "Mechanistic Insights Into Cold Activation and Small Molecule Inhibition of Human TRPM8."
+  },
+  "boltz2_2025": {
+    "pmid": "40667369",
+    "doi": "10.1101/2025.06.14.659707",
+    "first_author": "Passaro S",
+    "pubdate": "2025 Jun 18",
+    "journal": "bioRxiv [Preprint]",
+    "title": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction."
+  },
+  "yin_2019_6nr2": {
+    "pmid": "30733385",
+    "doi": "10.1126/science.aav9334",
+    "first_author": "Yin Y",
+    "pubdate": "2019 Mar 1",
+    "journal": "Science",
+    "title": "Structural basis of cooling agent and lipid sensing by the cold-activated TRPM8 channel."
+  },
+  "wang_2014_tip3pfb": {
+    "pmid": "26270415",
+    "doi": "10.1021/jz500737m",
+    "first_author": "Wang LP",
+    "pubdate": "2014 Jun 5",
+    "journal": "J Phys Chem Lett",
+    "title": "Building Force Fields: An Automatic, Systematic, and Reproducible Approach."
+  },
+  "zhang_2022_8e9z": {
+    "pmid": "36450989",
+    "doi": "10.1038/s41586-022-05489-0",
+    "first_author": "Zhang S",
+    "pubdate": "2022 Dec",
+    "journal": "Nature",
+    "title": "Molecular basis for selective activation of CBA-sensitive muscarinic receptors."
+  },
+  "gould_2018_lipid17": {
+    "pmid": null,
+    "doi": null,
+    "documented_in_doi": "10.1021/acs.jctc.1c01217",
+    "first_author": "Gould IR",
+    "pubdate": "2018",
+    "journal": "AMBER 18 Lipid17 parameter set (distributed in OpenMM amber14/lipid17.xml; documented in Lipid14/Lipid21 series)",
+    "title": "Lipid17: A comprehensive AMBER force field for lipid bilayers (distributed in OpenMM amber14/lipid17.xml)."
+  }
+}

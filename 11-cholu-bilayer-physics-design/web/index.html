@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CholU Bilayer Physics &amp; De Novo Design Atlas — Paper #5</title>
+  <meta name="description" content="Interactive 3Dmol.js open-science atlas: explicit-POPC-bilayer MD, 2026 post-cutoff cryo-EM (9PB5/9WVX) Boltz-2 benchmark, and synthesizable TRPM8 coolants &amp; sweat-sparing MRGPRX2 antagonists." />
+  <script src="https://3dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --bg: #070d1b;
+      --panel: #0f172a;
+      --panel2: #16223b;
+      --line: #233354;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #0d1831 0%, #101f3d 55%, #161436 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.72rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 920px; margin: 0 0 16px; font-size: 0.95rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--ink);
+    }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: transparent; color: #fff; }
+    .btn:hover { opacity: 0.92; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi strong { display: block; font-size: 1.38rem; color: var(--amber); margin-bottom: 2px; }
+    .kpi span { font-size: 0.79rem; color: var(--muted); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      border-color: transparent;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.16rem; color: var(--cyan); }
+    .card h3 { margin: 14px 0 8px; font-size: 0.98rem; color: var(--ink); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+    th { color: var(--cyan); font-weight: 700; background: rgba(56,189,248,0.06); position: sticky; top: 0; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+    .scroll-tbl { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .pill-bad { background: rgba(244,63,94,0.18); color: #fb7185; }
+    .pill-warn { background: rgba(251,191,36,0.18); color: #fcd34d; }
+    .pill-soft { background: rgba(167,139,250,0.22); color: #c4b5fd; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    select, input[type="text"] {
+      background: var(--panel2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+    }
+    .viewer-box {
+      width: 100%;
+      height: 500px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      position: relative;
+      background: #040814;
+    }
+    canvas { width: 100%; max-height: 300px; background: #091122; border-radius: 10px; border: 1px solid var(--line); }
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      background: rgba(251,191,36,0.07);
+      border-radius: 0 8px 8px 0;
+      margin-top: 14px;
+    }
+    code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
+    .bar-track { background: #1e293b; border-radius: 6px; height: 10px; width: 100%; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Open Science Lab &middot; Investigation 11 (Paper #5 v2.0) &middot; Explicit-Bilayer Physics &amp; De Novo Design</div>
+      <h1>Beyond Static Co-Folding in Cholinergic Urticaria (v2.0)</h1>
+      <p class="sub">
+        All-atom explicit-<code>POPC</code>-bilayer OpenMM CUDA molecular dynamics (<code>v4</code> zero-defect PBC &amp; directed <code>+Z</code> SMD),
+        zero-leakage 2026 post-cutoff cryo-EM (<code>9PB5</code> / <code>9P8Y</code> / <code>9WVX</code>) <code>Boltz-2 v2.2.1</code> 5-sample pre-S1 ablation,
+        strict zero-shared-scaffold ML polarity oracles, and 1-step commercial reaction design of dermal-bypass <code>TRPM8</code> coolants and non-cationic / soft-drug
+        <code>MRGPRX2</code> antagonists.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../">All Open Science Investigations</a>
+        <a class="btn" href="https://github.com/estevecastells/science/blob/main/11-cholu-bilayer-physics-design/CholU_Bilayer_Physics_Design_Preprint.pdf">Preprint PDF</a>
+        <a class="btn" href="https://github.com/estevecastells/science/tree/main/11-cholu-bilayer-physics-design">GitHub Code &amp; Provenance</a>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpi-strip"></section>
+
+    <nav class="tabs" id="tab-nav">
+      <button class="tab-btn active" data-tab="overview">1. Overview &amp; Findings</button>
+      <button class="tab-btn" data-tab="ml">2. Scaffold-Split ML</button>
+      <button class="tab-btn" data-tab="denovo">3. De Novo Leads &amp; FDA Audit</button>
+      <button class="tab-btn" data-tab="boltz2">4. 2026 Post-Cutoff Boltz-2</button>
+      <button class="tab-btn" data-tab="md">5. Explicit-POPC MD Physics</button>
+      <button class="tab-btn" data-tab="viewer3d">6. 3Dmol.js Bilayer Viewer</button>
+      <button class="tab-btn" data-tab="repro">7. Provenance &amp; Scope</button>
+    </nav>
+
+    <section id="tab-overview" class="tab-pane active"></section>
+    <section id="tab-ml" class="tab-pane"></section>
+    <section id="tab-denovo" class="tab-pane"></section>
+    <section id="tab-boltz2" class="tab-pane"></section>
+    <section id="tab-md" class="tab-pane"></section>
+    <section id="tab-viewer3d" class="tab-pane">
+      <div class="card">
+        <h2>Interactive 3Dmol.js Explicit-POPC Post-MD Complex Viewer</h2>
+        <div class="controls">
+          <label for="snap-select"><strong>Select MD Complex:</strong></label>
+          <select id="snap-select"></select>
+          <button class="btn" id="btn-zoom-lig">Focus Ligand &amp; Pocket</button>
+          <button class="btn" id="btn-zoom-all">Reset Full View</button>
+          <button class="btn" id="btn-toggle-surf">Toggle Pocket Surface</button>
+        </div>
+        <div id="snap-meta" style="margin-bottom:10px;font-size:0.86rem;color:var(--muted);"></div>
+        <div id="mol3d" class="viewer-box"></div>
+      </div>
+    </section>
+    <section id="tab-repro" class="tab-pane"></section>
+  </div>
+
+  <script>
+    let APP_DATA = null;
+    let VIEWER = null;
+    let SHOW_SURF = false;
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function fmtMeanSd(mean, sd, n, digits = 2, unit = "") {
+      if (mean == null) return "—";
+      const u = unit ? " " + unit : "";
+      if (n > 1 && sd != null) return `${mean.toFixed(digits)} ± ${sd.toFixed(digits)}${u}`;
+      return `${mean.toFixed(digits)}${u} (n=1)`;
+    }
+
+    function setupTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          const pane = document.getElementById("tab-" + btn.dataset.tab);
+          if (pane) pane.classList.add("active");
+          if (btn.dataset.tab === "viewer3d") {
+            setTimeout(() => { initOrRender3D(); }, 60);
+          }
+        });
+      });
+    }
+
+    function renderKPIs(d) {
+      const m3 = d.module03.enumeration_counts;
+      const m4 = d.module04.results;
+      const md = d.module06_md_summary;
+      const nDiff = (m4[0] && m4[0].n_diffusion_samples) ? m4[0].n_diffusion_samples : 1;
+      const kpis = [
+        [m3.total_enumerated_clean.toLocaleString(), "1-Step Reaction-Enumerated Clean De Novo Candidates"],
+        [d.module02.tasks.TRPM8_POLARITY.ensemble_oof.auroc.toFixed(4), "TRPM8 Agonist vs. Antagonist Zero-Scaffold AUROC"],
+        [`${m4.length} × ${nDiff} = ${m4.length * nDiff}`, "Boltz-2 v2.2.1 Models (2026 9PB5/9P8Y/9WVX + 7S8O)"],
+        [`${md.total_production_ns.toFixed(0)} ns (${md.n_total_replicas} reps)`, "All-Atom Explicit-POPC-Bilayer Production MD (v4)"],
+        [`${md.n_systems} Systems`, "Suites A (MRGPRX2), B (9PB5 TRPM8) & C (CHRM3 4U15)"],
+        [`${m3.fda_total_scored.toLocaleString()} FDA Drugs`, "Audited — 0 Safe OTC Topical Hits (De Novo Required)"],
+      ];
+      document.getElementById("kpi-strip").innerHTML = kpis.map(k =>
+        `<div class="kpi"><strong>${esc(k[0])}</strong><span>${esc(k[1])}</span></div>`
+      ).join("");
+    }
+
+    function renderOverview(d) {
+      const md = d.module06_md_summary;
+      const m2tot = d.module02.dataset_totals || {};
+      const z = md.systems["MRGPRX2_7S8O__ZINC3573"];
+      const met = md.systems["MRGPRX2_7S8O__METFORMIN"];
+      const zTxt = z ? `${fmtMeanSd(z.mmgbsa_dG_mean_kcal_mol, z.mmgbsa_dG_sd_kcal_mol, z.n_replicas, 2, "kcal/mol")} (COM drift ${z.ligand_com_drift_mean_A.toFixed(2)} Å)` : "Pending";
+      const mTxt = met ? `${fmtMeanSd(met.mmgbsa_dG_mean_kcal_mol, met.mmgbsa_dG_sd_kcal_mol, met.n_replicas, 2, "kcal/mol")} (COM drift ${met.ligand_com_drift_mean_A.toFixed(1)} Å, ${met.n_dissociated}/${met.n_replicas} dissociated)` : "Pending";
+      const minImgAll = md.global_min_periodic_image_dist_A != null ? `${md.global_min_periodic_image_dist_A.toFixed(1)} Å` : "≥ 12 Å";
+      document.getElementById("tab-overview").innerHTML = `
+        <div class="grid2">
+          <div class="card">
+            <h2>Core Scientific Thesis (v2.0 Peer-Review Hardened)</h2>
+            <p>Static neural co-folding (<code>Boltz-2 v2.2.1</code>) exhibits systematic biophysical blind spots on membrane receptors relevant to cholinergic urticaria (CholU), and v2.0 explicitly separates true neural failures from construct-truncation artifacts via an intact pre-S1 (<code>aa 680–1020</code>) vs. truncated (<code>aa 725–1016</code>) 5-sample diffusion ablation across post-cutoff 2026 <code>9PB5</code>, <code>9P8Y</code>, and <code>9WVX</code> alongside pre-cutoff <code>7S8O</code> protonation controls.</p>
+            <p>Placing complexes into a <strong>v4 zero-defect all-atom explicit-POPC bilayer + TIP3P-FB + 0.15 M NaCl</strong> (26-neighbor periodic-image minimum distance <strong>${esc(minImgAll)}</strong> across all trajectories, uniform <code>k_pull = 500 kJ/mol/nm²</code> directed <code>+Z</code> GPCR SMD, zero zombie restraints) resolves static mirages cleanly: physiological <code>+1</code> <code>Metformin</code> (${esc(mTxt)}) vs. locked cryo-EM <code>(R)-ZINC-3573</code> (${esc(zTxt)}).</p>
+          </div>
+          <div class="card">
+            <h2>Five Integrated Computational Pillars</h2>
+            <ul style="padding-left:18px;margin:0;color:var(--muted);">
+              <li><strong>Pillar 1 (2026 Cryo-EM + ChEMBL v3):</strong> ${d.module01.pdb_structures.length} experimental structures including strictly post-cutoff March 2026 <em>Nature</em> <code>9PB5</code>/<code>9P8Y</code> (<code>TRPM8</code>), avian <code>6NR2</code> (<code>WS-12</code>), Sept 2026 <code>9WVX</code> (<code>MRGPRX2 + DKD2</code>), and rat <code>4U15</code> (<code>CHRM3</code>).</li>
+              <li><strong>Pillar 2 (Zero-Leakage Scaffold-Split ML):</strong> Nested inner-validation PyTorch CUDA <code>EdgeGINE</code> + <code>LightGBM</code> + <code>XGBoost</code> (unweighted 1/3 ensemble, Butina <code>Tanimoto ≥ 0.40</code> acyclic clustering, full 3-model permuted-label nulls on all 5 tasks; ${ (m2tot.unique_compounds_across_targets || 14812).toLocaleString() } unique compounds / ${ (m2tot.sum_task_rows || 15493).toLocaleString() } task rows).</li>
+              <li><strong>Pillar 3 (25,607 De Novo + 2,299 FDA Audit):</strong> 1-step commercial amide/ester reactions + Cleek–Bunge/ESOL dermal PK (experimental <code>EC50</code> benchmark <code>OEM</code>) + GPU <code>GNINA v1.3</code> docking + <code>6NR2→9PB5</code> experimental <code>WS-12</code> pose.</li>
+              <li><strong>Pillar 4 (Boltz-2 v2.2.1 5-Sample Pre-S1 Ablation):</strong> ${d.module04.results.length} complexes × 5 diffusion samples separating <code>POST_CUTOFF_2026</code> (<code>9PB5</code>, <code>9P8Y</code>, <code>9WVX</code>) from <code>PRE_CUTOFF_2021</code> (<code>7S8O</code> neutral vs. <code>+1</code> Metformin).</li>
+              <li><strong>Pillar 5 (v4 Explicit-POPC MD + Block MM/GBSA + Directed +Z SMD):</strong> ${md.n_total_replicas} independent trajectories (${md.total_production_ns.toFixed(0)} ns prod / ${md.total_wall_simulation_ns.toFixed(0)} ns wall / ${md.total_subunit_equiv_prod_ns.toFixed(0)} ns subunit-equiv; min 26-neighbor image distance ${esc(minImgAll)}).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="disclaimer"><strong>Research &amp; Educational Scope Only:</strong> All designs, dermal PK estimates, and molecular dynamics results are preclinical computational research artifacts—untested in wet-lab or clinical settings—never clinical advice, diagnosis, or prescribing guidance.</div>
+      `;
+    }
+
+    function renderML(d) {
+      const tasks = d.module02.tasks;
+      const rows = Object.entries(tasks).map(([k, t]) => {
+        const mk = t.task_type === "binary" ? "auroc" : "spearman_rho";
+        const mlbl = t.task_type === "binary" ? "AUROC" : "Spearman ρ";
+        const nc = t.label_permutation_null_control ? t.label_permutation_null_control[mk].toFixed(4) : "—";
+        return `<tr>
+          <td><strong>${esc(k)}</strong></td>
+          <td>${t.n_compounds.toLocaleString()}</td>
+          <td>${t.n_murcko_scaffolds.toLocaleString()}</td>
+          <td>${mlbl}</td>
+          <td>${t.gnn_oof[mk].toFixed(4)}</td>
+          <td>${t.lgb_oof[mk].toFixed(4)}</td>
+          <td>${t.xgb_oof[mk].toFixed(4)}</td>
+          <td><strong>${t.ensemble_oof[mk].toFixed(4)}</strong> [${t.ensemble_bootstrap_95ci[0].toFixed(3)}–${t.ensemble_bootstrap_95ci[1].toFixed(3)}]</td>
+          <td><span class="pill pill-warn">${nc}</span></td>
+        </tr>`;
+      }).join("");
+      const sig = d.module02.trpm8_agonist_vs_antagonist_physchem_signature;
+      const sigRows = Object.entries(sig).map(([k, v]) =>
+        `<tr><td><strong>${esc(k)}</strong></td><td>${v.agonist_median.toFixed(3)}</td><td>${v.antagonist_median.toFixed(3)}</td><td>${v.mannwhitney_p_two_sided.toExponential(2)}</td></tr>`
+      ).join("");
+      const ooc = d.module02.trpm8_out_of_cluster_benchmark_calibration || [];
+      const oocRows = ooc.map(b => `<tr>
+        <td><strong>${esc(b.name)}</strong></td>
+        <td>${esc(b.role)}</td>
+        <td><strong>${b.pred_mean.toFixed(3)}</strong>${b.n_clean_folds_used > 1 ? ` ± ${b.pred_sd.toFixed(3)}` : " (1 OOC fold)"}</td>
+        <td>${b.n_clean_folds_used}/5</td>
+        <td>${b.max_train_tanimoto.toFixed(3)}</td>
+      </tr>`).join("");
+      const diag = d.module02.mrgprx2_honest_small_n_diagnostic;
+      const rawAg = diag.pct_agonists_raw_cationic_basic_n ?? diag.pct_agonists_with_aliphatic_basic_amine;
+      const rawAn = diag.pct_antagonists_raw_cationic_basic_n ?? diag.pct_antagonists_with_aliphatic_basic_amine;
+      const rawP = diag.fisher_exact_raw_p_two_sided ?? diag.mannwhitney_basic_amine_p_two_sided;
+      document.getElementById("tab-ml").innerHTML = `
+        <div class="card">
+          <h2>Strict Zero-Leakage Bemis–Murcko + Butina (Tanimoto ≥ 0.40) 5-Fold Cross-Validation</h2>
+          <p style="color:var(--muted);font-size:0.85rem;">Unweighted 1/3 ensemble (<code>EdgeGINE</code> nested inner-scaffold checkpointing + <code>LightGBM</code> + <code>XGBoost</code>), 500× bootstrap 95% CIs, and full 3-model ensemble permuted-label nulls on all 5 tasks.</p>
+          <div class="scroll-tbl"><table>
+            <thead><tr><th>Task</th><th>n</th><th>Clusters</th><th>Metric</th><th>EdgeGINE</th><th>LightGBM</th><th>XGBoost</th><th>Ensemble (95% Boot CI)</th><th>Full 3-Model Null</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h2>TRPM8 Agonist (n=101) vs. Antagonist (n=572) Biophysical Divide</h2>
+            <table><thead><tr><th>Descriptor</th><th>Agonist Median</th><th>Antagonist Median</th><th>Mann-Whitney p</th></tr></thead><tbody>${sigRows}</tbody></table>
+          </div>
+          <div class="card">
+            <h2>Honest Small-N MRGPRX2 Diagnostic (Raw &amp; Series-Deduplicated)</h2>
+            <p>${esc(diag.methodological_note)}</p>
+            <p><strong>Raw compounds:</strong> Agonists = <span class="pill pill-bad">${rawAg}%</span> (22/23) vs. Antagonists = <span class="pill pill-ok">${rawAn}%</span> (1/11), two-sided Fisher exact <code>p = ${rawP.toExponential(2)}</code>.</p>
+            ${diag.fisher_exact_series_p_two_sided != null ? `<p><strong>Butina ECFP4 (≥0.40) chemical series:</strong> Agonist series = <span class="pill pill-bad">${diag.pct_agonist_series_cationic}%</span> (${diag.n_agonist_series_cationic}/${diag.n_agonist_unique_series}) vs. Antagonist series = <span class="pill pill-ok">${diag.pct_antagonist_series_cationic}%</span> (${diag.n_antagonist_series_cationic}/${diag.n_antagonist_unique_series}), two-sided Fisher exact <code>p = ${diag.fisher_exact_series_p_two_sided.toExponential(2)}</code>.</p>` : ""}
+          </div>
+        </div>
+        ${oocRows ? `<div class="card"><h2>Strict Out-of-Cluster TRPM8 Polarity Calibration (12 InChIKey-Verified Benchmarks)</h2><div class="scroll-tbl"><table><thead><tr><th>Benchmark</th><th>Role</th><th>Out-of-Cluster P(Agonist)</th><th>Clean Folds</th><th>Max Train Tanimoto</th></tr></thead><tbody>${oocRows}</tbody></table></div></div>` : ""}
+      `;
+    }
+
+    function renderDeNovo(d) {
+      const m3 = d.module03;
+      const rd = m3.redocking_validation;
+      const rdRows = Object.entries(rd).map(([k, v]) => `<tr>
+        <td><strong>${esc(k)}</strong></td>
+        <td>${v.top1_cnn_rmsd_A.toFixed(2)} Å</td>
+        <td>${v.best_of_9_rmsd_A.toFixed(2)} Å</td>
+        <td>${v.top1_vina_rmsd_A.toFixed(2)} Å</td>
+        <td>${v.top1_cnn_score.toFixed(3)}</td>
+        <td><span class="pill ${v.pass_lt_2p0A ? 'pill-ok' : 'pill-warn'}">${v.pass_lt_2p0A ? (v.top1_cnn_rmsd_A < 2.0 ? 'PASS Top-1 (<2.0 Å)' : 'PASS Best-of-9 (<2.0 Å)') : 'VESTIBULE LIMIT'}</span></td>
+      </tr>`).join("");
+
+      document.getElementById("tab-denovo").innerHTML = `
+        <div class="card">
+          <h2>GPU GNINA v1.3 Cryo-EM / X-Ray Native Redocking Calibration</h2>
+          <table><thead><tr><th>Target</th><th>Top-1 CNN RMSD</th><th>Best-of-9 RMSD</th><th>Vina-Only RMSD</th><th>CNN Score</th><th>Status</th></tr></thead><tbody>${rdRows}</tbody></table>
+        </div>
+        <div class="card">
+          <h2>Computational 1-Step De Novo Candidates (Untested Preclinical Designs)</h2>
+          <div class="controls">
+            <select id="track-sel">
+              <option value="track_a">Track A: Dermal-Bypass TRPM8 Coolants (Top 40)</option>
+              <option value="track_b">Track B: Topical Non-Cationic &amp; Soft-Drug MRGPRX2 Antagonists (Top 40)</option>
+              <option value="fda_m2">Honest FDA Audit: Top MRGPRX2 Hits (Safety Disqualified)</option>
+              <option value="fda_t8">Honest FDA Audit: Top TRPM8 Hits (Safety Disqualified)</option>
+            </select>
+            <input type="text" id="lead-filter" placeholder="Filter ID, family, reactant..." />
+          </div>
+          <div class="scroll-tbl" id="denovo-tbl-wrap"></div>
+        </div>
+      `;
+
+      function drawLeadTable() {
+        const mode = document.getElementById("track-sel").value;
+        const q = (document.getElementById("lead-filter").value || "").toLowerCase();
+        let list = mode === "track_a" ? m3.track_a_top_leads :
+                   mode === "track_b" ? m3.track_b_top_leads :
+                   mode === "fda_m2" ? m3.fda_top_mrgprx2 : m3.fda_top_trpm8;
+        list = list.filter(x => JSON.stringify(x).toLowerCase().includes(q));
+        if (mode === "track_a" || mode === "fda_t8") {
+          document.getElementById("denovo-tbl-wrap").innerHTML = `<table>
+            <thead><tr><th>ID</th><th>Core / Drug</th><th>SA</th><th>P(Agonist)</th><th>Pred pEC50</th><th>OEM_aq</th><th>9PB5 Vina</th><th>9PB5 CNN</th><th>CHRM3 pKi</th><th>hERG</th></tr></thead>
+            <tbody>${list.map(x => `<tr>
+              <td><strong>${esc(x.id)}</strong></td>
+              <td>${esc(x.name || x.family || "")}</td>
+              <td>${x.sa_score?.toFixed(2) ?? "—"}</td>
+              <td>${x.trpm8_p_agonist?.toFixed(3) ?? "—"}</td>
+              <td>${x.trpm8_pred_pEC50?.toFixed(2) ?? "—"}</td>
+              <td><strong>${x.oem_top_aq != null ? x.oem_top_aq.toFixed(1) + "×" : "—"}</strong></td>
+              <td>${x.dock_9pb5?.vina_kcal?.toFixed(2) ?? "—"}</td>
+              <td>${x.dock_9pb5?.cnn_score?.toFixed(3) ?? "—"}</td>
+              <td>${x.chrm3_pred_pKi?.toFixed(2) ?? "—"}</td>
+              <td>${x.herg_pred_pIC50?.toFixed(2) ?? "—"}</td>
+            </tr>`).join("")}</tbody></table>`;
+        } else {
+          document.getElementById("denovo-tbl-wrap").innerHTML = `<table>
+            <thead><tr><th>ID</th><th>Core / Drug</th><th>Flags</th><th>SA</th><th>C_derm (µM)</th><th>7S8O Vina</th><th>7S8O CNN</th><th>9WVX CNN</th><th>4U15 Vina</th><th>hERG</th></tr></thead>
+            <tbody>${list.map(x => {
+              const flags = [];
+              if (x.is_soft_drug) flags.push('<span class="pill pill-soft">SOFT ESTER</span>');
+              if (x.has_acid_mantle_pyridine) flags.push('<span class="pill pill-warn">PYR pH5</span>');
+              return `<tr>
+              <td><strong>${esc(x.id)}</strong></td>
+              <td>${esc(x.name || x.family || "")}</td>
+              <td>${flags.length ? flags.join(" ") : "Neutral"}</td>
+              <td>${x.sa_score?.toFixed(2) ?? "—"}</td>
+              <td><strong>${x.c_derm_aq_uM?.toFixed(2) ?? "—"}</strong></td>
+              <td>${x.dock_7s8o?.vina_kcal?.toFixed(2) ?? "—"}</td>
+              <td>${x.dock_7s8o?.cnn_score?.toFixed(3) ?? "—"}</td>
+              <td>${x.dock_9wvx?.cnn_score?.toFixed(3) ?? "—"}</td>
+              <td>${x.dock_4u15?.vina_kcal?.toFixed(2) ?? "—"}</td>
+              <td>${x.herg_pred_pIC50?.toFixed(2) ?? "—"}</td>
+            </tr>`;
+            }).join("")}</tbody></table>`;
+        }
+      }
+      document.getElementById("track-sel").addEventListener("change", drawLeadTable);
+      document.getElementById("lead-filter").addEventListener("input", drawLeadTable);
+      drawLeadTable();
+    }
+
+    function renderBoltz2(d) {
+      const rows = d.module04.results.map(r => {
+        const splitCls = r.temporal_split === "POST_CUTOFF_2026" ? "pill-soft" : "pill-warn";
+        const splitLbl = r.temporal_split === "POST_CUTOFF_2026" ? "2026 POST" : (r.temporal_split ? "2021 PRE" : "—");
+        const shiftTxt = r.lig_com_shift_vs_cryoem_A != null
+          ? `${r.lig_com_shift_vs_cryoem_A.toFixed(2)} Å` + (r.lig_com_shift_best_of_5_A != null ? ` (best5: ${r.lig_com_shift_best_of_5_A.toFixed(2)})` : "")
+          : (r.peptide_ca_rmsd_vs_cryoem_A != null ? `Pep ${r.peptide_ca_rmsd_vs_cryoem_A.toFixed(2)} Å` : "Apo");
+        const shiftOk = r.lig_com_shift_vs_cryoem_A != null ? (r.lig_com_shift_vs_cryoem_A <= 4.5) : true;
+        return `<tr>
+          <td><strong>${esc(r.job_name)}</strong></td>
+          <td><span class="pill ${splitCls}">${splitLbl}</span></td>
+          <td>${esc(r.construct || "—")}</td>
+          <td>${r.n_protein_chains}×</td>
+          <td><strong>${r.affinity_prob_binary != null ? r.affinity_prob_binary.toFixed(4) : "—"}</strong></td>
+          <td>${r.iptm?.toFixed(4) ?? "—"}</td>
+          <td>${r.ligand_iptm?.toFixed(4) ?? "—"}</td>
+          <td>${r.ca_rmsd_vs_cryoem_A?.toFixed(2) ?? "—"} Å</td>
+          <td><span class="pill ${shiftOk ? 'pill-ok' : 'pill-bad'}">${shiftTxt}</span></td>
+          <td>${r.clashes_lt_2p0a}</td>
+          <td><span class="pill pill-ok">${esc(r.stereo_3d?.status)}</span></td>
+        </tr>`;
+      }).join("");
+      document.getElementById("tab-boltz2").innerHTML = `
+        <div class="card">
+          <h2>Boltz-2 v2.2.1 5-Sample Pre-S1 Ablation &amp; 2026 Post-Cutoff Audit (n = ${d.module04.results.length} × 5 samples)</h2>
+          <p style="color:var(--muted);font-size:0.87rem;">Explicitly separates strictly post-cutoff 2026 structures (<code>9PB5</code>, <code>9P8Y</code>, <code>9WVX</code>) from pre-cutoff 2021 <code>7S8O</code>, tests intact pre-S1 (<code>aa 680–1020</code>, 341 aa) vs. truncated (<code>aa 725–1016</code>, 292 aa) homotetramers, and evaluates both neutral and physiological <code>+1</code> monocationic <code>Metformin</code>.</p>
+          <div class="scroll-tbl"><table>
+            <thead><tr><th>Complex</th><th>Split</th><th>Construct</th><th>Chains</th><th>P_bind</th><th>iPTM</th><th>lig_iPTM</th><th>Cα RMSD</th><th>COM / Pep Shift</th><th>Clashes</th><th>Stereo</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table></div>
+        </div>
+      `;
+    }
+
+    function drawDriftChart(canvasId, seriesList) {
+      const cv = document.getElementById(canvasId);
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      const W = cv.width = 760, H = cv.height = 260;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#091122";
+      ctx.fillRect(0, 0, W, H);
+      const pad = { l: 52, r: 20, t: 22, b: 36 };
+      let maxT = 20, maxY = 12;
+      seriesList.forEach(s => {
+        maxT = Math.max(maxT, s.prod_ns);
+        s.com_drift_A.forEach(v => { if (v > maxY) maxY = v; });
+      });
+      maxY = Math.ceil(maxY * 1.12);
+      const xMap = t => pad.l + (t / maxT) * (W - pad.l - pad.r);
+      const yMap = y => H - pad.b - (y / maxY) * (H - pad.t - pad.b);
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const yv = (maxY / 4) * g;
+        const py = yMap(yv);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(W - pad.r, py); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+        ctx.fillText(yv.toFixed(0) + " Å", 8, py + 4);
+      }
+      const y8 = yMap(8.0);
+      ctx.strokeStyle = "#f43f5e"; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, y8); ctx.lineTo(W - pad.r, y8); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#fb7185"; ctx.fillText("8.0 Å dissociation cutoff", pad.l + 8, y8 - 5);
+
+      const cols = ["#38bdf8", "#14b8a6", "#a78bfa", "#fbbf24"];
+      seriesList.forEach((s, idx) => {
+        ctx.strokeStyle = s.dissociated ? "#f43f5e" : cols[idx % cols.length];
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        const n = s.com_drift_A.length;
+        s.com_drift_A.forEach((v, i) => {
+          const px = xMap((i / Math.max(1, n - 1)) * s.prod_ns);
+          const py = yMap(v);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      });
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif";
+      ctx.fillText("Unrestrained Explicit-POPC NPT Production Time (0 → " + maxT + " ns)", W / 2 - 140, H - 10);
+    }
+
+    const RES_LABELS = {
+      MRGPRX2_7S8O: { "164":"E164","170":"F170","184":"D184","243":"W243","244":"F244","247":"L247","248":"W248","250":"W250","279":"Y279" },
+      TRPM8_9PB5_WT: { "745":"Y745","796":"D796","799":"N799","800":"V800","802":"D802","805":"G805","842":"R842","845":"H845","846":"I846","1005":"Y1005","1008":"R1008","1009":"L1009" },
+      TRPM8_9PB5_R842A: { "745":"Y745","796":"D796","799":"N799","800":"V800","802":"D802","805":"G805","842":"A842 (mut)","845":"H845","846":"I846","1005":"Y1005","1008":"R1008","1009":"L1009" },
+      CHRM3_4U15: { "147":"D147 (Asp3.32)","148":"Y148","151":"S151","152":"N152","503":"W503","506":"Y506","507":"N507 (Asn6.52)","529":"Y529","533":"Y533" },
+    };
+
+    function renderMD(d) {
+      const md = d.module06_md_summary;
+      const sysEntries = Object.entries(md.systems);
+      const rows = sysEntries.map(([k, s]) => {
+        const isAllostericReloc = s.ligand_id === "BM_C9" && s.mmgbsa_dG_mean_kcal_mol < -15 && s.n_dissociated > 0;
+        const driftPillCls = isAllostericReloc ? "pill-warn" : (s.n_dissociated > 0 ? "pill-bad" : "pill-ok");
+        const driftTxt = isAllostericReloc
+          ? `${s.ligand_com_drift_mean_A.toFixed(2)} Å (vestibule reloc)`
+          : `${s.ligand_com_drift_mean_A.toFixed(2)} Å (${s.n_dissociated}/${s.n_replicas} dissoc)`;
+        const dgTxt = fmtMeanSd(s.mmgbsa_dG_mean_kcal_mol, s.mmgbsa_dG_sd_kcal_mol, s.n_replicas, 2);
+        const smdTxt = s.smd_work_mean_kcal_mol != null
+          ? `${s.smd_work_mean_kcal_mol.toFixed(1)} (${s.smd_fmax_mean_pN.toFixed(0)} pN${s.smd_delta_z_mean_A != null ? `, Δz=${s.smd_delta_z_mean_A.toFixed(1)} Å` : ""})`
+          : "—";
+        const memTxt = s.membrane_thickness_P_P_mean_A != null ? `${s.membrane_thickness_P_P_mean_A.toFixed(1)} Å` : "—";
+        const imgTxt = s.min_periodic_image_dist_A != null ? `${s.min_periodic_image_dist_A.toFixed(1)} Å` : "—";
+        return `<tr>
+          <td><strong>${esc(s.receptor_key)}</strong></td>
+          <td>${esc(s.ligand_name)}</td>
+          <td>${s.n_replicas} × ${s.prod_ns_per_rep.toFixed(0)} ns</td>
+          <td>${s.protein_ca_rmsd_mean_A.toFixed(2)} Å</td>
+          <td>${s.ligand_rmsd_mean_A.toFixed(2)} Å</td>
+          <td><span class="pill ${driftPillCls}">${driftTxt}</span></td>
+          <td><strong>${esc(dgTxt)}</strong></td>
+          <td>${esc(smdTxt)}</td>
+          <td>${memTxt}</td>
+          <td><span class="pill pill-ok">${imgTxt}</span></td>
+          <td>${s.max_clashes_lt_2p0a}</td>
+        </tr>`;
+      }).join("");
+
+      const opts = sysEntries.map(([k, s]) => `<option value="${esc(k)}">${esc(s.receptor_key)} — ${esc(s.ligand_name)} (n=${s.n_replicas})</option>`).join("");
+      document.getElementById("tab-md").innerHTML = `
+        <div class="card">
+          <h2>v4 Explicit-POPC-Bilayer OpenMM CUDA MD Summary (${md.total_production_ns.toFixed(0)} ns Production / ${md.total_wall_simulation_ns.toFixed(0)} ns Wall / ${md.total_subunit_equiv_prod_ns.toFixed(0)} ns Subunit-Equiv)</h2>
+          <p style="color:var(--muted);font-size:0.84rem;">All v4 trajectories enforce 26-neighbor periodic-image separation ≥ 12 Å, Stage-1 150 K NVT heating prior to 310 K semi-isotropic NPT, 5-block unique-frame OBC2 MM/GBSA, and uniform <code>k_pull = 500 kJ/mol/nm²</code> directed <code>+Z</code> GPCR extracellular-exit SMD (zero zombie restraints; actual <code>Δz ≥ 15 Å</code> extraction verified).</p>
+          <div class="scroll-tbl"><table>
+            <thead><tr><th>Receptor</th><th>Ligand</th><th>Sampling</th><th>Cα RMSD</th><th>Lig RMSD</th><th>COM Drift</th><th>MM/GBSA ΔG (kcal/mol)</th><th>Directed +Z SMD</th><th>POPC P–P</th><th>Min Img</th><th>Clashes</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <h2>Interactive Replicate COM-Drift Trajectory &amp; Contact Occupancy Inspector</h2>
+          <div class="controls">
+            <label for="md-sys-sel"><strong>System:</strong></label>
+            <select id="md-sys-sel">${opts}</select>
+          </div>
+          <div class="grid2">
+            <div><canvas id="md-drift-canvas"></canvas></div>
+            <div id="md-contact-bars"></div>
+          </div>
+        </div>
+      `;
+
+      function updateMDChart() {
+        const key = document.getElementById("md-sys-sel").value;
+        const ts = d.md_timeseries[key] || [];
+        drawDriftChart("md-drift-canvas", ts);
+        const s = md.systems[key];
+        let occ = s ? s.mean_pocket_contact_occupancy : {};
+        if (s && s.canonical_chrm3_contacts) {
+          occ = Object.fromEntries(Object.entries(s.canonical_chrm3_contacts).map(([rk, obj]) => [rk, obj.occ]));
+        } else if (s && s.trpm8_4subunit_geometry && s.trpm8_4subunit_geometry.canonical_trpm8_occ) {
+          occ = s.trpm8_4subunit_geometry.canonical_trpm8_occ;
+        }
+        const rmap = (s && RES_LABELS[s.receptor_key]) || {};
+        document.getElementById("md-contact-bars").innerHTML = "<h3>Equilibrated Pocket Residue Contact Occupancy (&lt; 4.0 Å)</h3>" +
+          Object.entries(occ).map(([res, frac]) => {
+            const pct = (frac * 100).toFixed(1);
+            const rlbl = rmap[res] || ("Res " + res);
+            return `<div style="margin-bottom:7px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span><strong>${esc(rlbl)}</strong></span><strong>${pct}%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${frac > 0.5 ? '#14b8a6' : '#38bdf8'};"></div></div>
+            </div>`;
+          }).join("");
+      }
+      document.getElementById("md-sys-sel").addEventListener("change", updateMDChart);
+      if (sysEntries.length) updateMDChart();
+    }
+
+    function populate3DSelector(d) {
+      const snaps = d.md_snapshots_3d || {};
+      const sel = document.getElementById("snap-select");
+      sel.innerHTML = Object.entries(snaps).map(([k, s]) =>
+        `<option value="${esc(k)}">${esc(s.receptor_key)} — ${esc(s.ligand_name)} (ΔG=${s.mmgbsa_dG.toFixed(1)}, drift=${s.com_drift_A.toFixed(1)} Å)</option>`
+      ).join("");
+      sel.addEventListener("change", () => initOrRender3D());
+      document.getElementById("btn-zoom-lig").addEventListener("click", () => {
+        if (VIEWER) { VIEWER.zoomTo({ resn: "LIG" }, 450); }
+      });
+      document.getElementById("btn-zoom-all").addEventListener("click", () => {
+        if (VIEWER) { VIEWER.zoomTo({}, 450); }
+      });
+      document.getElementById("btn-toggle-surf").addEventListener("click", () => {
+        SHOW_SURF = !SHOW_SURF;
+        initOrRender3D();
+      });
+    }
+
+    function initOrRender3D() {
+      if (!APP_DATA || typeof $3Dmol === "undefined") return;
+      const el = document.getElementById("mol3d");
+      const key = document.getElementById("snap-select").value;
+      const snap = (APP_DATA.md_snapshots_3d || {})[key];
+      if (!snap) return;
+      const isReloc = snap.mmgbsa_dG < -10 && snap.dissociated;
+      const badgeCls = isReloc ? "pill-warn" : (snap.dissociated ? "pill-bad" : "pill-ok");
+      const badgeTxt = isReloc ? "VESTIBULE / ALLOSTERIC RELOCATION (>8 Å)" : (snap.dissociated ? "EJECTED INTO WATER" : "BOUND IN POCKET");
+      const imgSpan = snap.min_img_A != null ? ` &middot; Min 26-img = <strong>${snap.min_img_A.toFixed(1)} Å</strong>` : "";
+      document.getElementById("snap-meta").innerHTML =
+        `<strong>${esc(snap.job_id)}</strong> &middot; ${snap.prod_ns.toFixed(0)} ns explicit-POPC NPT &middot; ` +
+        `MM/GBSA ΔG = <strong>${snap.mmgbsa_dG.toFixed(2)} kcal/mol</strong> &middot; COM drift = <strong>${snap.com_drift_A.toFixed(2)} Å</strong>${imgSpan} &middot; ` +
+        `<span class="pill ${badgeCls}">${badgeTxt}</span>`;
+      if (!VIEWER) {
+        VIEWER = $3Dmol.createViewer(el, { backgroundColor: "#040814" });
+      }
+      VIEWER.clear();
+      VIEWER.addModel(snap.pdb, "pdb");
+      VIEWER.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.84 } });
+      VIEWER.setStyle({ resn: "LIG" }, { stick: { colorscheme: "magentaCarbon", radius: 0.28 }, sphere: { colorscheme: "magentaCarbon", scale: 0.25 } });
+      if (SHOW_SURF) {
+        VIEWER.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.42, color: "#1e3a5f" }, { not: { resn: "LIG" } });
+      }
+      VIEWER.zoomTo({ resn: "LIG" });
+      VIEWER.render();
+    }
+
+    function renderRepro(d) {
+      const pdbs = d.module01.pdb_structures.map(p =>
+        `<tr><td><strong>${esc(p.pdb_id)}</strong></td><td>${esc(p.release_date)}</td><td>${p.resolution_A} Å</td><td>${p.post_boltz2_cutoff_2026 ? '<span class="pill pill-soft">2026 POST-CUTOFF</span>' : 'Pre-cutoff'}</td><td>${esc(p.description)}</td></tr>`
+      ).join("");
+      document.getElementById("tab-repro").innerHTML = `
+        <div class="card">
+          <h2>Experimental Cryo-EM &amp; X-Ray Structures Provenance (RCSB PDB)</h2>
+          <table><thead><tr><th>PDB ID</th><th>Release Date</th><th>Resolution</th><th>Cutoff Status</th><th>Description</th></tr></thead><tbody>${pdbs}</tbody></table>
+        </div>
+        <div class="card">
+          <h2>v4 Physics Protocol &amp; Open-Science Reproducibility</h2>
+          <p style="color:var(--muted);font-size:0.88rem;">
+            Force fields: <code>Amber14 (ff14SB)</code> protein + <code>Lipid17</code> explicit <code>POPC</code> bilayer + <code>TIP3P-FB</code> water + 0.15 M NaCl + <code>OpenFF 2.2.0 (Sage)</code> with AM1-BCC / NAGL partial charges (exact charge method logged per trajectory).
+            Integration: Stage 1 strict 150 K NVT heating (50 ps, 2 fs, barostat disabled) → Stages 2–5 310 K semi-isotropic <code>MonteCarloMembraneBarostat</code> (1 bar, XYIsotropic, ZFree) with 4 fs HMR (<code>hydrogenMass = 3.0 amu</code>) → unrestrained NPT production.
+            QA &amp; Controls: exact 26-neighbor periodic-image minimum distance (<code>≥ 12 Å</code> asserted across all frames; OpenMM <code>CRYST1 1.0 Å</code> Z-box lock bypassed), 5-block unique-frame <code>OBC2</code> MM/GBSA, uniform <code>k_pull = 500 kJ/mol/nm²</code> directed <code>+Z</code> GPCR extracellular-exit SMD (zombie restraints explicitly removed; signed trapezoidal work; actual <code>Δz ≥ 15 Å</code> extraction verified), and meso-invariant canonical isomeric SMILES / InChIKey pre/post-MD 3D chirality verification.
+          </p>
+        </div>
+      `;
+    }
+
+    async function boot() {
+      setupTabs();
+      const resp = await fetch("./data.json");
+      APP_DATA = await resp.json();
+      renderKPIs(APP_DATA);
+      renderOverview(APP_DATA);
+      renderML(APP_DATA);
+      renderDeNovo(APP_DATA);
+      renderBoltz2(APP_DATA);
+      renderMD(APP_DATA);
+      populate3DSelector(APP_DATA);
+      renderRepro(APP_DATA);
+    }
+    boot().catch(err => {
+      document.getElementById("tab-overview").innerHTML = `<div class="card"><h2>Data Load Error</h2><p>${esc(err)}</p></div>`;
+    });
+  </script>
+</body>
+</html>
