@@ -1,5 +1,7 @@
 # Science
 
+![Open Science Lab — Reproducible Computational Science](docs/social-preview.png)
+
 Open, reproducible computational science investigations built by a human + AI research partnership.
 
 Inspired by open research notebooks like [`solved-conjectures`](https://github.com/1337isnot1337/solved-conjectures), every folder in this repository is a self-contained investigation backed by real public datasets, verifiable code, automated tests, and honest boundaries about what is proven versus what remains a hypothesis.
