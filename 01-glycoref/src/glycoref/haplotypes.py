@@ -48,24 +48,36 @@ class ABOResult:
     called_from: tuple[str, ...]
 
 
+def _is_fut2_null_allele(rsid: str, allele: str, alt: str) -> bool:
+    """Return True if a single allele represents a FUT2 null call (incl. consumer I/D for rs1799761)."""
+    a = allele.upper()
+    if rsid == "rs1799761":
+        # GRCh38 REF=AC (insertion 'I'), ALT=A (1-bp deletion 'D' / '-')
+        return a in {"A", "D", "-"}
+    return a == alt.upper()
+
+
+def _is_abo_non_o_allele(allele: str) -> bool:
+    """Return True if an rs8176719 allele is the intact non-O insertion (C / I / TC)."""
+    a = allele.upper()
+    return a in {"C", "I"} or (len(a) > 1 and a != "--")
+
+
 def call_fut2(
     calls: Mapping[str, GenotypeCall],
     *,
     rare_findings: Sequence[RareCodingFinding] = (),
     assume_ref_if_missing: bool = False,
 ) -> FUT2Result | None:
-    """Call global multi-ancestry FUT2 secretor status including SAS se302 & rare truncating alleles."""
-    used: list[str] = []
-    null_total = 0
+    """Call global multi-ancestry FUT2 secretor status including SAS se302, cis-phasing & rare truncating alleles."""
+    fut2_loci: list[tuple[str, str, str]] = []
 
     if "rs601338" in calls:
-        null_total += calls["rs601338"].count_allele("A")
-        used.append("rs601338")
+        fut2_loci.append(("rs601338", "A", "rs601338"))
     elif "rs492602" in calls:
-        null_total += calls["rs492602"].count_allele("G")
-        used.append("rs492602(proxy)")
+        fut2_loci.append(("rs492602", "G", "rs492602(proxy)"))
 
-    # Mutually exclusive ancestral non-secretor & truncating alleles
+    # Ancestral non-secretor & truncating alleles
     ancestry_nulls = [
         ("rs1047781", "T"),      # EAS se385
         ("rs200157007", "T"),    # SAS se302 (13.66% SAS!)
@@ -76,15 +88,10 @@ def call_fut2(
     ]
     for rsid, alt in ancestry_nulls:
         if rsid in calls:
-            c = calls[rsid].count_allele(alt)
-            null_total += c
-            used.append(rsid)
+            fut2_loci.append((rsid, alt, rsid))
 
-    # Include any rare WGS truncating/damaging FUT2 alleles from gnomAD v4.1 scan
-    for rf in rare_findings:
-        if rf.gene == "FUT2" and rf.tier == "truncating_lof":
-            null_total += rf.dosage
-            used.append(f"rare:{rf.hgvsp or rf.variant_id}")
+    rare_fut2 = [rf for rf in rare_findings if rf.gene == "FUT2" and rf.tier == "truncating_lof"]
+    used = [label for _, _, label in fut2_loci] + [f"rare:{rf.hgvsp or rf.variant_id}" for rf in rare_fut2]
 
     if not used:
         if not assume_ref_if_missing:
@@ -97,7 +104,24 @@ def call_fut2(
             assumed_ref_for_missing=True,
         )
 
-    total_null = min(2, null_total)
+    all_phased = bool(fut2_loci) and all(calls[rsid].phased for rsid, _, _ in fut2_loci) and not rare_fut2
+    if all_phased:
+        chr_null = [
+            any(
+                _is_fut2_null_allele(rsid, calls[rsid].alleles[idx], alt)
+                for rsid, alt, _ in fut2_loci
+            )
+            for idx in (0, 1)
+        ]
+        total_null = sum(chr_null)
+    else:
+        null_total = sum(
+            sum(1 for a in calls[rsid].alleles if _is_fut2_null_allele(rsid, a, alt))
+            for rsid, alt, _ in fut2_loci
+        )
+        null_total += sum(rf.dosage for rf in rare_fut2)
+        total_null = min(2, null_total)
+
     func = 2 - total_null
     status_map = {
         2: "Secretor (Se/Se)",
@@ -265,16 +289,36 @@ def call_abo(calls: Mapping[str, GenotypeCall]) -> ABOResult:
     blood_group = "Unknown"
     if "rs8176719" in calls and "rs8176746" in calls:
         used.extend(["rs8176719", "rs8176746"])
-        non_o = calls["rs8176719"].count_allele("C")
-        b_copies = calls["rs8176746"].count_allele("T")
-        if non_o == 0:
-            blood_group = "O"
-        elif b_copies == 0:
-            blood_group = "A"
-        elif b_copies >= non_o:
-            blood_group = "B"
+        c719 = calls["rs8176719"]
+        c746 = calls["rs8176746"]
+        if c719.phased and c746.phased:
+            hap_types: set[str] = set()
+            for idx in (0, 1):
+                if not _is_abo_non_o_allele(c719.alleles[idx]):
+                    hap_types.add("O")
+                elif c746.alleles[idx].upper() == "T":
+                    hap_types.add("B")
+                else:
+                    hap_types.add("A")
+            if "A" in hap_types and "B" in hap_types:
+                blood_group = "AB"
+            elif "A" in hap_types:
+                blood_group = "A"
+            elif "B" in hap_types:
+                blood_group = "B"
+            else:
+                blood_group = "O"
         else:
-            blood_group = "AB"
+            non_o = sum(1 for a in c719.alleles if _is_abo_non_o_allele(a))
+            b_copies = c746.count_allele("T")
+            if non_o == 0:
+                blood_group = "O"
+            elif b_copies == 0:
+                blood_group = "A"
+            elif b_copies >= non_o:
+                blood_group = "B"
+            else:
+                blood_group = "AB"
     elif a1_tag is not None or b_tag is not None:
         has_a1 = (a1_tag or 0) > 0
         has_b = (b_tag or 0) > 0

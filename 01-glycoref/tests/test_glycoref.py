@@ -19,6 +19,7 @@ from glycoref import (
     parse_vcf_with_rare,
     simulate_ancestry,
 )
+from glycoref.cli import main as cli_main
 from glycoref.parsers import parse_genotype_string
 
 
@@ -246,3 +247,146 @@ def test_v03_multimarker_panel_and_amy1_amylase() -> None:
     assert amy_high.observed_percentile < amy_low.observed_percentile
 
 
+def test_consumer_dna_indel_calling_abo_and_fut2(tmp_path: Path) -> None:
+    """Consumer raw DNA files (23andMe / AncestryDNA) encode indels as I/D or -/C.
+    Blood type A/B/AB users must not be misclassified as O, and African FUT2 rs1799761
+    deletion carriers (DD/ID) must be detected.
+    """
+    # 23andMe Blood Type B (rs8176719=II, rs8176746=TT)
+    f_b = tmp_path / "23andme_b.txt"
+    f_b.write_text(
+        "# rsid\tchromosome\tposition\tgenotype\n"
+        "rs8176719\t9\t133257522\tII\n"
+        "rs8176746\t9\t133255935\tTT\n",
+        encoding="utf-8",
+    )
+    assert call_abo(parse_consumer_raw_txt(f_b)).blood_group == "B"
+
+    # 23andMe Blood Type A (rs8176719=DI, rs8176746=GG) & AB (II, GT) & O (DD, GG)
+    f_a = tmp_path / "23andme_a.txt"
+    f_a.write_text(
+        "rs8176719\t9\t133257522\tDI\n"
+        "rs8176746\t9\t133255935\tGG\n",
+        encoding="utf-8",
+    )
+    assert call_abo(parse_consumer_raw_txt(f_a)).blood_group == "A"
+
+    f_ab = tmp_path / "23andme_ab.txt"
+    f_ab.write_text(
+        "rs8176719\t9\t133257522\tII\n"
+        "rs8176746\t9\t133255935\tGT\n",
+        encoding="utf-8",
+    )
+    assert call_abo(parse_consumer_raw_txt(f_ab)).blood_group == "AB"
+
+    f_o = tmp_path / "23andme_o.txt"
+    f_o.write_text(
+        "rs8176719\t9\t133257522\tDD\n"
+        "rs8176746\t9\t133255935\tGG\n",
+        encoding="utf-8",
+    )
+    assert call_abo(parse_consumer_raw_txt(f_o)).blood_group == "O"
+
+    # 23andMe 2-char deletion notation (-C / C-) and AncestryDNA 5-column (- C)
+    assert parse_genotype_string("rs8176719", "-C") is not None
+    assert call_abo(
+        {
+            "rs8176719": parse_genotype_string("rs8176719", "-C"),
+            "rs8176746": parse_genotype_string("rs8176746", "GG"),
+        }
+    ).blood_group == "A"
+
+    f_anc = tmp_path / "ancestry_a.txt"
+    f_anc.write_text(
+        "rs8176719\t9\t133257522\t-\tC\n"
+        "rs8176746\t9\t133255935\tG\tG\n",
+        encoding="utf-8",
+    )
+    assert call_abo(parse_consumer_raw_txt(f_anc)).blood_group == "A"
+
+    # 23andMe African FUT2 frameshift rs1799761 (AC -> A) encoded as DD / ID
+    f_afr = tmp_path / "23andme_afr_fut2.txt"
+    f_afr.write_text(
+        "rs601338\t19\t48703417\tGG\n"
+        "rs1799761\t19\t48703766\tDD\n",
+        encoding="utf-8",
+    )
+    fut2_afr = call_fut2(parse_consumer_raw_txt(f_afr))
+    assert fut2_afr is not None
+    assert fut2_afr.functional_copies == 0
+    assert fut2_afr.status == "Non-secretor (se/se)"
+
+
+def test_vcf_rs8176719_deletion_orientation_and_sample_index_bounds(tmp_path: Path) -> None:
+    """Deletion-oriented VCFs (REF=TC, ALT=T) must still call non-O 0/0 correctly,
+    and invalid sample_index values must raise ValueError cleanly.
+    """
+    vcf = tmp_path / "del_oriented.vcf"
+    vcf.write_text(
+        "##fileformat=VCFv4.2\r\n"
+        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\tS2\r\n"
+        "chr9\t133257522\trs8176719\tTC\tT\t.\tPASS\t.\tGT\t0/0\t1/1\r\n"
+        "chr9\t133255935\trs8176746\tG\tT\t.\tPASS\t.\tGT\t0/1\t0/0\r\n",
+        encoding="utf-8",
+    )
+    calls_s1 = parse_vcf(vcf, sample_index=0)
+    assert calls_s1["rs8176719"].alleles == ("C", "C")
+    assert call_abo(calls_s1).blood_group == "AB"
+
+    calls_s2 = parse_vcf(vcf, sample_index=1)
+    assert calls_s2["rs8176719"].alleles == ("-", "-")
+    assert call_abo(calls_s2).blood_group == "O"
+
+    # Out-of-bounds or negative sample_index must raise ValueError (not silently read ALT!)
+    with pytest.raises(ValueError, match="sample_index"):
+        parse_vcf(vcf, sample_index=-1)
+    with pytest.raises(ValueError, match="sample_index"):
+        parse_vcf(vcf, sample_index=2)
+
+
+def test_phased_cis_fut2_and_phased_abo_resolution() -> None:
+    """Phased cis FUT2 double-variant carriers retain one wild-type Se chromosome (Se/se),
+    and phased ABO calls evaluate 261delG (rs8176719) + B-allele (rs8176746) per chromosome.
+    """
+    # Phased cis: chr0 carries both se428 (A) and se302 (T); chr1 is wild-type Se (G + C)
+    fut2_cis = call_fut2(parse_manual_dict({"rs601338": "A|G", "rs200157007": "T|C"}))
+    assert fut2_cis is not None
+    assert fut2_cis.functional_copies == 1
+    assert fut2_cis.non_secretor_alleles == 1
+    assert fut2_cis.status == "Secretor (Se/se)"
+
+    # Phased trans: chr0 carries se428 (A), chr1 carries se302 (T) -> se/se
+    fut2_trans = call_fut2(parse_manual_dict({"rs601338": "A|G", "rs200157007": "C|T"}))
+    assert fut2_trans is not None
+    assert fut2_trans.functional_copies == 0
+    assert fut2_trans.status == "Non-secretor (se/se)"
+
+    # Phased ABO: chr0 = non-O (C) + non-B (G) => A; chr1 = O-deletion (-) + T => O
+    abo_phased_a = call_abo(parse_manual_dict({"rs8176719": "C|-", "rs8176746": "G|T"}))
+    assert abo_phased_a.blood_group == "A"
+
+    # Phased ABO: chr0 = non-O (C) + B (T) => B; chr1 = O-deletion (-) + G => O
+    abo_phased_b = call_abo(parse_manual_dict({"rs8176719": "C|-", "rs8176746": "T|G"}))
+    assert abo_phased_b.blood_group == "B"
+
+
+def test_invalid_observed_biomarkers_raise_value_error() -> None:
+    """Zero, negative, NaN, or infinite observed biomarker values must raise ValueError
+    rather than silently returning 'Noneth pct' or NaN/Inf JSON statistics.
+    """
+    model = GlycoRefModel()
+    panel = MultiMarkerPanel()
+    calls = parse_manual_dict({"rs601338": "A/A", "rs812936": "A/A"})
+
+    for bad in (0.0, -1.5, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="observed_cea"):
+            model.score(calls, observed_cea=bad)
+        with pytest.raises(ValueError, match="observed_ca199"):
+            model.score(calls, observed_ca199=bad)
+        with pytest.raises(ValueError, match="observed_value"):
+            panel.score_marker("AFP", {}, observed_value=bad)
+        with pytest.raises(ValueError, match="observed_amylase_u_l"):
+            panel.score_amy1_amylase(6, observed_amylase_u_l=bad)
+
+    with pytest.raises(ValueError, match="Expected RSID=GENOTYPE"):
+        cli_main(["panel", "--marker", "AFP", "--snp", "rs760077_missing_eq"])

@@ -94,11 +94,10 @@ def cmd_simulate(args: argparse.Namespace) -> int:
 def cmd_panel(args: argparse.Namespace) -> int:
     panel = MultiMarkerPanel()
     calls = {}
-    for pair in args.snp:
-        rsid, gt = pair.split("=", 1)
-        parsed = parse_genotype_string(rsid.strip(), gt.strip())
+    for rsid, gt in _parse_snp_args(args.snp).items():
+        parsed = parse_genotype_string(rsid, gt)
         if parsed is not None:
-            calls[rsid.strip()] = parsed
+            calls[rsid] = parsed
     res = panel.score_marker(args.marker, calls, observed_value=args.observed)
     print(json.dumps(asdict(res), indent=2))
     return 0
