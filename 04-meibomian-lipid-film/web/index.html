@@ -665,6 +665,17 @@
   </div>
 
   <script>
+    function escHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    const ALLOWED_PILL_CLASSES = new Set(["pill-ok", "pill-mid", "pill-high", "pill-warn", "pill-blue"]);
+    const safePillClass = cls => (ALLOWED_PILL_CLASSES.has(cls) ? cls : "pill-mid");
+
     // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -785,18 +796,18 @@
       badge.textContent = badgeText;
       badge.className = "pill " + badgeCls;
 
-      let html = `<div class="verdict ${vClass}"><strong>${verdict}</strong> <span class="source-tag">${lastSourceLabel}</span><div style="margin-top:4px;">${summary}</div></div>`;
+      let html = `<div class="verdict ${vClass}"><strong>${escHtml(verdict)}</strong> <span class="source-tag">${escHtml(lastSourceLabel)}</span><div style="margin-top:4px;">${escHtml(summary)}</div></div>`;
       const tierCls = { CRITICAL_AVOID: "hit-crit", HIGH_CONCERN: "hit-high", MODERATE_CAUTION: "hit-mod", EYE_FRIENDLY: "hit-ok" };
       const tierPill = { CRITICAL_AVOID: ["pill-warn","Critical Avoid"], HIGH_CONCERN: ["pill-high","High Concern"], MODERATE_CAUTION: ["pill-mid","Caution"], EYE_FRIENDLY: ["pill-ok","MGD-Friendly"] };
       for (const h of hits) {
         const [pc, pl] = tierPill[h.tier];
         html += `<div class="hit-card ${tierCls[h.tier]}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-            <strong>${h.category}</strong><span class="pill ${pc}">${pl}</span>
+            <strong>${escHtml(h.category)}</strong><span class="pill ${pc}">${escHtml(pl)}</span>
           </div>
-          <div style="margin-bottom:4px;">Matched: ${h.matched.map(m => `<code>${m}</code>`).join(", ")}</div>
-          <div style="color:#334155;margin-bottom:4px;">${h.mechanism}</div>
-          <div style="font-size:0.8rem;color:#0369a1;"><strong>Practical swap:</strong> ${h.swap} <span style="color:#64748b;">(${h.citation})</span></div>
+          <div style="margin-bottom:4px;">Matched: ${h.matched.map(m => `<code>${escHtml(m)}</code>`).join(", ")}</div>
+          <div style="color:#334155;margin-bottom:4px;">${escHtml(h.mechanism)}</div>
+          <div style="font-size:0.8rem;color:#0369a1;"><strong>Practical swap:</strong> ${escHtml(h.swap)} <span style="color:#64748b;">(${escHtml(h.citation)})</span></div>
         </div>`;
       }
       document.getElementById("scanResults").innerHTML = html;
@@ -854,7 +865,8 @@
       const h = window.location.hash || "";
       const m = h.match(/gemini_key=([^&]+)/);
       if (m && m[1]) {
-        const decoded = decodeURIComponent(m[1]).trim();
+        let decoded = "";
+        try { decoded = decodeURIComponent(m[1]).trim(); } catch { decoded = ""; }
         if (decoded.length > 15) {
           localStorage.setItem(GKEY_STORAGE, decoded);
           try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch {}
@@ -1102,7 +1114,7 @@ Rules:
 
         const aiText = extraAdvice || await geminiPracticalSummary(fullName, parsed.product_type, scanRes, key);
         if (aiText) {
-          document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${fullName}):</strong> ${aiText}</div>`;
+          document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${escHtml(fullName)}):</strong> ${escHtml(aiText)}</div>`;
           updateLogNote(logId, aiText);
         }
       } catch (err) {
@@ -1133,7 +1145,7 @@ Rules:
       if (withInci.length) {
         box.innerHTML = withInci.slice(0, 4).map((it, idx) => `
           <div class="obf-item">
-            <span><strong>${it.name}</strong> <span style="color:#64748b;">(Open Beauty Facts)</span></span>
+            <span><strong>${escHtml(it.name)}</strong> <span style="color:#64748b;">(Open Beauty Facts)</span></span>
             <button class="btn-primary" type="button" data-obf-idx="${idx}" style="padding:4px 9px;font-size:0.75rem;">Audit</button>
           </div>`).join("");
         box.querySelectorAll("button[data-obf-idx]").forEach(btn => {
@@ -1156,20 +1168,20 @@ Rules:
             document.getElementById("inciInput").value = g.inci_text;
             const res = scanInci(g.inci_text, `Live Web INCI (${g.confidence || "verify label"})`);
             const logId = autoLogScan(nm, g.inci_text, res, g.plain_advice || "", g.product_type || "");
-            box.innerHTML = `<div style="font-size:0.8rem;color:#065f46;font-weight:700;">Found &amp; auto-logged INCI for "${nm}" via live web lookup!</div>`;
+            box.innerHTML = `<div style="font-size:0.8rem;color:#065f46;font-weight:700;">Found &amp; auto-logged INCI for "${escHtml(nm)}" via live web lookup!</div>`;
             const note = g.plain_advice || await geminiPracticalSummary(nm, g.product_type, res, key);
             if (note) {
-              document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${nm}):</strong> ${note}</div>`;
+              document.getElementById("aiSummaryBox").innerHTML = `<div class="ai-note"><strong>Practical MGD Takeaway (${escHtml(nm)}):</strong> ${escHtml(note)}</div>`;
               updateLogNote(logId, note);
             }
           } else {
             box.innerHTML = `<div style="font-size:0.8rem;color:#9a3412;">Could not confirm exact INCI online — snap a photo of the back label or paste the INCI below.</div>`;
           }
         } catch (err) {
-          box.innerHTML = `<div style="font-size:0.8rem;color:#991b1b;">Lookup error: ${err.message}</div>`;
+          box.innerHTML = `<div style="font-size:0.8rem;color:#991b1b;">Lookup error: ${escHtml(err.message)}</div>`;
         }
       } else {
-        box.innerHTML = `<div style="font-size:0.8rem;color:#64748b;">No full INCI record in Open Beauty Facts for "${q}". Paste the INCI list below or connect a Gemini API key above for live web lookup &amp; photo scanning.</div>`;
+        box.innerHTML = `<div style="font-size:0.8rem;color:#64748b;">No full INCI record in Open Beauty Facts for "${escHtml(q)}". Paste the INCI list below or connect a Gemini API key above for live web lookup &amp; photo scanning.</div>`;
       }
     });
 
@@ -1283,16 +1295,16 @@ Rules:
         <div style="padding:8px 0;border-bottom:1px solid #f1f5f9;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <strong>${item.name}</strong>
-              <span style="color:#64748b;font-size:0.75rem;"> · ${(item.scanned_at || "").slice(0, 10)}${item.source ? " · " + item.source : ""}</span>
-              <div style="color:#475569;font-size:0.77rem;">${item.flags ? "Flagged: " + item.flags : "No TFOS-2023 red flags"}</div>
+              <strong>${escHtml(item.name)}</strong>
+              <span style="color:#64748b;font-size:0.75rem;"> · ${escHtml((item.scanned_at || "").slice(0, 10))}${item.source ? " · " + escHtml(item.source) : ""}</span>
+              <div style="color:#475569;font-size:0.77rem;">${item.flags ? "Flagged: " + escHtml(item.flags) : "No TFOS-2023 red flags"}</div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              <span class="pill ${item.badgeCls}">${item.badgeText}</span>
+              <span class="pill ${safePillClass(item.badgeCls)}">${escHtml(item.badgeText)}</span>
               <button type="button" data-del-shelf="${i}" style="background:none;color:#94a3b8;padding:2px 6px;font-size:0.88rem;" title="Remove">&times;</button>
             </div>
           </div>
-          ${item.full_inci ? `<details style="margin-top:4px;font-size:0.74rem;color:#64748b;"><summary style="cursor:pointer;">View full INCI</summary><div style="margin-top:3px;word-break:break-word;">${item.full_inci}</div></details>` : ""}
+          ${item.full_inci ? `<details style="margin-top:4px;font-size:0.74rem;color:#64748b;"><summary style="cursor:pointer;">View full INCI</summary><div style="margin-top:3px;word-break:break-word;">${escHtml(item.full_inci)}</div></details>` : ""}
         </div>`).join("");
       box.querySelectorAll("button[data-del-shelf]").forEach(b => {
         b.addEventListener("click", () => {
@@ -1646,7 +1658,7 @@ Rules:
     function renderOsdiHist() {
       const arr = loadOsdi();
       document.getElementById("osdiHist").innerHTML = arr.length
-        ? "<strong>Saved OSDI snapshots:</strong> " + arr.map(x => `${x.date}: <strong>${x.score}/100</strong>`).join(" &rarr; ")
+        ? "<strong>Saved OSDI snapshots:</strong> " + arr.map(x => `${escHtml(x.date)}: <strong>${escHtml(x.score)}/100</strong>`).join(" &rarr; ")
         : "No OSDI snapshots saved yet. Save today as Day 1, then re-score on Day 14.";
     }
     ["o1","o2","o3","o4","o5","o6"].forEach(id => document.getElementById(id).addEventListener("change", calcOsdi));
@@ -1663,17 +1675,17 @@ Rules:
     document.getElementById("mDate").value = new Date().toISOString().slice(0, 10);
 
     function renderM() {
-      const rows = loadM().sort((a, b) => b.date.localeCompare(a.date));
+      const rows = loadM().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       const tb = document.getElementById("mBody");
       if (!rows.length) { tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No days logged locally yet.</td></tr>`; return; }
-      tb.innerHTML = rows.map(r => `<tr><td>${r.date}</td><td><strong>${r.routine}</strong></td><td>${r.am}/10</td><td>${r.pm}/10</td><td>${r.screen}h</td><td>${r.note || ""}</td></tr>`).join("");
+      tb.innerHTML = rows.map(r => `<tr><td>${escHtml(r.date)}</td><td><strong>${escHtml(r.routine)}</strong></td><td>${escHtml(r.am)}/10</td><td>${escHtml(r.pm)}/10</td><td>${escHtml(r.screen)}h</td><td>${escHtml(r.note || "")}</td></tr>`).join("");
       const byR = {};
       for (const r of rows) {
         if (!byR[r.routine]) byR[r.routine] = { n: 0, am: 0, pm: 0 };
         byR[r.routine].n++; byR[r.routine].am += Number(r.am); byR[r.routine].pm += Number(r.pm);
       }
       document.getElementById("mSummary").innerHTML = Object.entries(byR)
-        .map(([k, v]) => `<div style="margin-bottom:4px;"><strong>${k}</strong> (n=${v.n}): avg AM <strong>${(v.am/v.n).toFixed(1)}/10</strong> · avg PM <strong>${(v.pm/v.n).toFixed(1)}/10</strong></div>`)
+        .map(([k, v]) => `<div style="margin-bottom:4px;"><strong>${escHtml(k)}</strong> (n=${v.n}): avg AM <strong>${(v.am/v.n).toFixed(1)}/10</strong> · avg PM <strong>${(v.pm/v.n).toFixed(1)}/10</strong></div>`)
         .join("");
     }
     document.getElementById("mAdd").addEventListener("click", () => {
@@ -1718,8 +1730,8 @@ Rules:
       const shelf = loadShelf();
       const flagged = shelf.filter(s => s.badgeText !== "No TFOS Red Flags");
       document.getElementById("printDynamic").innerHTML = `
-        <p><strong>OSDI-6 History:</strong> ${osdi.length ? osdi.map(x => `${x.date}: ${x.score}/100`).join(" -> ") : "Current score: " + calcOsdi() + "/100"}</p>
-        <p><strong>Periocular Products Audited Locally:</strong> ${shelf.length} total (${flagged.length} flagged for TFOS-2023 ingredients: ${flagged.map(f => `${f.name} [${f.flags}]`).join("; ") || "none saved"}).</p>
+        <p><strong>OSDI-6 History:</strong> ${osdi.length ? osdi.map(x => `${escHtml(x.date)}: ${escHtml(x.score)}/100`).join(" -&gt; ") : "Current score: " + calcOsdi() + "/100"}</p>
+        <p><strong>Periocular Products Audited Locally:</strong> ${shelf.length} total (${flagged.length} flagged for TFOS-2023 ingredients: ${flagged.map(f => `${escHtml(f.name)} [${escHtml(f.flags)}]`).join("; ") || "none saved"}).</p>
       `;
       window.print();
     });

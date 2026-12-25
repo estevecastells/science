@@ -258,6 +258,15 @@
   </div>
 
   <script>
+    function escHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function satVaporMgL(tempC) {
       const esKpa = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
       return (esKpa * 1000 * 18.015) / (8.31446 * (tempC + 273.15));
@@ -390,7 +399,7 @@
     const saveLogs = rows => localStorage.setItem(KEY, JSON.stringify(rows));
 
     function renderLogs() {
-      const rows = loadLogs().sort((a, b) => b.date.localeCompare(a.date));
+      const rows = loadLogs().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       const tbody = document.getElementById("logBody");
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="6" style="color:#64748b;text-align:center;">No nights logged locally yet.</td></tr>`;
@@ -398,7 +407,7 @@
         return;
       }
       tbody.innerHTML = rows.map(r =>
-        `<tr><td>${r.date}</td><td><strong>${r.lever}</strong></td><td>${r.rh}%</td><td>${r.dry}/10</td><td>${r.wake}</td><td>${r.note || ""}</td></tr>`
+        `<tr><td>${escHtml(r.date)}</td><td><strong>${escHtml(r.lever)}</strong></td><td>${escHtml(r.rh)}%</td><td>${escHtml(r.dry)}/10</td><td>${escHtml(r.wake)}</td><td>${escHtml(r.note || "")}</td></tr>`
       ).join("");
 
       const byLever = {};
@@ -409,7 +418,7 @@
         byLever[r.lever].wake += Number(r.wake);
       }
       document.getElementById("leverStats").innerHTML = Object.entries(byLever)
-        .map(([lv, s]) => `<div style="margin-bottom:4px;"><strong>${lv}</strong> (n=${s.n}): avg dryness <strong>${(s.dry / s.n).toFixed(1)}/10</strong>, avg wake-ups <strong>${(s.wake / s.n).toFixed(1)}</strong></div>`)
+        .map(([lv, s]) => `<div style="margin-bottom:4px;"><strong>${escHtml(lv)}</strong> (n=${s.n}): avg dryness <strong>${(s.dry / s.n).toFixed(1)}/10</strong>, avg wake-ups <strong>${(s.wake / s.n).toFixed(1)}</strong></div>`)
         .join("");
     }
 
