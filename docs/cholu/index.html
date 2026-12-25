@@ -244,6 +244,15 @@
   </div>
 
   <script>
+    function escHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     const STORAGE_KEY = "cholu_lab_nof1_logs_v1";
     document.getElementById("date").value = new Date().toISOString().slice(0, 10);
 
@@ -316,13 +325,13 @@
       // Render table
       document.getElementById("logTable").innerHTML = [...logs].reverse().map(x => `
         <tr>
-          <td>${x.date}</td>
-          <td>${x.trigger}</td>
-          <td>${x.condition.replace("_", " ")}</td>
-          <td><strong>${x.intensity}</strong>/10</td>
-          <td>${x.prickleMin}m / ${x.sweatMin}m</td>
-          <td>${x.sweatRelief}</td>
-          <td><button class="del-btn" data-id="${x.id}" title="Delete">&times;</button></td>
+          <td>${escHtml(x.date)}</td>
+          <td>${escHtml(x.trigger)}</td>
+          <td>${escHtml(String(x.condition ?? "").replace("_", " "))}</td>
+          <td><strong>${escHtml(x.intensity)}</strong>/10</td>
+          <td>${escHtml(x.prickleMin)}m / ${escHtml(x.sweatMin)}m</td>
+          <td>${escHtml(x.sweatRelief)}</td>
+          <td><button class="del-btn" data-id="${escHtml(x.id)}" title="Delete">&times;</button></td>
         </tr>
       `).join("");
 
