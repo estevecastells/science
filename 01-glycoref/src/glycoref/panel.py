@@ -14,7 +14,7 @@ from typing import Mapping
 from scipy.stats import norm
 import yaml
 
-from .model import Z_95, Z_99
+from .model import Z_95, Z_99, _validate_observed_positive
 from .parsers import GenotypeCall
 
 DEFAULT_PANEL_PATH = (
@@ -71,6 +71,7 @@ class MultiMarkerPanel:
         key = marker.upper().replace("-", "_").replace(" ", "")
         if key not in self.biomarkers:
             raise ValueError(f"Unknown marker {marker!r}; choose from {list(self.biomarkers)}")
+        observed_value = _validate_observed_positive("observed_value", observed_value)
         cfg = self.biomarkers[key]
         shift = 0.0
         r2 = 0.0
@@ -123,6 +124,9 @@ class MultiMarkerPanel:
         """Estimate constitutional healthy serum amylase range from diploid AMY1 copy number (2..20)."""
         if amy1_diploid_cn < 2 or amy1_diploid_cn > 24:
             raise ValueError("Diploid AMY1 copy number must be between 2 and 24")
+        observed_amylase_u_l = _validate_observed_positive(
+            "observed_amylase_u_l", observed_amylase_u_l
+        )
         cfg = self.amy1_cfg
         panc = float(cfg["pancreatic_baseline_u_l"])
         saliv = float(cfg["salivary_per_amy1_copy_u_l"]) * amy1_diploid_cn

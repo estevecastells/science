@@ -27,6 +27,14 @@ Z_975 = float(norm.ppf(0.975))
 Z_99 = float(norm.ppf(0.99))
 
 
+def _validate_observed_positive(name: str, value: float | None) -> float | None:
+    if value is None:
+        return None
+    if not math.isfinite(value) or value <= 0.0:
+        raise ValueError(f"{name} must be a finite positive number (> 0), got {value!r}")
+    return float(value)
+
+
 @dataclass(frozen=True)
 class MarkerRange:
     marker: str
@@ -170,6 +178,9 @@ class GlycoRefModel:
         anc = ancestry.upper()
         if anc not in VALID_ANCESTRIES:
             raise ValueError(f"Unsupported ancestry {ancestry!r}; choose from {VALID_ANCESTRIES}")
+
+        observed_cea = _validate_observed_positive("observed_cea", observed_cea)
+        observed_ca199 = _validate_observed_positive("observed_ca199", observed_ca199)
 
         fut2 = call_fut2(calls, rare_findings=rare_findings, assume_ref_if_missing=assume_ref_if_missing)
         fut3 = call_fut3(calls, rare_findings=rare_findings, assume_ref_if_missing=assume_ref_if_missing)

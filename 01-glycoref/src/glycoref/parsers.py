@@ -69,7 +69,11 @@ def parse_genotype_string(rsid: str, raw_gt: str) -> GenotypeCall | None:
         parts = text.split("/")
         if len(parts) == 2 and all(parts):
             return GenotypeCall(rsid=rsid, alleles=(parts[0], parts[1]), phased=False)
-    if len(text) == 2 and text.isalpha():
+    if len(text) == 2 and (
+        text.isalpha()
+        or (text[0] == "-" and text[1].isalpha())
+        or (text[1] == "-" and text[0].isalpha())
+    ):
         return GenotypeCall(rsid=rsid, alleles=(text[0], text[1]), phased=False)
     raise ValueError(f"Unrecognized genotype format for {rsid}: {raw_gt!r}")
 
@@ -90,6 +94,23 @@ def parse_manual_dict(
     return calls
 
 
+_INDEL_RSIDS = frozenset({"rs8176719", "rs1799761"})
+
+
+def _normalize_rs8176719_vcf_allele(allele: str, ref_u: str, alts: list[str]) -> str:
+    """Normalize any VCF representation of ABO rs8176719 (261delG) to 'C' (non-O) or '-' (O)."""
+    a = allele.upper()
+    if a in {"-", "D"}:
+        return "-"
+    if a in {"I", "C"}:
+        return "C"
+    concrete = [x for x in (ref_u, *alts) if x and x not in {".", "*", "<NON_REF>"}]
+    lengths = [len(x) for x in concrete]
+    if lengths and min(lengths) < max(lengths):
+        return "C" if len(a) > min(lengths) else "-"
+    return "C" if len(a) >= 2 else "-"
+
+
 def parse_consumer_raw_txt(
     path: Path | str,
     catalog: VariantCatalog | None = None,
@@ -100,7 +121,7 @@ def parse_consumer_raw_txt(
     calls: dict[str, GenotypeCall] = {}
 
     file_path = Path(path)
-    opener = gzip.open if file_path.suffix == ".gz" else open
+    opener = gzip.open if file_path.suffix.lower() == ".gz" else open
     with opener(file_path, "rt", encoding="utf-8", errors="ignore") as handle:
         for line in handle:
             if not line or line.startswith("#"):
@@ -115,7 +136,9 @@ def parse_consumer_raw_txt(
                 parsed = parse_genotype_string(rsid, parts[3])
             else:
                 a1, a2 = parts[3].upper(), parts[4].upper()
-                if a1 in {"0", "-"} or a2 in {"0", "-"}:
+                if a1 == "0" or a2 == "0" or (a1 == "-" and a2 == "-"):
+                    parsed = None
+                elif rsid not in _INDEL_RSIDS and ("-" in (a1, a2)):
                     parsed = None
                 else:
                     parsed = GenotypeCall(rsid=rsid, alleles=(a1, a2), phased=False)
@@ -131,6 +154,9 @@ def parse_vcf_with_rare(
     sample_index: int = 0,
 ) -> tuple[dict[str, GenotypeCall], list[RareCodingFinding]]:
     """Parse a GRCh38 VCF / VCF.gz for BOTH catalog markers AND rare gnomAD v4.1 coding variants."""
+    if sample_index < 0:
+        raise ValueError(f"sample_index must be >= 0, got {sample_index}")
+
     cat = catalog or VariantCatalog.load()
     rare_index = load_rare_catalog(rare_catalog_path)
     target_rsids = set(cat.variants.keys())
@@ -138,14 +164,18 @@ def parse_vcf_with_rare(
     rare_findings: list[RareCodingFinding] = []
 
     file_path = Path(path)
-    opener = gzip.open if file_path.suffix == ".gz" else open
+    opener = gzip.open if file_path.suffix.lower() == ".gz" else open
     with opener(file_path, "rt", encoding="utf-8", errors="ignore") as handle:
         for line in handle:
             if not line or line.startswith("#"):
                 continue
-            fields = line.rstrip("\n").split("\t")
+            fields = line.rstrip("\r\n").split("\t")
             if len(fields) < 10:
                 continue
+            if 9 + sample_index >= len(fields):
+                raise ValueError(
+                    f"sample_index {sample_index} out of range for VCF with {len(fields) - 9} sample(s)"
+                )
             chrom_raw, pos_str, vid, ref, alt_str = fields[0], fields[1], fields[2], fields[3], fields[4]
             chrom = chrom_raw.removeprefix("chr").removeprefix("CHR")
             ref_u = ref.upper()
@@ -186,8 +216,8 @@ def parse_vcf_with_rare(
             if spec is not None:
                 c1, c2 = a1, a2
                 if spec.rsid == "rs8176719":
-                    c1 = "C" if len(c1) > len(ref_u) or c1 == "C" else "-"
-                    c2 = "C" if len(c2) > len(ref_u) or c2 == "C" else "-"
+                    c1 = _normalize_rs8176719_vcf_allele(c1, ref_u, alts)
+                    c2 = _normalize_rs8176719_vcf_allele(c2, ref_u, alts)
                 calls[spec.rsid] = GenotypeCall(rsid=spec.rsid, alleles=(c1, c2), phased=phased)
 
             # 2. Check curated rare gnomAD v4.1 coding/pLoF match (chrom:pos:ref:alt)
