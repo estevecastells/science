@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austrian &amp; Monetary Macroeconomics Audit (v2.0) — 4-Scale Empirical Atlas</title>
+  <meta name="description" content="Peer-review hardened empirical stress-test of Austrian Business Cycle Theory, Cantillon effects, Friedman's monetary law, Sargent-Wallace fiscal dominance, Armey-Rahn state size, and Argentina's 2023-2026 stabilization across 150 years and 214 economies." />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --panel: #10182b;
+      --panel2: #152039;
+      --line: #21304f;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --teal: #14b8a6;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 56px; }
+    header.hero {
+      background: linear-gradient(135deg, #111b33 0%, #0b1325 65%, #1c1610 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.72rem; letter-spacing: -0.02em; line-height: 1.22; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 14px; max-width: 940px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .kpi strong { display: block; font-size: 1.32rem; color: var(--amber); }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: var(--cyan); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.16));
+      border-color: var(--amber);
+      color: var(--ink);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--ink); }
+    .card h3 { margin: 0 0 8px; font-size: 0.96rem; color: var(--cyan); }
+    .note { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .b-sup { background: rgba(20, 184, 166, 0.18); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.45); }
+    .b-cond { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .b-trade { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--cyan); font-weight: 700; background: rgba(255, 255, 255, 0.02); }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active { border-color: var(--cyan); color: var(--ink); background: rgba(56, 189, 248, 0.16); }
+    input[type="text"], select {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .chart-box {
+      width: 100%;
+      background: #0b1222;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(8, 13, 26, 0.96);
+      border: 1px solid var(--amber);
+      color: var(--ink);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      line-height: 1.4;
+      display: none;
+      z-index: 20;
+      max-width: 270px;
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 920px) { .slider-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .slider-grid { grid-template-columns: 1fr; } }
+    .slider-card {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .slider-card label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .slider-card label span { color: var(--amber); }
+    .slider-card input[type="range"] { width: 100%; accent-color: var(--amber); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 13px; font-size: 0.77rem; color: var(--muted); margin-top: 8px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+    .callout {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+    .callout-rose {
+      background: rgba(244, 63, 94, 0.09);
+      border-left: 3px solid var(--rose);
+      color: #fecdd3;
+    }
+    .links-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .link-btn {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .link-btn:hover { border-color: var(--amber); color: var(--amber); }
+    footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 28px; }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Open Science Lab &middot; Investigation 12 (v2.0 Peer-Review Hardened) &middot; Empirical Macroeconomics</div>
+      <h1>Sound Money, Credit Cycles &amp; Shock Stabilization: Four-Scale Empirical Atlas</h1>
+      <p class="sub">
+        Reproducible, non-partisan stress-test of Austrian Business Cycle Theory (Mises, Hayek, Cantillon, Garrison),
+        Friedman&rsquo;s monetary law, Sargent&ndash;Wallace fiscal dominance, Armey&ndash;Rahn state size, and Argentina&rsquo;s
+        2023&ndash;2026 stabilization against mainstream New Keynesian, Post-Keynesian, and IMF counter-hypotheses.
+        Hardened after two independent adversarial peer-review audits (resolving war-jump contamination, weak-IV diagnostics,
+        strict pre-block Armey nulls, and a COVID-2021 consolidation artifact).
+      </p>
+      <div class="kpi-grid" id="hero-kpis">
+        <div class="kpi"><strong>2,718</strong><span>JST R6 country-years (18 countries, 1870&ndash;2020)</span></div>
+        <div class="kpi"><strong>214</strong><span>Global economies (WDI + IMF WEO + V-Dem)</span></div>
+        <div class="kpi"><strong>588</strong><span>Global fiscal consolidations (1985&ndash;2022)</span></div>
+        <div class="kpi"><strong>132 mo</strong><span>Argentina official INDEC/MECON + BCRA v4 (2016&ndash;2026)</span></div>
+      </div>
+      <div class="links-bar">
+        <a class="link-btn" href="../">&larr; All Open Science Lab Investigations</a>
+        <a class="link-btn" href="https://github.com/estevecastells/science/tree/main/12-austrian-monetary-audit">GitHub Source, Code &amp; Preprint PDF (v2.0)</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">1. Overview &amp; Verdict Matrix</button>
+      <button class="tab-btn" data-tab="jst">2. 150-Yr Gold, ABCT &amp; Cantillon</button>
+      <button class="tab-btn" data-tab="global">3. Global Friedman, State Size &amp; Consolidations</button>
+      <button class="tab-btn" data-tab="argentina">4. Argentina 2017&ndash;2026 Forensics</button>
+      <button class="tab-btn" data-tab="simulator">5. Live 3-Model Structural Simulator</button>
+      <button class="tab-btn" data-tab="methods">6. Methods, Reviewer #2 Audit &amp; Limits</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="card">
+        <h2>Headline Empirical Scorecard (v2.0) — Testing Competing Schools Symmetrically</h2>
+        <p class="note">Every claim below links directly to verified v2.0 processed outputs in <code>data/processed/</code>. Retracted v1.0 artifacts (pre-block Armey null &amp; COVID-2021 consolidation artifact) are surfaced openly alongside confirmed signals.</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Core Economic Debate</th>
+                <th>Austrian / Monetarist Hypothesis</th>
+                <th>Mainstream / Critique Hypothesis</th>
+                <th>Verified v2.0 Empirical Evidence</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Commodity vs. Fiat Money</strong><br/>(JST R6, 1870&ndash;2020)</td>
+                <td>Gold Standard anchors zero secular CPI, limits leverage, prevents Cantillon housing-wage drift.</td>
+                <td>Gold Standard brings frequent deflation, higher GDP volatility (Romer 1986 caveats), and banking panics.</td>
+                <td><strong>Both true:</strong> Gold median CPI <code>0.11%</code> vs Fiat <code>2.59%</code> (<code>p=1.5&times;10<sup>&minus;68</sup></code>), Credit/GDP <code>33.9%</code> vs <code>77.6%</code>, Debt/GDP <code>39.3%</code> vs <code>52.4%</code>, balanced 12-country Cantillon drift <code>&minus;0.16%</code> vs <code>+0.73%/yr</code> (i.i.d. <code>p=0.007</code>; paired Wilcoxon <code>p=0.176</code>) &mdash; BUT deflation <code>39.1%</code> vs <code>5.1%</code>, GDP SD <code>3.69</code> vs <code>2.59</code>, crises <code>4.81</code> (<code>36/748</code>) vs <code>2.83</code> (<code>25/882</code>) per 100 cy (<code>p=0.049</code>).</td>
+                <td><span class="badge b-trade">Real Trade-Off</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. ABCT Credit Booms &amp; Plucking</strong><br/>(War-Free JST R6)</td>
+                <td>Credit-fueled booms cause systemic crises and deeper contractions in leveraged economies.</td>
+                <td>Friedman plucking: recessions are downward plucks unrelated to prior expansion amplitude.</td>
+                <td><strong>Era-specific synthesis:</strong> Raw GDP booms never predict busts (<code>&rho;=+0.036, p=0.60</code>). 5y credit booms predict crises OOS (<code>AUROC=0.7304, p<sub>sync</sub>=0.002</code>) beating broad money (<code>0.6378</code>), public debt (<code>0.5806, p<sub>sync</sub>=0.33</code> null), and population (<code>0.3371</code>). Full-sample (<code>n=214</code>) top-Q credit bust is null (<code>2s p=0.15</code>, crisis-mediated), YET in the <strong>Post-1950 credit era (<code>n=75</code>)</strong> credit booms strongly deepen busts (<code>r=+0.510, &rho;=+0.310, p=0.0069</code>; top-Q med <code>5.81%</code> vs <code>2.34%</code>, <code>2s p=0.011</code>) while plucking reverses (<code>&rho;=&minus;0.22</code>).</td>
+                <td><span class="badge b-sup">Post-1950 ABCT</span></td>
+              </tr>
+              <tr>
+                <td><strong>3. War-Free Causal Cantillon Effect</strong><br/>(JSTtrilemmaIV, F=64.8)</td>
+                <td>Artificial rate cuts inflate real assets held by early credit recipients faster than real wages.</td>
+                <td>Long-run money neutrality; housing appreciation reflects urban land scarcity or common global cycles.</td>
+                <td>War-free <code>&minus;100 bps</code> cut expands credit/GDP (<code>+0.61 pp, p<sub>t</sub>=0.043</code>) and widens Cantillon House/Wage wedge <code>+3.78%</code> at 4y (<code>p<sub>t</sub>=0.0016</code>; House <code>+3.14%</code>, Wage <code>&minus;0.72%</code>). <strong>By-era split:</strong> operates exclusively in <strong>Pure Fiat (<code>+5.78%, AR p=2.2&times;10<sup>&minus;5</sup>, F=45.1</code>)</strong>, while <strong>null under Gold Standard (<code>+0.08%, AR p=0.96</code>) and Bretton Woods (<code>&minus;0.59%, AR p=0.61</code>)</strong>. Under Year FE, instrument turns weak (<code>F=1.8&ndash;3.0</code>, 2SLS suppressed; AR credit <code>p=0.069</code>, Cantillon <code>p=0.36</code>).</td>
+                <td><span class="badge b-cond">Pure-Fiat Specific</span></td>
+              </tr>
+              <tr>
+                <td><strong>4. Friedman Monetary Law</strong><br/>(214 economies, 1960&ndash;2024)</td>
+                <td>Inflation is always and everywhere a monetary phenomenon; 1:1 long-run neutrality.</td>
+                <td>Low-inflation / QE velocity shifts break 1:1 money-CPI pass-through; endogenous bank accommodation.</td>
+                <td>Long-run 1980&ndash;2024 (<code>n=162</code>) achieves <code>&beta;=0.9621, R&sup2;=0.9402</code>. Yet non-tail slopes attenuate monotonically (<code>&lt;20%: 0.809</code>, <code>&lt;10%: 0.548</code>, <code>&lt;5%: 0.191</code>) and High-Income QE (2000&ndash;2024) flattens to <code>&beta;=0.330</code>; annual dynamic FE shows positive future leads (<code>+0.198</code>, reflecting accommodation + WDI mid-year CPI vs Dec-31 M2 timing).</td>
+                <td><span class="badge b-cond">Regime-Dependent</span></td>
+              </tr>
+              <tr>
+                <td><strong>5. Fiscal Dominance, Armey &amp; Consolidations</strong><br/>(IMF WEO + V-Dem)</td>
+                <td>Deficits fuel CPI; excess state size slows growth (Armey curve); spending cuts beat tax hikes.</td>
+                <td>Institutions decouple deficits from CPI; Armey inverted-U is denominator bias; realized WEO data cannot prove expansionary austerity.</td>
+                <td><strong>Primary deficit</strong> 2WFE survives (<code>All +0.152, p=0.0018</code>; Low-RoL <code>+0.249, p=0.0021</code> vs High-RoL <code>+0.047, p=0.213</code>; <strong>formal interaction <code>p=0.034</code></strong>; 3y sustained Primary <code>OR=2.79&times;, p=0.0008</code>). <strong>Two honest nulls:</strong> (a) Strict pre-block <code>t<sub>0</sub>&minus;1</code> Armey curve is <strong>NULL (<code>p=0.44</code> YFE; <code>p=0.35</code> 2WFE)</strong>; (b) High-Income EB &gt; TB consolidation advantage (<code>+1.48 pp</code>) was a <strong>COVID-2021 reopening artifact (<code>40/144</code> EB in 2021; pre-COVID <code>&le;2019</code> flips to <code>8.93%</code> vs <code>9.31%, p=0.53</code> NULL)</strong>.</td>
+                <td><span class="badge b-trade">Mixed / Two Nulls</span></td>
+              </tr>
+              <tr>
+                <td><strong>6. Argentina 2023&ndash;2026 Shock</strong><br/>(INDEC/MECON + BCRA v4)</td>
+                <td>Immediate fiscal surplus + ending central-bank quasi-fiscal emission collapses inflation &amp; revives private credit.</td>
+                <td>Real FX appreciation anchors disinflation while fiscal shock hits real wages &amp; activity; Treasury transfers shift liabilities.</td>
+                <td><strong>Both channels active + real trade-offs:</strong> CPI MoM <code>25.5%&rarr;1.5%</code> (<code>2026-11</code>), REM <code>226.7%&rarr;20.1% (Dec-25)&rarr;23.5% (Nov-26)</code>, <code>30/33</code> primary &amp; <code>28/33</code> cash financial surpluses (excl. Treasury LECAP/LEFI accrual), BCRA liabilities <code>100&rarr;66.2</code> (May-24 erosion) <code>&rarr;29.7</code> (Aug-24 Pases&rarr;Treasury), private credit <code>74.4&rarr;199.6</code> &mdash; alongside a <strong>15-mo 31&ndash;34% YoY plateau</strong>, <code>&minus;40.0%</code> real FX appreciation from Jan-24 peak (<code>132.8&rarr;79.7</code>, <code>p=2.4&times;10<sup>&minus;34</sup></code>), 2026 EMAE/RIPTE pullback (<code>107.1&rarr;102.4</code>; <code>105.4&rarr;98.3</code>), and <code>&minus;19.2%</code> initial RIPTE trough (<code>&minus;23.9%</code> vs Oct-23).</td>
+                <td><span class="badge b-trade">Dual-Anchor + Cost</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 150-YEAR JST -->
+    <section class="tab-panel" id="tab-jst">
+      <div class="grid-2">
+        <div class="card">
+          <h2>War-Free Causal Trilemma LP-IV: &minus;100 bps Exogenous Rate Cut</h2>
+          <p class="note">Contiguous annual grid with zero war-spanning differences (<code>JSTtrilemmaIV</code>, Country-FE first-stage <code>F = 64.8</code>, small-cluster <code>t(G&minus;1)</code> inference). Toggle Cantillon vs. Macro outcomes.</p>
+          <div class="controls">
+            <button class="pill-btn active" id="lp-btn-cant">Cantillon Wedge (House vs Wage)</button>
+            <button class="pill-btn" id="lp-btn-macro">Credit/GDP, I/Y &amp; Real GDP</button>
+          </div>
+          <div class="chart-box">
+            <svg class="chart" id="chart-lpiv" viewBox="0 0 560 300"></svg>
+            <div class="tooltip" id="tip-lpiv"></div>
+          </div>
+          <div class="legend-row" id="legend-lpiv"></div>
+          <div class="callout" id="lpiv-yfe-note"></div>
+        </div>
+        <div class="card">
+          <h2>Zero-Leakage Walk-Forward Crisis Prediction (Year-Sync Permutations)</h2>
+          <p class="note">Strict expanding window with 2-year embargo, 95% year-clustered bootstrap CIs, and year-synchronized block permutations preserving global crisis waves (e.g. 2008).</p>
+          <div class="chart-box">
+            <svg class="chart" id="chart-auroc" viewBox="0 0 560 300"></svg>
+          </div>
+          <div class="callout">
+            <strong>War-Free Cycles (Full <code>n=214</code> vs. Post-1950 <code>n=75</code>):</strong> Raw GDP booms never predict busts (<code>&rho;=+0.036, p=0.60</code>). Full-sample top-Q credit bust is null (<code>2s p=0.15</code>; non-crisis <code>p=0.45</code>), whereas in the <strong>Post-1950 credit era (<code>n=75</code>)</strong> credit booms strongly deepen contractions (<code>r=+0.510, &rho;=+0.310, p=0.0069</code>; top-Q med <code>5.81%</code> vs <code>2.34%</code>, <code>2s p=0.011</code>) while Friedman plucking reverses (<code>&rho;=&minus;0.22</code>).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>150-Year Monetary Regime Ledger (JST Macrohistory R6, 18 Countries)</h2>
+        <p class="note">Balanced 12-country Cantillon sensitivity: Gold Standard <code>&minus;0.159%/yr</code> vs. Pure Fiat <code>+0.734%/yr</code> (i.i.d. Mann&ndash;Whitney <code>p = 0.0072</code>; conservative country-level paired Wilcoxon <code>p = 0.176</code>).</p>
+        <div style="overflow-x:auto;">
+          <table id="tbl-regimes">
+            <thead>
+              <tr>
+                <th>Monetary Regime</th>
+                <th>Country-Years</th>
+                <th>Median CPI</th>
+                <th>Deflation Yrs</th>
+                <th>Real GDP Mean (SD)</th>
+                <th>Crises / 100 cy (`n`)</th>
+                <th>Median Credit/GDP</th>
+                <th>Median Debt/GDP</th>
+                <th>Cantillon House/Wage Drift</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GLOBAL FRIEDMAN, STATE SIZE & CONSOLIDATIONS -->
+    <section class="tab-panel" id="tab-global">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Friedman Long-Run Monetary Law (1980&ndash;2024, n=162)</h2>
+          <p class="note">Hover any point or search an economy (e.g., ARG, ESP, USA, CHE, TUR, BRA). Exact log-growth scale eliminates hyperinflation leverage distortion.</p>
+          <div class="controls">
+            <input type="text" id="search-friedman" placeholder="Spotlight country (e.g. ARG, ESP, USA)..." />
+            <select id="filter-income">
+              <option value="ALL">All Income Groups</option>
+              <option value="High income">High income</option>
+              <option value="Upper middle income">Upper middle income</option>
+              <option value="Lower middle income">Lower middle income</option>
+              <option value="Low income">Low income</option>
+            </select>
+          </div>
+          <div class="chart-box">
+            <svg class="chart" id="chart-friedman" viewBox="0 0 560 320"></svg>
+            <div class="tooltip" id="tip-friedman"></div>
+          </div>
+          <div class="callout">
+            Full 1980&ndash;2024 OLS (<code>n=162</code>): <code>&beta; = 0.9621</code>, <code>R&sup2; = 0.9402</code>. Non-tail low-inflation attenuation: <code>&lt;20%</code> CPI <code>&beta;=0.809</code> (<code>n=136</code>), <code>&lt;10%</code> <code>&beta;=0.548</code> (<code>n=105</code>), <code>&lt;5%</code> <code>&beta;=0.191</code> (<code>n=69</code>), High-Income QE <code>&beta;=0.330</code>.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Armey&ndash;Rahn Audit: Contemporaneous vs. Strict Pre-Block <code>t<sub>0</sub>&minus;1</code> Null</h2>
+          <p class="note">1990&ndash;2024 convergence-adjusted real GDP/cap growth vs. IMF WEO total government spending (% GDP), colored by V-Dem Rule of Law (teal = strong, rose = weak).</p>
+          <div class="controls">
+            <input type="text" id="search-armey" placeholder="Spotlight country (e.g. SGP, IRL, SWE, ARG)..." />
+            <button class="pill-btn active" id="armey-lag-toggle">Showing: Strict Pre-Block t₀−1 (p=0.44, NULL)</button>
+          </div>
+          <div class="chart-box">
+            <svg class="chart" id="chart-armey" viewBox="0 0 560 320"></svg>
+            <div class="tooltip" id="tip-armey"></div>
+          </div>
+          <div class="callout callout-rose" id="armey-note">
+            <strong>Reviewer #2 Retraction:</strong> While the contemporaneous 5-yr panel shows an inverted-U peaking at <code>32.64%</code> GDP (<code>p=0.0012</code>), strictly pre-determined pre-block expenditure (<code>year = block5 &minus; 1</code>, <code>n=930</code>) collapses completely to <strong>NULL (<code>sq=&minus;0.00050, p=0.444</code>; Ex-2020 <code>p=0.613</code>; within-country quadratic 2WFE <code>p=0.352</code>)</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>All 4 State-Size &times; Rule-of-Law Quadrants (1990&ndash;2024)</h3>
+          <p class="note">Full transparent breakdown across all four quadrants (<code>cutoff: 30% GDP</code>, median V-Dem RoL <code>0.542</code>). Note that linear Rule of Law is null across all pooled growth regressions (<code>p &gt; 0.85</code>).</p>
+          <table id="tbl-quadrants">
+            <thead>
+              <tr><th>Quadrant</th><th>n</th><th>Mean Exp/GDP</th><th>Mean RoL</th><th>Conv-Adj Growth</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Global Fiscal Consolidations Audit (n=588): COVID-2021 Artifact</h3>
+          <p class="note"><code>&Delta;PB &ge; +2.5%</code> GDP episodes (IMF WEO 1985&ndash;2022). High-Income EB &gt; TB in 1985&ndash;2022 was driven by <code>40/144</code> (<code>27.8%</code>) EB episodes falling in the 2021 COVID reopening rebound.</p>
+          <table>
+            <thead>
+              <tr><th>Sample</th><th>EB 3y GDP (n)</th><th>TB 3y GDP (n)</th><th>Raw p / Reg-Adj p</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Global All (1985&ndash;2022)</strong></td><td><code>+11.12%</code> (364)</td><td><code>+11.73%</code> (224)</td><td>Parity (<code>reg p=0.860</code>)</td></tr>
+              <tr><td><strong>Global Pre-COVID (&le;2019)</strong></td><td><code>+10.46%</code> (287)</td><td><code>+12.30%</code> (189)</td><td><code>raw p=0.154</code> / <code>reg p=0.511</code></td></tr>
+              <tr><td><strong>High-Income All (COVID-incl.)</strong></td><td><code>+10.33%</code> (144; <strong>40 in 2021</strong>)</td><td><code>+8.85%</code> (71)</td><td><code>raw p=0.048</code> / <code>reg p=0.078</code> (w/debt <code>0.124</code>)</td></tr>
+              <tr><td><strong>High-Income Pre-COVID (&le;2019)</strong></td><td><code>+8.93%</code> (101)</td><td><code>+9.31%</code> (65)</td><td><strong>Sign flips!</strong> <code>raw p=0.534</code> / <code>reg p=0.260</code> (NULL)</td></tr>
+              <tr><td><strong>Global 3y &Delta;Invest (t&minus;1&rarr;t+2)</strong></td><td><code>&minus;0.67 pp</code></td><td><code>+1.61 pp</code></td><td><code>reg p=0.0005</code> (Public CapEx cuts)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARGENTINA FORENSICS -->
+    <section class="tab-panel" id="tab-argentina">
+      <div class="card">
+        <h2>Argentina 2019&ndash;2026 Official High-Frequency Forensic Explorer (INDEC/MECON + BCRA v4)</h2>
+        <p class="note">Interactive scrubber across official monthly series through late 2026. Vertical markers highlight the Dec-2023 administration shift and Jul-2024 BCRA Pases&rarr;Treasury LEFI/LECAP migration.</p>
+        <div class="controls">
+          <button class="pill-btn active ar-view-btn" data-view="inflation">Inflation &amp; REM Expectations</button>
+          <button class="pill-btn ar-view-btn" data-view="fiscal_mon">Fiscal Flip &amp; BCRA Liabilities</button>
+          <button class="pill-btn ar-view-btn" data-view="real">EMAE GDP, RIPTE Wages &amp; Private Credit</button>
+          <button class="pill-btn ar-view-btn" data-view="fx">ITCRM Real FX Anchor</button>
+          <select id="ar-start-year">
+            <option value="2021-01">Zoom: 2021&ndash;2026</option>
+            <option value="2019-01">Full: 2019&ndash;2026</option>
+            <option value="2023-01">Shock Focus: 2023&ndash;2026</option>
+          </select>
+        </div>
+        <div class="chart-box">
+          <svg class="chart" id="chart-argentina" viewBox="0 0 1120 340"></svg>
+          <div class="tooltip" id="tip-argentina"></div>
+        </div>
+        <div class="legend-row" id="legend-argentina"></div>
+        <div class="callout">
+          <strong>Key Forensic Nuances (v2.0):</strong> (1) YoY CPI plateaued at <code>31.3%&ndash;33.8%</code> for 15 consecutive months (<code>2025-09..2026-11</code>) while REM ticked from <code>20.1% (Dec-25)</code> to <code>23.5% (Nov-26)</code>. (2) Real BCRA broad liabilities fell <code>100&rarr;66.2</code> by May-2024 (inflation erosion / <em>licuaci&oacute;n</em>) then <code>&rarr;29.7</code> by Aug-2024 when <code>18.15T ARS</code> of Pases shifted to Treasury LEFI/LECAPs (capitalized interest excluded from cash IMIG). (3) Both EMAE (<code>107.1 Mar-26 &rarr; 102.4 Aug-26, &minus;4.4%</code>) and RIPTE (<code>105.4 Jul-25 &rarr; 98.3 Aug-26, &minus;6.8%</code>) experienced a 2026 pullback.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Maddison 130-Year Secular Context (1890&ndash;2022)</h3>
+          <p class="note">Real GDP/cap (2011 int. $): Argentina declined from <code>75.2%</code> of US (1895) / <code>59.9%</code> (1913) / <code>58.2%</code> (1929) to <code>31.3%</code> of US &amp; <code>53.6%</code> of Spain in 2022, alongside <code>46/82</code> complete 12-month BCRA years (<code>56.1%</code>, 1943&ndash;2026) with &ge;20% CPI.</p>
+          <div class="chart-box">
+            <svg class="chart" id="chart-maddison" viewBox="0 0 540 260"></svg>
+          </div>
+          <div class="legend-row" id="legend-maddison"></div>
+        </div>
+
+        <div class="card">
+          <h3>Nested Monthly Core CPI Decomposition (Model B &amp; Ex-Deval C)</h3>
+          <p class="note">Newey&ndash;West HAC OLS (2018&ndash;2026, <code>n=102</code>, <code>R&sup2;=0.9192</code>) nesting BOTH <code>post_regime</code> and <code>REM</code>; all regressors reported transparently without omission.</p>
+          <table>
+            <thead><tr><th>Regressor / Diagnostic</th><th>Model B (n=102)</th><th>Ex-Deval C (n=100)</th><th>HAC p-value (B / C)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Official FX Anchor (<code>fx_mom</code>)</strong></td><td><code>+0.1920</code></td><td><code>+0.1306</code></td><td><code>2.39&times;10<sup>&minus;34</sup></code> / <code>1.71&times;10<sup>&minus;4</sup></code></td></tr>
+              <tr><td><strong>Forward REM 12m Exp. (<code>rem_lag1</code>)</strong></td><td><code>+0.4972</code></td><td><code>+0.5539</code></td><td><code>0.0041</code> / <code>0.0039</code></td></tr>
+              <tr><td><strong>Lagged Core Inertia (<code>core_lag1</code>)</strong></td><td><code>+0.4365</code></td><td><code>+0.3603</code></td><td><code>2.78&times;10<sup>&minus;6</sup></code> / <code>0.0011</code></td></tr>
+              <tr><td><strong>Post-Jan-24 Shift (<code>post_regime</code>)</strong></td><td><code>&minus;0.4896</code></td><td><code>&minus;0.5946</code></td><td><code>0.0722</code> / <code>0.0274</code></td></tr>
+              <tr><td><strong>Broad Liab. Lag1 (<code>broad_liab_mom</code>)</strong></td><td><code>&minus;0.0153</code></td><td><code>&minus;0.0105</code></td><td><code>0.258</code> / <code>0.415</code> (Null)</td></tr>
+              <tr><td><strong>Primary Surplus Lag1 (<code>fisc_prim</code>)</strong></td><td><code>+0.2946</code></td><td><code>+0.3570</code></td><td><code>0.0170</code> / <code>0.0134</code> (+Sign)</td></tr>
+              <tr><td><strong>LatAm-8 Convex Hull Diagnostic</strong></td><td>ARG <code>133.5%</code></td><td>Peer max <code>11.7%</code></td><td><span class="badge b-trade">VIOLATED (11.4&times;)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE 3-MODEL SIMULATOR -->
+    <section class="tab-panel" id="tab-simulator">
+      <div class="card">
+        <h2>Live 3-Model Stylized Structural Simulator: Austrian vs. Forward RANK-NKPC vs. Adaptive Keynesian</h2>
+        <p class="note">De-rigged v2.0 equations in exact bit-for-bit parity with <code>scripts/05_austrian_vs_nk_structural_simulator.py</code> (anchored to 5 active empirical moments from Modules 02&ndash;04). Both Austrian and Forward RANK-NKPC incorporate symmetric Sargent credibility resets with zero arbitrary inflation penalty; Backward Adaptive Keynesian isolates 85% inflation inertia.</p>
+        <div class="controls">
+          <button class="pill-btn active sim-preset" data-preset="abct">Preset 1: Rate Cut (&minus;200 bps ABCT)</button>
+          <button class="pill-btn sim-preset" data-preset="shock">Preset 2: Shock Stabilization (&minus;5% GDP, 120% CPI)</button>
+          <button class="pill-btn sim-preset" data-preset="gradual">Preset 3: Gradualism (&minus;1%/yr, 20Q Residual Mon.)</button>
+          <button class="pill-btn sim-preset" data-preset="sw">Preset 4: Sargent&ndash;Wallace Monetization (20Q)</button>
+          <button class="pill-btn sim-preset" data-preset="hard">Preset 5: Hard-Money Cap vs. Supply Shock</button>
+          <button class="pill-btn sim-preset" data-preset="fiat_sup">Preset 6: Fiat Easing vs. Supply Shock</button>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label>Rate Gap (r &minus; r*) <span id="val-rate">-2.00 pp</span></label>
+            <input type="range" id="sl-rate" min="-4" max="2" step="0.25" value="-2" />
+          </div>
+          <div class="slider-card">
+            <label>Rate Shock Duration <span id="val-rdur">8Q</span></label>
+            <input type="range" id="sl-rdur" min="2" max="16" step="1" value="8" />
+          </div>
+          <div class="slider-card">
+            <label>Fiscal Impulse (% GDP) <span id="val-fisc">0.0%</span></label>
+            <input type="range" id="sl-fisc" min="-8" max="8" step="0.5" value="0" />
+          </div>
+          <div class="slider-card">
+            <label>Fiscal Duration <span id="val-fdur">8Q</span></label>
+            <input type="range" id="sl-fdur" min="4" max="24" step="1" value="8" />
+          </div>
+          <div class="slider-card">
+            <label>Deficit Monetization Share <span id="val-mon">0%</span></label>
+            <input type="range" id="sl-mon" min="0" max="1" step="0.05" value="0" />
+          </div>
+          <div class="slider-card">
+            <label>Initial CPI Inflation (%) <span id="val-cpi">2.0%</span></label>
+            <input type="range" id="sl-cpi" min="0" max="150" step="0.5" value="2" />
+          </div>
+          <div class="slider-card">
+            <label>Sargent Credibility Reset <span id="val-cred">0%</span></label>
+            <input type="range" id="sl-cred" min="0" max="0.8" step="0.05" value="0" />
+          </div>
+          <div class="slider-card">
+            <label>Real Supply Shock (Q1&ndash;Q2) <span id="val-sup">0.0%</span></label>
+            <input type="range" id="sl-sup" min="-4" max="2" step="0.5" value="0" />
+          </div>
+        </div>
+        <div class="controls">
+          <label style="font-size:0.82rem;color:var(--ink);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="chk-hardmoney" /> Enforce Hard-Money Credit Cap (Zero Discretionary Expansion)
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-box">
+            <h3 style="margin:2px 6px 6px;font-size:0.9rem;">Real GDP Gap &amp; Cantillon House-to-Wage Wedge (%)</h3>
+            <svg class="chart" id="chart-sim-real" viewBox="0 0 540 260"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:var(--rose)"></span>Austrian GDP</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--cyan)"></span>Forward RANK-NKPC GDP</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>Adaptive Keynesian GDP</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--violet)"></span>Austrian Cantillon Wedge</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <h3 style="margin:2px 6px 6px;font-size:0.9rem;">Annualized CPI Inflation Trajectory (%)</h3>
+            <svg class="chart" id="chart-sim-cpi" viewBox="0 0 540 260"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>Austrian CPI</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--cyan)"></span>Forward RANK-NKPC CPI (Symmetric Reset)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>Adaptive Keynesian CPI (85% Inertia)</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout" id="sim-summary-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: METHODS & REVIEWER #2 AUDIT -->
+    <section class="tab-panel" id="tab-methods">
+      <div class="card">
+        <h2>Provenance, Independent Reviewer #2 Hardening Changelog &amp; Explicit Boundaries</h2>
+        <ul>
+          <li><strong>100% Real Public Data:</strong> Harvested programmatically via <code>scripts/01_harvest_public_macro_data.py</code> from JST Macrohistory R6, World Bank WDI v2 (excluding regional aggregates), IMF WEO:2025-04 via DBnomics (strictly capped to realized actuals 1980&ndash;2024), V-Dem v14, Maddison Project Database, Argentina <code>datos.gob.ar</code> (INDEC/MECON), and BCRA API v4.0, cryptographically hashed in <code>SHA256SUMS.txt</code>.</li>
+          <li><strong>Upstream Data Bug Caught &amp; Locked (v1.0):</strong> Replaced mismatched Argentina series <code>378.9_RESULTADO_017_0_M_18_90</code> with exact IMIG sibling <code>452.3_RESULTADO_ERO_0_M_20_25</code>, restoring strict <code>Financial &le; Primary</code> accounting (<code>28/33</code> financial vs. <code>30/33</code> primary surplus months).</li>
+          <li><strong>Independent Reviewer #2 Hardening (v1.0 &rarr; v2.0):</strong>
+            <ol>
+              <li><em>Contiguous War-Free Panel (Module 02):</em> Computed all <code>.diff()</code>/<code>.shift()</code> transforms on contiguous annual grids before masking WWI, WWII, and Spanish Civil War (<code>ESP 1936&ndash;39</code>) windows across <code>[t&minus;1, t+h]</code>, eliminating 144 war-jump artifacts, cutting the LP-IV CPI price puzzle by 74% (<code>&minus;2.78%&rarr;&minus;0.72%</code>), revealing Pure-Fiat exclusivity of the Cantillon wedge (<code>+5.78%, AR p=2.2&times;10<sup>&minus;5</sup></code> vs. Gold <code>p=0.96</code>), and suppressing weak-IV Year-FE 2SLS estimates (<code>F=1.8&ndash;3.0</code>).</li>
+              <li><em>Year-Synchronized Crisis Permutations:</em> Replaced country-independent row shuffling with year-synchronized block permutations, properly reclassifying <code>fiscal_debt_buildup</code> as null (<code>p<sub>sync</sub>=0.327</code>).</li>
+              <li><em>Primary-Balance Sargent&ndash;Wallace + Formal Interaction:</em> Switched baseline from overall to primary deficit (eliminating nominal-interest reverse causality) with fixed country-level median RoL (<code>0.521</code>), confirming a statistically significant <code>prim_def &times; high_rol</code> interaction (<code>&beta;=&minus;0.196, p=0.034</code>).</li>
+              <li><em>Strict Pre-Block Armey Retraction:</em> Replaced in-block <code>year == block5</code> lag with strict pre-block <code>year == block5 &minus; 1</code> (and prior 5-yr block mean), overturning the Armey inverted-U to <strong>NULL (<code>p=0.444</code> YFE; <code>p=0.352</code> 2WFE)</strong>.</li>
+              <li><em>COVID-2021 Consolidation Retraction:</em> Exposed that <code>40/144</code> High-Income EB episodes fell in 2021; pre-COVID (<code>1985&ndash;2019</code>) flips EB vs. TB to <strong>NULL (<code>+8.93%</code> vs <code>+9.31%, p=0.534</code>)</strong>.</li>
+              <li><em>Fair 3-Model Simulator &amp; Python&ndash;JS Parity:</em> Removed the <code>1.15&times;</code> NK penalty and free Austrian crowding-in boom; separated Forward RANK-NKPC from Backward Adaptive Keynesian; verified exact Python&ndash;JS parity via automated Node/pytest checks.</li>
+            </ol>
+          </li>
+          <li><strong>Explicit Research Boundaries:</strong> <code>JSTtrilemmaIV</code> identifies LATEs in fixed-FX pegs; IMF WEO consolidations reflect realized macro ratios rather than narrative announcements (Guajardo&ndash;Leigh&ndash;Pescatori 2014); Argentina <code>RIPTE</code> tracks formal wages only and cash IMIG excludes Treasury capitalized debt accrual (<code>LECAPs/LEFIs</code>); Module 05 is a stylized scenario model (not a micro-founded HANK/BGG DSGE). Open research/educational software only &mdash; never investment, financial, or policy advice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Open Science Lab &middot; <a href="https://github.com/estevecastells/science/tree/main/12-austrian-monetary-audit">12-austrian-monetary-audit (v2.0)</a> &middot; MIT License &middot; All charts render locally from verified <code>data.json</code>.
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    let DATA = null;
+    let lpMode = "cant";
+    let showPreBlockArmey = true;
+    let arView = "inflation";
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, text) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    function clearSvg(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+    function fmtP(p) {
+      if (p === null || p === undefined || Number.isNaN(p)) return "n/a";
+      if (p < 0.001) return p.toExponential(1);
+      if (p < 0.01) return p.toFixed(4);
+      return p.toFixed(3);
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function setupTabs() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+    }
+
+    function drawAxes(svg, W, H, pad, xMin, xMax, yMin, yMax, xTicks, yTicks, xFmt, yFmt) {
+      const gx = (v) => pad.l + ((v - xMin) / (xMax - xMin || 1)) * (W - pad.l - pad.r);
+      const gy = (v) => H - pad.b - ((v - yMin) / (yMax - yMin || 1)) * (H - pad.t - pad.b);
+
+      yTicks.forEach((yv) => {
+        const y = gy(yv);
+        svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: "#1f2d4a", "stroke-dasharray": "3,3" }));
+        svg.appendChild(el("text", { x: pad.l - 7, y: y + 3, fill: "#94a3b8", "font-size": 10, "text-anchor": "end" }, yFmt(yv)));
+      });
+      if (yMin < 0 && yMax > 0) {
+        const y0 = gy(0);
+        svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y0, y2: y0, stroke: "#64748b", "stroke-width": 1.2 }));
+      }
+      xTicks.forEach((xv) => {
+        const x = gx(xv);
+        svg.appendChild(el("text", { x: x, y: H - pad.b + 16, fill: "#94a3b8", "font-size": 10, "text-anchor": "middle" }, xFmt(xv)));
+      });
+      svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: H - pad.b, y2: H - pad.b, stroke: "#334155" }));
+      svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: H - pad.b, stroke: "#334155" }));
+      return { gx, gy };
+    }
+
+    function renderRegimesTable() {
+      const tbody = document.querySelector("#tbl-regimes tbody");
+      tbody.innerHTML = "";
+      DATA.module02_jst.monetary_regimes.regimes.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${esc(r.regime)}</strong></td><td>${r.n_country_years}</td><td><code>${r.cpi_median_pct.toFixed(2)}%</code></td><td>${r.share_deflation_lt0_pct.toFixed(1)}%</td><td>${r.rgdp_growth_mean_pct.toFixed(2)}% (${r.rgdp_growth_sd_pct.toFixed(2)})</td><td>${r.crisis_per_100_cy.toFixed(2)} (${r.crisis_count}/${r.crisis_n_valid})</td><td>${r.credit_gdp_median_pct.toFixed(1)}%</td><td>${r.debt_gdp_median_pct.toFixed(1)}%</td><td><code>${r.cantillon_hp_wage_drift_pct_yr >= 0 ? "+" : ""}${r.cantillon_hp_wage_drift_pct_yr.toFixed(2)}%/yr</code></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderQuadrantsTable() {
+      const tbody = document.querySelector("#tbl-quadrants tbody");
+      tbody.innerHTML = "";
+      DATA.module03_global.state_size_vs_institutions.quadrants_1990_2024.groups.forEach((g) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${esc(g.quadrant)}</strong></td><td>${g.n_countries}</td><td><code>${g.mean_gov_exp_gdp.toFixed(1)}%</code></td><td><code>${g.mean_rule_of_law.toFixed(2)}</code></td><td><code>+${g.mean_conv_adj_growth.toFixed(2)}%/yr</code></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderLpIv() {
+      const svg = document.getElementById("chart-lpiv");
+      clearSvg(svg);
+      const rows = DATA.series.lp_trilemma_iv;
+      const spec = lpMode === "cant"
+        ? [
+            { k: "cantillon_hp_wage", lbl: "Cantillon Wedge (House − Wage %)", col: "#a78bfa" },
+            { k: "real_hp", lbl: "Real House Prices (%)", col: "#f59e0b" },
+            { k: "real_wage", lbl: "Real Wages (%)", col: "#f43f5e" },
+          ]
+        : [
+            { k: "credit_gdp", lbl: "Bank Credit / GDP (pp)", col: "#14b8a6" },
+            { k: "rgdp", lbl: "Real GDP/cap (%)", col: "#38bdf8" },
+            { k: "iy_pct", lbl: "Investment / GDP (pp)", col: "#f59e0b" },
+          ];
+      const yMin = lpMode === "cant" ? -2.2 : -0.6;
+      const yMax = lpMode === "cant" ? 6.6 : 2.4;
+      const yTicks = lpMode === "cant" ? [-2, 0, 2, 4, 6] : [-0.5, 0, 0.5, 1.0, 1.5, 2.0];
+      const { gx, gy } = drawAxes(svg, 560, 300, { l: 48, r: 18, t: 18, b: 34 }, 0, 5, yMin, yMax, [0, 1, 2, 3, 4, 5], yTicks, (v) => "Y" + v, (v) => v.toFixed(1));
+
+      const tip = document.getElementById("tip-lpiv");
+      spec.forEach((s) => {
+        const sub = rows.filter((r) => r.outcome === s.k).sort((a, b) => a.horizon_yr - b.horizon_yr);
+        const pts = [{ h: 0, v: 0, lo: 0, hi: 0, p: 1, f: null }, ...sub.map((r) => ({ h: r.horizon_yr, v: r.irf_minus1pp_rate_2sls, lo: r.ci95_lo, hi: r.ci95_hi, p: r.p_2sls_t, f: r.first_stage_f }))];
+        const polyPts = pts.map((p) => `${gx(p.h)},${gy(p.hi)}`).concat(pts.slice().reverse().map((p) => `${gx(p.h)},${gy(p.lo)}`)).join(" ");
+        svg.appendChild(el("polygon", { points: polyPts, fill: s.col, "fill-opacity": 0.14 }));
+        const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${gx(p.h)},${gy(p.v)}`).join(" ");
+        svg.appendChild(el("path", { d, fill: "none", stroke: s.col, "stroke-width": 2.4 }));
+        pts.forEach((p) => {
+          const c = el("circle", { cx: gx(p.h), cy: gy(p.v), r: 4.5, fill: s.col, stroke: "#080d1a", "stroke-width": 1.2, style: "cursor:pointer" });
+          c.addEventListener("mouseenter", () => {
+            tip.style.display = "block";
+            const fStr = p.f ? `<br/>Subsample F = <code>${p.f.toFixed(1)}</code>` : "";
+            tip.innerHTML = `<strong>${s.lbl}</strong><br/>Horizon: Year ${p.h}<br/>2SLS: <code>${p.v >= 0 ? "+" : ""}${p.v.toFixed(2)}</code> [${p.lo.toFixed(2)}, ${p.hi.toFixed(2)}]<br/>p<sub>t(G&minus;1)</sub> = <code>${fmtP(p.p)}</code>${fStr}`;
+            tip.style.left = Math.min(gx(p.h) + 12, 300) + "px";
+            tip.style.top = Math.max(gy(p.v) - 40, 10) + "px";
+          });
+          c.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+          svg.appendChild(c);
+        });
+      });
+
+      document.getElementById("legend-lpiv").innerHTML = spec.map((s) => `<span class="legend-item"><span class="swatch" style="background:${s.col}"></span>${s.lbl}</span>`).join("");
+      const era = DATA.module02_jst.cantillon_and_lp.lp_trilemma_iv_by_era_h4;
+      const yfe = DATA.module02_jst.cantillon_and_lp.lp_trilemma_iv_year_fe_h4;
+      const pfC = era.pure_fiat_1972_2020.cantillon_hp_wage;
+      const gsC = era.gold_standard_1870_1913.cantillon_hp_wage;
+      const bwC = era.bretton_woods_1946_1971.cantillon_hp_wage;
+      document.getElementById("lpiv-yfe-note").innerHTML =
+        `<strong>By-Era Exclusivity (h=4y):</strong> Pure Fiat <code>+${pfC.beta_minus1pp_2sls.toFixed(2)}%</code> (<code>F=${pfC.first_stage_f.toFixed(1)}, AR p=${fmtP(pfC.p_anderson_rubin_rf_t)}</code>) vs. Gold Std <code>+${gsC.beta_minus1pp_2sls.toFixed(2)}%</code> (<code>AR p=${gsC.p_anderson_rubin_rf_t.toFixed(2)}</code>, null) &amp; Bretton Woods <code>${bwC.beta_minus1pp_2sls.toFixed(2)}%</code> (<code>AR p=${bwC.p_anderson_rubin_rf_t.toFixed(2)}</code>, null).<br/>` +
+        `<strong>Year-FE Weak-IV Audit:</strong> Adding Year FE collapses first-stage <code>F=${yfe.cantillon_hp_wage.first_stage_f.toFixed(2)}&ndash;${yfe.credit_gdp.first_stage_f.toFixed(2)}</code> (2SLS suppressed); Anderson&ndash;Rubin reduced-form: Credit/GDP <code>p=${yfe.credit_gdp.p_anderson_rubin_rf_t.toFixed(3)}</code>, Cantillon <code>p=${yfe.cantillon_hp_wage.p_anderson_rubin_rf_t.toFixed(2)}</code>, CPI <code>p=${yfe.cpi.p_anderson_rubin_rf_t.toFixed(2)}</code>.`;
+    }
+
+    function renderAuroc() {
+      const svg = document.getElementById("chart-auroc");
+      clearSvg(svg);
+      const cv = DATA.module02_jst.walkforward_crisis_cv.individual_models;
+      const items = [
+        { k: "abct_credit_only", lbl: "ABCT: 5y Credit/GDP", col: "#14b8a6" },
+        { k: "combined_credit_rate", lbl: "ABCT: Credit + Rate Gap", col: "#38bdf8" },
+        { k: "abct_full_malinvestment", lbl: "ABCT Full Malinvestment", col: "#0ea5e9" },
+        { k: "monetarist_broad_money", lbl: "Broad Money / GDP 5y", col: "#f59e0b" },
+        { k: "abct_mortgage_vs_bus", lbl: "Mortgage + Business Credit", col: "#a78bfa" },
+        { k: "fiscal_debt_buildup", lbl: "Public Debt / GDP 5y", col: "#64748b" },
+        { k: "neg_ctrl_population", lbl: "Neg. Control: Pop. Growth", col: "#f43f5e" },
+      ];
+      const pad = { l: 170, r: 96, t: 16, b: 30 };
+      const W = 560, H = 300;
+      const gx = (v) => pad.l + ((v - 0.25) / 0.72) * (W - pad.l - pad.r);
+      [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].forEach((xv) => {
+        const x = gx(xv);
+        svg.appendChild(el("line", { x1: x, x2: x, y1: pad.t, y2: H - pad.b, stroke: xv === 0.5 ? "#f59e0b" : "#1f2d4a", "stroke-dasharray": xv === 0.5 ? "4,3" : "2,3", "stroke-width": xv === 0.5 ? 1.4 : 0.8 }));
+        svg.appendChild(el("text", { x, y: H - 10, fill: "#94a3b8", "font-size": 10, "text-anchor": "middle" }, xv.toFixed(1)));
+      });
+      const step = (H - pad.t - pad.b) / items.length;
+      items.forEach((it, idx) => {
+        const v = cv[it.k];
+        const cy = pad.t + idx * step + step / 2;
+        const x0 = gx(0.25);
+        const xv = gx(v.oos_auroc);
+        svg.appendChild(el("text", { x: pad.l - 8, y: cy + 3.5, fill: "#e2e8f0", "font-size": 10.1, "text-anchor": "end", "font-weight": 600 }, it.lbl));
+        svg.appendChild(el("rect", { x: x0, y: cy - 10, width: Math.max(2, xv - x0), height: 20, rx: 4, fill: it.col, "fill-opacity": 0.82 }));
+        const xlo = gx(v.ci95_year_cluster[0]), xhi = gx(v.ci95_year_cluster[1]);
+        svg.appendChild(el("line", { x1: xlo, x2: xhi, y1: cy, y2: cy, stroke: "#f8fafc", "stroke-width": 1.6 }));
+        svg.appendChild(el("line", { x1: xlo, x2: xlo, y1: cy - 4, y2: cy + 4, stroke: "#f8fafc", "stroke-width": 1.4 }));
+        svg.appendChild(el("line", { x1: xhi, x2: xhi, y1: cy - 4, y2: cy + 4, stroke: "#f8fafc", "stroke-width": 1.4 }));
+        svg.appendChild(el("text", { x: xhi + 5, y: cy + 3.5, fill: "#f8fafc", "font-size": 9.4, "font-weight": 700 }, `${v.oos_auroc.toFixed(3)} (p=${v.p_perm_sync_two_sided.toFixed(3)})`));
+      });
+    }
+
+    function renderFriedman() {
+      const svg = document.getElementById("chart-friedman");
+      clearSvg(svg);
+      const q = (document.getElementById("search-friedman").value || "").trim().toLowerCase();
+      const incF = document.getElementById("filter-income").value;
+      const rows = DATA.series.friedman_longrun.filter((r) => incF === "ALL" || r.income_level === incF);
+      const { gx, gy } = drawAxes(svg, 560, 320, { l: 48, r: 18, t: 16, b: 36 }, -4, 72, -4, 72, [0, 15, 30, 45, 60], [0, 15, 30, 45, 60], (v) => v + "%", (v) => v + "%");
+
+      svg.appendChild(el("line", { x1: gx(-2), y1: gy(-2), x2: gx(70), y2: gy(70), stroke: "#64748b", "stroke-dasharray": "4,4", "stroke-width": 1.2 }));
+      const slope = DATA.module03_global.friedman_monetary_law.horizons.long_run_1980_2024.slope_beta;
+      const allR = DATA.series.friedman_longrun;
+      const mx = allR.reduce((a, b) => a + b.excess_m_lr, 0) / allR.length;
+      const my = allR.reduce((a, b) => a + b.ln_cpi_lr, 0) / allR.length;
+      const b0 = my - slope * mx;
+      svg.appendChild(el("line", { x1: gx(-2), y1: gy(b0 + slope * -2), x2: gx(70), y2: gy(b0 + slope * 70), stroke: "#f59e0b", "stroke-width": 2 }));
+
+      const cols = { "High income": "#38bdf8", "Upper middle income": "#f59e0b", "Lower middle income": "#14b8a6", "Low income": "#f43f5e" };
+      const tip = document.getElementById("tip-friedman");
+      rows.forEach((r) => {
+        const hit = q && (r.country.toLowerCase().includes(q) || r.iso3.toLowerCase().includes(q));
+        const rad = hit ? 7.5 : 4.2;
+        const c = el("circle", {
+          cx: gx(r.excess_m_lr), cy: gy(r.ln_cpi_lr), r: rad,
+          fill: hit ? "#ffffff" : (cols[r.income_level] || "#94a3b8"),
+          stroke: hit ? "#f43f5e" : "#080d1a",
+          "stroke-width": hit ? 2.4 : 0.7,
+          "fill-opacity": q && !hit ? 0.25 : 0.85,
+          style: "cursor:pointer",
+        });
+        c.addEventListener("mouseenter", () => {
+          tip.style.display = "block";
+          tip.innerHTML = `<strong>${esc(r.country)} (${esc(r.iso3)})</strong><br/>${esc(r.income_level)} (${r.n_yrs} yrs)<br/>Excess Money (&Delta;m&minus;&Delta;y): <code>${r.excess_m_lr.toFixed(2)}%</code><br/>Log CPI: <code>${r.ln_cpi_lr.toFixed(2)}%</code>`;
+          tip.style.left = Math.min(gx(r.excess_m_lr) + 12, 300) + "px";
+          tip.style.top = Math.max(gy(r.ln_cpi_lr) - 42, 10) + "px";
+        });
+        c.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        svg.appendChild(c);
+        if (hit || ["ARG", "BRA", "TUR", "USA", "CHE", "JPN"].includes(r.iso3)) {
+          svg.appendChild(el("text", { x: gx(r.excess_m_lr) + 7, y: gy(r.ln_cpi_lr) + 3, fill: hit ? "#fcd34d" : "#e2e8f0", "font-size": hit ? 11 : 9, "font-weight": 700 }, r.iso3));
+        }
+      });
+    }
+
+    function renderArmey() {
+      const svg = document.getElementById("chart-armey");
+      clearSvg(svg);
+      const q = (document.getElementById("search-armey").value || "").trim().toLowerCase();
+      const rows = DATA.series.state_size_countries;
+      const { gx, gy } = drawAxes(svg, 560, 320, { l: 48, r: 18, t: 16, b: 36 }, 8, 64, -1.5, 6.2, [10, 20, 30, 40, 50, 60], [-1, 0, 1, 2, 3, 4, 5, 6], (v) => v + "%", (v) => v + "%");
+
+      const st = DATA.module03_global.state_size_vs_institutions;
+      const aq = showPreBlockArmey ? st.armey_quadratic_strict_preblock_t0m1_yfe : st.armey_quadratic_contemp_yfe;
+      const b1 = showPreBlockArmey ? aq.pre_block_gov_exp.beta : aq.gov_exp_gdp.beta;
+      const b2 = showPreBlockArmey ? aq.pre_gov_sq.beta : aq.gov_exp_sq.beta;
+      const meanRaw = rows.reduce((a, r) => a + (b1 * r.gov_exp_gdp + b2 * r.gov_exp_gdp * r.gov_exp_gdp), 0) / rows.length;
+      const meanY = rows.reduce((a, r) => a + r.conv_adj_growth, 0) / rows.length;
+      let d = "";
+      for (let x = 10; x <= 62; x += 1) {
+        const y = b1 * x + b2 * x * x - meanRaw + meanY;
+        d += `${x === 10 ? "M" : "L"}${gx(x)},${gy(y)}`;
+      }
+      svg.appendChild(el("path", { d, fill: "none", stroke: showPreBlockArmey ? "#94a3b8" : "#f43f5e", "stroke-width": 2.5, "stroke-dasharray": showPreBlockArmey ? "6,4" : "" }));
+      if (!showPreBlockArmey && aq.implied_armey_peak_pct_gdp) {
+        const pk = aq.implied_armey_peak_pct_gdp;
+        svg.appendChild(el("line", { x1: gx(pk), x2: gx(pk), y1: 16, y2: 284, stroke: "#f43f5e", "stroke-dasharray": "4,3", "stroke-width": 1.1 }));
+      }
+
+      const tip = document.getElementById("tip-armey");
+      rows.forEach((r) => {
+        const hit = q && (r.country.toLowerCase().includes(q) || r.iso3.toLowerCase().includes(q));
+        const col = r.rule_of_law >= 0.7 ? "#14b8a6" : (r.rule_of_law >= 0.4 ? "#38bdf8" : "#f43f5e");
+        const c = el("circle", {
+          cx: gx(r.gov_exp_gdp), cy: gy(r.conv_adj_growth), r: hit ? 7.5 : 4.2,
+          fill: hit ? "#ffffff" : col, stroke: hit ? "#f59e0b" : "#080d1a",
+          "stroke-width": hit ? 2.4 : 0.7, "fill-opacity": q && !hit ? 0.22 : 0.84, style: "cursor:pointer",
+        });
+        c.addEventListener("mouseenter", () => {
+          tip.style.display = "block";
+          tip.innerHTML = `<strong>${esc(r.country)} (${esc(r.iso3)})</strong><br/>Gov. Exp.: <code>${r.gov_exp_gdp.toFixed(1)}% GDP</code><br/>Rule of Law: <code>${r.rule_of_law.toFixed(2)}</code><br/>Conv-adj Growth: <code>${r.conv_adj_growth.toFixed(2)}%/yr</code>`;
+          tip.style.left = Math.min(gx(r.gov_exp_gdp) + 12, 300) + "px";
+          tip.style.top = Math.max(gy(r.conv_adj_growth) - 42, 10) + "px";
+        });
+        c.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        svg.appendChild(c);
+        if (hit || ["SGP", "IRL", "CHE", "USA", "ESP", "SWE", "ARG"].includes(r.iso3)) {
+          svg.appendChild(el("text", { x: gx(r.gov_exp_gdp) + 6, y: gy(r.conv_adj_growth) + 3, fill: hit ? "#fcd34d" : "#e2e8f0", "font-size": hit ? 11 : 9, "font-weight": 700 }, r.iso3));
+        }
+      });
+    }
+
+    function renderArgentina() {
+      const svg = document.getElementById("chart-argentina");
+      clearSvg(svg);
+      const startM = document.getElementById("ar-start-year").value;
+      const rows = DATA.series.argentina_monthly.filter((r) => r.month >= startM);
+      const W = 1120, H = 340, pad = { l: 56, r: 24, t: 20, b: 36 };
+
+      const configs = {
+        inflation: {
+          yMin: 0, yMax: 30, yTicks: [0, 5, 10, 15, 20, 25, 30], yFmt: (v) => v + "%",
+          series: [
+            { k: "bcra_cpi_mom", lbl: "Headline CPI MoM (%)", col: "#f43f5e" },
+            { k: "ipc_nucleo_mom_pct", lbl: "Core CPI (Núcleo) MoM (%)", col: "#38bdf8" },
+            { k: "ipc_regulados_mom_pct", lbl: "Regulated Prices MoM (%)", col: "#f59e0b" },
+          ],
+        },
+        fiscal_mon: {
+          yMin: 0, yMax: 240, yTicks: [0, 50, 100, 150, 200], yFmt: (v) => String(v),
+          series: [
+            { k: "base_real_nov23_idx", lbl: "Real Narrow Monetary Base (Nov-23=100)", col: "#f59e0b" },
+            { k: "broad_liab_real_nov23_idx", lbl: "Real BCRA Base+LELIQ+Pases excl. Treasury LEFI (Nov-23=100)", col: "#14b8a6" },
+          ],
+        },
+        real: {
+          yMin: 68, yMax: 210, yTicks: [75, 100, 125, 150, 175, 200], yFmt: (v) => String(v),
+          series: [
+            { k: "emae_idx_nov23", lbl: "EMAE Real Activity SA (Nov-23=100)", col: "#38bdf8" },
+            { k: "real_ripte_idx_nov23", lbl: "Real Formal Wages RIPTE (Nov-23=100)", col: "#f43f5e" },
+            { k: "real_priv_credit_idx_nov23", lbl: "Real Private Bank Credit (Nov-23=100)", col: "#14b8a6" },
+          ],
+        },
+        fx: {
+          yMin: 65, yMax: 142, yTicks: [70, 85, 100, 115, 130], yFmt: (v) => String(v),
+          series: [
+            { k: "itcrm_multilateral", lbl: "ITCRM Multilateral Real FX (Peak 132.8 Jan-24; ends Dec-25)", col: "#f59e0b" },
+          ],
+        },
+      };
+      const cfg = configs[arView];
+      const n = rows.length;
+      const xTicks = [];
+      for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 8))) xTicks.push(i);
+      const { gx, gy } = drawAxes(svg, W, H, pad, 0, Math.max(1, n - 1), cfg.yMin, cfg.yMax, xTicks, cfg.yTicks, (i) => rows[Math.min(n - 1, Math.round(i))].month, cfg.yFmt);
+
+      const idxShock = rows.findIndex((r) => r.month === "2023-12");
+      if (idxShock >= 0) {
+        const xs = gx(idxShock);
+        svg.appendChild(el("line", { x1: xs, x2: xs, y1: pad.t, y2: H - pad.b, stroke: "#f8fafc", "stroke-dasharray": "5,4", "stroke-width": 1.3 }));
+        svg.appendChild(el("text", { x: xs + 6, y: pad.t + 12, fill: "#fcd34d", "font-size": 10.5, "font-weight": 700 }, "Dec 2023 Regime Shift"));
+      }
+      if (arView === "fiscal_mon") {
+        const idxLefi = rows.findIndex((r) => r.month === "2024-07");
+        if (idxLefi >= 0) {
+          const xl = gx(idxLefi);
+          svg.appendChild(el("line", { x1: xl, x2: xl, y1: pad.t, y2: H - pad.b, stroke: "#a78bfa", "stroke-dasharray": "3,3", "stroke-width": 1.2 }));
+          svg.appendChild(el("text", { x: xl + 6, y: pad.t + 26, fill: "#c4b5fd", "font-size": 10, "font-weight": 700 }, "Jul-24 Pases→Treasury LEFI"));
+        }
+      }
+      if (arView === "real" || arView === "fiscal_mon" || arView === "fx") {
+        const y100 = gy(100);
+        svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y100, y2: y100, stroke: "#64748b", "stroke-dasharray": "3,3" }));
+      }
+
+      const tip = document.getElementById("tip-argentina");
+      cfg.series.forEach((s) => {
+        let d = "";
+        let open = false;
+        rows.forEach((r, i) => {
+          const v = r[s.k];
+          if (v === null || v === undefined) { open = false; return; }
+          d += `${open ? "L" : "M"}${gx(i)},${gy(v)}`;
+          open = true;
+        });
+        svg.appendChild(el("path", { d, fill: "none", stroke: s.col, "stroke-width": 2.4 }));
+      });
+
+      rows.forEach((r, i) => {
+        const bw = (W - pad.l - pad.r) / Math.max(1, n);
+        const rect = el("rect", { x: gx(i) - bw / 2, y: pad.t, width: Math.max(4, bw), height: H - pad.t - pad.b, fill: "transparent", style: "cursor:crosshair" });
+        rect.addEventListener("mouseenter", () => {
+          tip.style.display = "block";
+          const lines = [`<strong>${esc(r.month)}</strong>`];
+          cfg.series.forEach((s) => {
+            if (r[s.k] !== null && r[s.k] !== undefined) lines.push(`${s.lbl.split("(")[0].trim()}: <code>${Number(r[s.k]).toFixed(1)}</code>`);
+          });
+          if (r.bcra_cpi_yoy !== null && r.bcra_cpi_yoy !== undefined && arView === "inflation") {
+            lines.push(`CPI YoY: <code>${r.bcra_cpi_yoy.toFixed(1)}%</code>`);
+          }
+          if (r.fiscal_primary_real_nov23_ars_b !== null && r.fiscal_primary_real_nov23_ars_b !== undefined) {
+            lines.push(`Real Primary Bal.: <code>${r.fiscal_primary_real_nov23_ars_b >= 0 ? "+" : ""}${r.fiscal_primary_real_nov23_ars_b.toFixed(0)}B</code>`);
+          }
+          if (r.bcra_rem_12m_exp !== null && r.bcra_rem_12m_exp !== undefined) {
+            lines.push(`REM 12m Exp.: <code>${r.bcra_rem_12m_exp.toFixed(1)}%</code>`);
+          }
+          tip.innerHTML = lines.join("<br/>");
+          tip.style.left = Math.min(gx(i) + 14, W - 270) + "px";
+          tip.style.top = "18px";
+        });
+        rect.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        svg.appendChild(rect);
+      });
+
+      document.getElementById("legend-argentina").innerHTML = cfg.series.map((s) => `<span class="legend-item"><span class="swatch" style="background:${s.col}"></span>${s.lbl}</span>`).join("");
+    }
+
+    function renderMaddison() {
+      const svg = document.getElementById("chart-maddison");
+      clearSvg(svg);
+      const rows = DATA.series.maddison_peers;
+      const peers = [
+        { iso: "ARG", lbl: "Argentina", col: "#f43f5e", w: 2.8 },
+        { iso: "USA", lbl: "USA", col: "#38bdf8", w: 1.8 },
+        { iso: "AUS", lbl: "Australia", col: "#14b8a6", w: 1.8 },
+        { iso: "ESP", lbl: "Spain", col: "#f59e0b", w: 2.0 },
+        { iso: "CHL", lbl: "Chile", col: "#a78bfa", w: 1.6 },
+      ];
+      const { gx, gy } = drawAxes(svg, 540, 260, { l: 50, r: 16, t: 14, b: 30 }, 1890, 2022, 0, 62000, [1900, 1930, 1960, 1990, 2020], [0, 15000, 30000, 45000, 60000], (v) => String(v), (v) => "$" + (v / 1000) + "k");
+      peers.forEach((p) => {
+        const s = rows.filter((r) => r.iso3 === p.iso).sort((a, b) => a.year - b.year);
+        const d = s.map((r, i) => `${i === 0 ? "M" : "L"}${gx(r.year)},${gy(r.gdp_pc_maddison)}`).join(" ");
+        svg.appendChild(el("path", { d, fill: "none", stroke: p.col, "stroke-width": p.w }));
+      });
+      document.getElementById("legend-maddison").innerHTML = peers.map((p) => `<span class="legend-item"><span class="swatch" style="background:${p.col}"></span>${p.lbl}</span>`).join("");
+    }
+
+    // Exact bit-for-bit JavaScript port of scripts/05_austrian_vs_nk_structural_simulator.py (v2.0 De-Rigged)
+    function simulateThreeModels(params, anchors) {
+      const T = 41;
+      const cred_q = anchors.jst_lpiv_credit_4y_per_1pp_cut / 5.0;
+      const hp_q = anchors.jst_lpiv_real_hp_4y_per_1pp_cut / 9.5;
+      const wage_q = Math.abs(anchors.jst_lpiv_real_wage_4y_per_1pp_cut) / 9.5;
+      const kappa_m = 0.24 * anchors.friedman_lr_money_cpi_slope;
+      const w_fwd = anchors.ar_nested_rem_expectation_weight;
+
+      const au_y = new Array(T).fill(0), au_cpi = new Array(T).fill(params.initCpi), au_pie = new Array(T).fill(params.initCpi);
+      const au_cred = new Array(T).fill(0), au_mal = new Array(T).fill(0), au_hp = new Array(T).fill(0);
+      const au_w = new Array(T).fill(0), au_cant = new Array(T).fill(0), au_m = new Array(T).fill(params.initCpi > 20.0 ? params.initCpi : 2.0);
+      const nk_y = new Array(T).fill(0), nk_cpi = new Array(T).fill(params.initCpi), nk_pie = new Array(T).fill(params.initCpi);
+      const ak_y = new Array(T).fill(0), ak_cpi = new Array(T).fill(params.initCpi), ak_pie = new Array(T).fill(params.initCpi);
+
+      for (let t = 1; t < T; t++) {
+        const r_g = (t <= params.rateDur) ? params.rateVal : 0.0;
+        const f_i = (t <= params.fiscDur) ? params.fiscVal : 0.0;
+        const f_prev = (t > 1 && (t - 1) <= params.fiscDur) ? params.fiscVal : 0.0;
+        const df_i = f_i - f_prev;
+        const s_s = (t <= 2) ? params.supVal : 0.0;
+
+        let d_cred, monetized_m;
+        if (params.hardCap) {
+          d_cred = Math.max(-0.4 * au_cred[t - 1], -0.15 * r_g);
+          monetized_m = 0.0;
+        } else {
+          d_cred = 0.65 * (-r_g) * cred_q * 4.0 - 0.10 * au_cred[t - 1];
+          monetized_m = params.monVal * Math.max(f_i, 0.0) * 6.5;
+        }
+        au_cred[t] = au_cred[t - 1] + d_cred;
+
+        let target_m;
+        if (params.initCpi > 20.0) {
+          if (params.monVal === 0.0) {
+            target_m = 18.0 * Math.exp(-0.28 * t) + 3.0;
+          } else {
+            target_m = params.initCpi * params.monVal * 2.1 * Math.exp(-0.075 * t) + 10.0;
+          }
+        } else {
+          target_m = Math.max(0.0, 2.0 + monetized_m + 3.2 * Math.max(-r_g, 0.0) - (params.hardCap ? 1.8 : 0.0));
+        }
+        au_m[t] = 0.45 * au_m[t - 1] + 0.55 * target_m;
+
+        // 1. Austrian Capital-Structure + Cantillon
+        const build = Math.max(0.0, -r_g) * 0.55 + Math.max(0.0, d_cred) * 0.45;
+        const liq_trig = (r_g >= -0.05 || au_mal[t - 1] > 4.5) ? 1.0 : 0.15;
+        const liq = liq_trig * 0.24 * au_mal[t - 1];
+        au_mal[t] = Math.max(0.0, au_mal[t - 1] + build - liq);
+        au_y[t] = 0.64 * au_y[t - 1] - 0.42 * r_g - 0.78 * liq + 0.50 * df_i + s_s;
+
+        if (params.credReset > 0.0 && t === 1) {
+          au_pie[t] = au_pie[t - 1] * (1.0 - params.credReset) + target_m * params.credReset;
+        } else {
+          au_pie[t] = (1.0 - w_fwd) * au_cpi[t - 1] + w_fwd * au_m[t];
+        }
+        au_cpi[t] = Math.max(-4.0, (1.0 - kappa_m) * au_pie[t] + kappa_m * (anchors.friedman_lr_money_cpi_slope * au_m[t]) + 0.12 * au_y[t] - 0.35 * s_s);
+        au_hp[t] = 0.86 * au_hp[t - 1] + hp_q * (-r_g) + 0.52 * d_cred - 0.55 * liq + 0.18 * s_s;
+        const infl_surp = Math.max(0.0, au_cpi[t] - au_pie[t - 1]);
+        au_w[t] = 0.84 * au_w[t - 1] - wage_q * Math.max(-r_g, 0.0) - 0.12 * infl_surp + 0.09 * Math.max(au_y[t], -4.0) + 0.45 * s_s;
+        au_cant[t] = au_hp[t] - au_w[t];
+
+        // 2. Forward-Looking RANK-NKPC (Symmetric credibility reset, zero 1.15x penalty)
+        const r_nk = params.hardCap ? 0.0 : (r_g !== 0.0 ? r_g : Math.max(-3.0, Math.min(4.0, 0.5 * (nk_cpi[t - 1] - target_m) * 0.05 + 0.25 * nk_y[t - 1])));
+        nk_y[t] = 0.66 * nk_y[t - 1] - 0.45 * r_nk + 0.80 * df_i + s_s;
+        if (params.credReset > 0.0 && t === 1) {
+          nk_pie[t] = nk_pie[t - 1] * (1.0 - params.credReset) + target_m * params.credReset;
+        } else {
+          nk_pie[t] = (1.0 - w_fwd) * nk_cpi[t - 1] + w_fwd * target_m;
+        }
+        nk_cpi[t] = Math.max(-3.0, nk_pie[t] + 0.16 * nk_y[t] - 0.40 * s_s);
+
+        // 3. Backward-Looking Adaptive Keynesian (85% inertia, m_f = 1.15)
+        const r_ak = params.hardCap ? 0.0 : (r_g !== 0.0 ? r_g : Math.max(-3.0, Math.min(4.0, 0.5 * (ak_cpi[t - 1] - target_m) * 0.05 + 0.25 * ak_y[t - 1])));
+        ak_y[t] = 0.68 * ak_y[t - 1] - 0.45 * r_ak + 1.15 * df_i + 0.08 * f_i + s_s;
+        ak_pie[t] = 0.85 * ak_cpi[t - 1] + 0.15 * target_m;
+        ak_cpi[t] = Math.max(-3.0, ak_pie[t] + 0.16 * ak_y[t] - 0.40 * s_s);
+      }
+      return { au_y, au_cpi, au_cant, au_mal, nk_y, nk_cpi, ak_y, ak_cpi };
+    }
+    window.simulateThreeModels = simulateThreeModels;
+
+    function runSimulator() {
+      const anchors = DATA.module05_simulator.active_empirical_anchors;
+      const params = {
+        rateVal: parseFloat(document.getElementById("sl-rate").value),
+        rateDur: parseInt(document.getElementById("sl-rdur").value, 10),
+        fiscVal: parseFloat(document.getElementById("sl-fisc").value),
+        fiscDur: parseInt(document.getElementById("sl-fdur").value, 10),
+        monVal: parseFloat(document.getElementById("sl-mon").value),
+        initCpi: parseFloat(document.getElementById("sl-cpi").value),
+        credReset: parseFloat(document.getElementById("sl-cred").value),
+        supVal: parseFloat(document.getElementById("sl-sup").value),
+        hardCap: document.getElementById("chk-hardmoney").checked,
+      };
+
+      document.getElementById("val-rate").textContent = (params.rateVal >= 0 ? "+" : "") + params.rateVal.toFixed(2) + " pp";
+      document.getElementById("val-rdur").textContent = params.rateDur + "Q";
+      document.getElementById("val-fisc").textContent = (params.fiscVal >= 0 ? "+" : "") + params.fiscVal.toFixed(1) + "%";
+      document.getElementById("val-fdur").textContent = params.fiscDur + "Q";
+      document.getElementById("val-mon").textContent = Math.round(params.monVal * 100) + "%";
+      document.getElementById("val-cpi").textContent = params.initCpi.toFixed(1) + "%";
+      document.getElementById("val-cred").textContent = Math.round(params.credReset * 100) + "%";
+      document.getElementById("val-sup").textContent = (params.supVal >= 0 ? "+" : "") + params.supVal.toFixed(1) + "%";
+
+      const res = simulateThreeModels(params, anchors);
+
+      const sReal = document.getElementById("chart-sim-real");
+      clearSvg(sReal);
+      const allR = [...res.au_y, ...res.nk_y, ...res.ak_y, ...res.au_cant];
+      const rMin = Math.min(-2, Math.floor(Math.min(...allR) - 1));
+      const rMax = Math.max(3, Math.ceil(Math.max(...allR) + 1));
+      const rt = [rMin, Math.round((rMin + rMax) / 2), 0, rMax].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
+      const axR = drawAxes(sReal, 540, 260, { l: 44, r: 16, t: 12, b: 28 }, 0, 40, rMin, rMax, [0, 8, 16, 24, 32, 40], rt, (v) => "Q" + v, (v) => v + "%");
+      [
+        { arr: res.au_y, col: "#f43f5e", dash: "" },
+        { arr: res.nk_y, col: "#38bdf8", dash: "5,3" },
+        { arr: res.ak_y, col: "#f59e0b", dash: "7,3,2,3" },
+        { arr: res.au_cant, col: "#a78bfa", dash: "" },
+      ].forEach((ln) => {
+        const d = ln.arr.map((v, i) => `${i === 0 ? "M" : "L"}${axR.gx(i)},${axR.gy(v)}`).join(" ");
+        sReal.appendChild(el("path", { d, fill: "none", stroke: ln.col, "stroke-width": 2.2, "stroke-dasharray": ln.dash }));
+      });
+
+      const sCpi = document.getElementById("chart-sim-cpi");
+      clearSvg(sCpi);
+      const cMax = Math.max(10, Math.ceil(Math.max(...res.au_cpi, ...res.nk_cpi, ...res.ak_cpi) * 1.08));
+      const cMin = Math.min(0, Math.floor(Math.min(...res.au_cpi, ...res.nk_cpi, ...res.ak_cpi) - 1));
+      const ct = [cMin, Math.round(cMax * 0.33), Math.round(cMax * 0.66), cMax];
+      const axC = drawAxes(sCpi, 540, 260, { l: 44, r: 16, t: 12, b: 28 }, 0, 40, cMin, cMax, [0, 8, 16, 24, 32, 40], ct, (v) => "Q" + v, (v) => v + "%");
+      [
+        { arr: res.au_cpi, col: "#14b8a6", dash: "" },
+        { arr: res.nk_cpi, col: "#38bdf8", dash: "5,3" },
+        { arr: res.ak_cpi, col: "#f59e0b", dash: "7,3,2,3" },
+      ].forEach((ln) => {
+        const d = ln.arr.map((v, i) => `${i === 0 ? "M" : "L"}${axC.gx(i)},${axC.gy(v)}`).join(" ");
+        sCpi.appendChild(el("path", { d, fill: "none", stroke: ln.col, "stroke-width": 2.3, "stroke-dasharray": ln.dash }));
+      });
+
+      document.getElementById("sim-summary-box").innerHTML =
+        `<strong>Live 3-Model Readout:</strong> GDP Trough: Austrian <code>${Math.min(...res.au_y).toFixed(2)}%</code> | Forward RANK-NKPC <code>${Math.min(...res.nk_y).toFixed(2)}%</code> | Adaptive Keynesian <code>${Math.min(...res.ak_y).toFixed(2)}%</code> &middot; ` +
+        `Peak Cantillon Wedge: <code>+${Math.max(...res.au_cant).toFixed(2)}%</code> &middot; ` +
+        `Q12 CPI: Austrian <code>${res.au_cpi[12].toFixed(1)}%</code> | Forward NK <code>${res.nk_cpi[12].toFixed(1)}%</code> | Adaptive K <code>${res.ak_cpi[12].toFixed(1)}%</code>.`;
+    }
+
+    function applyPreset(name) {
+      const presets = {
+        abct:     { rate: -2.0, rdur: 8, fisc: 0.0,  fdur: 8,  mon: 0.0,  cpi: 2.0,   cred: 0.0,  sup: 0.0,  hard: false },
+        shock:    { rate: 0.0,  rdur: 8, fisc: -5.0, fdur: 8,  mon: 0.0,  cpi: 120.0, cred: 0.58, sup: 0.0,  hard: false },
+        gradual:  { rate: 0.0,  rdur: 8, fisc: -1.0, fdur: 20, mon: 0.35, cpi: 120.0, cred: 0.10, sup: 0.0,  hard: false },
+        sw:       { rate: 0.0,  rdur: 8, fisc: 5.0,  fdur: 20, mon: 0.75, cpi: 5.0,   cred: 0.0,  sup: 0.0,  hard: false },
+        hard:     { rate: 0.0,  rdur: 8, fisc: 0.0,  fdur: 8,  mon: 0.0,  cpi: 0.5,   cred: 0.0,  sup: -2.5, hard: true  },
+        fiat_sup: { rate: -2.0, rdur: 6, fisc: 0.0,  fdur: 8,  mon: 0.0,  cpi: 2.5,   cred: 0.0,  sup: -2.5, hard: false },
+      };
+      const p = presets[name];
+      document.getElementById("sl-rate").value = p.rate;
+      document.getElementById("sl-rdur").value = p.rdur;
+      document.getElementById("sl-fisc").value = p.fisc;
+      document.getElementById("sl-fdur").value = p.fdur;
+      document.getElementById("sl-mon").value = p.mon;
+      document.getElementById("sl-cpi").value = p.cpi;
+      document.getElementById("sl-cred").value = p.cred;
+      document.getElementById("sl-sup").value = p.sup;
+      document.getElementById("chk-hardmoney").checked = p.hard;
+      runSimulator();
+    }
+
+    function wireControls() {
+      document.getElementById("lp-btn-cant").addEventListener("click", (e) => {
+        lpMode = "cant";
+        e.target.classList.add("active");
+        document.getElementById("lp-btn-macro").classList.remove("active");
+        renderLpIv();
+      });
+      document.getElementById("lp-btn-macro").addEventListener("click", (e) => {
+        lpMode = "macro";
+        e.target.classList.add("active");
+        document.getElementById("lp-btn-cant").classList.remove("active");
+        renderLpIv();
+      });
+      document.getElementById("search-friedman").addEventListener("input", renderFriedman);
+      document.getElementById("filter-income").addEventListener("change", renderFriedman);
+      document.getElementById("search-armey").addEventListener("input", renderArmey);
+      document.getElementById("armey-lag-toggle").addEventListener("click", (e) => {
+        showPreBlockArmey = !showPreBlockArmey;
+        e.target.classList.toggle("active", showPreBlockArmey);
+        e.target.textContent = showPreBlockArmey
+          ? "Showing: Strict Pre-Block t₀−1 (p=0.44, NULL)"
+          : "Showing: Contemporaneous 5y Panel (Peak 32.6%, p=0.0012)";
+        renderArmey();
+      });
+      document.querySelectorAll(".ar-view-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".ar-view-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          arView = b.dataset.view;
+          renderArgentina();
+        });
+      });
+      document.getElementById("ar-start-year").addEventListener("change", renderArgentina);
+      document.querySelectorAll(".sim-preset").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".sim-preset").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          applyPreset(b.dataset.preset);
+        });
+      });
+      ["sl-rate", "sl-rdur", "sl-fisc", "sl-fdur", "sl-mon", "sl-cpi", "sl-cred", "sl-sup", "chk-hardmoney"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", runSimulator);
+      });
+    }
+
+    setupTabs();
+    fetch("./data.json")
+      .then((r) => r.json())
+      .then((d) => {
+        DATA = d;
+        wireControls();
+        renderRegimesTable();
+        renderQuadrantsTable();
+        renderLpIv();
+        renderAuroc();
+        renderFriedman();
+        renderArmey();
+        renderArgentina();
+        renderMaddison();
+        runSimulator();
+      })
+      .catch((err) => {
+        console.error("Failed loading data.json:", err);
+      });
+  })();
+  </script>
+</body>
+</html>

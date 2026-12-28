@@ -1,0 +1,824 @@
+{
+  "friedman_monetary_law": {
+    "horizons": {
+      "annual_1y": {
+        "n_obs": 7625,
+        "n_countries": 165,
+        "slope_beta": 0.8545,
+        "se_cluster": 0.0346,
+        "p_slope": 1.0184078636982491e-134,
+        "r2": 0.7099,
+        "pearson_r": 0.8425,
+        "spearman_rho": 0.4811
+      },
+      "non_overlapping_5y": {
+        "n_blocks": 1502,
+        "n_countries": 165,
+        "slope_beta": 0.9521,
+        "se_cluster": 0.039,
+        "p_slope": 1.1910494943051563e-131,
+        "r2": 0.8682,
+        "pearson_r": 0.9318,
+        "spearman_rho": 0.7306
+      },
+      "long_run_1980_2024": {
+        "n_countries": 162,
+        "slope_beta": 0.9621,
+        "se_hc3": 0.0365,
+        "p_slope": 2.612708692157922e-153,
+        "r2": 0.9402,
+        "pearson_r": 0.9696,
+        "spearman_rho": 0.9115
+      }
+    },
+    "long_run_nontail_sensitivity": {
+      "lt20_pct": {
+        "n_countries": 136,
+        "slope_beta": 0.8091,
+        "se_hc3": 0.0521,
+        "p_slope": 1.9297760390659125e-54,
+        "r2": 0.7355,
+        "spearman_rho": 0.8526
+      },
+      "lt10_pct": {
+        "n_countries": 105,
+        "slope_beta": 0.5479,
+        "se_hc3": 0.0772,
+        "p_slope": 1.2684961229309399e-12,
+        "r2": 0.4926,
+        "spearman_rho": 0.7573
+      },
+      "lt5_pct": {
+        "n_countries": 69,
+        "slope_beta": 0.1913,
+        "se_hc3": 0.0626,
+        "p_slope": 0.0022460588674319,
+        "r2": 0.2003,
+        "spearman_rho": 0.5325
+      }
+    },
+    "lagged_regime_stratification": [
+      {
+        "prior_regime": "Low (<5% prior CPI)",
+        "n_blocks": 623,
+        "n_countries": 138,
+        "slope_beta": 0.731,
+        "se_cluster": 0.1058,
+        "p_slope": 4.803863538673885e-12,
+        "r2": 0.6978,
+        "pearson_r": 0.8353,
+        "spearman_rho": 0.5377
+      },
+      {
+        "prior_regime": "Moderate (5-15% prior CPI)",
+        "n_blocks": 526,
+        "n_countries": 147,
+        "slope_beta": 0.7879,
+        "se_cluster": 0.0721,
+        "p_slope": 7.857470241070125e-28,
+        "r2": 0.6346,
+        "pearson_r": 0.7966,
+        "spearman_rho": 0.6207
+      },
+      {
+        "prior_regime": "High/Chronic (>=15% prior CPI)",
+        "n_blocks": 176,
+        "n_countries": 72,
+        "slope_beta": 0.9782,
+        "se_cluster": 0.0609,
+        "p_slope": 5.734870649684068e-58,
+        "r2": 0.8839,
+        "pearson_r": 0.9401,
+        "spearman_rho": 0.7956
+      }
+    ],
+    "high_income_qe_era_check": {
+      "subset": "High-income economies 2000-2024 (5-yr blocks)",
+      "n_blocks": 185,
+      "n_countries": 41,
+      "slope_beta": 0.3297,
+      "se_cluster": 0.0691,
+      "p_slope": 1.8233432346348056e-06,
+      "r2": 0.3709,
+      "spearman_rho": 0.5379,
+      "spearman_p": 2.892685138087789e-15
+    },
+    "quantile_regression_5y": [
+      {
+        "quantile_tau": 0.1,
+        "slope_beta": 0.4122,
+        "se_cluster_boot": 0.0348,
+        "p_cluster_boot": 0.0,
+        "pseudo_r2": 0.2073
+      },
+      {
+        "quantile_tau": 0.25,
+        "slope_beta": 0.5802,
+        "se_cluster_boot": 0.0621,
+        "p_cluster_boot": 0.0,
+        "pseudo_r2": 0.3008
+      },
+      {
+        "quantile_tau": 0.5,
+        "slope_beta": 0.8199,
+        "se_cluster_boot": 0.0453,
+        "p_cluster_boot": 0.0,
+        "pseudo_r2": 0.4437
+      },
+      {
+        "quantile_tau": 0.75,
+        "slope_beta": 0.9954,
+        "se_cluster_boot": 0.0451,
+        "p_cluster_boot": 0.0,
+        "pseudo_r2": 0.5787
+      },
+      {
+        "quantile_tau": 0.9,
+        "slope_beta": 1.0708,
+        "se_cluster_boot": 0.0465,
+        "p_cluster_boot": 0.0,
+        "pseudo_r2": 0.697
+      }
+    ],
+    "dynamic_lead_lag_twoway_fe": {
+      "n_obs": 6693,
+      "n_countries": 165,
+      "coefficients": {
+        "ln_cpi_lag1": {
+          "beta": 0.3972,
+          "se_cluster": 0.0436,
+          "t_stat": 9.105,
+          "p_value": 8.662832188216035e-20
+        },
+        "excess_m_ln": {
+          "beta": 0.2802,
+          "se_cluster": 0.0449,
+          "t_stat": 6.24,
+          "p_value": 4.372841664265586e-10
+        },
+        "excess_m_lag1": {
+          "beta": 0.1146,
+          "se_cluster": 0.0199,
+          "t_stat": 5.747,
+          "p_value": 9.095172500501242e-09
+        },
+        "excess_m_lag2": {
+          "beta": -0.0523,
+          "se_cluster": 0.0167,
+          "t_stat": -3.138,
+          "p_value": 0.001700778402890068
+        },
+        "excess_m_lag3": {
+          "beta": -0.0258,
+          "se_cluster": 0.0151,
+          "t_stat": -1.715,
+          "p_value": 0.08634876996255367
+        },
+        "excess_m_lead1": {
+          "beta": 0.1383,
+          "se_cluster": 0.0163,
+          "t_stat": 8.5,
+          "p_value": 1.8890648145621876e-17
+        },
+        "excess_m_lead2": {
+          "beta": 0.0598,
+          "se_cluster": 0.0202,
+          "t_stat": 2.964,
+          "p_value": 0.0030328034528784953
+        }
+      },
+      "sum_contemp_plus_lags_0_to_3": 0.3167,
+      "sum_strict_lags_1_to_3": 0.0365,
+      "sum_future_leads_1_to_2": 0.1981
+    }
+  },
+  "sargent_wallace_fiscal_dominance": {
+    "primary_deficit_country_rol_median": 0.521,
+    "primary_deficit_models": {
+      "all_economies": {
+        "n_obs": 5144,
+        "n_countries": 169,
+        "params": {
+          "prim_def_lag1": {
+            "beta": 0.1519,
+            "se_cluster": 0.0485,
+            "p_value": 0.0017510838660855065
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.444,
+            "se_cluster": 0.0478,
+            "p_value": 1.4953826745440407e-20
+          }
+        }
+      },
+      "low_rule_of_law": {
+        "n_obs": 2478,
+        "n_countries": 84,
+        "params": {
+          "prim_def_lag1": {
+            "beta": 0.2494,
+            "se_cluster": 0.0812,
+            "p_value": 0.0021211797754933826
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.4263,
+            "se_cluster": 0.0477,
+            "p_value": 4.0067995527806705e-19
+          }
+        }
+      },
+      "high_rule_of_law": {
+        "n_obs": 2666,
+        "n_countries": 85,
+        "params": {
+          "prim_def_lag1": {
+            "beta": 0.0471,
+            "se_cluster": 0.0378,
+            "p_value": 0.21314829484669418
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.528,
+            "se_cluster": 0.1131,
+            "p_value": 3.062084790197487e-06
+          }
+        }
+      },
+      "formal_interaction": {
+        "n_obs": 5144,
+        "n_countries": 169,
+        "params": {
+          "prim_def_lag1": {
+            "beta": 0.2476,
+            "se_cluster": 0.0814,
+            "p_value": 0.0023436965188784113
+          },
+          "prim_def_x_hrol": {
+            "beta": -0.1958,
+            "se_cluster": 0.0923,
+            "p_value": 0.03389269413251593
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.4431,
+            "se_cluster": 0.0476,
+            "p_value": 1.199931413357808e-20
+          }
+        }
+      }
+    },
+    "overall_deficit_country_rol_median": 0.47,
+    "overall_deficit_sensitivity": {
+      "all_economies": {
+        "n_obs": 4325,
+        "n_countries": 149,
+        "params": {
+          "ov_def_lag1": {
+            "beta": 0.1286,
+            "se_cluster": 0.0457,
+            "p_value": 0.004916354710225078
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.4577,
+            "se_cluster": 0.0586,
+            "p_value": 5.964802377799389e-15
+          }
+        }
+      },
+      "low_rule_of_law": {
+        "n_obs": 2023,
+        "n_countries": 74,
+        "params": {
+          "ov_def_lag1": {
+            "beta": 0.2153,
+            "se_cluster": 0.0763,
+            "p_value": 0.004785258137005495
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.4128,
+            "se_cluster": 0.0479,
+            "p_value": 6.805700606185373e-18
+          }
+        }
+      },
+      "high_rule_of_law": {
+        "n_obs": 2302,
+        "n_countries": 75,
+        "params": {
+          "ov_def_lag1": {
+            "beta": 0.0504,
+            "se_cluster": 0.0429,
+            "p_value": 0.23932770331808062
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.669,
+            "se_cluster": 0.0639,
+            "p_value": 1.1110760123042448e-25
+          }
+        }
+      },
+      "formal_interaction": {
+        "n_obs": 4325,
+        "n_countries": 149,
+        "params": {
+          "ov_def_lag1": {
+            "beta": 0.2013,
+            "se_cluster": 0.0736,
+            "p_value": 0.006247172211514292
+          },
+          "ov_def_x_hrol": {
+            "beta": -0.1488,
+            "se_cluster": 0.0895,
+            "p_value": 0.09650374474837299
+          },
+          "ln_cpi_lag1": {
+            "beta": 0.4566,
+            "se_cluster": 0.0586,
+            "p_value": 6.557544930266341e-15
+          }
+        }
+      }
+    },
+    "high_inflation_onset_primary_1y": {
+      "balance_metric": "primary_bal_lag1",
+      "n_eligible_cy": 5079,
+      "deficit_ge5_onset_rate_pct": 2.421,
+      "deficit_lt5_onset_rate_pct": 1.563,
+      "odds_ratio": 1.562,
+      "fisher_p": 0.15015333902875727,
+      "clustered_logit_p": 0.1772592956266631,
+      "table_2x2": [
+        [
+          13,
+          524
+        ],
+        [
+          71,
+          4471
+        ]
+      ]
+    },
+    "high_inflation_onset_primary_3y_avg": {
+      "balance_metric": "primary_bal_3y_lag",
+      "n_eligible_cy": 4974,
+      "deficit_ge5_onset_rate_pct": 4.03,
+      "deficit_lt5_onset_rate_pct": 1.486,
+      "odds_ratio": 2.785,
+      "fisher_p": 0.0008129116601288057,
+      "clustered_logit_p": 0.00010791788934869455,
+      "table_2x2": [
+        [
+          16,
+          381
+        ],
+        [
+          68,
+          4509
+        ]
+      ]
+    },
+    "high_inflation_onset_overall_1y_sensitivity": {
+      "balance_metric": "overall_bal_lag1",
+      "n_eligible_cy": 5324,
+      "deficit_ge5_onset_rate_pct": 2.842,
+      "deficit_lt5_onset_rate_pct": 1.225,
+      "odds_ratio": 2.359,
+      "fisher_p": 0.00025873169115587087,
+      "clustered_logit_p": 7.605423120096857e-05,
+      "table_2x2": [
+        [
+          33,
+          1128
+        ],
+        [
+          51,
+          4112
+        ]
+      ]
+    }
+  },
+  "state_size_vs_institutions": {
+    "linear_pooled_yfe": {
+      "n_blocks": 1023,
+      "n_countries": 167,
+      "r2": 0.0644,
+      "gov_exp_gdp": {
+        "beta": -0.00059,
+        "se_cluster": 0.01224,
+        "p_value": 0.9614987579968095
+      },
+      "rule_of_law": {
+        "beta": -0.08305,
+        "se_cluster": 0.56726,
+        "p_value": 0.8836049307223345
+      },
+      "ln_init_gdp": {
+        "beta": -0.24447,
+        "se_cluster": 0.1588,
+        "p_value": 0.12368427916829026
+      },
+      "ln_cpi": {
+        "beta": -0.02629,
+        "se_cluster": 0.01245,
+        "p_value": 0.0347298331591729
+      }
+    },
+    "armey_quadratic_contemp_yfe": {
+      "n_blocks": 1023,
+      "n_countries": 167,
+      "r2": 0.0802,
+      "gov_exp_gdp": {
+        "beta": 0.14689,
+        "se_cluster": 0.05254,
+        "p_value": 0.005177338149486145
+      },
+      "gov_exp_sq": {
+        "beta": -0.00225,
+        "se_cluster": 0.00069,
+        "p_value": 0.0011952382664025501
+      },
+      "rule_of_law": {
+        "beta": -0.096,
+        "se_cluster": 0.57024,
+        "p_value": 0.8663100636387013
+      },
+      "ln_init_gdp": {
+        "beta": -0.28913,
+        "se_cluster": 0.17042,
+        "p_value": 0.08976621997792644
+      },
+      "ln_cpi": {
+        "beta": -0.02638,
+        "se_cluster": 0.01217,
+        "p_value": 0.030140119383666668
+      },
+      "implied_armey_peak_pct_gdp": 32.64
+    },
+    "armey_quadratic_strict_preblock_t0m1_yfe": {
+      "n_blocks": 930,
+      "n_countries": 166,
+      "r2": 0.0863,
+      "pre_block_gov_exp": {
+        "beta": 0.02757,
+        "se_cluster": 0.0486,
+        "p_value": 0.5706083833443896
+      },
+      "pre_gov_sq": {
+        "beta": -0.0005,
+        "se_cluster": 0.00065,
+        "p_value": 0.444479666282501
+      },
+      "rule_of_law": {
+        "beta": 0.10884,
+        "se_cluster": 0.60737,
+        "p_value": 0.8577749088683955
+      },
+      "ln_init_gdp": {
+        "beta": -0.31409,
+        "se_cluster": 0.16694,
+        "p_value": 0.05990553657207277
+      },
+      "ln_cpi": {
+        "beta": -0.03187,
+        "se_cluster": 0.01698,
+        "p_value": 0.06049239664932303
+      }
+    },
+    "armey_quadratic_strict_preblock_ex2020_yfe": {
+      "n_blocks": 766,
+      "n_countries": 165,
+      "r2": 0.0586,
+      "pre_block_gov_exp": {
+        "beta": 0.02479,
+        "se_cluster": 0.05008,
+        "p_value": 0.6205386604133813
+      },
+      "pre_gov_sq": {
+        "beta": -0.00033,
+        "se_cluster": 0.00066,
+        "p_value": 0.6126181449050594
+      },
+      "rule_of_law": {
+        "beta": 0.15505,
+        "se_cluster": 0.64213,
+        "p_value": 0.80919254653123
+      },
+      "ln_init_gdp": {
+        "beta": -0.4283,
+        "se_cluster": 0.17795,
+        "p_value": 0.016087896131108198
+      },
+      "ln_cpi": {
+        "beta": -0.01744,
+        "se_cluster": 0.01637,
+        "p_value": 0.2865996921284033
+      }
+    },
+    "armey_quadratic_prior5y_block_yfe": {
+      "n_blocks": 864,
+      "n_countries": 167,
+      "r2": 0.0782,
+      "prior5y_gov_exp": {
+        "beta": 0.032,
+        "se_cluster": 0.03429,
+        "p_value": 0.35070851725587704
+      },
+      "p5_gov_sq": {
+        "beta": -0.00056,
+        "se_cluster": 0.00039,
+        "p_value": 0.1545815042410971
+      },
+      "rule_of_law": {
+        "beta": -0.00606,
+        "se_cluster": 0.5975,
+        "p_value": 0.9919102965234761
+      },
+      "ln_init_gdp": {
+        "beta": -0.27853,
+        "se_cluster": 0.17897,
+        "p_value": 0.11964359405217931
+      },
+      "ln_cpi": {
+        "beta": -0.03267,
+        "se_cluster": 0.01789,
+        "p_value": 0.06783240926108906
+      }
+    },
+    "within_country_linear_2wfe": {
+      "n_blocks": 1023,
+      "n_countries": 167,
+      "r2": 0.4567,
+      "gov_exp_gdp": {
+        "beta": -0.00104,
+        "se_cluster": 0.02828,
+        "p_value": 0.9707142335338933
+      },
+      "rule_of_law": {
+        "beta": -1.21317,
+        "se_cluster": 1.19276,
+        "p_value": 0.3090995028727046
+      },
+      "ln_init_gdp": {
+        "beta": -3.63045,
+        "se_cluster": 0.76482,
+        "p_value": 2.0664798089816007e-06
+      },
+      "ln_cpi": {
+        "beta": -0.05321,
+        "se_cluster": 0.01814,
+        "p_value": 0.003352905179828551
+      }
+    },
+    "within_country_quadratic_contemp_2wfe": {
+      "n_blocks": 1023,
+      "n_countries": 167,
+      "r2": 0.4706,
+      "gov_exp_gdp": {
+        "beta": 0.25513,
+        "se_cluster": 0.08574,
+        "p_value": 0.0029248565948183235
+      },
+      "gov_exp_sq": {
+        "beta": -0.00389,
+        "se_cluster": 0.00104,
+        "p_value": 0.00018819930645782464
+      },
+      "rule_of_law": {
+        "beta": -1.53954,
+        "se_cluster": 1.13941,
+        "p_value": 0.17664015445079062
+      },
+      "ln_init_gdp": {
+        "beta": -3.95165,
+        "se_cluster": 0.78187,
+        "p_value": 4.324768433751035e-07
+      },
+      "ln_cpi": {
+        "beta": -0.05343,
+        "se_cluster": 0.01769,
+        "p_value": 0.0025177657972456466
+      }
+    },
+    "within_country_quadratic_preblock_2wfe": {
+      "n_blocks": 930,
+      "n_countries": 166,
+      "r2": 0.5125,
+      "pre_block_gov_exp": {
+        "beta": -0.07611,
+        "se_cluster": 0.07825,
+        "p_value": 0.3306727019559571
+      },
+      "pre_gov_sq": {
+        "beta": 0.00092,
+        "se_cluster": 0.00099,
+        "p_value": 0.3524499467450324
+      },
+      "rule_of_law": {
+        "beta": -0.8463,
+        "se_cluster": 1.26093,
+        "p_value": 0.5021088731003911
+      },
+      "ln_init_gdp": {
+        "beta": -3.09864,
+        "se_cluster": 0.67941,
+        "p_value": 5.096225192290599e-06
+      },
+      "ln_cpi": {
+        "beta": -0.06276,
+        "se_cluster": 0.01976,
+        "p_value": 0.0014897951427001643
+      }
+    },
+    "interaction_gov_x_rol": {
+      "n_blocks": 1023,
+      "n_countries": 167,
+      "r2": 0.0734,
+      "gov_exp_gdp": {
+        "beta": 0.04763,
+        "se_cluster": 0.02865,
+        "p_value": 0.09635472208612184
+      },
+      "rule_of_law": {
+        "beta": 2.19333,
+        "se_cluster": 1.22816,
+        "p_value": 0.07412190345579582
+      },
+      "gov_x_rol": {
+        "beta": -0.07687,
+        "se_cluster": 0.03407,
+        "p_value": 0.024048465008340656
+      },
+      "ln_init_gdp": {
+        "beta": -0.25329,
+        "se_cluster": 0.16326,
+        "p_value": 0.12077889209872751
+      },
+      "ln_cpi": {
+        "beta": -0.02627,
+        "se_cluster": 0.01225,
+        "p_value": 0.0320003179430145
+      }
+    },
+    "quadrants_1990_2024": {
+      "gov_exp_cutoff_pct": 30.0,
+      "rol_median_cutoff": 0.542,
+      "groups": [
+        {
+          "quadrant": "Lean State (<30% GDP) + High Rule of Law",
+          "n_countries": 32,
+          "mean_gov_exp_gdp": 23.14,
+          "mean_rule_of_law": 0.73,
+          "mean_raw_gdp_pc_g": 2.337,
+          "mean_conv_adj_growth": 2.244,
+          "median_conv_adj_growth": 2.143,
+          "examples": [
+            "Georgia",
+            "Cabo Verde",
+            "Panama",
+            "Singapore",
+            "Korea, Rep."
+          ]
+        },
+        {
+          "quadrant": "Lean State (<30% GDP) + Low Rule of Law",
+          "n_countries": 63,
+          "mean_gov_exp_gdp": 20.41,
+          "mean_rule_of_law": 0.28,
+          "mean_raw_gdp_pc_g": 2.248,
+          "mean_conv_adj_growth": 1.964,
+          "median_conv_adj_growth": 1.78,
+          "examples": [
+            "China",
+            "Myanmar",
+            "Armenia",
+            "Azerbaijan",
+            "Honduras"
+          ]
+        },
+        {
+          "quadrant": "Large State (>=30% GDP) + High Rule of Law",
+          "n_countries": 50,
+          "mean_gov_exp_gdp": 42.28,
+          "mean_rule_of_law": 0.866,
+          "mean_raw_gdp_pc_g": 1.971,
+          "mean_conv_adj_growth": 2.348,
+          "median_conv_adj_growth": 1.996,
+          "examples": [
+            "Ireland",
+            "Lithuania",
+            "Latvia",
+            "Bulgaria",
+            "Poland"
+          ]
+        },
+        {
+          "quadrant": "Large State (>=30% GDP) + Low Rule of Law",
+          "n_countries": 19,
+          "mean_gov_exp_gdp": 36.56,
+          "mean_rule_of_law": 0.355,
+          "mean_raw_gdp_pc_g": 2.632,
+          "mean_conv_adj_growth": 2.739,
+          "median_conv_adj_growth": 2.995,
+          "examples": [
+            "Albania",
+            "Belarus",
+            "Turkiye",
+            "Bosnia and Herzegovina",
+            "Serbia"
+          ]
+        }
+      ]
+    }
+  },
+  "maddison_argentina_secular": {
+    "maddison_milestones": [
+      {
+        "year": 1895,
+        "ARG_gdp_pc": 5384.0,
+        "USA_gdp_pc": 7159.5,
+        "AUS_gdp_pc": 5558.0,
+        "ESP_gdp_pc": 2584.8,
+        "ARG_pct_of_USA": 75.2,
+        "ARG_pct_of_AUS": 96.9
+      },
+      {
+        "year": 1913,
+        "ARG_gdp_pc": 6052.0,
+        "USA_gdp_pc": 10108.0,
+        "AUS_gdp_pc": 8220.0,
+        "ESP_gdp_pc": 3063.3,
+        "ARG_pct_of_USA": 59.9,
+        "ARG_pct_of_AUS": 73.6
+      },
+      {
+        "year": 1929,
+        "ARG_gdp_pc": 6961.0,
+        "USA_gdp_pc": 11954.2,
+        "AUS_gdp_pc": 8389.0,
+        "ESP_gdp_pc": 4168.5,
+        "ARG_pct_of_USA": 58.2,
+        "ARG_pct_of_AUS": 83.0
+      },
+      {
+        "year": 1950,
+        "ARG_gdp_pc": 7949.0,
+        "USA_gdp_pc": 15240.0,
+        "AUS_gdp_pc": 11815.0,
+        "ESP_gdp_pc": 3459.4,
+        "ARG_pct_of_USA": 52.2,
+        "ARG_pct_of_AUS": 67.3
+      },
+      {
+        "year": 1975,
+        "ARG_gdp_pc": 12946.0,
+        "USA_gdp_pc": 25956.0,
+        "AUS_gdp_pc": 20993.0,
+        "ESP_gdp_pc": 12613.3,
+        "ARG_pct_of_USA": 49.9,
+        "ARG_pct_of_AUS": 61.7
+      },
+      {
+        "year": 1990,
+        "ARG_gdp_pc": 10254.0,
+        "USA_gdp_pc": 36982.0,
+        "AUS_gdp_pc": 27373.0,
+        "ESP_gdp_pc": 19215.0,
+        "ARG_pct_of_USA": 27.7,
+        "ARG_pct_of_AUS": 37.5
+      },
+      {
+        "year": 2001,
+        "ARG_gdp_pc": 13652.0,
+        "USA_gdp_pc": 45878.0,
+        "AUS_gdp_pc": 37276.0,
+        "ESP_gdp_pc": 28153.6,
+        "ARG_pct_of_USA": 29.8,
+        "ARG_pct_of_AUS": 36.6
+      },
+      {
+        "year": 2011,
+        "ARG_gdp_pc": 20003.0,
+        "USA_gdp_pc": 49675.0,
+        "AUS_gdp_pc": 46132.0,
+        "ESP_gdp_pc": 31600.0,
+        "ARG_pct_of_USA": 40.3,
+        "ARG_pct_of_AUS": 43.4
+      },
+      {
+        "year": 2022,
+        "ARG_gdp_pc": 18292.3,
+        "USA_gdp_pc": 58487.5,
+        "AUS_gdp_pc": 52049.4,
+        "ESP_gdp_pc": 34123.4,
+        "ARG_pct_of_USA": 31.3,
+        "ARG_pct_of_AUS": 35.1
+      }
+    ],
+    "argentina_bcra_1943_2026": {
+      "n_months": 1006,
+      "n_complete_12m_years": 82,
+      "years_cpi_ge_20pct": 46,
+      "share_years_ge_20pct": 56.1,
+      "years_cpi_ge_100pct": 17,
+      "median_annual_cpi_pct": 24.2
+    }
+  }
+}

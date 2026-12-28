@@ -1,0 +1,1657 @@
+{
+  "dataset": "Jorda-Schularick-Taylor Macrohistory Database R6 (1870-2020, 18 countries)",
+  "monetary_regimes": {
+    "regimes": [
+      {
+        "regime": "Gold Standard (1870-1913)",
+        "n_country_years": 792,
+        "cpi_median_pct": 0.114,
+        "cpi_mean_wins_pct": 0.457,
+        "cpi_sd_wins_pct": 4.761,
+        "share_high_infl_gt5_pct": 11.63,
+        "share_deflation_lt0_pct": 39.12,
+        "rgdp_growth_mean_pct": 1.383,
+        "rgdp_growth_sd_pct": 3.686,
+        "recession_freq_pct": 29.41,
+        "crisis_per_100_cy": 4.81,
+        "crisis_count": 36,
+        "crisis_n_valid": 748,
+        "real_stir_median_pct": 3.493,
+        "credit_gdp_median_pct": 33.86,
+        "debt_gdp_median_pct": 39.31,
+        "fiscal_bal_median_pct": -0.12,
+        "real_hp_growth_mean_pct": 1.161,
+        "real_wage_growth_mean_pct": 1.366,
+        "cantillon_hp_wage_drift_pct_yr": -0.159,
+        "cantillon_n_obs": 383,
+        "cantillon_n_countries": 12
+      },
+      {
+        "regime": "Interwar & World Wars (1914-1945)",
+        "n_country_years": 576,
+        "cpi_median_pct": 1.857,
+        "cpi_mean_wins_pct": 7.104,
+        "cpi_sd_wins_pct": 18.186,
+        "share_high_infl_gt5_pct": 35.45,
+        "share_deflation_lt0_pct": 29.81,
+        "rgdp_growth_mean_pct": 0.67,
+        "rgdp_growth_sd_pct": 7.646,
+        "recession_freq_pct": 38.1,
+        "crisis_per_100_cy": 4.74,
+        "crisis_count": 27,
+        "crisis_n_valid": 570,
+        "real_stir_median_pct": 1.496,
+        "credit_gdp_median_pct": 38.78,
+        "debt_gdp_median_pct": 50.73,
+        "fiscal_bal_median_pct": -1.54,
+        "real_hp_growth_mean_pct": -1.815,
+        "real_wage_growth_mean_pct": 0.336,
+        "cantillon_hp_wage_drift_pct_yr": -2.717,
+        "cantillon_n_obs": 408,
+        "cantillon_n_countries": 14
+      },
+      {
+        "regime": "Bretton Woods (1946-1971)",
+        "n_country_years": 468,
+        "cpi_median_pct": 3.318,
+        "cpi_mean_wins_pct": 5.33,
+        "cpi_sd_wins_pct": 9.792,
+        "share_high_infl_gt5_pct": 32.05,
+        "share_deflation_lt0_pct": 6.41,
+        "rgdp_growth_mean_pct": 3.904,
+        "rgdp_growth_sd_pct": 5.693,
+        "recession_freq_pct": 9.62,
+        "crisis_per_100_cy": 0.0,
+        "crisis_count": 0,
+        "crisis_n_valid": 468,
+        "real_stir_median_pct": 0.846,
+        "credit_gdp_median_pct": 38.06,
+        "debt_gdp_median_pct": 33.97,
+        "fiscal_bal_median_pct": -0.4,
+        "real_hp_growth_mean_pct": 3.392,
+        "real_wage_growth_mean_pct": 3.799,
+        "cantillon_hp_wage_drift_pct_yr": -0.238,
+        "cantillon_n_obs": 364,
+        "cantillon_n_countries": 16
+      },
+      {
+        "regime": "Pure Fiat Era (1972-2020)",
+        "n_country_years": 882,
+        "cpi_median_pct": 2.593,
+        "cpi_mean_wins_pct": 4.448,
+        "cpi_sd_wins_pct": 4.899,
+        "share_high_infl_gt5_pct": 28.8,
+        "share_deflation_lt0_pct": 5.1,
+        "rgdp_growth_mean_pct": 1.659,
+        "rgdp_growth_sd_pct": 2.592,
+        "recession_freq_pct": 17.46,
+        "crisis_per_100_cy": 2.83,
+        "crisis_count": 25,
+        "crisis_n_valid": 882,
+        "real_stir_median_pct": 0.941,
+        "credit_gdp_median_pct": 77.57,
+        "debt_gdp_median_pct": 52.39,
+        "fiscal_bal_median_pct": -2.04,
+        "real_hp_growth_mean_pct": 1.891,
+        "real_wage_growth_mean_pct": 1.192,
+        "cantillon_hp_wage_drift_pct_yr": 0.63,
+        "cantillon_n_obs": 865,
+        "cantillon_n_countries": 18
+      }
+    ],
+    "gold_vs_fiat_tests": {
+      "cpi_mannwhitney_p": 1.4558151827810152e-68,
+      "cpi_paired_country_wilcoxon_p": 0.0006561279296875,
+      "cpi_paired_country_n": 17,
+      "rgdp_volatility_levene_p": 1.791573297822129e-14,
+      "rgdp_sd_paired_country_wilcoxon_p": 0.0638275146484375,
+      "rgdp_sd_paired_country_n": 17,
+      "credit_gdp_mannwhitney_p": 3.7965739344225646e-118,
+      "credit_gdp_paired_country_wilcoxon_p": 1.52587890625e-05,
+      "credit_gdp_paired_country_n": 17,
+      "cantillon_drift_mannwhitney_p": 0.015322703598182302,
+      "crisis_rate_fisher_p": 0.04866443936377773,
+      "crisis_rate_paired_country_wilcoxon_p": 0.006407897243980406,
+      "crisis_rate_paired_country_n": 17,
+      "balanced_12_country_cantillon": {
+        "isos": [
+          "AUS",
+          "BEL",
+          "CHE",
+          "DEU",
+          "DNK",
+          "FIN",
+          "FRA",
+          "GBR",
+          "NLD",
+          "NOR",
+          "SWE",
+          "USA"
+        ],
+        "n_countries": 12,
+        "gold_n_obs": 383,
+        "fiat_n_obs": 588,
+        "gold_mean_drift_pct_yr": -0.159,
+        "fiat_mean_drift_pct_yr": 0.734,
+        "mannwhitney_iid_p": 0.0072132474902063945,
+        "paired_country_wilcoxon_p": 0.17626953125
+      }
+    }
+  },
+  "walkforward_crisis_cv": {
+    "individual_models": {
+      "abct_credit_only": {
+        "features": [
+          "credit_gdp_5y"
+        ],
+        "n_oos_obs": 1151,
+        "n_oos_crises": 50,
+        "oos_auroc": 0.7304,
+        "ci95_year_cluster": [
+          0.658,
+          0.8027
+        ],
+        "perm_sync_null_mean_auroc": 0.4987,
+        "p_perm_sync_greater": 0.002,
+        "p_perm_sync_two_sided": 0.002,
+        "full_sample_clustered_logit": {
+          "credit_gdp_5y": {
+            "beta_sd": 0.6007,
+            "se_cluster": 0.072,
+            "p_cluster": 7.04560765134259e-17
+          }
+        }
+      },
+      "abct_mortgage_vs_bus": {
+        "features": [
+          "mort_gdp_5y",
+          "bus_gdp_5y"
+        ],
+        "n_oos_obs": 748,
+        "n_oos_crises": 48,
+        "oos_auroc": 0.627,
+        "ci95_year_cluster": [
+          0.5583,
+          0.7238
+        ],
+        "perm_sync_null_mean_auroc": 0.4976,
+        "p_perm_sync_greater": 0.0279,
+        "p_perm_sync_two_sided": 0.0619,
+        "full_sample_clustered_logit": {
+          "mort_gdp_5y": {
+            "beta_sd": 0.3686,
+            "se_cluster": 0.1407,
+            "p_cluster": 0.008810100230675463
+          },
+          "bus_gdp_5y": {
+            "beta_sd": 0.3865,
+            "se_cluster": 0.1461,
+            "p_cluster": 0.008163966614696325
+          }
+        }
+      },
+      "abct_full_malinvestment": {
+        "features": [
+          "credit_gdp_5y",
+          "real_rate_gap_3y",
+          "iy_5y",
+          "real_hp_5y"
+        ],
+        "n_oos_obs": 1046,
+        "n_oos_crises": 49,
+        "oos_auroc": 0.7225,
+        "ci95_year_cluster": [
+          0.6403,
+          0.8153
+        ],
+        "perm_sync_null_mean_auroc": 0.4944,
+        "p_perm_sync_greater": 0.002,
+        "p_perm_sync_two_sided": 0.004,
+        "full_sample_clustered_logit": {
+          "credit_gdp_5y": {
+            "beta_sd": 0.6625,
+            "se_cluster": 0.0831,
+            "p_cluster": 1.5437119532718354e-15
+          },
+          "real_rate_gap_3y": {
+            "beta_sd": 0.2496,
+            "se_cluster": 0.0866,
+            "p_cluster": 0.003953522951911882
+          },
+          "iy_5y": {
+            "beta_sd": 0.2072,
+            "se_cluster": 0.1294,
+            "p_cluster": 0.1092950847120041
+          },
+          "real_hp_5y": {
+            "beta_sd": 0.3,
+            "se_cluster": 0.0958,
+            "p_cluster": 0.0017271836283824676
+          }
+        }
+      },
+      "monetarist_broad_money": {
+        "features": [
+          "money_gdp_5y"
+        ],
+        "n_oos_obs": 1123,
+        "n_oos_crises": 50,
+        "oos_auroc": 0.6378,
+        "ci95_year_cluster": [
+          0.4653,
+          0.7275
+        ],
+        "perm_sync_null_mean_auroc": 0.4949,
+        "p_perm_sync_greater": 0.006,
+        "p_perm_sync_two_sided": 0.012,
+        "full_sample_clustered_logit": {
+          "money_gdp_5y": {
+            "beta_sd": 0.6121,
+            "se_cluster": 0.1501,
+            "p_cluster": 4.523475221591635e-05
+          }
+        }
+      },
+      "fiscal_debt_buildup": {
+        "features": [
+          "debt_gdp_5y"
+        ],
+        "n_oos_obs": 1138,
+        "n_oos_crises": 50,
+        "oos_auroc": 0.5806,
+        "ci95_year_cluster": [
+          0.4186,
+          0.6531
+        ],
+        "perm_sync_null_mean_auroc": 0.5161,
+        "p_perm_sync_greater": 0.2056,
+        "p_perm_sync_two_sided": 0.3273,
+        "full_sample_clustered_logit": {
+          "debt_gdp_5y": {
+            "beta_sd": -0.1622,
+            "se_cluster": 0.087,
+            "p_cluster": 0.06236283503756358
+          }
+        }
+      },
+      "combined_credit_rate": {
+        "features": [
+          "credit_gdp_5y",
+          "real_rate_gap_3y"
+        ],
+        "n_oos_obs": 1143,
+        "n_oos_crises": 50,
+        "oos_auroc": 0.7165,
+        "ci95_year_cluster": [
+          0.6331,
+          0.7978
+        ],
+        "perm_sync_null_mean_auroc": 0.492,
+        "p_perm_sync_greater": 0.002,
+        "p_perm_sync_two_sided": 0.002,
+        "full_sample_clustered_logit": {
+          "credit_gdp_5y": {
+            "beta_sd": 0.62,
+            "se_cluster": 0.0747,
+            "p_cluster": 1.0205695408360475e-16
+          },
+          "real_rate_gap_3y": {
+            "beta_sd": 0.2681,
+            "se_cluster": 0.075,
+            "p_cluster": 0.00034823244903720957
+          }
+        }
+      },
+      "neg_ctrl_population": {
+        "features": [
+          "pop_5y"
+        ],
+        "n_oos_obs": 1152,
+        "n_oos_crises": 50,
+        "oos_auroc": 0.3371,
+        "ci95_year_cluster": [
+          0.2559,
+          0.4212
+        ],
+        "perm_sync_null_mean_auroc": 0.5177,
+        "p_perm_sync_greater": 0.982,
+        "p_perm_sync_two_sided": 0.022,
+        "full_sample_clustered_logit": {
+          "pop_5y": {
+            "beta_sd": -0.0065,
+            "se_cluster": 0.081,
+            "p_cluster": 0.9359712109993474
+          }
+        }
+      }
+    },
+    "common_sample_comparison": {
+      "Credit/GDP 5y": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.7096
+      },
+      "Mortgage/GDP 5y": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.5934
+      },
+      "Business Loans/GDP 5y": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.671
+      },
+      "ABCT Full (Credit+Rate+I/Y+HP)": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.7138
+      },
+      "Broad Money/GDP 5y": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.5751
+      },
+      "Public Debt/GDP 5y": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.5235
+      },
+      "Placebo: Population 5y": {
+        "n_obs": 686,
+        "n_crises": 46,
+        "oos_auroc": 0.5154
+      }
+    }
+  },
+  "hayek_vs_friedman_plucking": {
+    "n_total_cycles": 313,
+    "n_peacetime_strict_cycles": 214,
+    "n_post1950_cycles": 75,
+    "peacetime_strict_tests": {
+      "abct_prior_gdp_boom_vs_bust": {
+        "n": 214,
+        "pearson_r": 0.1119,
+        "pearson_p": 0.10265337070159013,
+        "spearman_rho": 0.036,
+        "spearman_p": 0.6000132515874638
+      },
+      "abct_prior_3y_gdp_vs_bust": {
+        "n": 213,
+        "pearson_r": 0.1703,
+        "pearson_p": 0.012810653108118396,
+        "spearman_rho": 0.1091,
+        "spearman_p": 0.11234116256940752
+      },
+      "abct_prior_credit_boom_vs_bust": {
+        "n": 181,
+        "pearson_r": 0.1039,
+        "pearson_p": 0.16386810188501957,
+        "spearman_rho": 0.1452,
+        "spearman_p": 0.051154723089128655
+      },
+      "abct_prior_hp_boom_vs_bust": {
+        "n": 130,
+        "pearson_r": -0.0445,
+        "pearson_p": 0.6151856221813324,
+        "spearman_rho": 0.0234,
+        "spearman_p": 0.7919784791551516
+      },
+      "abct_prior_iy_boom_vs_bust": {
+        "n": 191,
+        "pearson_r": 0.0455,
+        "pearson_p": 0.53183314365746,
+        "spearman_rho": 0.0643,
+        "spearman_p": 0.37688489317834717
+      },
+      "friedman_bust_vs_full_recovery": {
+        "n": 214,
+        "pearson_r": 0.119,
+        "pearson_p": 0.08240127595250507,
+        "spearman_rho": -0.0725,
+        "spearman_p": 0.29111476442380657
+      },
+      "friedman_bust_vs_3y_recovery": {
+        "n": 214,
+        "pearson_r": 0.2452,
+        "pearson_p": 0.00029374757404890554,
+        "spearman_rho": 0.122,
+        "spearman_p": 0.07491850593825933
+      }
+    },
+    "post1950_tests": {
+      "abct_prior_3y_gdp_vs_bust": {
+        "n": 75,
+        "pearson_r": 0.0503,
+        "pearson_p": 0.6685398084995845,
+        "spearman_rho": -0.0637,
+        "spearman_p": 0.5870099476816735
+      },
+      "abct_prior_credit_boom_vs_bust": {
+        "n": 75,
+        "pearson_r": 0.5101,
+        "pearson_p": 2.935267904433409e-06,
+        "spearman_rho": 0.3097,
+        "spearman_p": 0.006853757444982016
+      },
+      "abct_prior_hp_boom_vs_bust": {
+        "n": 68,
+        "pearson_r": 0.1937,
+        "pearson_p": 0.11349050131786831,
+        "spearman_rho": 0.0959,
+        "spearman_p": 0.4366546860863364
+      },
+      "abct_prior_iy_boom_vs_bust": {
+        "n": 75,
+        "pearson_r": 0.216,
+        "pearson_p": 0.06268528539693634,
+        "spearman_rho": 0.1693,
+        "spearman_p": 0.14647769528050839
+      },
+      "friedman_bust_vs_3y_recovery": {
+        "n": 75,
+        "pearson_r": -0.1909,
+        "pearson_p": 0.1009411965517256,
+        "spearman_rho": -0.2173,
+        "spearman_p": 0.06114646265717866
+      }
+    },
+    "credit_boom_quartile_peacetime_strict": {
+      "n_credit_cycles": 181,
+      "q75_credit_gdp_5y_pp": 11.26,
+      "top_quartile_median_bust_pct": 3.588,
+      "bottom_75_median_bust_pct": 2.791,
+      "top_quartile_mean_bust_pct": 4.546,
+      "bottom_75_mean_bust_pct": 4.318,
+      "top_quartile_crisis_rate_pct": 45.7,
+      "bottom_75_crisis_rate_pct": 25.2,
+      "mannwhitney_two_sided_p": 0.1511899956982055,
+      "welch_t_two_sided_p": 0.7484009431738622,
+      "non_crisis_mediation_check": {
+        "n_non_crisis": 126,
+        "top_quartile_median_bust_pct": 2.849,
+        "bottom_75_median_bust_pct": 2.418,
+        "mannwhitney_two_sided_p": 0.4481264498500973
+      }
+    },
+    "credit_boom_quartile_post1950": {
+      "n_credit_cycles": 75,
+      "q75_credit_gdp_5y_pp": 18.44,
+      "top_quartile_median_bust_pct": 5.811,
+      "bottom_75_median_bust_pct": 2.342,
+      "top_quartile_mean_bust_pct": 5.407,
+      "bottom_75_mean_bust_pct": 2.65,
+      "top_quartile_crisis_rate_pct": 63.2,
+      "bottom_75_crisis_rate_pct": 16.1,
+      "mannwhitney_two_sided_p": 0.010707695032237587,
+      "welch_t_two_sided_p": 0.007055274059879584,
+      "non_crisis_mediation_check": {
+        "n_non_crisis": 54,
+        "top_quartile_median_bust_pct": 2.348,
+        "bottom_75_median_bust_pct": 1.966,
+        "mannwhitney_two_sided_p": 0.44805695701922127
+      }
+    },
+    "crisis_vs_noncrisis_bust": {
+      "n_crisis_recessions": 61,
+      "n_noncrisis_recessions": 153,
+      "crisis_median_bust_pct": 4.411,
+      "noncrisis_median_bust_pct": 2.468,
+      "mannwhitney_two_sided_p": 6.057587499916375e-05
+    }
+  },
+  "cantillon_and_lp": {
+    "cantillon_twoway_fe_ratio": {
+      "real_house_price_growth": {
+        "n_obs": 1672,
+        "beta_credit_1pp": 0.2084,
+        "se_credit": 0.0618,
+        "p_credit_t": 0.003626436593697324,
+        "beta_money_1pp": 0.1012,
+        "se_money": 0.096,
+        "p_money_t": 0.30654552239969357
+      },
+      "real_wage_growth": {
+        "n_obs": 2099,
+        "beta_credit_1pp": 0.0504,
+        "se_credit": 0.0366,
+        "p_credit_t": 0.18616313622670755,
+        "beta_money_1pp": 0.0968,
+        "se_money": 0.0678,
+        "p_money_t": 0.17161919478384546
+      },
+      "cantillon_hp_minus_wage": {
+        "n_obs": 1672,
+        "beta_credit_1pp": 0.143,
+        "se_credit": 0.0667,
+        "p_credit_t": 0.0468775329287594,
+        "beta_money_1pp": 0.046,
+        "se_money": 0.0769,
+        "p_money_t": 0.5572032872216748
+      },
+      "cpi_inflation": {
+        "n_obs": 2106,
+        "beta_credit_1pp": -0.0239,
+        "se_credit": 0.0396,
+        "p_credit_t": 0.5550157181449973,
+        "beta_money_1pp": -0.3059,
+        "se_money": 0.0705,
+        "p_money_t": 0.00044810049968879717
+      },
+      "investment_gdp_change": {
+        "n_obs": 2011,
+        "beta_credit_1pp": 0.0077,
+        "se_credit": 0.0119,
+        "p_credit_t": 0.5279259579308042,
+        "beta_money_1pp": -0.011,
+        "se_money": 0.0257,
+        "p_money_t": 0.675594222047319
+      }
+    },
+    "cantillon_twoway_fe_loggrowth": {
+      "real_house_price_growth": {
+        "n_obs": 1669,
+        "beta_credit_g": 0.2067,
+        "se_credit_g": 0.0694,
+        "p_credit_g_t": 0.008460248264976933,
+        "beta_money_g": 0.2664,
+        "se_money_g": 0.0625,
+        "p_money_g_t": 0.0005276576363633101
+      },
+      "real_wage_growth": {
+        "n_obs": 2092,
+        "beta_credit_g": 0.0357,
+        "se_credit_g": 0.0277,
+        "p_credit_g_t": 0.21383508431721032,
+        "beta_money_g": 0.091,
+        "se_money_g": 0.0484,
+        "p_money_g_t": 0.07769551672316632
+      },
+      "cantillon_hp_minus_wage": {
+        "n_obs": 1669,
+        "beta_credit_g": 0.1702,
+        "se_credit_g": 0.0546,
+        "p_credit_g_t": 0.00622429431935112,
+        "beta_money_g": 0.2181,
+        "se_money_g": 0.0754,
+        "p_money_g_t": 0.010072705073916222
+      },
+      "cpi_inflation": {
+        "n_obs": 2099,
+        "beta_credit_g": 0.0723,
+        "se_credit_g": 0.0305,
+        "p_credit_g_t": 0.030082253560372196,
+        "beta_money_g": 0.0981,
+        "se_money_g": 0.0607,
+        "p_money_g_t": 0.12470787267262917
+      },
+      "investment_gdp_change": {
+        "n_obs": 2006,
+        "beta_credit_g": 0.0183,
+        "se_credit_g": 0.0086,
+        "p_credit_g_t": 0.04738543912561943,
+        "beta_money_g": 0.0233,
+        "se_money_g": 0.0114,
+        "p_money_g_t": 0.055687323430704705
+      }
+    },
+    "lp_credit_shock_summary": [
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 1,
+        "n_obs": 2024,
+        "irf_10pp_credit": 0.1319,
+        "se_cluster": 0.3161,
+        "ci95_lo_t": -0.5351,
+        "ci95_hi_t": 0.7988,
+        "p_value_t": 0.6817935168449167
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 2,
+        "n_obs": 1974,
+        "irf_10pp_credit": -0.2333,
+        "se_cluster": 0.5212,
+        "ci95_lo_t": -1.333,
+        "ci95_hi_t": 0.8663,
+        "p_value_t": 0.6600309751831892
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 3,
+        "n_obs": 1924,
+        "irf_10pp_credit": -1.1376,
+        "se_cluster": 0.7444,
+        "ci95_lo_t": -2.7082,
+        "ci95_hi_t": 0.433,
+        "p_value_t": 0.14485697789964092
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 4,
+        "n_obs": 1874,
+        "irf_10pp_credit": -2.2222,
+        "se_cluster": 1.0136,
+        "ci95_lo_t": -4.3606,
+        "ci95_hi_t": -0.0837,
+        "p_value_t": 0.04255473970588031
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 5,
+        "n_obs": 1824,
+        "irf_10pp_credit": -2.6392,
+        "se_cluster": 1.1445,
+        "ci95_lo_t": -5.0539,
+        "ci95_hi_t": -0.2245,
+        "p_value_t": 0.03397794878312532
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 1,
+        "n_obs": 1670,
+        "irf_10pp_credit": 0.732,
+        "se_cluster": 0.6367,
+        "ci95_lo_t": -0.6114,
+        "ci95_hi_t": 2.0754,
+        "p_value_t": 0.26622871276899285
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 2,
+        "n_obs": 1625,
+        "irf_10pp_credit": -0.2263,
+        "se_cluster": 1.1936,
+        "ci95_lo_t": -2.7446,
+        "ci95_hi_t": 2.292,
+        "p_value_t": 0.8518668150035382
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 3,
+        "n_obs": 1581,
+        "irf_10pp_credit": -1.968,
+        "se_cluster": 1.7114,
+        "ci95_lo_t": -5.5788,
+        "ci95_hi_t": 1.6428,
+        "p_value_t": 0.26610262343560187
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 4,
+        "n_obs": 1536,
+        "irf_10pp_credit": -4.5093,
+        "se_cluster": 2.0742,
+        "ci95_lo_t": -8.8856,
+        "ci95_hi_t": -0.133,
+        "p_value_t": 0.044124905946300474
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 5,
+        "n_obs": 1492,
+        "irf_10pp_credit": -6.9824,
+        "se_cluster": 2.4621,
+        "ci95_lo_t": -12.1769,
+        "ci95_hi_t": -1.7879,
+        "p_value_t": 0.011406520946896315
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 1,
+        "n_obs": 2019,
+        "irf_10pp_credit": -0.3054,
+        "se_cluster": 0.3121,
+        "ci95_lo_t": -0.964,
+        "ci95_hi_t": 0.3531,
+        "p_value_t": 0.3415539342649405
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 2,
+        "n_obs": 1970,
+        "irf_10pp_credit": -0.7403,
+        "se_cluster": 0.5162,
+        "ci95_lo_t": -1.8295,
+        "ci95_hi_t": 0.3489,
+        "p_value_t": 0.16970094955695658
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 3,
+        "n_obs": 1921,
+        "irf_10pp_credit": -1.0102,
+        "se_cluster": 0.7354,
+        "ci95_lo_t": -2.5617,
+        "ci95_hi_t": 0.5414,
+        "p_value_t": 0.18741544901619855
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 4,
+        "n_obs": 1872,
+        "irf_10pp_credit": -1.3162,
+        "se_cluster": 0.8781,
+        "ci95_lo_t": -3.1687,
+        "ci95_hi_t": 0.5363,
+        "p_value_t": 0.15221329101585668
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 5,
+        "n_obs": 1823,
+        "irf_10pp_credit": -1.8605,
+        "se_cluster": 0.8609,
+        "ci95_lo_t": -3.6768,
+        "ci95_hi_t": -0.0442,
+        "p_value_t": 0.045241248704231296
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 1,
+        "n_obs": 1670,
+        "irf_10pp_credit": 1.2945,
+        "se_cluster": 0.5955,
+        "ci95_lo_t": 0.0381,
+        "ci95_hi_t": 2.5509,
+        "p_value_t": 0.04414241992091883
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 2,
+        "n_obs": 1625,
+        "irf_10pp_credit": 0.8372,
+        "se_cluster": 1.1838,
+        "ci95_lo_t": -1.6603,
+        "ci95_hi_t": 3.3348,
+        "p_value_t": 0.4889923811298349
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 3,
+        "n_obs": 1581,
+        "irf_10pp_credit": -0.4898,
+        "se_cluster": 1.7955,
+        "ci95_lo_t": -4.2779,
+        "ci95_hi_t": 3.2983,
+        "p_value_t": 0.7882818382413048
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 4,
+        "n_obs": 1537,
+        "irf_10pp_credit": -3.0871,
+        "se_cluster": 2.087,
+        "ci95_lo_t": -7.4902,
+        "ci95_hi_t": 1.3161,
+        "p_value_t": 0.15737710522990733
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 5,
+        "n_obs": 1493,
+        "irf_10pp_credit": -5.3401,
+        "se_cluster": 2.4486,
+        "ci95_lo_t": -10.5062,
+        "ci95_hi_t": -0.1739,
+        "p_value_t": 0.04353149071223461
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 1,
+        "n_obs": 1933,
+        "irf_10pp_credit": -0.4793,
+        "se_cluster": 0.2117,
+        "ci95_lo_t": -0.926,
+        "ci95_hi_t": -0.0326,
+        "p_value_t": 0.03696148180765757
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 2,
+        "n_obs": 1886,
+        "irf_10pp_credit": -0.8554,
+        "se_cluster": 0.3753,
+        "ci95_lo_t": -1.6473,
+        "ci95_hi_t": -0.0635,
+        "p_value_t": 0.03584794976709538
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 3,
+        "n_obs": 1839,
+        "irf_10pp_credit": -1.1102,
+        "se_cluster": 0.4846,
+        "ci95_lo_t": -2.1326,
+        "ci95_hi_t": -0.0879,
+        "p_value_t": 0.03499802281019426
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 4,
+        "n_obs": 1792,
+        "irf_10pp_credit": -1.7687,
+        "se_cluster": 0.7319,
+        "ci95_lo_t": -3.3128,
+        "ci95_hi_t": -0.2247,
+        "p_value_t": 0.0271869313539157
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 5,
+        "n_obs": 1745,
+        "irf_10pp_credit": -2.2997,
+        "se_cluster": 0.828,
+        "ci95_lo_t": -4.0465,
+        "ci95_hi_t": -0.5528,
+        "p_value_t": 0.01290128831124826
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 1,
+        "n_obs": 2024,
+        "irf_10pp_credit": 0.0771,
+        "se_cluster": 0.2766,
+        "ci95_lo_t": -0.5064,
+        "ci95_hi_t": 0.6606,
+        "p_value_t": 0.7838062486449453
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 2,
+        "n_obs": 1974,
+        "irf_10pp_credit": 0.614,
+        "se_cluster": 0.4791,
+        "ci95_lo_t": -0.3969,
+        "ci95_hi_t": 1.6249,
+        "p_value_t": 0.21721103032588696
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 3,
+        "n_obs": 1924,
+        "irf_10pp_credit": 1.238,
+        "se_cluster": 0.5806,
+        "ci95_lo_t": 0.0131,
+        "ci95_hi_t": 2.4629,
+        "p_value_t": 0.04785831038702759
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 4,
+        "n_obs": 1874,
+        "irf_10pp_credit": 1.7579,
+        "se_cluster": 0.6636,
+        "ci95_lo_t": 0.3578,
+        "ci95_hi_t": 3.158,
+        "p_value_t": 0.016878607572005766
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 5,
+        "n_obs": 1823,
+        "irf_10pp_credit": 1.615,
+        "se_cluster": 0.78,
+        "ci95_lo_t": -0.0307,
+        "ci95_hi_t": 3.2607,
+        "p_value_t": 0.05394524818275648
+      }
+    ],
+    "trilemma_iv_first_stage": {
+      "n_obs": 1940,
+      "beta_iv_on_dstir": 0.6188,
+      "se_cluster": 0.0769,
+      "t_stat": 8.051,
+      "f_stat_approx": 64.83,
+      "p_value_t": 3.3443901137353294e-07,
+      "year_fe_first_stage": {
+        "n_obs": 1940,
+        "beta_iv_on_dstir": 0.2551,
+        "se_cluster": 0.1471,
+        "t_stat": 1.735,
+        "f_stat_approx": 3.01,
+        "p_value_t": 0.10088861177194453,
+        "weak_iv_flag": true
+      }
+    },
+    "lp_trilemma_iv_summary": [
+      {
+        "outcome": "credit_gdp",
+        "horizon_yr": 1,
+        "n_obs": 1770,
+        "first_stage_f": 61.49,
+        "irf_minus1pp_rate_2sls": -0.0916,
+        "se_cluster_2sls": 0.1168,
+        "ci95_lo": -0.338,
+        "ci95_hi": 0.1549,
+        "p_2sls_t": 0.44395181721224497,
+        "p_anderson_rubin_rf_t": 0.4297680335340335
+      },
+      {
+        "outcome": "credit_gdp",
+        "horizon_yr": 2,
+        "n_obs": 1725,
+        "first_stage_f": 59.91,
+        "irf_minus1pp_rate_2sls": 0.0497,
+        "se_cluster_2sls": 0.1575,
+        "ci95_lo": -0.2827,
+        "ci95_hi": 0.3821,
+        "p_2sls_t": 0.7560677090244692,
+        "p_anderson_rubin_rf_t": 0.7567649819084439
+      },
+      {
+        "outcome": "credit_gdp",
+        "horizon_yr": 3,
+        "n_obs": 1680,
+        "first_stage_f": 59.88,
+        "irf_minus1pp_rate_2sls": 0.3563,
+        "se_cluster_2sls": 0.234,
+        "ci95_lo": -0.1375,
+        "ci95_hi": 0.8501,
+        "p_2sls_t": 0.1462890857256427,
+        "p_anderson_rubin_rf_t": 0.13575170506316536
+      },
+      {
+        "outcome": "credit_gdp",
+        "horizon_yr": 4,
+        "n_obs": 1635,
+        "first_stage_f": 60.92,
+        "irf_minus1pp_rate_2sls": 0.6105,
+        "se_cluster_2sls": 0.2794,
+        "ci95_lo": 0.021,
+        "ci95_hi": 1.1999,
+        "p_2sls_t": 0.04318143219754744,
+        "p_anderson_rubin_rf_t": 0.029138220605816834
+      },
+      {
+        "outcome": "credit_gdp",
+        "horizon_yr": 5,
+        "n_obs": 1591,
+        "first_stage_f": 60.81,
+        "irf_minus1pp_rate_2sls": 0.9433,
+        "se_cluster_2sls": 0.3403,
+        "ci95_lo": 0.2254,
+        "ci95_hi": 1.6612,
+        "p_2sls_t": 0.013046900635331982,
+        "p_anderson_rubin_rf_t": 0.004499533944532619
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 1,
+        "n_obs": 1787,
+        "first_stage_f": 58.43,
+        "irf_minus1pp_rate_2sls": -0.1461,
+        "se_cluster_2sls": 0.0672,
+        "ci95_lo": -0.288,
+        "ci95_hi": -0.0043,
+        "p_2sls_t": 0.04418410549160656,
+        "p_anderson_rubin_rf_t": 0.043966163124604885
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 2,
+        "n_obs": 1745,
+        "first_stage_f": 56.62,
+        "irf_minus1pp_rate_2sls": 0.1298,
+        "se_cluster_2sls": 0.1165,
+        "ci95_lo": -0.1161,
+        "ci95_hi": 0.3757,
+        "p_2sls_t": 0.28079011486899574,
+        "p_anderson_rubin_rf_t": 0.2517917561543299
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 3,
+        "n_obs": 1703,
+        "first_stage_f": 56.37,
+        "irf_minus1pp_rate_2sls": 0.3328,
+        "se_cluster_2sls": 0.1303,
+        "ci95_lo": 0.0579,
+        "ci95_hi": 0.6077,
+        "p_2sls_t": 0.02052854852170327,
+        "p_anderson_rubin_rf_t": 0.0042622437535075886
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 4,
+        "n_obs": 1661,
+        "first_stage_f": 57.22,
+        "irf_minus1pp_rate_2sls": 0.4493,
+        "se_cluster_2sls": 0.1411,
+        "ci95_lo": 0.1515,
+        "ci95_hi": 0.7471,
+        "p_2sls_t": 0.005439893511252514,
+        "p_anderson_rubin_rf_t": 0.00033139603064280543
+      },
+      {
+        "outcome": "iy_pct",
+        "horizon_yr": 5,
+        "n_obs": 1620,
+        "first_stage_f": 56.45,
+        "irf_minus1pp_rate_2sls": 0.5136,
+        "se_cluster_2sls": 0.1527,
+        "ci95_lo": 0.1914,
+        "ci95_hi": 0.8358,
+        "p_2sls_t": 0.003691679338917009,
+        "p_anderson_rubin_rf_t": 0.00018005694750478085
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 1,
+        "n_obs": 1529,
+        "first_stage_f": 66.43,
+        "irf_minus1pp_rate_2sls": 1.2553,
+        "se_cluster_2sls": 0.6561,
+        "ci95_lo": -0.1291,
+        "ci95_hi": 2.6396,
+        "p_2sls_t": 0.07273571683868774,
+        "p_anderson_rubin_rf_t": 0.050541373428619085
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 2,
+        "n_obs": 1489,
+        "first_stage_f": 64.31,
+        "irf_minus1pp_rate_2sls": 2.9699,
+        "se_cluster_2sls": 1.0123,
+        "ci95_lo": 0.8341,
+        "ci95_hi": 5.1058,
+        "p_2sls_t": 0.009273672140456934,
+        "p_anderson_rubin_rf_t": 0.001843516102565168
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 3,
+        "n_obs": 1449,
+        "first_stage_f": 63.97,
+        "irf_minus1pp_rate_2sls": 3.4283,
+        "se_cluster_2sls": 1.1275,
+        "ci95_lo": 1.0494,
+        "ci95_hi": 5.8071,
+        "p_2sls_t": 0.007386522094775971,
+        "p_anderson_rubin_rf_t": 0.0010974125363441
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 4,
+        "n_obs": 1408,
+        "first_stage_f": 65.35,
+        "irf_minus1pp_rate_2sls": 3.1425,
+        "se_cluster_2sls": 1.0011,
+        "ci95_lo": 1.0303,
+        "ci95_hi": 5.2546,
+        "p_2sls_t": 0.0059829704977723,
+        "p_anderson_rubin_rf_t": 0.0007848814354920464
+      },
+      {
+        "outcome": "real_hp",
+        "horizon_yr": 5,
+        "n_obs": 1369,
+        "first_stage_f": 65.65,
+        "irf_minus1pp_rate_2sls": 3.2617,
+        "se_cluster_2sls": 1.0208,
+        "ci95_lo": 1.1081,
+        "ci95_hi": 5.4154,
+        "p_2sls_t": 0.005300417119084466,
+        "p_anderson_rubin_rf_t": 0.0005691237619012135
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 1,
+        "n_obs": 1895,
+        "first_stage_f": 65.77,
+        "irf_minus1pp_rate_2sls": -0.1293,
+        "se_cluster_2sls": 0.1283,
+        "ci95_lo": -0.4,
+        "ci95_hi": 0.1415,
+        "p_2sls_t": 0.3278572170358862,
+        "p_anderson_rubin_rf_t": 0.32632575672902653
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 2,
+        "n_obs": 1850,
+        "first_stage_f": 64.15,
+        "irf_minus1pp_rate_2sls": -0.3688,
+        "se_cluster_2sls": 0.1787,
+        "ci95_lo": -0.7458,
+        "ci95_hi": 0.0082,
+        "p_2sls_t": 0.05463072366315003,
+        "p_anderson_rubin_rf_t": 0.06920409616627077
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 3,
+        "n_obs": 1805,
+        "first_stage_f": 64.06,
+        "irf_minus1pp_rate_2sls": -0.5764,
+        "se_cluster_2sls": 0.2619,
+        "ci95_lo": -1.1289,
+        "ci95_hi": -0.024,
+        "p_2sls_t": 0.04181681487783151,
+        "p_anderson_rubin_rf_t": 0.06283770967643965
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 4,
+        "n_obs": 1760,
+        "first_stage_f": 65.11,
+        "irf_minus1pp_rate_2sls": -0.7226,
+        "se_cluster_2sls": 0.3205,
+        "ci95_lo": -1.3988,
+        "ci95_hi": -0.0465,
+        "p_2sls_t": 0.037622177559111014,
+        "p_anderson_rubin_rf_t": 0.05277181907959916
+      },
+      {
+        "outcome": "real_wage",
+        "horizon_yr": 5,
+        "n_obs": 1716,
+        "first_stage_f": 64.95,
+        "irf_minus1pp_rate_2sls": -0.8257,
+        "se_cluster_2sls": 0.3476,
+        "ci95_lo": -1.5591,
+        "ci95_hi": -0.0924,
+        "p_2sls_t": 0.029545676840986967,
+        "p_anderson_rubin_rf_t": 0.044346893836903156
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 1,
+        "n_obs": 1529,
+        "first_stage_f": 65.97,
+        "irf_minus1pp_rate_2sls": 1.2541,
+        "se_cluster_2sls": 0.669,
+        "ci95_lo": -0.1574,
+        "ci95_hi": 2.6656,
+        "p_2sls_t": 0.07814670537743029,
+        "p_anderson_rubin_rf_t": 0.057330669942353474
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 2,
+        "n_obs": 1489,
+        "first_stage_f": 63.72,
+        "irf_minus1pp_rate_2sls": 3.2463,
+        "se_cluster_2sls": 0.9959,
+        "ci95_lo": 1.1451,
+        "ci95_hi": 5.3474,
+        "p_2sls_t": 0.004614562055413218,
+        "p_anderson_rubin_rf_t": 0.0006664540539162989
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 3,
+        "n_obs": 1449,
+        "first_stage_f": 63.27,
+        "irf_minus1pp_rate_2sls": 3.9314,
+        "se_cluster_2sls": 1.1104,
+        "ci95_lo": 1.5886,
+        "ci95_hi": 6.2742,
+        "p_2sls_t": 0.002514044035477392,
+        "p_anderson_rubin_rf_t": 0.00022007773432419775
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 4,
+        "n_obs": 1409,
+        "first_stage_f": 64.88,
+        "irf_minus1pp_rate_2sls": 3.7811,
+        "se_cluster_2sls": 1.0105,
+        "ci95_lo": 1.6492,
+        "ci95_hi": 5.913,
+        "p_2sls_t": 0.0016231673253503942,
+        "p_anderson_rubin_rf_t": 0.00010511457660178358
+      },
+      {
+        "outcome": "cantillon_hp_wage",
+        "horizon_yr": 5,
+        "n_obs": 1369,
+        "first_stage_f": 64.88,
+        "irf_minus1pp_rate_2sls": 3.8707,
+        "se_cluster_2sls": 1.0274,
+        "ci95_lo": 1.7032,
+        "ci95_hi": 6.0383,
+        "p_2sls_t": 0.0015351230310465258,
+        "p_anderson_rubin_rf_t": 9.242065450498771e-05
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 1,
+        "n_obs": 1895,
+        "first_stage_f": 62.27,
+        "irf_minus1pp_rate_2sls": 0.2127,
+        "se_cluster_2sls": 0.133,
+        "ci95_lo": -0.0678,
+        "ci95_hi": 0.4933,
+        "p_2sls_t": 0.12805060850755412,
+        "p_anderson_rubin_rf_t": 0.1392977791195733
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 2,
+        "n_obs": 1850,
+        "first_stage_f": 60.79,
+        "irf_minus1pp_rate_2sls": 0.8848,
+        "se_cluster_2sls": 0.2599,
+        "ci95_lo": 0.3365,
+        "ci95_hi": 1.4331,
+        "p_2sls_t": 0.0033716797092095963,
+        "p_anderson_rubin_rf_t": 0.001353631900982144
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 3,
+        "n_obs": 1805,
+        "first_stage_f": 60.84,
+        "irf_minus1pp_rate_2sls": 0.9992,
+        "se_cluster_2sls": 0.3715,
+        "ci95_lo": 0.2155,
+        "ci95_hi": 1.783,
+        "p_2sls_t": 0.015496199199054761,
+        "p_anderson_rubin_rf_t": 0.009077203444209259
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 4,
+        "n_obs": 1760,
+        "first_stage_f": 61.8,
+        "irf_minus1pp_rate_2sls": 1.2361,
+        "se_cluster_2sls": 0.451,
+        "ci95_lo": 0.2846,
+        "ci95_hi": 2.1876,
+        "p_2sls_t": 0.013932734547847492,
+        "p_anderson_rubin_rf_t": 0.006451258723917386
+      },
+      {
+        "outcome": "rgdp",
+        "horizon_yr": 5,
+        "n_obs": 1716,
+        "first_stage_f": 61.27,
+        "irf_minus1pp_rate_2sls": 1.1724,
+        "se_cluster_2sls": 0.4967,
+        "ci95_lo": 0.1243,
+        "ci95_hi": 2.2204,
+        "p_2sls_t": 0.03048493763619553,
+        "p_anderson_rubin_rf_t": 0.01896768498591772
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 1,
+        "n_obs": 1895,
+        "first_stage_f": 60.76,
+        "irf_minus1pp_rate_2sls": -0.5045,
+        "se_cluster_2sls": 0.1183,
+        "ci95_lo": -0.754,
+        "ci95_hi": -0.255,
+        "p_2sls_t": 0.0005217081840043214,
+        "p_anderson_rubin_rf_t": 3.5913148658250904e-05
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 2,
+        "n_obs": 1850,
+        "first_stage_f": 59.45,
+        "irf_minus1pp_rate_2sls": -0.9756,
+        "se_cluster_2sls": 0.2579,
+        "ci95_lo": -1.5198,
+        "ci95_hi": -0.4314,
+        "p_2sls_t": 0.0014858508560320338,
+        "p_anderson_rubin_rf_t": 8.502293161427588e-05
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 3,
+        "n_obs": 1805,
+        "first_stage_f": 59.25,
+        "irf_minus1pp_rate_2sls": -0.9303,
+        "se_cluster_2sls": 0.3236,
+        "ci95_lo": -1.6131,
+        "ci95_hi": -0.2475,
+        "p_2sls_t": 0.010514181570843384,
+        "p_anderson_rubin_rf_t": 0.0035787227462111826
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 4,
+        "n_obs": 1760,
+        "first_stage_f": 60.54,
+        "irf_minus1pp_rate_2sls": -0.7222,
+        "se_cluster_2sls": 0.3406,
+        "ci95_lo": -1.4408,
+        "ci95_hi": -0.0037,
+        "p_2sls_t": 0.048947317691033776,
+        "p_anderson_rubin_rf_t": 0.03843781858633677
+      },
+      {
+        "outcome": "cpi",
+        "horizon_yr": 5,
+        "n_obs": 1715,
+        "first_stage_f": 60.41,
+        "irf_minus1pp_rate_2sls": -0.6365,
+        "se_cluster_2sls": 0.3882,
+        "ci95_lo": -1.4555,
+        "ci95_hi": 0.1824,
+        "p_2sls_t": 0.1194119674994405,
+        "p_anderson_rubin_rf_t": 0.11107040804183943
+      }
+    ],
+    "lp_trilemma_iv_year_fe_h4": {
+      "credit_gdp": {
+        "n_obs": 1635,
+        "n_clusters": 18,
+        "first_stage_f": 2.92,
+        "first_stage_p_t": 0.1056823783943055,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": 2.2153,
+        "se_cluster_2sls": 1.8047,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.06916593700903917
+      },
+      "iy_pct": {
+        "n_obs": 1661,
+        "n_clusters": 18,
+        "first_stage_f": 2.72,
+        "first_stage_p_t": 0.11750098184472102,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": 0.0838,
+        "se_cluster_2sls": 0.3186,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.7793616175515434
+      },
+      "real_hp": {
+        "n_obs": 1408,
+        "n_clusters": 18,
+        "first_stage_f": 1.85,
+        "first_stage_p_t": 0.19124577029769174,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": 1.6036,
+        "se_cluster_2sls": 4.0681,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.6876730807529821
+      },
+      "real_wage": {
+        "n_obs": 1760,
+        "n_clusters": 18,
+        "first_stage_f": 2.85,
+        "first_stage_p_t": 0.10963256136134292,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": -0.9884,
+        "se_cluster_2sls": 0.9363,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.2702940191876615
+      },
+      "cantillon_hp_wage": {
+        "n_obs": 1409,
+        "n_clusters": 18,
+        "first_stage_f": 1.83,
+        "first_stage_p_t": 0.19377752087001743,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": 3.6148,
+        "se_cluster_2sls": 4.4583,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.35546755549223774
+      },
+      "rgdp": {
+        "n_obs": 1760,
+        "n_clusters": 18,
+        "first_stage_f": 2.83,
+        "first_stage_p_t": 0.11076081794921877,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": 0.2861,
+        "se_cluster_2sls": 0.9531,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.7666799950517273
+      },
+      "cpi": {
+        "n_obs": 1760,
+        "n_clusters": 18,
+        "first_stage_f": 2.89,
+        "first_stage_p_t": 0.10710783851558436,
+        "weak_iv_flag": true,
+        "beta_minus1pp_2sls": null,
+        "beta_minus1pp_2sls_unfiltered": -1.3128,
+        "se_cluster_2sls": 1.3991,
+        "ci95_lo_t": null,
+        "ci95_hi_t": null,
+        "p_2sls_t": null,
+        "p_anderson_rubin_rf_t": 0.3190928932525767
+      }
+    },
+    "lp_trilemma_iv_by_era_h4": {
+      "gold_standard_1870_1913": {
+        "credit_gdp": {
+          "n_obs": 415,
+          "n_clusters": 15,
+          "first_stage_f": 8.25,
+          "first_stage_p_t": 0.01228988947226295,
+          "weak_iv_flag": true,
+          "beta_minus1pp_2sls": null,
+          "beta_minus1pp_2sls_unfiltered": -1.2583,
+          "se_cluster_2sls": 0.7021,
+          "ci95_lo_t": null,
+          "ci95_hi_t": null,
+          "p_2sls_t": null,
+          "p_anderson_rubin_rf_t": 0.016668208794457184
+        },
+        "real_hp": {
+          "n_obs": 320,
+          "n_clusters": 11,
+          "first_stage_f": 12.27,
+          "first_stage_p_t": 0.005695969255708366,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 1.9985,
+          "beta_minus1pp_2sls_unfiltered": 1.9985,
+          "se_cluster_2sls": 1.8613,
+          "ci95_lo_t": -2.1488,
+          "ci95_hi_t": 6.1458,
+          "p_2sls_t": 0.30817491850675127,
+          "p_anderson_rubin_rf_t": 0.2286033103359566
+        },
+        "real_wage": {
+          "n_obs": 535,
+          "n_clusters": 15,
+          "first_stage_f": 10.94,
+          "first_stage_p_t": 0.005181791263379143,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 1.9321,
+          "beta_minus1pp_2sls_unfiltered": 1.9321,
+          "se_cluster_2sls": 1.5068,
+          "ci95_lo_t": -1.2997,
+          "ci95_hi_t": 5.164,
+          "p_2sls_t": 0.22058140368878876,
+          "p_anderson_rubin_rf_t": 0.16593743344279988
+        },
+        "cantillon_hp_wage": {
+          "n_obs": 320,
+          "n_clusters": 11,
+          "first_stage_f": 12.14,
+          "first_stage_p_t": 0.00588065686705308,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 0.0838,
+          "beta_minus1pp_2sls_unfiltered": 0.0838,
+          "se_cluster_2sls": 1.6333,
+          "ci95_lo_t": -3.5554,
+          "ci95_hi_t": 3.7231,
+          "p_2sls_t": 0.9600830768257937,
+          "p_anderson_rubin_rf_t": 0.959871835620268
+        },
+        "cpi": {
+          "n_obs": 535,
+          "n_clusters": 15,
+          "first_stage_f": 10.01,
+          "first_stage_p_t": 0.006898633140908217,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": -1.7141,
+          "beta_minus1pp_2sls_unfiltered": -1.7141,
+          "se_cluster_2sls": 1.2678,
+          "ci95_lo_t": -4.4333,
+          "ci95_hi_t": 1.0052,
+          "p_2sls_t": 0.1978275543302883,
+          "p_anderson_rubin_rf_t": 0.1010142304835624
+        }
+      },
+      "bretton_woods_1946_1971": {
+        "credit_gdp": {
+          "n_obs": 340,
+          "n_clusters": 16,
+          "first_stage_f": 39.99,
+          "first_stage_p_t": 1.3649399193127465e-05,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 0.4085,
+          "beta_minus1pp_2sls_unfiltered": 0.4085,
+          "se_cluster_2sls": 0.4017,
+          "ci95_lo_t": -0.4478,
+          "ci95_hi_t": 1.2648,
+          "p_2sls_t": 0.32540292323618436,
+          "p_anderson_rubin_rf_t": 0.375886515318949
+        },
+        "real_hp": {
+          "n_obs": 257,
+          "n_clusters": 14,
+          "first_stage_f": 42.04,
+          "first_stage_p_t": 2.054401190432209e-05,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": -1.0244,
+          "beta_minus1pp_2sls_unfiltered": -1.0244,
+          "se_cluster_2sls": 1.0836,
+          "ci95_lo_t": -3.3655,
+          "ci95_hi_t": 1.3167,
+          "p_2sls_t": 0.36172639910416615,
+          "p_anderson_rubin_rf_t": 0.34241342197948077
+        },
+        "real_wage": {
+          "n_obs": 341,
+          "n_clusters": 16,
+          "first_stage_f": 40.0,
+          "first_stage_p_t": 1.3628248561436962e-05,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": -0.7006,
+          "beta_minus1pp_2sls_unfiltered": -0.7006,
+          "se_cluster_2sls": 0.4664,
+          "ci95_lo_t": -1.6948,
+          "ci95_hi_t": 0.2935,
+          "p_2sls_t": 0.15380019796387057,
+          "p_anderson_rubin_rf_t": 0.1449295113442619
+        },
+        "cantillon_hp_wage": {
+          "n_obs": 257,
+          "n_clusters": 14,
+          "first_stage_f": 41.89,
+          "first_stage_p_t": 2.0916714087437782e-05,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": -0.5861,
+          "beta_minus1pp_2sls_unfiltered": -0.5861,
+          "se_cluster_2sls": 1.1443,
+          "ci95_lo_t": -3.0583,
+          "ci95_hi_t": 1.8862,
+          "p_2sls_t": 0.6171511074828984,
+          "p_anderson_rubin_rf_t": 0.6050560373767282
+        },
+        "cpi": {
+          "n_obs": 341,
+          "n_clusters": 16,
+          "first_stage_f": 43.42,
+          "first_stage_p_t": 8.590115294193623e-06,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 4.4944,
+          "beta_minus1pp_2sls_unfiltered": 4.4944,
+          "se_cluster_2sls": 1.6194,
+          "ci95_lo_t": 1.0427,
+          "ci95_hi_t": 7.946,
+          "p_2sls_t": 0.014145089650319242,
+          "p_anderson_rubin_rf_t": 0.001674762958764786
+        }
+      },
+      "pure_fiat_1972_2020": {
+        "credit_gdp": {
+          "n_obs": 721,
+          "n_clusters": 17,
+          "first_stage_f": 49.69,
+          "first_stage_p_t": 2.7505632105295774e-06,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 2.1698,
+          "beta_minus1pp_2sls_unfiltered": 2.1698,
+          "se_cluster_2sls": 0.7777,
+          "ci95_lo_t": 0.5212,
+          "ci95_hi_t": 3.8185,
+          "p_2sls_t": 0.013107940255948192,
+          "p_anderson_rubin_rf_t": 0.001076985130863406
+        },
+        "real_hp": {
+          "n_obs": 707,
+          "n_clusters": 17,
+          "first_stage_f": 49.61,
+          "first_stage_p_t": 2.776415795713305e-06,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 5.3158,
+          "beta_minus1pp_2sls_unfiltered": 5.3158,
+          "se_cluster_2sls": 1.4184,
+          "ci95_lo_t": 2.309,
+          "ci95_hi_t": 8.3226,
+          "p_2sls_t": 0.001755833492167902,
+          "p_anderson_rubin_rf_t": 4.985299342852301e-05
+        },
+        "real_wage": {
+          "n_obs": 724,
+          "n_clusters": 17,
+          "first_stage_f": 44.79,
+          "first_stage_p_t": 5.168225116092273e-06,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": -0.5821,
+          "beta_minus1pp_2sls_unfiltered": -0.5821,
+          "se_cluster_2sls": 0.3165,
+          "ci95_lo_t": -1.2531,
+          "ci95_hi_t": 0.089,
+          "p_2sls_t": 0.08458406973040344,
+          "p_anderson_rubin_rf_t": 0.0865891902490652
+        },
+        "cantillon_hp_wage": {
+          "n_obs": 707,
+          "n_clusters": 17,
+          "first_stage_f": 45.13,
+          "first_stage_p_t": 4.9385294502712895e-06,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": 5.7844,
+          "beta_minus1pp_2sls_unfiltered": 5.7844,
+          "se_cluster_2sls": 1.4782,
+          "ci95_lo_t": 2.6508,
+          "ci95_hi_t": 8.9181,
+          "p_2sls_t": 0.0012390138564484232,
+          "p_anderson_rubin_rf_t": 2.158535764618108e-05
+        },
+        "cpi": {
+          "n_obs": 724,
+          "n_clusters": 17,
+          "first_stage_f": 30.74,
+          "first_stage_p_t": 4.439372608389114e-05,
+          "weak_iv_flag": false,
+          "beta_minus1pp_2sls": -2.324,
+          "beta_minus1pp_2sls_unfiltered": -2.324,
+          "se_cluster_2sls": 0.5624,
+          "ci95_lo_t": -3.5163,
+          "ci95_hi_t": -1.1317,
+          "p_2sls_t": 0.0007823334079641864,
+          "p_anderson_rubin_rf_t": 0.00015366649059567195
+        }
+      }
+    }
+  }
+}

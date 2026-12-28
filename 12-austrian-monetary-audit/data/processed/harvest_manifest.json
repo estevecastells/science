@@ -1,0 +1,238 @@
+{
+  "harvested_utc": "2026-12-28T22:42:45.387409+00:00",
+  "datasets": {
+    "jst_macrohistory": {
+      "source": "Jorda-Schularick-Taylor Macrohistory Database R6",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "raw_file": "data/raw/JSTdatasetR6.xlsx",
+      "raw_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+      "processed_file": "data/processed/jst_macrohistory_r6.csv",
+      "rows": 2718,
+      "countries": 18,
+      "year_min": 1870,
+      "year_max": 2020
+    },
+    "world_bank_wdi": {
+      "source": "World Bank WDI & Worldwide Governance Indicators API v2",
+      "url": "https://api.worldbank.org/v2/",
+      "processed_file": "data/processed/wb_global_panel.csv",
+      "rows": 11973,
+      "countries": 214,
+      "year_min": 1960,
+      "year_max": 2025,
+      "indicator_counts": {
+        "cpi_inflation": 9149,
+        "broad_money_growth": 8353,
+        "broad_money_gdp": 8351,
+        "gdp_growth": 11420,
+        "gdp_pc_growth": 11420,
+        "gdp_pc_ppp": 6986,
+        "gov_cons_gdp": 8731,
+        "gov_expense_gdp": 4452,
+        "private_credit_gdp": 7650,
+        "real_interest_rate": 4779,
+        "trade_openness_gdp": 9029,
+        "gini": 2434
+      }
+    },
+    "imf_weo": {
+      "source": "IMF World Economic Outlook (April 2025, WEO:2025-04) via DBnomics API (realized years 1980-2024 only)",
+      "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2025-04",
+      "processed_file": "data/processed/imf_weo_panel_1980_2024.csv",
+      "rows": 8059,
+      "countries": 196,
+      "year_min": 1980,
+      "year_max": 2024,
+      "subject_counts": {
+        "weo_cpi": 7918,
+        "weo_gdp_growth": 7965,
+        "weo_primary_bal_gdp": 5995,
+        "weo_overall_bal_gdp": 6403,
+        "weo_gov_exp_gdp": 6424,
+        "weo_gov_rev_gdp": 6477,
+        "weo_gross_debt_gdp": 5759,
+        "weo_invest_gdp": 6975
+      }
+    },
+    "argentina_hf": {
+      "source": "Argentina Official Time Series (datos.gob.ar INDEC/MECON + BCRA v4 Monetarias API)",
+      "urls": [
+        "https://apis.datos.gob.ar/series/api/series/",
+        "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias"
+      ],
+      "processed_file": "data/processed/argentina_monthly_2016_2026.csv",
+      "historical_cpi_file": "data/processed/argentina_cpi_mom_1943_2026.csv",
+      "historical_cpi_months": 1006,
+      "n_months": 132,
+      "min_month": "2016-01",
+      "max_month": "2026-12",
+      "datos_series": {
+        "ipc_general": {
+          "series_id": "148.3_INIVELNAL_DICI_M_26",
+          "n_months": 119,
+          "min_month": "2016-12",
+          "max_month": "2026-10"
+        },
+        "ipc_nucleo": {
+          "series_id": "148.3_INUCLEONAL_DICI_M_19",
+          "n_months": 119,
+          "min_month": "2016-12",
+          "max_month": "2026-10"
+        },
+        "ipc_regulados": {
+          "series_id": "148.3_IREGULANAL_DICI_M_22",
+          "n_months": 119,
+          "min_month": "2016-12",
+          "max_month": "2026-10"
+        },
+        "emae_sa": {
+          "series_id": "143.3_NO_PR_2004_A_31",
+          "n_months": 128,
+          "min_month": "2016-01",
+          "max_month": "2026-08"
+        },
+        "ripte_nominal": {
+          "series_id": "158.1_REPTE_0_0_5",
+          "n_months": 128,
+          "min_month": "2016-01",
+          "max_month": "2026-08"
+        },
+        "fiscal_primary_ars_m": {
+          "series_id": "452.3_RESULTADO_RIO_0_M_18_54",
+          "n_months": 129,
+          "min_month": "2016-01",
+          "max_month": "2026-09"
+        },
+        "fiscal_financial_ars_m": {
+          "series_id": "452.3_RESULTADO_ERO_0_M_20_25",
+          "n_months": 129,
+          "min_month": "2016-01",
+          "max_month": "2026-09"
+        },
+        "monetary_base_datos_ars_m": {
+          "series_id": "331.1_SALDO_BASERIA__15",
+          "n_months": 124,
+          "min_month": "2016-01",
+          "max_month": "2026-05"
+        },
+        "itcrm_multilateral": {
+          "series_id": "116.4_TCRZE_2015_D_36_4:avg",
+          "n_months": 120,
+          "min_month": "2016-01",
+          "max_month": "2025-12"
+        }
+      },
+      "bcra_series": {
+        "bcra_reserves_usd_m": {
+          "bcra_id": 1,
+          "agg": "last",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_fx_wholesale": {
+          "bcra_id": 5,
+          "agg": "mean",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_badlar_tna": {
+          "bcra_id": 7,
+          "agg": "mean",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_monetary_base_ars_m": {
+          "bcra_id": 15,
+          "agg": "mean",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_m2_priv_yoy": {
+          "bcra_id": 25,
+          "agg": "last",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_private_loans_ars_m": {
+          "bcra_id": 26,
+          "agg": "last",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_cpi_mom": {
+          "bcra_id": 27,
+          "agg": "last",
+          "n_months": 131,
+          "min_month": "2016-01",
+          "max_month": "2026-11"
+        },
+        "bcra_cpi_yoy": {
+          "bcra_id": 28,
+          "agg": "last",
+          "n_months": 131,
+          "min_month": "2016-01",
+          "max_month": "2026-11"
+        },
+        "bcra_rem_12m_exp": {
+          "bcra_id": 29,
+          "agg": "last",
+          "n_months": 126,
+          "min_month": "2016-06",
+          "max_month": "2026-11"
+        },
+        "bcra_pases_ars_m": {
+          "bcra_id": 152,
+          "agg": "mean",
+          "n_months": 132,
+          "min_month": "2016-01",
+          "max_month": "2026-12"
+        },
+        "bcra_leliq_ars_m": {
+          "bcra_id": 155,
+          "agg": "mean",
+          "n_months": 108,
+          "min_month": "2018-01",
+          "max_month": "2026-12"
+        }
+      }
+    },
+    "maddison": {
+      "source": "Maddison Project Database (2023) via Our World in Data CSV mirror",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "raw_file": "data/raw/maddison_gdp_pc_owid.csv",
+      "raw_sha256": "a791d483a43cb04a3854dc0858a2d308b6bf756cc328ecb8a748f7928fcc194b",
+      "processed_file": "data/processed/maddison_gdp_pc_1870_2022.csv",
+      "rows": 15470,
+      "countries": 165,
+      "year_min": 1870,
+      "year_max": 2022
+    },
+    "vdem_institutions": {
+      "source": "Varieties of Democracy (V-Dem v14) via Our World in Data CSV mirror",
+      "processed_file": "data/processed/vdem_institutions_1950_2024.csv",
+      "rows": 13009,
+      "countries": 174,
+      "year_min": 1950,
+      "year_max": 2025,
+      "files": {
+        "vdem_rule_of_law": {
+          "url": "https://ourworldindata.org/grapher/rule-of-law-index.csv?v=1&csvType=full&useColumnShortNames=true",
+          "raw_sha256": "85fe1d462de3eeb13f601e55decf712a4ac391dce6abb1b5fce0338cc050ab8d",
+          "rows": 13009
+        },
+        "vdem_corruption": {
+          "url": "https://ourworldindata.org/grapher/political-corruption-index.csv?v=1&csvType=full&useColumnShortNames=true",
+          "raw_sha256": "1b78f12283dfdc74a0a55af291246c96c5d19e8e95c432443cd5c65263d99368",
+          "rows": 12081
+        }
+      }
+    }
+  },
+  "elapsed_sec": 5.7
+}

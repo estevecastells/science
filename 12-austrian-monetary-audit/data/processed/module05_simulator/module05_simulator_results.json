@@ -1,0 +1,109 @@
+{
+  "active_empirical_anchors": {
+    "jst_lpiv_credit_4y_per_1pp_cut": 0.6105,
+    "jst_lpiv_real_hp_4y_per_1pp_cut": 3.1425,
+    "jst_lpiv_real_wage_4y_per_1pp_cut": -0.7226,
+    "friedman_lr_money_cpi_slope": 0.9621,
+    "ar_nested_rem_expectation_weight": 0.4972
+  },
+  "fixed_behavioral_parameters": {
+    "fiscal_multipliers": {
+      "austrian": 0.5,
+      "forward_nkpc": 0.8,
+      "adaptive_keynesian": 1.15
+    },
+    "is_rate_slope": {
+      "austrian": -0.42,
+      "forward_nkpc": -0.45,
+      "adaptive_keynesian": -0.45
+    },
+    "adaptive_keynesian_inflation_inertia": 0.85,
+    "malinvestment_liquidation_rate_per_q": 0.24
+  },
+  "scenario_summaries": {
+    "artificial_rate_cut_abct": {
+      "au_peak_y_gap_pct": 1.77,
+      "au_trough_y_gap_pct": -1.43,
+      "nk_trough_y_gap_pct": -0.0,
+      "ak_trough_y_gap_pct": -0.05,
+      "au_peak_cantillon_wedge_pct": 3.6,
+      "au_peak_malinvestment": 5.2,
+      "au_cpi_q12_pct": 2.37,
+      "nk_cpi_q12_pct": 2.57,
+      "ak_cpi_q12_pct": 5.66,
+      "au_cpi_q40_pct": 1.97,
+      "nk_cpi_q40_pct": 2.0,
+      "ak_cpi_q40_pct": 2.03
+    },
+    "gradual_stabilization": {
+      "au_peak_y_gap_pct": 0.5,
+      "au_trough_y_gap_pct": -0.5,
+      "nk_trough_y_gap_pct": -1.12,
+      "ak_trough_y_gap_pct": -1.55,
+      "au_peak_cantillon_wedge_pct": 0.07,
+      "au_peak_malinvestment": 0.0,
+      "au_cpi_q12_pct": 49.56,
+      "nk_cpi_q12_pct": 48.87,
+      "ak_cpi_q12_pct": 66.48,
+      "au_cpi_q40_pct": 14.72,
+      "nk_cpi_q40_pct": 14.76,
+      "ak_cpi_q40_pct": 17.61
+    },
+    "sargent_wallace_monetization": {
+      "au_peak_y_gap_pct": 2.5,
+      "au_trough_y_gap_pct": -2.5,
+      "nk_trough_y_gap_pct": -4.27,
+      "ak_trough_y_gap_pct": -5.5,
+      "au_peak_cantillon_wedge_pct": 1.58,
+      "au_peak_malinvestment": 0.0,
+      "au_cpi_q12_pct": 26.0,
+      "nk_cpi_q12_pct": 26.38,
+      "ak_cpi_q12_pct": 24.76,
+      "au_cpi_q40_pct": 1.97,
+      "nk_cpi_q40_pct": 2.0,
+      "ak_cpi_q40_pct": 2.75
+    },
+    "shock_stabilization": {
+      "au_peak_y_gap_pct": 2.43,
+      "au_trough_y_gap_pct": -2.5,
+      "nk_trough_y_gap_pct": -5.16,
+      "ak_trough_y_gap_pct": -7.31,
+      "au_peak_cantillon_wedge_pct": 0.37,
+      "au_peak_malinvestment": 0.0,
+      "au_cpi_q12_pct": 4.2,
+      "nk_cpi_q12_pct": 4.29,
+      "ak_cpi_q12_pct": 21.4,
+      "au_cpi_q40_pct": 2.96,
+      "nk_cpi_q40_pct": 3.0,
+      "ak_cpi_q40_pct": 3.17
+    },
+    "supply_shock_fiat_easing": {
+      "au_peak_y_gap_pct": 0.09,
+      "au_trough_y_gap_pct": -2.76,
+      "nk_trough_y_gap_pct": -2.66,
+      "ak_trough_y_gap_pct": -2.69,
+      "au_peak_cantillon_wedge_pct": 5.13,
+      "au_peak_malinvestment": 5.19,
+      "au_cpi_q12_pct": 1.91,
+      "nk_cpi_q12_pct": 2.13,
+      "ak_cpi_q12_pct": 4.07,
+      "au_cpi_q40_pct": 1.97,
+      "nk_cpi_q40_pct": 2.0,
+      "ak_cpi_q40_pct": 2.02
+    },
+    "supply_shock_hard_money": {
+      "au_peak_y_gap_pct": 0.0,
+      "au_trough_y_gap_pct": -4.1,
+      "nk_trough_y_gap_pct": -4.15,
+      "ak_trough_y_gap_pct": -4.2,
+      "au_peak_cantillon_wedge_pct": 1.93,
+      "au_peak_malinvestment": 0.0,
+      "au_cpi_q12_pct": 0.18,
+      "nk_cpi_q12_pct": 0.16,
+      "ak_cpi_q12_pct": -0.06,
+      "au_cpi_q40_pct": 0.2,
+      "nk_cpi_q40_pct": 0.2,
+      "ak_cpi_q40_pct": 0.2
+    }
+  }
+}
