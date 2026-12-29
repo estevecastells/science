@@ -1,0 +1,2348 @@
+{
+  "module": "02_jst_150yr_housing_cantillon_vs_scarcity",
+  "decomposition": {
+    "regimes": [
+      {
+        "era": "Gold Standard (1870-1913)",
+        "n_country_years_peace": 774,
+        "n_decomp_obs": 323,
+        "n_decomp_countries": 11,
+        "real_hp_g_all_mean_pct_yr": 1.161,
+        "real_hp_g_decomp_mean_pct_yr": 1.127,
+        "implied_real_rent_g_mean_pct_yr": 0.336,
+        "pr_multiple_exp_mean_pct_yr": 0.791,
+        "identity_residual_pct_yr": 0.0,
+        "valuation_share_of_hp_growth_pct": 70.2,
+        "non_ipolated_n": 323,
+        "non_ipolated_real_rent_g_pct_yr": 0.336,
+        "non_ipolated_pr_mult_g_pct_yr": 0.791,
+        "hp_to_wage_drift_pct_yr": -0.159,
+        "rent_to_wage_drift_pct_yr": -0.907,
+        "rental_yield_median_pct": 5.66,
+        "pr_multiple_median": 17.67,
+        "mort_gdp_median_pct": 10.85,
+        "bus_gdp_median_pct": 24.83,
+        "real_ltrate_median_pct": 3.6
+      },
+      {
+        "era": "Interwar & World Wars (1914-1945)",
+        "n_country_years_peace": 321,
+        "n_decomp_obs": 212,
+        "n_decomp_countries": 13,
+        "real_hp_g_all_mean_pct_yr": 1.004,
+        "real_hp_g_decomp_mean_pct_yr": 1.703,
+        "implied_real_rent_g_mean_pct_yr": 4.417,
+        "pr_multiple_exp_mean_pct_yr": -2.714,
+        "identity_residual_pct_yr": -0.0,
+        "valuation_share_of_hp_growth_pct": -159.4,
+        "non_ipolated_n": 212,
+        "non_ipolated_real_rent_g_pct_yr": 4.417,
+        "non_ipolated_pr_mult_g_pct_yr": -2.714,
+        "hp_to_wage_drift_pct_yr": -0.22,
+        "rent_to_wage_drift_pct_yr": 3.106,
+        "rental_yield_median_pct": 5.71,
+        "pr_multiple_median": 17.52,
+        "mort_gdp_median_pct": 12.12,
+        "bus_gdp_median_pct": 32.54,
+        "real_ltrate_median_pct": 4.92
+      },
+      {
+        "era": "Bretton Woods (1946-1971)",
+        "n_country_years_peace": 432,
+        "n_decomp_obs": 278,
+        "n_decomp_countries": 14,
+        "real_hp_g_all_mean_pct_yr": 3.392,
+        "real_hp_g_decomp_mean_pct_yr": 2.949,
+        "implied_real_rent_g_mean_pct_yr": 3.557,
+        "pr_multiple_exp_mean_pct_yr": -0.608,
+        "identity_residual_pct_yr": 0.0,
+        "valuation_share_of_hp_growth_pct": -20.6,
+        "non_ipolated_n": 278,
+        "non_ipolated_real_rent_g_pct_yr": 3.557,
+        "non_ipolated_pr_mult_g_pct_yr": -0.608,
+        "hp_to_wage_drift_pct_yr": 0.057,
+        "rent_to_wage_drift_pct_yr": 0.246,
+        "rental_yield_median_pct": 5.06,
+        "pr_multiple_median": 19.77,
+        "mort_gdp_median_pct": 11.88,
+        "bus_gdp_median_pct": 28.71,
+        "real_ltrate_median_pct": 2.19
+      },
+      {
+        "era": "Pure Fiat Era (1972-2020)",
+        "n_country_years_peace": 882,
+        "n_decomp_obs": 762,
+        "n_decomp_countries": 16,
+        "real_hp_g_all_mean_pct_yr": 1.891,
+        "real_hp_g_decomp_mean_pct_yr": 1.752,
+        "implied_real_rent_g_mean_pct_yr": 0.659,
+        "pr_multiple_exp_mean_pct_yr": 1.094,
+        "identity_residual_pct_yr": 0.0,
+        "valuation_share_of_hp_growth_pct": 62.4,
+        "non_ipolated_n": 762,
+        "non_ipolated_real_rent_g_pct_yr": 0.659,
+        "non_ipolated_pr_mult_g_pct_yr": 1.094,
+        "hp_to_wage_drift_pct_yr": 0.63,
+        "rent_to_wage_drift_pct_yr": -0.538,
+        "rental_yield_median_pct": 4.19,
+        "pr_multiple_median": 23.86,
+        "mort_gdp_median_pct": 35.44,
+        "bus_gdp_median_pct": 39.13,
+        "real_ltrate_median_pct": 2.32
+      }
+    ],
+    "fiat_suberas": [
+      {
+        "era": "Fiat: Great Inflation (1972-1984)",
+        "n_country_years_peace": 234,
+        "n_decomp_obs": 190,
+        "n_decomp_countries": 15,
+        "real_hp_g_all_mean_pct_yr": 0.841,
+        "real_hp_g_decomp_mean_pct_yr": 0.675,
+        "implied_real_rent_g_mean_pct_yr": 0.065,
+        "pr_multiple_exp_mean_pct_yr": 0.61,
+        "identity_residual_pct_yr": 0.0,
+        "valuation_share_of_hp_growth_pct": 90.4,
+        "non_ipolated_n": 190,
+        "non_ipolated_real_rent_g_pct_yr": 0.065,
+        "non_ipolated_pr_mult_g_pct_yr": 0.61,
+        "hp_to_wage_drift_pct_yr": -1.438,
+        "rent_to_wage_drift_pct_yr": -2.131,
+        "rental_yield_median_pct": 4.67,
+        "pr_multiple_median": 21.42,
+        "mort_gdp_median_pct": 20.5,
+        "bus_gdp_median_pct": 34.63,
+        "real_ltrate_median_pct": 0.73
+      },
+      {
+        "era": "Fiat: Credit Liberalization (1985-2007)",
+        "n_country_years_peace": 414,
+        "n_decomp_obs": 364,
+        "n_decomp_countries": 16,
+        "real_hp_g_all_mean_pct_yr": 3.088,
+        "real_hp_g_decomp_mean_pct_yr": 2.881,
+        "implied_real_rent_g_mean_pct_yr": 1.117,
+        "pr_multiple_exp_mean_pct_yr": 1.764,
+        "identity_residual_pct_yr": -0.0,
+        "valuation_share_of_hp_growth_pct": 61.2,
+        "non_ipolated_n": 364,
+        "non_ipolated_real_rent_g_pct_yr": 1.117,
+        "non_ipolated_pr_mult_g_pct_yr": 1.764,
+        "hp_to_wage_drift_pct_yr": 1.896,
+        "rent_to_wage_drift_pct_yr": -0.024,
+        "rental_yield_median_pct": 4.44,
+        "pr_multiple_median": 22.5,
+        "mort_gdp_median_pct": 32.67,
+        "bus_gdp_median_pct": 39.59,
+        "real_ltrate_median_pct": 3.98
+      },
+      {
+        "era": "Fiat: Post-GFC QE/ZIRP (2008-2020)",
+        "n_country_years_peace": 234,
+        "n_decomp_obs": 208,
+        "n_decomp_countries": 16,
+        "real_hp_g_all_mean_pct_yr": 0.787,
+        "real_hp_g_decomp_mean_pct_yr": 0.761,
+        "implied_real_rent_g_mean_pct_yr": 0.399,
+        "pr_multiple_exp_mean_pct_yr": 0.362,
+        "identity_residual_pct_yr": 0.0,
+        "valuation_share_of_hp_growth_pct": 47.6,
+        "non_ipolated_n": 208,
+        "non_ipolated_real_rent_g_pct_yr": 0.399,
+        "non_ipolated_pr_mult_g_pct_yr": 0.362,
+        "hp_to_wage_drift_pct_yr": 0.365,
+        "rent_to_wage_drift_pct_yr": 0.018,
+        "rental_yield_median_pct": 3.36,
+        "pr_multiple_median": 29.78,
+        "mort_gdp_median_pct": 57.34,
+        "bus_gdp_median_pct": 43.4,
+        "real_ltrate_median_pct": 0.69
+      }
+    ],
+    "gold_vs_fiat_paired_wilcoxon": {
+      "real_hp_g_pct": {
+        "label": "Real house price growth (%/yr)",
+        "n_countries": 12,
+        "gold_country_mean": 1.475,
+        "fiat_country_mean": 1.968,
+        "fiat_minus_gold": 0.493,
+        "n_countries_higher_in_fiat": 8,
+        "wilcoxon_p_two_sided": 0.33935546875
+      },
+      "real_rent_g_pct": {
+        "label": "Implied real rent growth (%/yr)",
+        "n_countries": 11,
+        "gold_country_mean": 0.357,
+        "fiat_country_mean": 0.805,
+        "fiat_minus_gold": 0.448,
+        "n_countries_higher_in_fiat": 7,
+        "wilcoxon_p_two_sided": 0.123046875
+      },
+      "pr_mult_g_pct": {
+        "label": "P/R valuation multiple growth (%/yr)",
+        "n_countries": 12,
+        "gold_country_mean": 0.66,
+        "fiat_country_mean": 1.26,
+        "fiat_minus_gold": 0.6,
+        "n_countries_higher_in_fiat": 9,
+        "wilcoxon_p_two_sided": 0.20361328125
+      },
+      "hp_wage_g_pct": {
+        "label": "House-to-wage drift (%/yr)",
+        "n_countries": 12,
+        "gold_country_mean": 0.053,
+        "fiat_country_mean": 0.734,
+        "fiat_minus_gold": 0.681,
+        "n_countries_higher_in_fiat": 8,
+        "wilcoxon_p_two_sided": 0.17626953125
+      },
+      "rent_wage_g_pct": {
+        "label": "Rent-to-wage drift (%/yr)",
+        "n_countries": 11,
+        "gold_country_mean": -0.764,
+        "fiat_country_mean": -0.362,
+        "fiat_minus_gold": 0.402,
+        "n_countries_higher_in_fiat": 7,
+        "wilcoxon_p_two_sided": 0.1474609375
+      },
+      "pr_multiple": {
+        "label": "Price-to-Rent multiple level",
+        "n_countries": 12,
+        "gold_country_mean": 19.544,
+        "fiat_country_mean": 24.453,
+        "fiat_minus_gold": 4.909,
+        "n_countries_higher_in_fiat": 9,
+        "wilcoxon_p_two_sided": 0.0068359375
+      },
+      "mort_gdp": {
+        "label": "Mortgage credit / GDP (%)",
+        "n_countries": 15,
+        "gold_country_mean": 16.647,
+        "fiat_country_mean": 40.943,
+        "fiat_minus_gold": 24.296,
+        "n_countries_higher_in_fiat": 14,
+        "wilcoxon_p_two_sided": 0.0001220703125
+      }
+    },
+    "fiat_cross_country_mort_correlations": {
+      "decomp_real_hp_log_pts": {
+        "n_countries": 16,
+        "pearson_r": 0.411,
+        "pearson_p": 0.11385523169984264,
+        "spearman_rho": 0.646,
+        "spearman_p": 0.006855471970889599
+      },
+      "decomp_pr_mult_log_pts": {
+        "n_countries": 16,
+        "pearson_r": 0.333,
+        "pearson_p": 0.20727184916192407,
+        "spearman_rho": 0.512,
+        "spearman_p": 0.042723448163331804
+      },
+      "decomp_real_rent_log_pts": {
+        "n_countries": 16,
+        "pearson_r": 0.299,
+        "pearson_p": 0.2601913673805749,
+        "spearman_rho": 0.318,
+        "spearman_p": 0.2305734636218452
+      }
+    },
+    "country_fiat_top_bottom": [
+      {
+        "iso": "CAN",
+        "country": "Canada",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 327.9,
+        "cum_real_hp_log_pts": 145.4,
+        "decomp_yr_start": null,
+        "decomp_yr_end": null,
+        "decomp_real_hp_log_pts": null,
+        "decomp_real_rent_log_pts": null,
+        "decomp_pr_mult_log_pts": null,
+        "pr_mult_start": null,
+        "pr_mult_end": null,
+        "valuation_share_pct": null,
+        "mort_gdp_start": 13.5,
+        "mort_gdp_end": 61.9,
+        "delta_mort_gdp_pp": 48.4,
+        "delta_bus_gdp_pp": 18.5,
+        "hp_1985_2020_log_pts": null,
+        "rent_1985_2020_log_pts": null,
+        "mult_1985_2020_log_pts": null
+      },
+      {
+        "iso": "NOR",
+        "country": "Norway",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 324.7,
+        "cum_real_hp_log_pts": 144.6,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 144.6,
+        "decomp_real_rent_log_pts": 72.8,
+        "decomp_pr_mult_log_pts": 71.8,
+        "pr_mult_start": 15.3,
+        "pr_mult_end": 31.4,
+        "valuation_share_pct": 49.7,
+        "mort_gdp_start": 18.7,
+        "mort_gdp_end": 104.1,
+        "delta_mort_gdp_pp": 85.4,
+        "delta_bus_gdp_pp": 25.5,
+        "hp_1985_2020_log_pts": 121.2,
+        "rent_1985_2020_log_pts": 61.1,
+        "mult_1985_2020_log_pts": 60.1
+      },
+      {
+        "iso": "IRL",
+        "country": "Ireland",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 263.6,
+        "cum_real_hp_log_pts": 129.1,
+        "decomp_yr_start": null,
+        "decomp_yr_end": null,
+        "decomp_real_hp_log_pts": null,
+        "decomp_real_rent_log_pts": null,
+        "decomp_pr_mult_log_pts": null,
+        "pr_mult_start": null,
+        "pr_mult_end": null,
+        "valuation_share_pct": null,
+        "mort_gdp_start": 7.5,
+        "mort_gdp_end": 22.6,
+        "delta_mort_gdp_pp": 15.1,
+        "delta_bus_gdp_pp": -21.7,
+        "hp_1985_2020_log_pts": null,
+        "rent_1985_2020_log_pts": null,
+        "mult_1985_2020_log_pts": null
+      },
+      {
+        "iso": "AUS",
+        "country": "Australia",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 254.0,
+        "cum_real_hp_log_pts": 126.4,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 126.4,
+        "decomp_real_rent_log_pts": 34.7,
+        "decomp_pr_mult_log_pts": 91.7,
+        "pr_mult_start": 24.2,
+        "pr_mult_end": 60.6,
+        "valuation_share_pct": 72.5,
+        "mort_gdp_start": 6.4,
+        "mort_gdp_end": 90.7,
+        "delta_mort_gdp_pp": 84.3,
+        "delta_bus_gdp_pp": 44.4,
+        "hp_1985_2020_log_pts": 109.8,
+        "rent_1985_2020_log_pts": -5.5,
+        "mult_1985_2020_log_pts": 115.3
+      },
+      {
+        "iso": "GBR",
+        "country": "UK",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 253.8,
+        "cum_real_hp_log_pts": 126.4,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 126.4,
+        "decomp_real_rent_log_pts": 82.4,
+        "decomp_pr_mult_log_pts": 44.0,
+        "pr_mult_start": 29.0,
+        "pr_mult_end": 45.1,
+        "valuation_share_pct": 34.8,
+        "mort_gdp_start": 17.1,
+        "mort_gdp_end": 61.7,
+        "delta_mort_gdp_pp": 44.6,
+        "delta_bus_gdp_pp": 6.7,
+        "hp_1985_2020_log_pts": 106.8,
+        "rent_1985_2020_log_pts": 52.2,
+        "mult_1985_2020_log_pts": 54.6
+      },
+      {
+        "iso": "ESP",
+        "country": "Spain",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 253.4,
+        "cum_real_hp_log_pts": 126.2,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 126.2,
+        "decomp_real_rent_log_pts": 38.2,
+        "decomp_pr_mult_log_pts": 88.0,
+        "pr_mult_start": 21.3,
+        "pr_mult_end": 51.4,
+        "valuation_share_pct": 69.7,
+        "mort_gdp_start": 8.3,
+        "mort_gdp_end": 58.5,
+        "delta_mort_gdp_pp": 50.2,
+        "delta_bus_gdp_pp": -7.6,
+        "hp_1985_2020_log_pts": 123.3,
+        "rent_1985_2020_log_pts": 53.1,
+        "mult_1985_2020_log_pts": 70.2
+      },
+      {
+        "iso": "SWE",
+        "country": "Sweden",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 222.7,
+        "cum_real_hp_log_pts": 117.2,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 117.2,
+        "decomp_real_rent_log_pts": 34.9,
+        "decomp_pr_mult_log_pts": 82.2,
+        "pr_mult_start": 14.6,
+        "pr_mult_end": 33.2,
+        "valuation_share_pct": 70.2,
+        "mort_gdp_start": 46.8,
+        "mort_gdp_end": 87.5,
+        "delta_mort_gdp_pp": 40.7,
+        "delta_bus_gdp_pp": 15.0,
+        "hp_1985_2020_log_pts": 139.9,
+        "rent_1985_2020_log_pts": 39.4,
+        "mult_1985_2020_log_pts": 100.5
+      },
+      {
+        "iso": "BEL",
+        "country": "Belgium",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 211.6,
+        "cum_real_hp_log_pts": 113.6,
+        "decomp_yr_start": 1976.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 89.9,
+        "decomp_real_rent_log_pts": 14.6,
+        "decomp_pr_mult_log_pts": 75.2,
+        "pr_mult_start": 15.7,
+        "pr_mult_end": 33.4,
+        "valuation_share_pct": 83.7,
+        "mort_gdp_start": 17.3,
+        "mort_gdp_end": 57.8,
+        "delta_mort_gdp_pp": 40.6,
+        "delta_bus_gdp_pp": 6.2,
+        "hp_1985_2020_log_pts": 114.5,
+        "rent_1985_2020_log_pts": 14.8,
+        "mult_1985_2020_log_pts": 99.7
+      },
+      {
+        "iso": "NLD",
+        "country": "Netherlands",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 198.4,
+        "cum_real_hp_log_pts": 109.3,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 109.3,
+        "decomp_real_rent_log_pts": 60.7,
+        "decomp_pr_mult_log_pts": 48.6,
+        "pr_mult_start": 17.4,
+        "pr_mult_end": 28.3,
+        "valuation_share_pct": 44.5,
+        "mort_gdp_start": 15.5,
+        "mort_gdp_end": 73.8,
+        "delta_mort_gdp_pp": 58.3,
+        "delta_bus_gdp_pp": 11.4,
+        "hp_1985_2020_log_pts": 118.8,
+        "rent_1985_2020_log_pts": 44.3,
+        "mult_1985_2020_log_pts": 74.5
+      },
+      {
+        "iso": "FRA",
+        "country": "France",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 154.9,
+        "cum_real_hp_log_pts": 93.6,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 93.6,
+        "decomp_real_rent_log_pts": 13.1,
+        "decomp_pr_mult_log_pts": 80.5,
+        "pr_mult_start": 18.0,
+        "pr_mult_end": 40.2,
+        "valuation_share_pct": 86.0,
+        "mort_gdp_start": 22.4,
+        "mort_gdp_end": 67.3,
+        "delta_mort_gdp_pp": 45.0,
+        "delta_bus_gdp_pp": 16.4,
+        "hp_1985_2020_log_pts": 86.9,
+        "rent_1985_2020_log_pts": 24.8,
+        "mult_1985_2020_log_pts": 62.2
+      },
+      {
+        "iso": "DNK",
+        "country": "Denmark",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 95.1,
+        "cum_real_hp_log_pts": 66.8,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 66.8,
+        "decomp_real_rent_log_pts": 22.0,
+        "decomp_pr_mult_log_pts": 44.8,
+        "pr_mult_start": 21.8,
+        "pr_mult_end": 34.1,
+        "valuation_share_pct": 67.0,
+        "mort_gdp_start": 57.9,
+        "mort_gdp_end": 121.7,
+        "delta_mort_gdp_pp": 63.7,
+        "delta_bus_gdp_pp": 42.8,
+        "hp_1985_2020_log_pts": 64.3,
+        "rent_1985_2020_log_pts": 37.0,
+        "mult_1985_2020_log_pts": 27.3
+      },
+      {
+        "iso": "FIN",
+        "country": "Finland",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 86.6,
+        "cum_real_hp_log_pts": 62.4,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 62.4,
+        "decomp_real_rent_log_pts": 26.2,
+        "decomp_pr_mult_log_pts": 36.2,
+        "pr_mult_start": 11.8,
+        "pr_mult_end": 17.0,
+        "valuation_share_pct": 58.0,
+        "mort_gdp_start": 17.1,
+        "mort_gdp_end": 43.5,
+        "delta_mort_gdp_pp": 26.4,
+        "delta_bus_gdp_pp": 12.2,
+        "hp_1985_2020_log_pts": 54.9,
+        "rent_1985_2020_log_pts": 36.0,
+        "mult_1985_2020_log_pts": 18.9
+      },
+      {
+        "iso": "CHE",
+        "country": "Switzerland",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 80.5,
+        "cum_real_hp_log_pts": 59.0,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 59.0,
+        "decomp_real_rent_log_pts": 32.6,
+        "decomp_pr_mult_log_pts": 26.5,
+        "pr_mult_start": 21.9,
+        "pr_mult_end": 28.6,
+        "valuation_share_pct": 44.8,
+        "mort_gdp_start": 46.5,
+        "mort_gdp_end": 155.5,
+        "delta_mort_gdp_pp": 109.0,
+        "delta_bus_gdp_pp": -2.4,
+        "hp_1985_2020_log_pts": 53.9,
+        "rent_1985_2020_log_pts": 35.2,
+        "mult_1985_2020_log_pts": 18.6
+      },
+      {
+        "iso": "USA",
+        "country": "USA",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 75.3,
+        "cum_real_hp_log_pts": 56.1,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 56.1,
+        "decomp_real_rent_log_pts": 37.6,
+        "decomp_pr_mult_log_pts": 18.5,
+        "pr_mult_start": 19.7,
+        "pr_mult_end": 23.7,
+        "valuation_share_pct": 32.9,
+        "mort_gdp_start": 29.1,
+        "mort_gdp_end": 42.6,
+        "delta_mort_gdp_pp": 13.4,
+        "delta_bus_gdp_pp": 8.8,
+        "hp_1985_2020_log_pts": 54.5,
+        "rent_1985_2020_log_pts": 25.9,
+        "mult_1985_2020_log_pts": 28.5
+      },
+      {
+        "iso": "ITA",
+        "country": "Italy",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 69.2,
+        "cum_real_hp_log_pts": 52.6,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 52.6,
+        "decomp_real_rent_log_pts": 35.8,
+        "decomp_pr_mult_log_pts": 16.8,
+        "pr_mult_start": 20.5,
+        "pr_mult_end": 24.3,
+        "valuation_share_pct": 32.0,
+        "mort_gdp_start": 20.6,
+        "mort_gdp_end": 58.7,
+        "delta_mort_gdp_pp": 38.1,
+        "delta_bus_gdp_pp": -19.9,
+        "hp_1985_2020_log_pts": 24.4,
+        "rent_1985_2020_log_pts": 43.9,
+        "mult_1985_2020_log_pts": -19.5
+      },
+      {
+        "iso": "PRT",
+        "country": "Portugal",
+        "yr_start_hp": 1988,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 28.8,
+        "cum_real_hp_log_pts": 25.3,
+        "decomp_yr_start": 1988.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 25.3,
+        "decomp_real_rent_log_pts": -19.8,
+        "decomp_pr_mult_log_pts": 45.1,
+        "pr_mult_start": 27.3,
+        "pr_mult_end": 42.9,
+        "valuation_share_pct": 178.4,
+        "mort_gdp_start": 10.3,
+        "mort_gdp_end": 47.5,
+        "delta_mort_gdp_pp": 37.2,
+        "delta_bus_gdp_pp": -19.4,
+        "hp_1985_2020_log_pts": 25.3,
+        "rent_1985_2020_log_pts": -19.8,
+        "mult_1985_2020_log_pts": 45.1
+      },
+      {
+        "iso": "DEU",
+        "country": "Germany",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": 24.1,
+        "cum_real_hp_log_pts": 21.6,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": 21.6,
+        "decomp_real_rent_log_pts": 18.7,
+        "decomp_pr_mult_log_pts": 2.9,
+        "pr_mult_start": 29.4,
+        "pr_mult_end": 30.2,
+        "valuation_share_pct": 13.4,
+        "mort_gdp_start": 24.7,
+        "mort_gdp_end": 47.6,
+        "delta_mort_gdp_pp": 22.9,
+        "delta_bus_gdp_pp": 9.8,
+        "hp_1985_2020_log_pts": 28.7,
+        "rent_1985_2020_log_pts": 19.6,
+        "mult_1985_2020_log_pts": 9.1
+      },
+      {
+        "iso": "JPN",
+        "country": "Japan",
+        "yr_start_hp": 1972,
+        "yr_end_hp": 2020,
+        "cum_real_hp_pct_1972_2020": -3.7,
+        "cum_real_hp_log_pts": -3.8,
+        "decomp_yr_start": 1972.0,
+        "decomp_yr_end": 2020.0,
+        "decomp_real_hp_log_pts": -3.8,
+        "decomp_real_rent_log_pts": 6.7,
+        "decomp_pr_mult_log_pts": -10.5,
+        "pr_mult_start": 23.6,
+        "pr_mult_end": 21.3,
+        "valuation_share_pct": null,
+        "mort_gdp_start": 8.4,
+        "mort_gdp_end": 47.3,
+        "delta_mort_gdp_pp": 38.9,
+        "delta_bus_gdp_pp": -1.2,
+        "hp_1985_2020_log_pts": -20.6,
+        "rent_1985_2020_log_pts": 15.6,
+        "mult_1985_2020_log_pts": -36.1
+      }
+    ]
+  },
+  "twfe_specificity_horserace": {
+    "spec_A_strictly_lagged_annual": {
+      "real_hp_g_pct": {
+        "n_obs": 1101,
+        "n_countries": 18,
+        "year_min": 1900,
+        "year_max": 2020,
+        "r2_total": 0.3896,
+        "r2_within": 0.1534,
+        "coefs": {
+          "lag1_mort_nom_g": {
+            "beta": 0.2857,
+            "se_cluster": 0.0589,
+            "t_stat": 4.85,
+            "p_val_t_G1": 0.00015036179105327047
+          },
+          "lag1_bus_nom_g": {
+            "beta": -0.03,
+            "se_cluster": 0.0298,
+            "t_stat": -1.01,
+            "p_val_t_G1": 0.32817776436799617
+          },
+          "lag1_d1_ltrate": {
+            "beta": -0.2106,
+            "se_cluster": 0.2698,
+            "t_stat": -0.78,
+            "p_val_t_G1": 0.44590570029163795
+          },
+          "lag1_pop_g": {
+            "beta": -0.3985,
+            "se_cluster": 1.0707,
+            "t_stat": -0.37,
+            "p_val_t_G1": 0.7143900431531996
+          },
+          "lag1_rgdp_g": {
+            "beta": 0.9303,
+            "se_cluster": 0.158,
+            "t_stat": 5.89,
+            "p_val_t_G1": 1.7852541141601812e-05
+          },
+          "lag1_cpi_g": {
+            "beta": -0.0811,
+            "se_cluster": 0.1372,
+            "t_stat": -0.59,
+            "p_val_t_G1": 0.5620591945777356
+          }
+        }
+      },
+      "real_rent_g_pct": {
+        "n_obs": 960,
+        "n_countries": 16,
+        "year_min": 1900,
+        "year_max": 2020,
+        "r2_total": 0.2909,
+        "r2_within": 0.0501,
+        "coefs": {
+          "lag1_mort_nom_g": {
+            "beta": 0.0737,
+            "se_cluster": 0.0615,
+            "t_stat": 1.2,
+            "p_val_t_G1": 0.24987961702272593
+          },
+          "lag1_bus_nom_g": {
+            "beta": 0.0135,
+            "se_cluster": 0.0179,
+            "t_stat": 0.75,
+            "p_val_t_G1": 0.46210068873278
+          },
+          "lag1_d1_ltrate": {
+            "beta": -0.2738,
+            "se_cluster": 0.2654,
+            "t_stat": -1.03,
+            "p_val_t_G1": 0.3185139851634772
+          },
+          "lag1_pop_g": {
+            "beta": 0.1844,
+            "se_cluster": 0.6279,
+            "t_stat": 0.29,
+            "p_val_t_G1": 0.7730312677722501
+          },
+          "lag1_rgdp_g": {
+            "beta": 0.313,
+            "se_cluster": 0.1079,
+            "t_stat": 2.9,
+            "p_val_t_G1": 0.0110065299617362
+          },
+          "lag1_cpi_g": {
+            "beta": 0.2013,
+            "se_cluster": 0.09,
+            "t_stat": 2.24,
+            "p_val_t_G1": 0.04088547202983893
+          }
+        }
+      },
+      "pr_mult_g_pct": {
+        "n_obs": 1014,
+        "n_countries": 16,
+        "year_min": 1896,
+        "year_max": 2020,
+        "r2_total": 0.2793,
+        "r2_within": 0.0404,
+        "coefs": {
+          "lag1_mort_nom_g": {
+            "beta": 0.1062,
+            "se_cluster": 0.0508,
+            "t_stat": 2.09,
+            "p_val_t_G1": 0.05417291307266697
+          },
+          "lag1_bus_nom_g": {
+            "beta": -0.0371,
+            "se_cluster": 0.0312,
+            "t_stat": -1.19,
+            "p_val_t_G1": 0.25246957550222454
+          },
+          "lag1_d1_ltrate": {
+            "beta": 0.169,
+            "se_cluster": 0.4337,
+            "t_stat": 0.39,
+            "p_val_t_G1": 0.7021934850733706
+          },
+          "lag1_pop_g": {
+            "beta": 1.016,
+            "se_cluster": 0.4963,
+            "t_stat": 2.05,
+            "p_val_t_G1": 0.05855531517144249
+          },
+          "lag1_rgdp_g": {
+            "beta": 0.5209,
+            "se_cluster": 0.1496,
+            "t_stat": 3.48,
+            "p_val_t_G1": 0.0033447885049448763
+          },
+          "lag1_cpi_g": {
+            "beta": -0.3299,
+            "se_cluster": 0.1359,
+            "t_stat": -2.43,
+            "p_val_t_G1": 0.02821907730236265
+          }
+        }
+      },
+      "hp_wage_g_pct": {
+        "n_obs": 1101,
+        "n_countries": 18,
+        "year_min": 1900,
+        "year_max": 2020,
+        "r2_total": 0.3532,
+        "r2_within": 0.1125,
+        "coefs": {
+          "lag1_mort_nom_g": {
+            "beta": 0.2861,
+            "se_cluster": 0.0647,
+            "t_stat": 4.42,
+            "p_val_t_G1": 0.0003721973079777149
+          },
+          "lag1_bus_nom_g": {
+            "beta": -0.047,
+            "se_cluster": 0.0285,
+            "t_stat": -1.65,
+            "p_val_t_G1": 0.11775394430759818
+          },
+          "lag1_d1_ltrate": {
+            "beta": -0.0899,
+            "se_cluster": 0.2812,
+            "t_stat": -0.32,
+            "p_val_t_G1": 0.753157622905794
+          },
+          "lag1_pop_g": {
+            "beta": -0.8491,
+            "se_cluster": 0.9066,
+            "t_stat": -0.94,
+            "p_val_t_G1": 0.36209801824402826
+          },
+          "lag1_rgdp_g": {
+            "beta": 0.6856,
+            "se_cluster": 0.1411,
+            "t_stat": 4.86,
+            "p_val_t_G1": 0.00014680110060860812
+          },
+          "lag1_cpi_g": {
+            "beta": -0.1909,
+            "se_cluster": 0.1482,
+            "t_stat": -1.29,
+            "p_val_t_G1": 0.21493196527351482
+          }
+        }
+      }
+    },
+    "spec_B_5yr_real_log_growth": {
+      "real_hp_5y": {
+        "n_obs": 1028,
+        "n_countries": 18,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.6316,
+        "r2_within": 0.4672,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 0.2921,
+            "se_cluster": 0.0794,
+            "t_stat": 3.68,
+            "p_val_t_G1": 0.0018531384743201516
+          },
+          "real_bus_5y": {
+            "beta": 0.1364,
+            "se_cluster": 0.07,
+            "t_stat": 1.95,
+            "p_val_t_G1": 0.06808780442781176
+          },
+          "d5_real_ltrate": {
+            "beta": 0.0388,
+            "se_cluster": 0.2219,
+            "t_stat": 0.17,
+            "p_val_t_G1": 0.8632699238453796
+          },
+          "pop_5y": {
+            "beta": 0.0688,
+            "se_cluster": 0.8815,
+            "t_stat": 0.08,
+            "p_val_t_G1": 0.9387437769729277
+          },
+          "rgdp_5y": {
+            "beta": 1.5244,
+            "se_cluster": 0.165,
+            "t_stat": 9.24,
+            "p_val_t_G1": 4.869279648644993e-08
+          }
+        }
+      },
+      "real_rent_5y": {
+        "n_obs": 888,
+        "n_countries": 16,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.3902,
+        "r2_within": 0.0936,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 0.1215,
+            "se_cluster": 0.0517,
+            "t_stat": 2.35,
+            "p_val_t_G1": 0.03284856870347522
+          },
+          "real_bus_5y": {
+            "beta": -0.0368,
+            "se_cluster": 0.0356,
+            "t_stat": -1.03,
+            "p_val_t_G1": 0.31757679403472255
+          },
+          "d5_real_ltrate": {
+            "beta": 0.4439,
+            "se_cluster": 0.392,
+            "t_stat": 1.13,
+            "p_val_t_G1": 0.27526081277240416
+          },
+          "pop_5y": {
+            "beta": 0.0158,
+            "se_cluster": 0.5131,
+            "t_stat": 0.03,
+            "p_val_t_G1": 0.9757974765205356
+          },
+          "rgdp_5y": {
+            "beta": 0.5571,
+            "se_cluster": 0.1609,
+            "t_stat": 3.46,
+            "p_val_t_G1": 0.0034778593497720063
+          }
+        }
+      },
+      "pr_mult_5y": {
+        "n_obs": 945,
+        "n_countries": 16,
+        "year_min": 1900,
+        "year_max": 2020,
+        "r2_total": 0.375,
+        "r2_within": 0.1105,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 0.0887,
+            "se_cluster": 0.0665,
+            "t_stat": 1.33,
+            "p_val_t_G1": 0.20222036529141055
+          },
+          "real_bus_5y": {
+            "beta": 0.1064,
+            "se_cluster": 0.0724,
+            "t_stat": 1.47,
+            "p_val_t_G1": 0.1625003607924208
+          },
+          "d5_real_ltrate": {
+            "beta": -0.8674,
+            "se_cluster": 0.4072,
+            "t_stat": -2.13,
+            "p_val_t_G1": 0.050121799227216865
+          },
+          "pop_5y": {
+            "beta": 1.4368,
+            "se_cluster": 0.5128,
+            "t_stat": 2.8,
+            "p_val_t_G1": 0.013406430025228852
+          },
+          "rgdp_5y": {
+            "beta": 0.5876,
+            "se_cluster": 0.2647,
+            "t_stat": 2.22,
+            "p_val_t_G1": 0.04229355260517352
+          }
+        }
+      },
+      "hp_wage_5y": {
+        "n_obs": 1028,
+        "n_countries": 18,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.5723,
+        "r2_within": 0.3792,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 0.2924,
+            "se_cluster": 0.0943,
+            "t_stat": 3.1,
+            "p_val_t_G1": 0.00646935145837497
+          },
+          "real_bus_5y": {
+            "beta": 0.0828,
+            "se_cluster": 0.0694,
+            "t_stat": 1.19,
+            "p_val_t_G1": 0.24949061657214539
+          },
+          "d5_real_ltrate": {
+            "beta": -0.2362,
+            "se_cluster": 0.2527,
+            "t_stat": -0.93,
+            "p_val_t_G1": 0.363049538379757
+          },
+          "pop_5y": {
+            "beta": -0.3885,
+            "se_cluster": 0.783,
+            "t_stat": -0.5,
+            "p_val_t_G1": 0.6261627546164006
+          },
+          "rgdp_5y": {
+            "beta": 1.1897,
+            "se_cluster": 0.1433,
+            "t_stat": 8.3,
+            "p_val_t_G1": 2.2039410107906801e-07
+          }
+        }
+      }
+    },
+    "spec_B_5yr_real_log_growth_standardized": {
+      "real_hp_5y": {
+        "n_obs": 1028,
+        "n_countries": 18,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.6316,
+        "r2_within": 0.4672,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 7.7053,
+            "se_cluster": 2.0933,
+            "t_stat": 3.68,
+            "p_val_t_G1": 0.0018531384743202255
+          },
+          "real_bus_5y": {
+            "beta": 3.6913,
+            "se_cluster": 1.8947,
+            "t_stat": 1.95,
+            "p_val_t_G1": 0.06808780442781076
+          },
+          "d5_real_ltrate": {
+            "beta": 0.1367,
+            "se_cluster": 0.7817,
+            "t_stat": 0.17,
+            "p_val_t_G1": 0.8632699238453689
+          },
+          "pop_5y": {
+            "beta": 0.1767,
+            "se_cluster": 2.2655,
+            "t_stat": 0.08,
+            "p_val_t_G1": 0.9387437769729365
+          },
+          "rgdp_5y": {
+            "beta": 12.6174,
+            "se_cluster": 1.3655,
+            "t_stat": 9.24,
+            "p_val_t_G1": 4.869279648645695e-08
+          }
+        }
+      },
+      "real_rent_5y": {
+        "n_obs": 888,
+        "n_countries": 16,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.3902,
+        "r2_within": 0.0936,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 2.9686,
+            "se_cluster": 1.263,
+            "t_stat": 2.35,
+            "p_val_t_G1": 0.03284856870347028
+          },
+          "real_bus_5y": {
+            "beta": -0.9273,
+            "se_cluster": 0.8969,
+            "t_stat": -1.03,
+            "p_val_t_G1": 0.31757679403473094
+          },
+          "d5_real_ltrate": {
+            "beta": 1.5089,
+            "se_cluster": 1.3326,
+            "t_stat": 1.13,
+            "p_val_t_G1": 0.27526081277240494
+          },
+          "pop_5y": {
+            "beta": 0.0395,
+            "se_cluster": 1.28,
+            "t_stat": 0.03,
+            "p_val_t_G1": 0.9757974765205589
+          },
+          "rgdp_5y": {
+            "beta": 3.8708,
+            "se_cluster": 1.1178,
+            "t_stat": 3.46,
+            "p_val_t_G1": 0.0034778593497720375
+          }
+        }
+      },
+      "pr_mult_5y": {
+        "n_obs": 945,
+        "n_countries": 16,
+        "year_min": 1900,
+        "year_max": 2020,
+        "r2_total": 0.375,
+        "r2_within": 0.1105,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 2.2133,
+            "se_cluster": 1.6596,
+            "t_stat": 1.33,
+            "p_val_t_G1": 0.20222036529139154
+          },
+          "real_bus_5y": {
+            "beta": 2.7481,
+            "se_cluster": 1.8708,
+            "t_stat": 1.47,
+            "p_val_t_G1": 0.16250036079247068
+          },
+          "d5_real_ltrate": {
+            "beta": -3.1622,
+            "se_cluster": 1.4845,
+            "t_stat": -2.13,
+            "p_val_t_G1": 0.050121799227220716
+          },
+          "pop_5y": {
+            "beta": 3.5201,
+            "se_cluster": 1.2563,
+            "t_stat": 2.8,
+            "p_val_t_G1": 0.013406430025228473
+          },
+          "rgdp_5y": {
+            "beta": 4.5517,
+            "se_cluster": 2.0508,
+            "t_stat": 2.22,
+            "p_val_t_G1": 0.04229355260516645
+          }
+        }
+      },
+      "hp_wage_5y": {
+        "n_obs": 1028,
+        "n_countries": 18,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.5723,
+        "r2_within": 0.3792,
+        "coefs": {
+          "real_mort_5y": {
+            "beta": 7.7133,
+            "se_cluster": 2.4861,
+            "t_stat": 3.1,
+            "p_val_t_G1": 0.006469351458375551
+          },
+          "real_bus_5y": {
+            "beta": 2.2394,
+            "se_cluster": 1.8781,
+            "t_stat": 1.19,
+            "p_val_t_G1": 0.24949061657213145
+          },
+          "d5_real_ltrate": {
+            "beta": -0.8321,
+            "se_cluster": 0.8903,
+            "t_stat": -0.93,
+            "p_val_t_G1": 0.36304953837977316
+          },
+          "pop_5y": {
+            "beta": -0.9984,
+            "se_cluster": 2.0125,
+            "t_stat": -0.5,
+            "p_val_t_G1": 0.6261627546163898
+          },
+          "rgdp_5y": {
+            "beta": 9.8472,
+            "se_cluster": 1.1864,
+            "t_stat": 8.3,
+            "p_val_t_G1": 2.2039410107908392e-07
+          }
+        }
+      }
+    },
+    "spec_C_5yr_delta_gdp_all": {
+      "real_hp_5y": {
+        "n_obs": 1028,
+        "n_countries": 18,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.5962,
+        "r2_within": 0.416,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.7474,
+            "se_cluster": 0.2673,
+            "t_stat": 2.8,
+            "p_val_t_G1": 0.01239879457837982
+          },
+          "bus_gdp_5y": {
+            "beta": 0.0885,
+            "se_cluster": 0.2514,
+            "t_stat": 0.35,
+            "p_val_t_G1": 0.7292411674768892
+          },
+          "d5_real_ltrate": {
+            "beta": 0.2028,
+            "se_cluster": 0.2651,
+            "t_stat": 0.76,
+            "p_val_t_G1": 0.454792983699033
+          },
+          "pop_5y": {
+            "beta": 0.8738,
+            "se_cluster": 0.8659,
+            "t_stat": 1.01,
+            "p_val_t_G1": 0.3270659824038249
+          },
+          "rgdp_5y": {
+            "beta": 2.1451,
+            "se_cluster": 0.1698,
+            "t_stat": 12.63,
+            "p_val_t_G1": 4.575516045810893e-10
+          }
+        }
+      },
+      "real_rent_5y": {
+        "n_obs": 888,
+        "n_countries": 16,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.3762,
+        "r2_within": 0.0727,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.1558,
+            "se_cluster": 0.1505,
+            "t_stat": 1.04,
+            "p_val_t_G1": 0.3169458344402284
+          },
+          "bus_gdp_5y": {
+            "beta": -0.0883,
+            "se_cluster": 0.1028,
+            "t_stat": -0.86,
+            "p_val_t_G1": 0.404222600806415
+          },
+          "d5_real_ltrate": {
+            "beta": 0.461,
+            "se_cluster": 0.3892,
+            "t_stat": 1.18,
+            "p_val_t_G1": 0.2547137704678221
+          },
+          "pop_5y": {
+            "beta": 0.2697,
+            "se_cluster": 0.4716,
+            "t_stat": 0.57,
+            "p_val_t_G1": 0.5759220732524737
+          },
+          "rgdp_5y": {
+            "beta": 0.7002,
+            "se_cluster": 0.1941,
+            "t_stat": 3.61,
+            "p_val_t_G1": 0.002581141715811608
+          }
+        }
+      },
+      "pr_mult_5y": {
+        "n_obs": 945,
+        "n_countries": 16,
+        "year_min": 1900,
+        "year_max": 2020,
+        "r2_total": 0.3824,
+        "r2_within": 0.121,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.6211,
+            "se_cluster": 0.2058,
+            "t_stat": 3.02,
+            "p_val_t_G1": 0.00864956308226871
+          },
+          "bus_gdp_5y": {
+            "beta": -0.1085,
+            "se_cluster": 0.2767,
+            "t_stat": -0.39,
+            "p_val_t_G1": 0.7004054481219694
+          },
+          "d5_real_ltrate": {
+            "beta": -0.8896,
+            "se_cluster": 0.4081,
+            "t_stat": -2.18,
+            "p_val_t_G1": 0.045598638892118896
+          },
+          "pop_5y": {
+            "beta": 1.8247,
+            "se_cluster": 0.515,
+            "t_stat": 3.54,
+            "p_val_t_G1": 0.0029497431013156767
+          },
+          "rgdp_5y": {
+            "beta": 0.9255,
+            "se_cluster": 0.2728,
+            "t_stat": 3.39,
+            "p_val_t_G1": 0.0040208866098569275
+          }
+        }
+      },
+      "hp_wage_5y": {
+        "n_obs": 1028,
+        "n_countries": 18,
+        "year_min": 1904,
+        "year_max": 2020,
+        "r2_total": 0.5431,
+        "r2_within": 0.337,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.7249,
+            "se_cluster": 0.2857,
+            "t_stat": 2.54,
+            "p_val_t_G1": 0.021251014096173318
+          },
+          "bus_gdp_5y": {
+            "beta": 0.041,
+            "se_cluster": 0.2377,
+            "t_stat": 0.17,
+            "p_val_t_G1": 0.8651062621864338
+          },
+          "d5_real_ltrate": {
+            "beta": -0.0921,
+            "se_cluster": 0.2825,
+            "t_stat": -0.33,
+            "p_val_t_G1": 0.748358069169355
+          },
+          "pop_5y": {
+            "beta": 0.2845,
+            "se_cluster": 0.7621,
+            "t_stat": 0.37,
+            "p_val_t_G1": 0.7135747173930089
+          },
+          "rgdp_5y": {
+            "beta": 1.7492,
+            "se_cluster": 0.1547,
+            "t_stat": 11.31,
+            "p_val_t_G1": 2.487586474085064e-09
+          }
+        }
+      }
+    },
+    "spec_C_5yr_delta_gdp_fiat_1972_2020": {
+      "real_hp_5y": {
+        "n_obs": 808,
+        "n_countries": 18,
+        "year_min": 1972,
+        "year_max": 2020,
+        "r2_total": 0.6041,
+        "r2_within": 0.4332,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.5765,
+            "se_cluster": 0.2221,
+            "t_stat": 2.6,
+            "p_val_t_G1": 0.018835020255249947
+          },
+          "bus_gdp_5y": {
+            "beta": 0.1326,
+            "se_cluster": 0.1913,
+            "t_stat": 0.69,
+            "p_val_t_G1": 0.49764963257390915
+          },
+          "d5_real_ltrate": {
+            "beta": -0.237,
+            "se_cluster": 0.3717,
+            "t_stat": -0.64,
+            "p_val_t_G1": 0.5322089382561052
+          },
+          "pop_5y": {
+            "beta": 1.475,
+            "se_cluster": 0.5954,
+            "t_stat": 2.48,
+            "p_val_t_G1": 0.024030162655271387
+          },
+          "rgdp_5y": {
+            "beta": 2.2306,
+            "se_cluster": 0.1764,
+            "t_stat": 12.65,
+            "p_val_t_G1": 4.4847240558914245e-10
+          }
+        }
+      },
+      "real_rent_5y": {
+        "n_obs": 701,
+        "n_countries": 16,
+        "year_min": 1972,
+        "year_max": 2020,
+        "r2_total": 0.2272,
+        "r2_within": 0.0139,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.0739,
+            "se_cluster": 0.1122,
+            "t_stat": 0.66,
+            "p_val_t_G1": 0.5201569310069065
+          },
+          "bus_gdp_5y": {
+            "beta": -0.0724,
+            "se_cluster": 0.0735,
+            "t_stat": -0.99,
+            "p_val_t_G1": 0.3402220123629162
+          },
+          "d5_real_ltrate": {
+            "beta": -0.0235,
+            "se_cluster": 0.3268,
+            "t_stat": -0.07,
+            "p_val_t_G1": 0.9435131484146569
+          },
+          "pop_5y": {
+            "beta": -0.1958,
+            "se_cluster": 0.462,
+            "t_stat": -0.42,
+            "p_val_t_G1": 0.6777489152105773
+          },
+          "rgdp_5y": {
+            "beta": 0.2027,
+            "se_cluster": 0.1435,
+            "t_stat": 1.41,
+            "p_val_t_G1": 0.17805467200062772
+          }
+        }
+      },
+      "pr_mult_5y": {
+        "n_obs": 717,
+        "n_countries": 16,
+        "year_min": 1972,
+        "year_max": 2020,
+        "r2_total": 0.5044,
+        "r2_within": 0.3065,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.4953,
+            "se_cluster": 0.242,
+            "t_stat": 2.05,
+            "p_val_t_G1": 0.05865117689444544
+          },
+          "bus_gdp_5y": {
+            "beta": 0.1522,
+            "se_cluster": 0.2244,
+            "t_stat": 0.68,
+            "p_val_t_G1": 0.5079202846943753
+          },
+          "d5_real_ltrate": {
+            "beta": -0.432,
+            "se_cluster": 0.7474,
+            "t_stat": -0.58,
+            "p_val_t_G1": 0.5718210394185459
+          },
+          "pop_5y": {
+            "beta": 2.4027,
+            "se_cluster": 0.6676,
+            "t_stat": 3.6,
+            "p_val_t_G1": 0.0026308777561608056
+          },
+          "rgdp_5y": {
+            "beta": 1.9162,
+            "se_cluster": 0.415,
+            "t_stat": 4.62,
+            "p_val_t_G1": 0.0003354909427230932
+          }
+        }
+      },
+      "hp_wage_5y": {
+        "n_obs": 808,
+        "n_countries": 18,
+        "year_min": 1972,
+        "year_max": 2020,
+        "r2_total": 0.5732,
+        "r2_within": 0.3593,
+        "coefs": {
+          "mort_gdp_5y": {
+            "beta": 0.6002,
+            "se_cluster": 0.2635,
+            "t_stat": 2.28,
+            "p_val_t_G1": 0.035959725083016036
+          },
+          "bus_gdp_5y": {
+            "beta": 0.0748,
+            "se_cluster": 0.1841,
+            "t_stat": 0.41,
+            "p_val_t_G1": 0.6897970351361268
+          },
+          "d5_real_ltrate": {
+            "beta": -0.5747,
+            "se_cluster": 0.3618,
+            "t_stat": -1.59,
+            "p_val_t_G1": 0.13060566016443784
+          },
+          "pop_5y": {
+            "beta": 0.8431,
+            "se_cluster": 0.5572,
+            "t_stat": 1.51,
+            "p_val_t_G1": 0.1486312715084656
+          },
+          "rgdp_5y": {
+            "beta": 1.8179,
+            "se_cluster": 0.1823,
+            "t_stat": 9.97,
+            "p_val_t_G1": 1.6162295476296646e-08
+          }
+        }
+      }
+    }
+  },
+  "causal_lp_iv": {
+    "all_peacetime_h2_to_h4": [
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 2,
+        "n_obs": 1476,
+        "n_countries": 18,
+        "first_stage_F": 65.01,
+        "first_stage_F_twoway": 53.79,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 1.739,
+        "se_cluster": 1.211,
+        "se_twoway": 1.457,
+        "ci95_lo": -0.817,
+        "ci95_hi": 4.295,
+        "p_2sls_t_G1": 0.16935008213985928,
+        "p_2sls_twoway": 0.24899863129882607,
+        "rf_easing_100bp_iv": 1.114,
+        "rf_se_cluster": 0.734,
+        "ar_reduced_form_p": 0.14734979541446616,
+        "ar_reduced_form_p_twoway": 0.23878361262475636
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 3,
+        "n_obs": 1437,
+        "n_countries": 18,
+        "first_stage_F": 64.86,
+        "first_stage_F_twoway": 53.65,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.217,
+        "se_cluster": 1.278,
+        "se_twoway": 1.756,
+        "ci95_lo": -0.479,
+        "ci95_hi": 4.913,
+        "p_2sls_t_G1": 0.10080778250663049,
+        "p_2sls_twoway": 0.22380513750558764,
+        "rf_easing_100bp_iv": 1.421,
+        "rf_se_cluster": 0.755,
+        "ar_reduced_form_p": 0.07693891623479143,
+        "ar_reduced_form_p_twoway": 0.21166358003010338
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 4,
+        "n_obs": 1399,
+        "n_countries": 18,
+        "first_stage_F": 65.76,
+        "first_stage_F_twoway": 54.15,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.027,
+        "se_cluster": 1.09,
+        "se_twoway": 1.84,
+        "ci95_lo": -0.273,
+        "ci95_hi": 4.327,
+        "p_2sls_t_G1": 0.08036077172806841,
+        "p_2sls_twoway": 0.2859401076857748,
+        "rf_easing_100bp_iv": 1.296,
+        "rf_se_cluster": 0.634,
+        "ar_reduced_form_p": 0.05673731334039538,
+        "ar_reduced_form_p_twoway": 0.29053690333708254
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 2,
+        "n_obs": 1326,
+        "n_countries": 16,
+        "first_stage_F": 53.51,
+        "first_stage_F_twoway": 42.25,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.291,
+        "se_cluster": 0.511,
+        "se_twoway": 0.803,
+        "ci95_lo": -0.798,
+        "ci95_hi": 1.381,
+        "p_2sls_t_G1": 0.5771828860036027,
+        "p_2sls_twoway": 0.7216991789291324,
+        "rf_easing_100bp_iv": 0.181,
+        "rf_se_cluster": 0.328,
+        "ar_reduced_form_p": 0.5899728493271701,
+        "ar_reduced_form_p_twoway": 0.7192841148460623
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 3,
+        "n_obs": 1291,
+        "n_countries": 16,
+        "first_stage_F": 53.07,
+        "first_stage_F_twoway": 42.04,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.057,
+        "se_cluster": 0.498,
+        "se_twoway": 1.03,
+        "ci95_lo": -1.005,
+        "ci95_hi": 1.12,
+        "p_2sls_t_G1": 0.9097838292724063,
+        "p_2sls_twoway": 0.9562888683082671,
+        "rf_easing_100bp_iv": 0.036,
+        "rf_se_cluster": 0.312,
+        "ar_reduced_form_p": 0.9103583063568681,
+        "ar_reduced_form_p_twoway": 0.956212353184698
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 4,
+        "n_obs": 1256,
+        "n_countries": 16,
+        "first_stage_F": 54.05,
+        "first_stage_F_twoway": 42.63,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.268,
+        "se_cluster": 0.551,
+        "se_twoway": 1.212,
+        "ci95_lo": -1.442,
+        "ci95_hi": 0.907,
+        "p_2sls_t_G1": 0.6341843814585613,
+        "p_2sls_twoway": 0.8281559388476007,
+        "rf_easing_100bp_iv": -0.166,
+        "rf_se_cluster": 0.333,
+        "ar_reduced_form_p": 0.6248593867764649,
+        "ar_reduced_form_p_twoway": 0.8292843691350921
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 2,
+        "n_obs": 1436,
+        "n_countries": 16,
+        "first_stage_F": 52.85,
+        "first_stage_F_twoway": 40.56,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.445,
+        "se_cluster": 1.324,
+        "se_twoway": 1.866,
+        "ci95_lo": -0.377,
+        "ci95_hi": 5.267,
+        "p_2sls_t_G1": 0.0846630386421446,
+        "p_2sls_twoway": 0.20979861479885414,
+        "rf_easing_100bp_iv": 1.48,
+        "rf_se_cluster": 0.715,
+        "ar_reduced_form_p": 0.056125289137864756,
+        "ar_reduced_form_p_twoway": 0.19406051794056628
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 3,
+        "n_obs": 1398,
+        "n_countries": 16,
+        "first_stage_F": 52.33,
+        "first_stage_F_twoway": 40.31,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 3.073,
+        "se_cluster": 1.428,
+        "se_twoway": 2.287,
+        "ci95_lo": 0.028,
+        "ci95_hi": 6.117,
+        "p_2sls_t_G1": 0.048155086391294455,
+        "p_2sls_twoway": 0.1991206546792196,
+        "rf_easing_100bp_iv": 1.863,
+        "rf_se_cluster": 0.751,
+        "ar_reduced_form_p": 0.025456214969585247,
+        "ar_reduced_form_p_twoway": 0.18727554213517594
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 4,
+        "n_obs": 1360,
+        "n_countries": 16,
+        "first_stage_F": 53.23,
+        "first_stage_F_twoway": 40.8,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.968,
+        "se_cluster": 1.48,
+        "se_twoway": 2.536,
+        "ci95_lo": -0.188,
+        "ci95_hi": 6.123,
+        "p_2sls_t_G1": 0.06339640059723241,
+        "p_2sls_twoway": 0.260109751514822,
+        "rf_easing_100bp_iv": 1.796,
+        "rf_se_cluster": 0.758,
+        "ar_reduced_form_p": 0.03170716470056516,
+        "ar_reduced_form_p_twoway": 0.26100022167492076
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_hp_wage",
+        "label": "House-to-Wage Ratio (%)",
+        "horizon": 2,
+        "n_obs": 1476,
+        "n_countries": 18,
+        "first_stage_F": 65.01,
+        "first_stage_F_twoway": 53.79,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 1.805,
+        "se_cluster": 1.169,
+        "se_twoway": 1.343,
+        "ci95_lo": -0.661,
+        "ci95_hi": 4.272,
+        "p_2sls_t_G1": 0.14094418392673885,
+        "p_2sls_twoway": 0.19658800908229143,
+        "rf_easing_100bp_iv": 1.157,
+        "rf_se_cluster": 0.701,
+        "ar_reduced_form_p": 0.11717352710944595,
+        "ar_reduced_form_p_twoway": 0.17097580775361754
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_hp_wage",
+        "label": "House-to-Wage Ratio (%)",
+        "horizon": 3,
+        "n_obs": 1437,
+        "n_countries": 18,
+        "first_stage_F": 64.86,
+        "first_stage_F_twoway": 53.65,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.499,
+        "se_cluster": 1.222,
+        "se_twoway": 1.512,
+        "ci95_lo": -0.08,
+        "ci95_hi": 5.078,
+        "p_2sls_t_G1": 0.05673903404958671,
+        "p_2sls_twoway": 0.11671221449182795,
+        "rf_easing_100bp_iv": 1.602,
+        "rf_se_cluster": 0.708,
+        "ar_reduced_form_p": 0.03701090504336598,
+        "ar_reduced_form_p_twoway": 0.09056828410757842
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "ln_hp_wage",
+        "label": "House-to-Wage Ratio (%)",
+        "horizon": 4,
+        "n_obs": 1399,
+        "n_countries": 18,
+        "first_stage_F": 65.76,
+        "first_stage_F_twoway": 54.15,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.337,
+        "se_cluster": 0.994,
+        "se_twoway": 1.565,
+        "ci95_lo": 0.24,
+        "ci95_hi": 4.435,
+        "p_2sls_t_G1": 0.031027738527607606,
+        "p_2sls_twoway": 0.15359972231462488,
+        "rf_easing_100bp_iv": 1.495,
+        "rf_se_cluster": 0.56,
+        "ar_reduced_form_p": 0.016135556229701146,
+        "ar_reduced_form_p_twoway": 0.14391875789083197
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "mort_gdp",
+        "label": "Mortgage Credit / GDP (pp)",
+        "horizon": 2,
+        "n_obs": 1637,
+        "n_countries": 18,
+        "first_stage_F": 61.87,
+        "first_stage_F_twoway": 50.71,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.789,
+        "se_cluster": 0.192,
+        "se_twoway": 0.341,
+        "ci95_lo": 0.384,
+        "ci95_hi": 1.195,
+        "p_2sls_t_G1": 0.0007370004964569842,
+        "p_2sls_twoway": 0.03362924125333088,
+        "rf_easing_100bp_iv": 0.491,
+        "rf_se_cluster": 0.109,
+        "ar_reduced_form_p": 0.00030912049233816765,
+        "ar_reduced_form_p_twoway": 0.035172789337751406
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "mort_gdp",
+        "label": "Mortgage Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 1594,
+        "n_countries": 18,
+        "first_stage_F": 61.79,
+        "first_stage_F_twoway": 50.68,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.977,
+        "se_cluster": 0.232,
+        "se_twoway": 0.388,
+        "ci95_lo": 0.488,
+        "ci95_hi": 1.465,
+        "p_2sls_t_G1": 0.0005785303229006561,
+        "p_2sls_twoway": 0.022161995651530386,
+        "rf_easing_100bp_iv": 0.608,
+        "rf_se_cluster": 0.138,
+        "ar_reduced_form_p": 0.00038935562018936934,
+        "ar_reduced_form_p_twoway": 0.02121404158946645
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "mort_gdp",
+        "label": "Mortgage Credit / GDP (pp)",
+        "horizon": 4,
+        "n_obs": 1552,
+        "n_countries": 18,
+        "first_stage_F": 62.92,
+        "first_stage_F_twoway": 51.43,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 1.058,
+        "se_cluster": 0.249,
+        "se_twoway": 0.431,
+        "ci95_lo": 0.532,
+        "ci95_hi": 1.583,
+        "p_2sls_t_G1": 0.0005423906504757261,
+        "p_2sls_twoway": 0.02530713613651004,
+        "rf_easing_100bp_iv": 0.657,
+        "rf_se_cluster": 0.152,
+        "ar_reduced_form_p": 0.00046511942323346255,
+        "ar_reduced_form_p_twoway": 0.023422955121997505
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "bus_gdp",
+        "label": "Business Credit / GDP (pp)",
+        "horizon": 2,
+        "n_obs": 1000,
+        "n_countries": 17,
+        "first_stage_F": 58.02,
+        "first_stage_F_twoway": 43.84,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.917,
+        "se_cluster": 0.287,
+        "se_twoway": 0.459,
+        "ci95_lo": -1.526,
+        "ci95_hi": -0.309,
+        "p_2sls_t_G1": 0.005633471354025448,
+        "p_2sls_twoway": 0.06313891701988363,
+        "rf_easing_100bp_iv": -0.598,
+        "rf_se_cluster": 0.194,
+        "ar_reduced_form_p": 0.007020581380608461,
+        "ar_reduced_form_p_twoway": 0.06968856859185787
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "bus_gdp",
+        "label": "Business Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 981,
+        "n_countries": 17,
+        "first_stage_F": 57.76,
+        "first_stage_F_twoway": 43.71,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.729,
+        "se_cluster": 0.357,
+        "se_twoway": 0.555,
+        "ci95_lo": -1.486,
+        "ci95_hi": 0.027,
+        "p_2sls_t_G1": 0.057893667009762485,
+        "p_2sls_twoway": 0.2075995463798425,
+        "rf_easing_100bp_iv": -0.476,
+        "rf_se_cluster": 0.247,
+        "ar_reduced_form_p": 0.07237610211756722,
+        "ar_reduced_form_p_twoway": 0.22434364544737737
+      },
+      {
+        "sample": "All Peacetime (1870-2020)",
+        "outcome": "bus_gdp",
+        "label": "Business Credit / GDP (pp)",
+        "horizon": 4,
+        "n_obs": 962,
+        "n_countries": 17,
+        "first_stage_F": 57.34,
+        "first_stage_F_twoway": 43.41,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.201,
+        "se_cluster": 0.47,
+        "se_twoway": 0.708,
+        "ci95_lo": -1.198,
+        "ci95_hi": 0.796,
+        "p_2sls_t_G1": 0.6749393308127731,
+        "p_2sls_twoway": 0.780025281750047,
+        "rf_easing_100bp_iv": -0.131,
+        "rf_se_cluster": 0.313,
+        "ar_reduced_form_p": 0.6808186507797661,
+        "ar_reduced_form_p_twoway": 0.7832848806136469
+      }
+    ],
+    "by_era_h3": [
+      {
+        "sample": "Gold Standard (1870-1913)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 3,
+        "n_obs": 330,
+        "n_countries": 11,
+        "first_stage_F": 13.26,
+        "first_stage_F_twoway": 13.26,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 3.263,
+        "se_cluster": 1.847,
+        "se_twoway": 1.847,
+        "ci95_lo": -0.853,
+        "ci95_hi": 7.379,
+        "p_2sls_t_G1": 0.10778244056031144,
+        "p_2sls_twoway": 0.10778244056031201,
+        "rf_easing_100bp_iv": 1.42,
+        "rf_se_cluster": 0.774,
+        "ar_reduced_form_p": 0.09619680762660814,
+        "ar_reduced_form_p_twoway": 0.09619680762660793
+      },
+      {
+        "sample": "Gold Standard (1870-1913)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 3,
+        "n_obs": 275,
+        "n_countries": 10,
+        "first_stage_F": 15.09,
+        "first_stage_F_twoway": 15.09,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 3.289,
+        "se_cluster": 1.034,
+        "se_twoway": 2.131,
+        "ci95_lo": 0.95,
+        "ci95_hi": 5.627,
+        "p_2sls_t_G1": 0.01115788460107585,
+        "p_2sls_twoway": 0.1571558528170221,
+        "rf_easing_100bp_iv": 1.611,
+        "rf_se_cluster": 0.362,
+        "ar_reduced_form_p": 0.0015955399744734867,
+        "ar_reduced_form_p_twoway": 0.12671458522241788
+      },
+      {
+        "sample": "Gold Standard (1870-1913)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 3,
+        "n_obs": 285,
+        "n_countries": 11,
+        "first_stage_F": 15.09,
+        "first_stage_F_twoway": 15.09,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.675,
+        "se_cluster": 1.26,
+        "se_twoway": 1.262,
+        "ci95_lo": -2.133,
+        "ci95_hi": 3.483,
+        "p_2sls_t_G1": 0.6039688283063517,
+        "p_2sls_twoway": 0.6045964249586959,
+        "rf_easing_100bp_iv": 0.331,
+        "rf_se_cluster": 0.579,
+        "ar_reduced_form_p": 0.579901743534654,
+        "ar_reduced_form_p_twoway": 0.6051354200878251
+      },
+      {
+        "sample": "Gold Standard (1870-1913)",
+        "outcome": "ln_hp_wage",
+        "label": "House-to-Wage Ratio (%)",
+        "horizon": 3,
+        "n_obs": 330,
+        "n_countries": 11,
+        "first_stage_F": 13.26,
+        "first_stage_F_twoway": 13.26,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.594,
+        "se_cluster": 1.395,
+        "se_twoway": 1.589,
+        "ci95_lo": -2.515,
+        "ci95_hi": 3.702,
+        "p_2sls_t_G1": 0.6795718146715147,
+        "p_2sls_twoway": 0.7165826346986605,
+        "rf_easing_100bp_iv": 0.258,
+        "rf_se_cluster": 0.633,
+        "ar_reduced_form_p": 0.691711531860039,
+        "ar_reduced_form_p_twoway": 0.7216636622041444
+      },
+      {
+        "sample": "Gold Standard (1870-1913)",
+        "outcome": "mort_gdp",
+        "label": "Mortgage Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 368,
+        "n_countries": 13,
+        "first_stage_F": 7.45,
+        "first_stage_F_twoway": 7.45,
+        "weak_iv_suppressed": 1,
+        "beta_easing_100bp": null,
+        "se_cluster": null,
+        "se_twoway": null,
+        "ci95_lo": null,
+        "ci95_hi": null,
+        "p_2sls_t_G1": null,
+        "p_2sls_twoway": null,
+        "rf_easing_100bp_iv": 0.533,
+        "rf_se_cluster": 0.172,
+        "ar_reduced_form_p": 0.009185105581531851,
+        "ar_reduced_form_p_twoway": 0.03013333637370011
+      },
+      {
+        "sample": "Bretton Woods (1946-1971)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 3,
+        "n_obs": 255,
+        "n_countries": 14,
+        "first_stage_F": 35.43,
+        "first_stage_F_twoway": 7.27,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.179,
+        "se_cluster": 1.118,
+        "se_twoway": 1.986,
+        "ci95_lo": -0.237,
+        "ci95_hi": 4.595,
+        "p_2sls_t_G1": 0.07332702440552047,
+        "p_2sls_twoway": 0.29240978397091394,
+        "rf_easing_100bp_iv": 1.285,
+        "rf_se_cluster": 0.521,
+        "ar_reduced_form_p": 0.02845956919962463,
+        "ar_reduced_form_p_twoway": 0.1532923888072047
+      },
+      {
+        "sample": "Bretton Woods (1946-1971)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 3,
+        "n_obs": 228,
+        "n_countries": 13,
+        "first_stage_F": 14.81,
+        "first_stage_F_twoway": 4.44,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -1.218,
+        "se_cluster": 1.704,
+        "se_twoway": 4.615,
+        "ci95_lo": -4.931,
+        "ci95_hi": 2.495,
+        "p_2sls_t_G1": 0.48837668097452436,
+        "p_2sls_twoway": 0.7962793058883956,
+        "rf_easing_100bp_iv": -0.637,
+        "rf_se_cluster": 0.818,
+        "ar_reduced_form_p": 0.4508272064039122,
+        "ar_reduced_form_p_twoway": 0.8083964017299636
+      },
+      {
+        "sample": "Bretton Woods (1946-1971)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 3,
+        "n_obs": 293,
+        "n_countries": 15,
+        "first_stage_F": 12.84,
+        "first_stage_F_twoway": 4.42,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 4.491,
+        "se_cluster": 2.68,
+        "se_twoway": 7.087,
+        "ci95_lo": -1.256,
+        "ci95_hi": 10.238,
+        "p_2sls_t_G1": 0.11589954173588263,
+        "p_2sls_twoway": 0.5364615174591363,
+        "rf_easing_100bp_iv": 2.063,
+        "rf_se_cluster": 0.803,
+        "ar_reduced_form_p": 0.022217675471838776,
+        "ar_reduced_form_p_twoway": 0.5455579827860185
+      },
+      {
+        "sample": "Bretton Woods (1946-1971)",
+        "outcome": "ln_hp_wage",
+        "label": "House-to-Wage Ratio (%)",
+        "horizon": 3,
+        "n_obs": 255,
+        "n_countries": 14,
+        "first_stage_F": 35.43,
+        "first_stage_F_twoway": 7.27,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 2.755,
+        "se_cluster": 1.363,
+        "se_twoway": 2.967,
+        "ci95_lo": -0.19,
+        "ci95_hi": 5.699,
+        "p_2sls_t_G1": 0.06434503242259428,
+        "p_2sls_twoway": 0.3700798918883791,
+        "rf_easing_100bp_iv": 1.625,
+        "rf_se_cluster": 0.622,
+        "ar_reduced_form_p": 0.021481696339767844,
+        "ar_reduced_form_p_twoway": 0.24767268647289153
+      },
+      {
+        "sample": "Bretton Woods (1946-1971)",
+        "outcome": "mort_gdp",
+        "label": "Mortgage Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 334,
+        "n_countries": 16,
+        "first_stage_F": 34.25,
+        "first_stage_F_twoway": 7.72,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 0.31,
+        "se_cluster": 0.378,
+        "se_twoway": 0.378,
+        "ci95_lo": -0.497,
+        "ci95_hi": 1.116,
+        "p_2sls_t_G1": 0.42591999250518325,
+        "p_2sls_twoway": 0.42591999250518325,
+        "rf_easing_100bp_iv": 0.163,
+        "rf_se_cluster": 0.207,
+        "ar_reduced_form_p": 0.44377662007872876,
+        "ar_reduced_form_p_twoway": 0.4437766200787278
+      },
+      {
+        "sample": "Bretton Woods (1946-1971)",
+        "outcome": "bus_gdp",
+        "label": "Business Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 225,
+        "n_countries": 12,
+        "first_stage_F": 22.56,
+        "first_stage_F_twoway": 6.15,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -1.068,
+        "se_cluster": 0.526,
+        "se_twoway": 1.021,
+        "ci95_lo": -2.227,
+        "ci95_hi": 0.09,
+        "p_2sls_t_G1": 0.06717890413651403,
+        "p_2sls_twoway": 0.3176724235564399,
+        "rf_easing_100bp_iv": -0.534,
+        "rf_se_cluster": 0.295,
+        "ar_reduced_form_p": 0.09737883241934595,
+        "ar_reduced_form_p_twoway": 0.306341083218514
+      },
+      {
+        "sample": "Pure Fiat Era (1972-2020)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 3,
+        "n_obs": 724,
+        "n_countries": 17,
+        "first_stage_F": 47.34,
+        "first_stage_F_twoway": 34.17,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 4.101,
+        "se_cluster": 2.095,
+        "se_twoway": 2.642,
+        "ci95_lo": -0.341,
+        "ci95_hi": 8.543,
+        "p_2sls_t_G1": 0.06803428123797228,
+        "p_2sls_twoway": 0.14022524599802771,
+        "rf_easing_100bp_iv": 2.758,
+        "rf_se_cluster": 1.208,
+        "ar_reduced_form_p": 0.036450988865191734,
+        "ar_reduced_form_p_twoway": 0.12851863155762963
+      },
+      {
+        "sample": "Pure Fiat Era (1972-2020)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 3,
+        "n_obs": 668,
+        "n_countries": 15,
+        "first_stage_F": 31.67,
+        "first_stage_F_twoway": 23.06,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.321,
+        "se_cluster": 0.631,
+        "se_twoway": 0.848,
+        "ci95_lo": -1.676,
+        "ci95_hi": 1.033,
+        "p_2sls_t_G1": 0.6186274605959459,
+        "p_2sls_twoway": 0.7103477609055658,
+        "rf_easing_100bp_iv": -0.204,
+        "rf_se_cluster": 0.394,
+        "ar_reduced_form_p": 0.6133434394897317,
+        "ar_reduced_form_p_twoway": 0.7120513317670996
+      },
+      {
+        "sample": "Pure Fiat Era (1972-2020)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 3,
+        "n_obs": 685,
+        "n_countries": 15,
+        "first_stage_F": 31.6,
+        "first_stage_F_twoway": 22.2,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 5.58,
+        "se_cluster": 2.474,
+        "se_twoway": 3.455,
+        "ci95_lo": 0.274,
+        "ci95_hi": 10.886,
+        "p_2sls_t_G1": 0.04063436596286119,
+        "p_2sls_twoway": 0.1286274587508691,
+        "rf_easing_100bp_iv": 3.507,
+        "rf_se_cluster": 1.235,
+        "ar_reduced_form_p": 0.013121803724863212,
+        "ar_reduced_form_p_twoway": 0.10991799815209782
+      },
+      {
+        "sample": "Pure Fiat Era (1972-2020)",
+        "outcome": "ln_hp_wage",
+        "label": "House-to-Wage Ratio (%)",
+        "horizon": 3,
+        "n_obs": 724,
+        "n_countries": 17,
+        "first_stage_F": 47.34,
+        "first_stage_F_twoway": 34.17,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 4.405,
+        "se_cluster": 2.043,
+        "se_twoway": 2.321,
+        "ci95_lo": 0.075,
+        "ci95_hi": 8.736,
+        "p_2sls_t_G1": 0.0466099476485073,
+        "p_2sls_twoway": 0.07593773559018695,
+        "rf_easing_100bp_iv": 2.963,
+        "rf_se_cluster": 1.167,
+        "ar_reduced_form_p": 0.021883707796831495,
+        "ar_reduced_form_p_twoway": 0.0478959206777216
+      },
+      {
+        "sample": "Pure Fiat Era (1972-2020)",
+        "outcome": "mort_gdp",
+        "label": "Mortgage Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 737,
+        "n_countries": 17,
+        "first_stage_F": 46.85,
+        "first_stage_F_twoway": 33.63,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 1.239,
+        "se_cluster": 0.323,
+        "se_twoway": 0.454,
+        "ci95_lo": 0.556,
+        "ci95_hi": 1.923,
+        "p_2sls_t_G1": 0.0014383027499303028,
+        "p_2sls_twoway": 0.014896664240073599,
+        "rf_easing_100bp_iv": 0.828,
+        "rf_se_cluster": 0.176,
+        "ar_reduced_form_p": 0.00023934941817702082,
+        "ar_reduced_form_p_twoway": 0.009906990029409627
+      },
+      {
+        "sample": "Pure Fiat Era (1972-2020)",
+        "outcome": "bus_gdp",
+        "label": "Business Credit / GDP (pp)",
+        "horizon": 3,
+        "n_obs": 703,
+        "n_countries": 17,
+        "first_stage_F": 45.68,
+        "first_stage_F_twoway": 32.09,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.208,
+        "se_cluster": 0.408,
+        "se_twoway": 0.65,
+        "ci95_lo": -1.072,
+        "ci95_hi": 0.656,
+        "p_2sls_t_G1": 0.617153008978793,
+        "p_2sls_twoway": 0.7534349226524619,
+        "rf_easing_100bp_iv": -0.139,
+        "rf_se_cluster": 0.281,
+        "ar_reduced_form_p": 0.6275025348571203,
+        "ar_reduced_form_p_twoway": 0.7574511796489021
+      }
+    ],
+    "pure_fiat_common_decomp_h3": [
+      {
+        "sample": "Pure Fiat Common-Decomp (1972-2020)",
+        "outcome": "ln_real_hp",
+        "label": "Real House Prices (%)",
+        "horizon": 3,
+        "n_obs": 668,
+        "n_countries": 15,
+        "first_stage_F": 31.67,
+        "first_stage_F_twoway": 23.06,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 5.832,
+        "se_cluster": 2.216,
+        "se_twoway": 3.021,
+        "ci95_lo": 1.08,
+        "ci95_hi": 10.585,
+        "p_2sls_t_G1": 0.019707341901329983,
+        "p_2sls_twoway": 0.07406426289102057,
+        "rf_easing_100bp_iv": 3.697,
+        "rf_se_cluster": 1.112,
+        "ar_reduced_form_p": 0.005021137802462394,
+        "ar_reduced_form_p_twoway": 0.05859267486301633
+      },
+      {
+        "sample": "Pure Fiat Common-Decomp (1972-2020)",
+        "outcome": "ln_real_rent",
+        "label": "Implied Real Rents (%)",
+        "horizon": 3,
+        "n_obs": 668,
+        "n_countries": 15,
+        "first_stage_F": 31.67,
+        "first_stage_F_twoway": 23.06,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": -0.321,
+        "se_cluster": 0.631,
+        "se_twoway": 0.848,
+        "ci95_lo": -1.676,
+        "ci95_hi": 1.033,
+        "p_2sls_t_G1": 0.6186274605959459,
+        "p_2sls_twoway": 0.7103477609055658,
+        "rf_easing_100bp_iv": -0.204,
+        "rf_se_cluster": 0.394,
+        "ar_reduced_form_p": 0.6133434394897317,
+        "ar_reduced_form_p_twoway": 0.7120513317670996
+      },
+      {
+        "sample": "Pure Fiat Common-Decomp (1972-2020)",
+        "outcome": "ln_pr_mult",
+        "label": "Price-to-Rent Multiple (%)",
+        "horizon": 3,
+        "n_obs": 668,
+        "n_countries": 15,
+        "first_stage_F": 31.67,
+        "first_stage_F_twoway": 23.06,
+        "weak_iv_suppressed": 0,
+        "beta_easing_100bp": 6.154,
+        "se_cluster": 2.357,
+        "se_twoway": 3.318,
+        "ci95_lo": 1.099,
+        "ci95_hi": 11.209,
+        "p_2sls_t_G1": 0.02053654318095312,
+        "p_2sls_twoway": 0.0848430572969605,
+        "rf_easing_100bp_iv": 3.901,
+        "rf_se_cluster": 1.168,
+        "ar_reduced_form_p": 0.004867981698819602,
+        "ar_reduced_form_p_twoway": 0.07222127142319258
+      }
+    ],
+    "full_table_rows": 107
+  }
+}

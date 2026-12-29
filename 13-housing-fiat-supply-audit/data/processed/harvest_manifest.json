@@ -1,0 +1,80 @@
+{
+  "harvested_utc": "2026-12-29T18:30:30.608913+00:00",
+  "datasets": {
+    "jst_macrohistory": {
+      "source": "Jorda-Schularick-Taylor Macrohistory Database R6",
+      "raw_file": "data/raw/JSTdatasetR6.xlsx",
+      "raw_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+      "processed_file": "data/processed/jst_housing_r6.csv",
+      "rows": 2718,
+      "countries": 18,
+      "year_min": 1870,
+      "year_max": 2020
+    },
+    "bis_ws_spp": {
+      "source": "BIS Selected Residential Property Prices (WS_SPP) via DBnomics",
+      "processed_file": "data/processed/bis_residential_property_prices_q.csv",
+      "rows": 8514,
+      "economies": 58,
+      "year_min": 1927,
+      "year_max": 2025
+    },
+    "eurostat": {
+      "source": "Eurostat Official JSON-stat API (prc_hpi_a, sts_cobp_a, prc_hicp_aind, demo_pjan, nama_10_pc, irt_lt_mcby_a, tour_occ_ninat, ilc_lvho07a, sts_copi_a)",
+      "processed_file": "data/processed/eurostat_housing_panel.csv",
+      "rows": 1217,
+      "economies": 50,
+      "year_min": 2000,
+      "year_max": 2025,
+      "columns": [
+        "geo",
+        "year",
+        "hpi_total",
+        "hpi_new",
+        "hpi_exst",
+        "permits_dw",
+        "hicp_rent",
+        "hicp_all",
+        "pop",
+        "rgdp_pc",
+        "lt_yield",
+        "tour_nights",
+        "overburden",
+        "constr_cost",
+        "country"
+      ]
+    },
+    "ecb_credit": {
+      "source": "European Central Bank Data Portal (MIR Mortgage Rates + BSI MFI Housing Loans + EA M3)",
+      "processed_file": "data/processed/ecb_housing_credit_annual.csv",
+      "monthly_rows": 5792,
+      "geos": 21,
+      "month_min": "2003-01",
+      "month_max": "2026-10"
+    },
+    "spain_ine": {
+      "source": "Instituto Nacional de Estad\u00edstica (INE Spain API: IPV 25171, IPVA 59056/59058, IPC Base 2025 76137, VTE 39365 experimental, ETDP 6150, HPT 76316/76315, DPOP 2853 + ECP 59587, Hogares Jan-1 60131, ETCL 6061)",
+      "ipv_rows": 1520,
+      "ipva_ccaa_rows": 252,
+      "ipva_prov_rows": 686,
+      "ipc_monthly_rows": 3200,
+      "vte_rows": 140,
+      "etdp_rows": 340,
+      "hpt_rows": 400,
+      "hpt_rate_months": 214,
+      "pop_rows": 600,
+      "households_rows": 120,
+      "etcl_rows": 342
+    },
+    "argentina_indec_rent": {
+      "source": "Argentina INDEC Official Time Series API (datos.gob.ar: 104.2_I2016_ANDA_2016_T_25 pure GBA Rent CPI, 148.3_INIVELGBA_DICI_M_21 GBA Headline CPI, 146.3_IVIVIENNAL_DICI_M_52 National Housing CPI)",
+      "processed_file_quarterly": "data/processed/argentina_rent_deregulation_quarterly.csv",
+      "processed_file_monthly": "data/processed/argentina_rent_deregulation_monthly.csv",
+      "quarters": 39,
+      "period_min": "2017-Q1",
+      "period_max": "2026-Q3",
+      "months": 119
+    }
+  },
+  "elapsed_sec": 5.09
+}

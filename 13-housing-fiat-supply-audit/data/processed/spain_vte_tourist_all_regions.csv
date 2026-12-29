@@ -1,0 +1,470 @@
+region_raw,year,vte_share_pct
+Albacete,2020,0.27
+Albacete,2021,0.28500000000000003
+Albacete,2022,0.315
+Albacete,2023,0.37
+Albacete,2024,0.43333333333333335
+Albacete,2025,0.42500000000000004
+Albacete,2026,0.41
+Alicante/Alacant,2020,2.8
+Alicante/Alacant,2021,2.635
+Alicante/Alacant,2022,2.59
+Alicante/Alacant,2023,2.705
+Alicante/Alacant,2024,3.0566666666666666
+Alicante/Alacant,2025,2.59
+Alicante/Alacant,2026,2.38
+Almería,2020,1.22
+Almería,2021,1.18
+Almería,2022,1.24
+Almería,2023,1.395
+Almería,2024,1.57
+Almería,2025,1.575
+Almería,2026,1.63
+Andalucía,2020,1.55
+Andalucía,2021,1.43
+Andalucía,2022,1.505
+Andalucía,2023,1.65
+Andalucía,2024,1.9066666666666665
+Andalucía,2025,2.01
+Andalucía,2026,1.94
+Araba/Álava,2020,0.21
+Araba/Álava,2021,0.2
+Araba/Álava,2022,0.195
+Araba/Álava,2023,0.2
+Araba/Álava,2024,0.22666666666666666
+Araba/Álava,2025,0.185
+Araba/Álava,2026,0.16
+Aragón,2020,0.48
+Aragón,2021,0.455
+Aragón,2022,0.46499999999999997
+Aragón,2023,0.5
+Aragón,2024,0.5833333333333334
+Aragón,2025,0.5
+Aragón,2026,0.48
+Asturias,2020,0.8
+Asturias,2021,0.7749999999999999
+Asturias,2022,0.885
+Asturias,2023,0.995
+Asturias,2024,1.1666666666666667
+Asturias,2025,1.02
+Asturias,2026,1.03
+"Asturias, Principado de",2020,0.8
+"Asturias, Principado de",2021,0.7749999999999999
+"Asturias, Principado de",2022,0.885
+"Asturias, Principado de",2023,0.995
+"Asturias, Principado de",2024,1.1666666666666667
+"Asturias, Principado de",2025,1.02
+"Asturias, Principado de",2026,1.03
+Badajoz,2020,0.1
+Badajoz,2021,0.09
+Badajoz,2022,0.105
+Badajoz,2023,0.12
+Badajoz,2024,0.15666666666666668
+Badajoz,2025,0.165
+Badajoz,2026,0.19
+"Balears, Illes",2020,4.98
+"Balears, Illes",2021,4.85
+"Balears, Illes",2022,4.5600000000000005
+"Balears, Illes",2023,4.195
+"Balears, Illes",2024,3.8966666666666665
+"Balears, Illes",2025,3.3550000000000004
+"Balears, Illes",2026,3.27
+Barcelona,2020,1.0
+Barcelona,2021,0.835
+Barcelona,2022,0.6499999999999999
+Barcelona,2023,0.56
+Barcelona,2024,0.69
+Barcelona,2025,0.655
+Barcelona,2026,0.61
+Bizkaia,2020,0.38
+Bizkaia,2021,0.35
+Bizkaia,2022,0.365
+Bizkaia,2023,0.42500000000000004
+Bizkaia,2024,0.5
+Bizkaia,2025,0.485
+Bizkaia,2026,0.49
+Burgos,2020,0.25
+Burgos,2021,0.235
+Burgos,2022,0.265
+Burgos,2023,0.29000000000000004
+Burgos,2024,0.36000000000000004
+Burgos,2025,0.33999999999999997
+Burgos,2026,0.36
+Canarias,2020,3.63
+Canarias,2021,3.71
+Canarias,2022,3.825
+Canarias,2023,4.09
+Canarias,2024,4.57
+Canarias,2025,4.609999999999999
+Canarias,2026,4.44
+Cantabria,2020,1.36
+Cantabria,2021,1.355
+Cantabria,2022,1.55
+Cantabria,2023,1.695
+Cantabria,2024,2.0066666666666664
+Cantabria,2025,1.815
+Cantabria,2026,1.86
+Castellón/Castelló,2020,1.33
+Castellón/Castelló,2021,1.24
+Castellón/Castelló,2022,1.31
+Castellón/Castelló,2023,1.445
+Castellón/Castelló,2024,1.7066666666666668
+Castellón/Castelló,2025,1.5499999999999998
+Castellón/Castelló,2026,1.56
+Castilla - La Mancha,2020,0.27
+Castilla - La Mancha,2021,0.265
+Castilla - La Mancha,2022,0.28
+Castilla - La Mancha,2023,0.31
+Castilla - La Mancha,2024,0.38000000000000006
+Castilla - La Mancha,2025,0.365
+Castilla - La Mancha,2026,0.37
+Castilla y León,2020,0.34
+Castilla y León,2021,0.32
+Castilla y León,2022,0.345
+Castilla y León,2023,0.37
+Castilla y León,2024,0.4466666666666666
+Castilla y León,2025,0.41500000000000004
+Castilla y León,2026,0.41
+Cataluña,2020,1.64
+Cataluña,2021,1.435
+Cataluña,2022,1.28
+Cataluña,2023,1.255
+Cataluña,2024,1.3966666666666667
+Cataluña,2025,1.325
+Cataluña,2026,1.31
+Ceuta,2020,0.25
+Ceuta,2021,0.195
+Ceuta,2022,0.185
+Ceuta,2023,0.165
+Ceuta,2024,0.17666666666666667
+Ceuta,2025,0.175
+Ceuta,2026,0.16
+Ciudad Real,2020,0.18
+Ciudad Real,2021,0.18
+Ciudad Real,2022,0.2
+Ciudad Real,2023,0.21000000000000002
+Ciudad Real,2024,0.25666666666666665
+Ciudad Real,2025,0.235
+Ciudad Real,2026,0.22
+Comunitat Valenciana,2020,1.74
+Comunitat Valenciana,2021,1.6
+Comunitat Valenciana,2022,1.575
+Comunitat Valenciana,2023,1.685
+Comunitat Valenciana,2024,1.9833333333333332
+Comunitat Valenciana,2025,1.6949999999999998
+Comunitat Valenciana,2026,1.56
+"Coruña, A",2020,0.77
+"Coruña, A",2021,0.755
+"Coruña, A",2022,0.855
+"Coruña, A",2023,0.9199999999999999
+"Coruña, A",2024,1.0633333333333332
+"Coruña, A",2025,0.9
+"Coruña, A",2026,0.86
+Cuenca,2020,0.41
+Cuenca,2021,0.405
+Cuenca,2022,0.43
+Cuenca,2023,0.495
+Cuenca,2024,0.5866666666666667
+Cuenca,2025,0.55
+Cuenca,2026,0.61
+Cáceres,2020,0.36
+Cáceres,2021,0.345
+Cáceres,2022,0.36
+Cáceres,2023,0.375
+Cáceres,2024,0.44
+Cáceres,2025,0.46499999999999997
+Cáceres,2026,0.51
+Cádiz,2020,1.91
+Cádiz,2021,1.825
+Cádiz,2022,1.9500000000000002
+Cádiz,2023,2.155
+Cádiz,2024,2.4
+Cádiz,2025,2.42
+Cádiz,2026,2.33
+Córdoba,2020,0.42
+Córdoba,2021,0.38
+Córdoba,2022,0.42500000000000004
+Córdoba,2023,0.525
+Córdoba,2024,0.64
+Córdoba,2025,0.7
+Córdoba,2026,0.71
+Extremadura,2020,0.21
+Extremadura,2021,0.2
+Extremadura,2022,0.21500000000000002
+Extremadura,2023,0.23
+Extremadura,2024,0.27666666666666667
+Extremadura,2025,0.295
+Extremadura,2026,0.33
+Galicia,2020,0.78
+Galicia,2021,0.7749999999999999
+Galicia,2022,0.89
+Galicia,2023,0.9750000000000001
+Galicia,2024,1.1300000000000001
+Galicia,2025,1.005
+Galicia,2026,0.99
+Gipuzkoa,2020,0.68
+Gipuzkoa,2021,0.61
+Gipuzkoa,2022,0.6399999999999999
+Gipuzkoa,2023,0.62
+Gipuzkoa,2024,0.66
+Gipuzkoa,2025,0.605
+Gipuzkoa,2026,0.59
+Girona,2020,4.52
+Girona,2021,4.145
+Girona,2022,3.92
+Girona,2023,4.0249999999999995
+Girona,2024,4.213333333333334
+Girona,2025,4.015000000000001
+Girona,2026,4.1
+Granada,2020,1.05
+Granada,2021,0.99
+Granada,2022,1.06
+Granada,2023,1.1749999999999998
+Granada,2024,1.36
+Granada,2025,1.38
+Granada,2026,1.37
+Guadalajara,2020,0.26
+Guadalajara,2021,0.26
+Guadalajara,2022,0.275
+Guadalajara,2023,0.30000000000000004
+Guadalajara,2024,0.37999999999999995
+Guadalajara,2025,0.32
+Guadalajara,2026,0.3
+Huelva,2020,0.68
+Huelva,2021,0.6499999999999999
+Huelva,2022,0.6699999999999999
+Huelva,2023,0.7250000000000001
+Huelva,2024,0.81
+Huelva,2025,0.81
+Huelva,2026,0.85
+Huesca,2020,1.37
+Huesca,2021,1.2850000000000001
+Huesca,2022,1.35
+Huesca,2023,1.42
+Huesca,2024,1.5633333333333332
+Huesca,2025,1.33
+Huesca,2026,1.29
+Jaén,2020,0.15
+Jaén,2021,0.16499999999999998
+Jaén,2022,0.195
+Jaén,2023,0.225
+Jaén,2024,0.27666666666666667
+Jaén,2025,0.295
+Jaén,2026,0.33
+León,2020,0.31
+León,2021,0.305
+León,2022,0.32499999999999996
+León,2023,0.35
+León,2024,0.42
+León,2025,0.39
+León,2026,0.39
+Lleida,2020,1.0
+Lleida,2021,1.0150000000000001
+Lleida,2022,1.03
+Lleida,2023,1.09
+Lleida,2024,1.1266666666666667
+Lleida,2025,1.05
+Lleida,2026,1.05
+Lugo,2020,0.71
+Lugo,2021,0.72
+Lugo,2022,0.875
+Lugo,2023,0.935
+Lugo,2024,1.0033333333333334
+Lugo,2025,0.95
+Lugo,2026,0.98
+Madrid,2020,0.68
+Madrid,2021,0.605
+Madrid,2022,0.535
+Madrid,2023,0.565
+Madrid,2024,0.7066666666666667
+Madrid,2025,0.575
+Madrid,2026,0.45
+"Madrid, Comunidad de",2020,0.68
+"Madrid, Comunidad de",2021,0.605
+"Madrid, Comunidad de",2022,0.535
+"Madrid, Comunidad de",2023,0.565
+"Madrid, Comunidad de",2024,0.7066666666666667
+"Madrid, Comunidad de",2025,0.575
+"Madrid, Comunidad de",2026,0.45
+Melilla,2020,0.16
+Melilla,2021,0.16999999999999998
+Melilla,2022,0.165
+Melilla,2023,0.195
+Melilla,2024,0.16333333333333333
+Melilla,2025,0.12000000000000001
+Melilla,2026,0.12
+Murcia,2020,0.79
+Murcia,2021,0.74
+Murcia,2022,0.755
+Murcia,2023,0.815
+Murcia,2024,0.9633333333333334
+Murcia,2025,0.8049999999999999
+Murcia,2026,0.76
+"Murcia, Región de",2020,0.79
+"Murcia, Región de",2021,0.74
+"Murcia, Región de",2022,0.755
+"Murcia, Región de",2023,0.815
+"Murcia, Región de",2024,0.9633333333333334
+"Murcia, Región de",2025,0.8049999999999999
+"Murcia, Región de",2026,0.76
+Málaga,2020,3.85
+Málaga,2021,3.54
+Málaga,2022,3.665
+Málaga,2023,3.9299999999999997
+Málaga,2024,4.503333333333334
+Málaga,2025,4.85
+Málaga,2026,4.53
+Navarra,2020,0.35
+Navarra,2021,0.32
+Navarra,2022,0.35
+Navarra,2023,0.405
+Navarra,2024,0.51
+Navarra,2025,0.47
+Navarra,2026,0.47
+"Navarra, Comunidad Foral de",2020,0.35
+"Navarra, Comunidad Foral de",2021,0.32
+"Navarra, Comunidad Foral de",2022,0.35
+"Navarra, Comunidad Foral de",2023,0.405
+"Navarra, Comunidad Foral de",2024,0.51
+"Navarra, Comunidad Foral de",2025,0.47
+"Navarra, Comunidad Foral de",2026,0.47
+Ourense,2020,0.26
+Ourense,2021,0.255
+Ourense,2022,0.29500000000000004
+Ourense,2023,0.33
+Ourense,2024,0.4033333333333333
+Ourense,2025,0.39
+Ourense,2026,0.38
+Palencia,2020,0.13
+Palencia,2021,0.14500000000000002
+Palencia,2022,0.14500000000000002
+Palencia,2023,0.155
+Palencia,2024,0.19333333333333336
+Palencia,2025,0.19
+Palencia,2026,0.2
+"Palmas, Las",2020,3.81
+"Palmas, Las",2021,3.91
+"Palmas, Las",2022,4.0649999999999995
+"Palmas, Las",2023,4.359999999999999
+"Palmas, Las",2024,4.803333333333334
+"Palmas, Las",2025,4.93
+"Palmas, Las",2026,4.9
+País Vasco,2020,0.45
+País Vasco,2021,0.41000000000000003
+País Vasco,2022,0.42500000000000004
+País Vasco,2023,0.45499999999999996
+País Vasco,2024,0.51
+País Vasco,2025,0.475
+País Vasco,2026,0.47
+Pontevedra,2020,1.1
+Pontevedra,2021,1.0899999999999999
+Pontevedra,2022,1.25
+Pontevedra,2023,1.3900000000000001
+Pontevedra,2024,1.6500000000000001
+Pontevedra,2025,1.48
+Pontevedra,2026,1.46
+"Rioja, La",2020,0.57
+"Rioja, La",2021,0.545
+"Rioja, La",2022,0.5549999999999999
+"Rioja, La",2023,0.5800000000000001
+"Rioja, La",2024,0.65
+"Rioja, La",2025,0.635
+"Rioja, La",2026,0.65
+Salamanca,2020,0.55
+Salamanca,2021,0.5
+Salamanca,2022,0.495
+Salamanca,2023,0.5
+Salamanca,2024,0.6033333333333334
+Salamanca,2025,0.53
+Salamanca,2026,0.5
+Santa Cruz de Tenerife,2020,3.44
+Santa Cruz de Tenerife,2021,3.5
+Santa Cruz de Tenerife,2022,3.575
+Santa Cruz de Tenerife,2023,3.8049999999999997
+Santa Cruz de Tenerife,2024,4.33
+Santa Cruz de Tenerife,2025,4.28
+Santa Cruz de Tenerife,2026,3.97
+Segovia,2020,0.62
+Segovia,2021,0.555
+Segovia,2022,0.5549999999999999
+Segovia,2023,0.62
+Segovia,2024,0.7666666666666666
+Segovia,2025,0.6950000000000001
+Segovia,2026,0.68
+Sevilla,2020,0.73
+Sevilla,2021,0.625
+Sevilla,2022,0.65
+Sevilla,2023,0.705
+Sevilla,2024,0.8666666666666667
+Sevilla,2025,0.9450000000000001
+Sevilla,2026,0.93
+Soria,2020,0.42
+Soria,2021,0.41500000000000004
+Soria,2022,0.46499999999999997
+Soria,2023,0.5
+Soria,2024,0.6433333333333333
+Soria,2025,0.635
+Soria,2026,0.64
+Tarragona,2020,2.41
+Tarragona,2021,2.1100000000000003
+Tarragona,2022,2.06
+Tarragona,2023,2.15
+Tarragona,2024,2.276666666666667
+Tarragona,2025,2.145
+Tarragona,2026,2.14
+Teruel,2020,0.58
+Teruel,2021,0.575
+Teruel,2022,0.55
+Teruel,2023,0.585
+Teruel,2024,0.7066666666666667
+Teruel,2025,0.6000000000000001
+Teruel,2026,0.6
+Toledo,2020,0.28
+Toledo,2021,0.255
+Toledo,2022,0.265
+Toledo,2023,0.29
+Toledo,2024,0.36333333333333334
+Toledo,2025,0.365
+Toledo,2026,0.38
+Total Nacional,2020,1.28
+Total Nacional,2021,1.1949999999999998
+Total Nacional,2022,1.185
+Total Nacional,2023,1.25
+Total Nacional,2024,1.42
+Total Nacional,2025,1.335
+Total Nacional,2026,1.28
+Valencia/València,2020,0.92
+Valencia/València,2021,0.8
+Valencia/València,2022,0.76
+Valencia/València,2023,0.8400000000000001
+Valencia/València,2024,1.09
+Valencia/València,2025,0.9299999999999999
+Valencia/València,2026,0.81
+Valladolid,2020,0.15
+Valladolid,2021,0.155
+Valladolid,2022,0.16
+Valladolid,2023,0.175
+Valladolid,2024,0.22
+Valladolid,2025,0.19
+Valladolid,2026,0.19
+Zamora,2020,0.27
+Zamora,2021,0.27
+Zamora,2022,0.29000000000000004
+Zamora,2023,0.3
+Zamora,2024,0.35333333333333333
+Zamora,2025,0.32999999999999996
+Zamora,2026,0.32
+Zaragoza,2020,0.19
+Zaragoza,2021,0.18
+Zaragoza,2022,0.175
+Zaragoza,2023,0.195
+Zaragoza,2024,0.25
+Zaragoza,2025,0.21500000000000002
+Zaragoza,2026,0.19
+Ávila,2020,0.49
+Ávila,2021,0.5
+Ávila,2022,0.565
+Ávila,2023,0.665
+Ávila,2024,0.7799999999999999
+Ávila,2025,0.73
+Ávila,2026,0.74

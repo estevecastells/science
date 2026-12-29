@@ -1,0 +1,253 @@
+ccaa,year,ipva_rent_idx
+Andalucía,2011,104.88
+Andalucía,2012,103.353
+Andalucía,2013,100.689
+Andalucía,2014,100.084
+Andalucía,2015,100.0
+Andalucía,2016,101.957
+Andalucía,2017,103.593
+Andalucía,2018,105.957
+Andalucía,2019,109.594
+Andalucía,2020,110.374
+Andalucía,2021,112.471
+Andalucía,2022,115.57
+Andalucía,2023,118.53
+Andalucía,2024,123.029
+Aragón,2011,107.8
+Aragón,2012,105.477
+Aragón,2013,102.008
+Aragón,2014,100.47
+Aragón,2015,100.0
+Aragón,2016,101.027
+Aragón,2017,102.2
+Aragón,2018,104.198
+Aragón,2019,107.388
+Aragón,2020,108.538
+Aragón,2021,110.742
+Aragón,2022,113.566
+Aragón,2023,116.212
+Aragón,2024,119.907
+Asturias,2011,103.079
+Asturias,2012,102.74
+Asturias,2013,100.732
+Asturias,2014,100.339
+Asturias,2015,100.0
+Asturias,2016,101.202
+Asturias,2017,102.187
+Asturias,2018,103.399
+Asturias,2019,105.52
+Asturias,2020,106.446
+Asturias,2021,107.998
+Asturias,2022,109.909
+Asturias,2023,111.921
+Asturias,2024,114.919
+Canarias,2011,101.953
+Canarias,2012,100.842
+Canarias,2013,99.33
+Canarias,2014,99.464
+Canarias,2015,100.0
+Canarias,2016,101.982
+Canarias,2017,104.312
+Canarias,2018,107.05
+Canarias,2019,110.732
+Canarias,2020,110.986
+Canarias,2021,112.979
+Canarias,2022,116.327
+Canarias,2023,119.54
+Canarias,2024,124.014
+Cantabria,2011,105.457
+Cantabria,2012,104.681
+Cantabria,2013,101.486
+Cantabria,2014,100.523
+Cantabria,2015,100.0
+Cantabria,2016,101.771
+Cantabria,2017,103.032
+Cantabria,2018,104.36
+Cantabria,2019,106.722
+Cantabria,2020,107.702
+Cantabria,2021,109.83
+Cantabria,2022,112.429
+Cantabria,2023,115.126
+Cantabria,2024,118.981
+Castilla y León,2011,104.047
+Castilla y León,2012,103.127
+Castilla y León,2013,101.087
+Castilla y León,2014,100.525
+Castilla y León,2015,100.0
+Castilla y León,2016,101.464
+Castilla y León,2017,102.536
+Castilla y León,2018,103.967
+Castilla y León,2019,106.224
+Castilla y León,2020,107.006
+Castilla y León,2021,108.862
+Castilla y León,2022,111.038
+Castilla y León,2023,113.231
+Castilla y León,2024,116.655
+Castilla-La Mancha,2011,110.569
+Castilla-La Mancha,2012,107.567
+Castilla-La Mancha,2013,103.2
+Castilla-La Mancha,2014,101.236
+Castilla-La Mancha,2015,100.0
+Castilla-La Mancha,2016,101.469
+Castilla-La Mancha,2017,102.895
+Castilla-La Mancha,2018,104.8
+Castilla-La Mancha,2019,108.392
+Castilla-La Mancha,2020,110.105
+Castilla-La Mancha,2021,112.728
+Castilla-La Mancha,2022,115.736
+Castilla-La Mancha,2023,118.784
+Castilla-La Mancha,2024,123.071
+Cataluña,2011,104.675
+Cataluña,2012,102.865
+Cataluña,2013,100.193
+Cataluña,2014,99.46
+Cataluña,2015,100.0
+Cataluña,2016,101.712
+Cataluña,2017,103.913
+Cataluña,2018,107.312
+Cataluña,2019,111.172
+Cataluña,2020,112.364
+Cataluña,2021,113.876
+Cataluña,2022,116.791
+Cataluña,2023,119.854
+Cataluña,2024,123.561
+Ceuta,2011,99.348
+Ceuta,2012,99.913
+Ceuta,2013,99.741
+Ceuta,2014,99.539
+Ceuta,2015,100.0
+Ceuta,2016,102.235
+Ceuta,2017,102.59
+Ceuta,2018,103.849
+Ceuta,2019,105.424
+Ceuta,2020,105.383
+Ceuta,2021,106.884
+Ceuta,2022,107.679
+Ceuta,2023,108.542
+Ceuta,2024,110.191
+Comunidad de Madrid,2011,105.271
+Comunidad de Madrid,2012,103.681
+Comunidad de Madrid,2013,100.486
+Comunidad de Madrid,2014,99.568
+Comunidad de Madrid,2015,100.0
+Comunidad de Madrid,2016,101.755
+Comunidad de Madrid,2017,103.653
+Comunidad de Madrid,2018,106.485
+Comunidad de Madrid,2019,110.717
+Comunidad de Madrid,2020,111.433
+Comunidad de Madrid,2021,112.539
+Comunidad de Madrid,2022,115.294
+Comunidad de Madrid,2023,118.178
+Comunidad de Madrid,2024,122.246
+Comunitat Valenciana,2011,106.151
+Comunitat Valenciana,2012,103.898
+Comunitat Valenciana,2013,100.927
+Comunitat Valenciana,2014,99.841
+Comunitat Valenciana,2015,100.0
+Comunitat Valenciana,2016,101.675
+Comunitat Valenciana,2017,103.417
+Comunitat Valenciana,2018,105.974
+Comunitat Valenciana,2019,110.086
+Comunitat Valenciana,2020,111.732
+Comunitat Valenciana,2021,114.679
+Comunitat Valenciana,2022,118.716
+Comunitat Valenciana,2023,123.021
+Comunitat Valenciana,2024,129.196
+Extremadura,2011,104.267
+Extremadura,2012,103.298
+Extremadura,2013,101.223
+Extremadura,2014,100.449
+Extremadura,2015,100.0
+Extremadura,2016,101.526
+Extremadura,2017,102.577
+Extremadura,2018,103.902
+Extremadura,2019,106.391
+Extremadura,2020,107.38
+Extremadura,2021,109.235
+Extremadura,2022,111.716
+Extremadura,2023,114.087
+Extremadura,2024,117.849
+Galicia,2011,103.198
+Galicia,2012,102.671
+Galicia,2013,100.93
+Galicia,2014,100.273
+Galicia,2015,100.0
+Galicia,2016,100.787
+Galicia,2017,101.691
+Galicia,2018,102.851
+Galicia,2019,105.496
+Galicia,2020,106.732
+Galicia,2021,108.885
+Galicia,2022,111.654
+Galicia,2023,114.303
+Galicia,2024,118.206
+Illes Balears,2011,100.055
+Illes Balears,2012,99.158
+Illes Balears,2013,98.206
+Illes Balears,2014,98.765
+Illes Balears,2015,100.0
+Illes Balears,2016,102.167
+Illes Balears,2017,105.011
+Illes Balears,2018,109.221
+Illes Balears,2019,113.469
+Illes Balears,2020,113.259
+Illes Balears,2021,115.745
+Illes Balears,2022,120.007
+Illes Balears,2023,123.906
+Illes Balears,2024,128.808
+La Rioja,2011,107.642
+La Rioja,2012,105.158
+La Rioja,2013,101.965
+La Rioja,2014,100.105
+La Rioja,2015,100.0
+La Rioja,2016,101.604
+La Rioja,2017,103.018
+La Rioja,2018,104.596
+La Rioja,2019,107.508
+La Rioja,2020,108.712
+La Rioja,2021,110.651
+La Rioja,2022,113.42
+La Rioja,2023,115.998
+La Rioja,2024,119.62
+Melilla,2011,95.953
+Melilla,2012,99.74
+Melilla,2013,99.498
+Melilla,2014,99.494
+Melilla,2015,100.0
+Melilla,2016,101.022
+Melilla,2017,101.872
+Melilla,2018,103.199
+Melilla,2019,104.31
+Melilla,2020,105.09
+Melilla,2021,105.804
+Melilla,2022,107.011
+Melilla,2023,107.428
+Melilla,2024,108.771
+Región de Murcia,2011,106.614
+Región de Murcia,2012,104.461
+Región de Murcia,2013,101.307
+Región de Murcia,2014,100.279
+Región de Murcia,2015,100.0
+Región de Murcia,2016,101.493
+Región de Murcia,2017,102.814
+Región de Murcia,2018,104.953
+Región de Murcia,2019,108.057
+Región de Murcia,2020,109.418
+Región de Murcia,2021,111.978
+Región de Murcia,2022,114.904
+Región de Murcia,2023,117.657
+Región de Murcia,2024,121.613
+Total Nacional,2011,104.761
+Total Nacional,2012,103.193
+Total Nacional,2013,100.493
+Total Nacional,2014,99.741
+Total Nacional,2015,100.0
+Total Nacional,2016,101.681
+Total Nacional,2017,103.528
+Total Nacional,2018,106.247
+Total Nacional,2019,109.999
+Total Nacional,2020,110.942
+Total Nacional,2021,112.694
+Total Nacional,2022,115.684
+Total Nacional,2023,118.727
+Total Nacional,2024,122.92

@@ -1,0 +1,1621 @@
+[{"COD":"DPOP1", "Nombre":"Total Nacional. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":4.7385107E7, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":4.7450795E7, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":4.7026208E7, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":4.672298E7, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":4.6572132E7, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":4.6557008E7, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.6624382E7, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":4.6771341E7, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":4.7129783E7, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":4.7265321E7, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":4.7190493E7, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":4.7021031E7, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":4.6745807E7, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":4.6157822E7, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.5200737E7, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.4708964E7, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":4.410853E7, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":4.3197684E7, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":4.2717064E7, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":4.1837894E7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.1116842E7, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":4.0499791E7, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":4.020216E7, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":3.9852651E7, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":3.9669394E7, "Secreto":false}
+]
+}
+,{"COD":"DPOP2", "Nombre":"Total Nacional. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2.3222953E7, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2.325559E7, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.3042428E7, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.2896602E7, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.2832861E7, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.284361E7, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.2890383E7, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2.2985676E7, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2.3196386E7, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2.3298356E7, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2.3283187E7, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2.3226185E7, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2.3116988E7, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2.2847737E7, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.2339962E7, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2.2100466E7, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2.1780869E7, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.1285247E7, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.1034326E7, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.0564089E7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.0165514E7, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1.9821384E7, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1.9670642E7, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1.9488465E7, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1.9399549E7, "Secreto":false}
+]
+}
+,{"COD":"DPOP3", "Nombre":"Total Nacional. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2.4162154E7, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2.4195205E7, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.398378E7, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.3826378E7, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.3739271E7, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.3713398E7, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.3733999E7, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2.3785665E7, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2.3933397E7, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2.3966965E7, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2.3907306E7, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2.3794846E7, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2.3628819E7, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2.3310085E7, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.2860775E7, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2.2608498E7, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2.2327661E7, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.1912437E7, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.1682738E7, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.1273805E7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.0951328E7, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2.0678407E7, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2.0531518E7, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2.0364186E7, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2.0269845E7, "Secreto":false}
+]
+}
+,{"COD":"DPOP24496", "Nombre":"Andalucía. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":8472407.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":8464411.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":8414240.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":8384408.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":8379820.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":8388107.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":8399043.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":8402305.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":8440300.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":8449985.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":8424102.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":8370975.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":8302923.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":8202220.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8059461.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":7975672.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":7849799.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":7687518.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":7606848.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":7478432.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":7403968.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":7340052.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":7305117.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":7236459.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":7234873.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24497", "Nombre":"Andalucía. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":4173339.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":4170605.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":4147167.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":4133898.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":4133835.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":4139194.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4144532.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":4148701.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":4170654.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":4180285.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":4169634.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":4144856.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":4113383.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":4071500.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3999243.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3958565.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3889605.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3800208.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3757370.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3687421.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3647194.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":3609412.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":3592680.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":3558950.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":3559436.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24498", "Nombre":"Andalucía. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":4299068.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":4293806.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":4267073.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":4250510.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":4245985.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":4248913.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4254511.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":4253604.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":4269646.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":4269700.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":4254468.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":4226119.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":4189540.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":4130720.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4060218.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4017107.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3960194.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3887310.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3849478.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3791011.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3756774.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":3730640.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":3712437.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":3677509.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":3675437.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24499", "Nombre":"Aragón. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1326261.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1329391.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1319291.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1308728.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1308750.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1308563.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1317847.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1325385.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1347150.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1349467.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1346293.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1347095.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1345473.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1326918.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1296655.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1277471.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1269027.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1249584.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1230090.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1217514.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1199753.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1189909.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1186849.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1183234.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1187546.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24500", "Nombre":"Aragón. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":655248.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":656056.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":650694.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":645498.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":645895.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":647206.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":652687.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":656964.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":669987.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":671898.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":671286.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":673177.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":673819.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":664403.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":646996.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":636659.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":632148.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":620874.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":610210.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":603149.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":592682.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":586122.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":584361.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":582366.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":584535.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24501", "Nombre":"Aragón. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":671013.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":673335.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":668597.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":663230.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":662855.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":661357.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":665160.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":668421.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":677163.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":677569.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":675007.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":673918.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":671654.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":662515.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":649659.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":640812.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":636879.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":628710.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":619880.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":614365.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":607071.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":603787.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":602488.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":600868.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":603011.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24502", "Nombre":"Asturias, Principado de. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1011792.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1018784.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1022800.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1028244.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1034960.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1042608.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1051229.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1061756.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1068165.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1077360.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1081487.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1084341.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1085289.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1080138.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1074862.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1076896.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1076635.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1073761.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1075381.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1073971.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1075329.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1076567.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1084314.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1081834.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1087885.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24503", "Nombre":"Asturias, Principado de. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":482665.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":486066.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":488137.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":490738.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":493911.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":497852.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":502175.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":507927.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":511346.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":516420.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":518571.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":520402.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":520916.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":518291.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":515292.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":516347.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":516329.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":515047.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":515945.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":515166.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":515897.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":516398.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":520012.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":519530.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":522981.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24504", "Nombre":"Asturias, Principado de. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":529127.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":532718.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":534663.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":537506.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":541049.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":544756.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":549054.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":553829.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":556819.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":560940.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":562916.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":563939.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":564373.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":561847.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":559570.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":560549.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":560306.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":558714.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":559436.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":558805.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":559432.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":560169.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":564302.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":562304.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":564904.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24505", "Nombre":"Balears, Illes. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1173008.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1171543.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1149460.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1128908.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1115999.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1107220.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1104479.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1103442.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1111674.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1119439.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1113114.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1106049.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1095426.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1072844.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1030650.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1001062.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":983131.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":955045.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":947361.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":916968.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":878627.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":845630.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":821820.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":796483.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":760379.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24506", "Nombre":"Balears, Illes. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":584853.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":584298.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":572757.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":561803.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":554925.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":550682.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":549678.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":549801.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":554603.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":560091.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":557577.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":555204.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":551079.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":540395.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":517593.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":501899.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":492642.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":478046.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":474248.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":458349.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":437340.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":419095.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":406358.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":392835.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":373891.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24507", "Nombre":"Balears, Illes. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":588155.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":587245.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":576703.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":567105.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":561074.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":556538.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":554801.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":553641.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":557071.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":559348.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":555537.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":550845.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":544347.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":532449.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":513057.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":499163.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":490489.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":476999.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":473113.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":458619.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":441287.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":426535.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":415462.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":403648.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":386488.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24508", "Nombre":"Canarias. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2172944.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2175952.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2153389.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2127685.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2108121.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2101924.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2100306.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2104815.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2118679.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2118344.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2126769.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2118519.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2103992.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2075968.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2025951.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1995833.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1968280.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1915540.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1894868.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1843755.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1781366.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1716276.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1672689.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1630015.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1606534.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24509", "Nombre":"Canarias. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1074180.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1076185.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1065971.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1054032.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1045113.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1042838.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1043203.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1046373.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1055302.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1056240.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1061591.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1058706.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1052636.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1040137.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1015493.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1001394.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":988230.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":960658.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":950159.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":923353.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":890549.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":854899.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":831707.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":808092.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":797230.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24510", "Nombre":"Canarias. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1098764.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1099767.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1087418.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1073653.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1063008.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1059086.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1057103.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1058442.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1063377.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1062104.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1065178.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1059813.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1051356.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1035831.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1010458.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":994439.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":980050.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":954882.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":944709.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":920402.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":890817.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":861377.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":840982.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":821923.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":809304.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24511", "Nombre":"Cantabria. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":584507.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":582905.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":581078.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":580229.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":580295.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":582206.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":585179.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":588656.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":591888.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":593861.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":593121.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":592250.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":589235.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":582138.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":572824.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":568091.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":562309.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":554784.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":549690.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":542275.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":537606.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":531159.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":528478.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":527137.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":527437.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24512", "Nombre":"Cantabria. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":283378.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":282559.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":281801.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":281564.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":281808.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":282988.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":284788.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":286782.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":288643.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":289999.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":289872.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":289931.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":288735.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":285469.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":280283.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":277869.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":274797.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":270907.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":268309.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":264492.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":261967.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":258682.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":257495.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":256766.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":256946.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24513", "Nombre":"Cantabria. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":301129.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":300346.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":299277.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":298665.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":298487.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":299218.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":300391.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":301874.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":303245.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":303862.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":303249.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":302319.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":300500.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":296669.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":292541.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":290222.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":287512.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":283877.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":281381.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":277783.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":275639.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":272477.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":270983.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":270371.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":270491.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24514", "Nombre":"Castilla y León. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2383139.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2394918.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2399548.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2409164.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2425801.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2447519.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2472052.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2494790.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2519875.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2546078.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2558463.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2559515.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2563521.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2557330.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2528417.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2523020.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2510849.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2493918.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2487646.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2480369.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2479425.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2479118.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2488062.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2484603.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2508496.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24515", "Nombre":"Castilla y León. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1173114.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1178846.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1181401.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1186363.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1195251.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1206775.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1219616.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1232250.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1246377.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1261141.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1267671.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1268860.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1272020.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1269338.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1251082.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1247158.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1240450.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1231258.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1228177.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1223935.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1222612.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1221973.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1227156.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1225516.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1238129.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24516", "Nombre":"Castilla y León. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1210025.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1216072.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1218147.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1222801.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1230550.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1240744.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1252436.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1262540.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1273498.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1284937.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1290792.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1290655.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1291501.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1287992.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1277335.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1275862.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1270399.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1262660.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1259469.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1256434.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1256813.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1257145.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1260906.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1259087.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1270367.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24517", "Nombre":"Castilla - La Mancha. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2049562.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2045221.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2032863.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2026807.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2031479.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2041631.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2059191.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2078611.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2100998.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2121888.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2115334.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2098373.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2081313.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2043100.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1977304.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1932261.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1894667.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1848881.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1815781.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1782038.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1755053.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1734261.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1726199.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1716152.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1712529.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24518", "Nombre":"Castilla - La Mancha. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1026128.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1023740.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1016954.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1014199.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1016761.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1022722.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1032673.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1043880.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1056960.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1069648.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1066598.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1059149.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1051668.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1033131.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":995668.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":970867.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":950976.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":925694.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":907656.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":888987.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":873287.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":860657.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":856604.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":851354.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":849076.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24519", "Nombre":"Castilla - La Mancha. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1023434.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1021481.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1015909.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1012608.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1014718.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1018909.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1026518.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1034731.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1044038.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1052240.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1048736.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1039224.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1029645.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1009969.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":981636.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":961394.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":943691.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":923187.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":908125.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":893051.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":881766.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":873604.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":869595.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":864798.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":863453.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24520", "Nombre":"Cataluña. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":7763362.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":7780479.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":7675217.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":7600065.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":7555830.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":7522596.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":7508106.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":7518903.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":7553650.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":7570908.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":7539618.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":7512381.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":7475420.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":7364078.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7210508.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":7134697.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":6995206.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":6813319.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":6704146.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":6506440.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":6361365.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":6261999.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":6207533.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":6147610.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":6090040.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24521", "Nombre":"Cataluña. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":3819831.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":3826964.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":3770123.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":3730326.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3710200.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3697368.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3691745.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":3701740.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":3725318.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":3741628.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":3732196.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":3724515.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":3713765.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":3661028.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3578176.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3543706.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3468235.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3366329.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3309850.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3201029.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3115336.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":3058628.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":3030196.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2997637.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2971789.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24522", "Nombre":"Cataluña. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":3943531.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":3953515.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":3905094.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":3869739.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3845630.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3825228.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3816361.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":3817163.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":3828332.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":3829280.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":3807422.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":3787866.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":3761655.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":3703050.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3632332.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3590991.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3526971.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3446990.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3394296.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3305411.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3246029.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":3203371.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":3177337.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":3149973.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":3118251.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24523", "Nombre":"Comunitat Valenciana. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":5058138.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":5057353.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":5003769.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":4963703.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":4941509.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":4959968.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4980689.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":5004844.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":5113815.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":5129266.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":5117190.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":5111706.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":5094675.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":5029601.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4885029.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4806908.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":4692449.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":4543304.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":4470885.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":4326708.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4202608.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":4120729.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":4066474.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":4023441.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":4009329.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24524", "Nombre":"Comunitat Valenciana. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2491394.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2492121.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2465342.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2446383.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2436203.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2448748.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2460805.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2475081.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2534539.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2546404.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2541780.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2542949.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2537898.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2508433.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2432162.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2394307.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2332283.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2251812.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2213010.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2136323.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2066487.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2020667.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1993258.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1970767.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1962181.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24525", "Nombre":"Comunitat Valenciana. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2566744.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2565232.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2538427.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2517320.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2505306.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2511220.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2519884.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2529763.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2579276.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2582862.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2575410.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2568757.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2556777.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2521168.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2452867.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2412601.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2360166.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2291492.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2257875.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2190385.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2136121.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2100062.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2073216.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2052674.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2047148.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24526", "Nombre":"Extremadura. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1059501.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1063987.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1067710.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1072863.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1079920.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1087778.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1092997.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1099632.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1104004.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1108130.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1109367.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1107220.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1102410.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1097744.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1089990.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1086373.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1083879.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1075286.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1073904.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1073050.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1073381.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1069420.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1073574.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1069419.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1070244.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24527", "Nombre":"Extremadura. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":523976.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":526288.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":528500.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":531255.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":535060.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":539239.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":542078.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":545616.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":548054.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":550324.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":550864.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":549721.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":547550.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":546192.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":541692.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":540352.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":539225.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":534704.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":533891.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":533539.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":533622.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":531144.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":533506.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":530994.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":530500.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24528", "Nombre":"Extremadura. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":535525.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":537699.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":539210.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":541608.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":544860.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":548539.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":550919.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":554016.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":555950.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":557806.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":558503.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":557499.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":554860.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":551552.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":548298.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":546021.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":544654.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":540582.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":540013.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":539511.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":539759.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":538276.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":540068.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":538425.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":539744.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24529", "Nombre":"Galicia. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2695645.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2701819.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2699499.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2701743.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2708339.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2718525.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2732347.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2748695.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2765940.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2781498.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2795422.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2797653.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2796089.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2784169.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2772533.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2767524.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2762198.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2750985.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2751094.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2737370.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2732926.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2731900.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2730337.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2724544.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2742622.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24530", "Nombre":"Galicia. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1297301.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1300153.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1298964.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1300609.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1304392.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1309809.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1317054.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1325657.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1335122.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1343328.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1349591.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1350547.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1349603.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1344268.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1337159.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1333797.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1330703.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1324987.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1324385.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1316721.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1314078.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1312391.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1312881.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1310415.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1320347.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24531", "Nombre":"Galicia. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1398344.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1401666.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1400535.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1401134.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1403947.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1408716.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1415293.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1423038.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1430818.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1438170.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1445831.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1447106.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1446486.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1439901.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1435374.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1433727.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1431495.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1425998.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1426709.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1420649.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1418848.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1419509.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1417456.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1414129.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1422275.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24532", "Nombre":"Madrid, Comunidad de. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6751251.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":6779888.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":6663394.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":6578079.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":6507184.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":6466996.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":6436996.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":6454440.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":6495551.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":6498560.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":6489680.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":6458684.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":6386932.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":6271638.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6081689.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":6008183.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":5964143.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":5804829.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":5718942.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":5527152.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":5372433.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":5205408.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":5145325.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":5091336.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":5022289.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24533", "Nombre":"Madrid, Comunidad de. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":3229700.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":3243793.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":3187312.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":3147872.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3115522.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3098631.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3087022.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":3099641.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":3123724.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":3130241.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":3132844.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":3124438.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":3094874.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":3040658.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2943778.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2908654.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2887718.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2804962.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2760877.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2663407.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2584779.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2501285.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2472098.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2444919.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2411548.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24534", "Nombre":"Madrid, Comunidad de. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":3521551.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":3536095.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":3476082.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":3430207.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3391662.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3368365.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3349974.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":3354799.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":3371827.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":3368319.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":3356836.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":3334246.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":3292058.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":3230980.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3137911.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3099529.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3076425.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2999867.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2958065.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2863745.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2787654.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2704123.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2673227.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2646417.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2610741.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24535", "Nombre":"Murcia, Región de. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1518486.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1511251.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1493898.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1478509.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1470273.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1464847.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1467288.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1466818.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1472049.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1474449.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1470069.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1461979.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1446520.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1426109.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1392117.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1370306.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1335792.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1294694.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1269230.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1226993.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1190378.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1149328.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1131128.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1115068.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1097249.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24536", "Nombre":"Murcia, Región de. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":760362.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":756699.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":747615.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":740143.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":736238.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":733555.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":735434.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":735889.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":739842.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":742727.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":741581.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":738627.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":731609.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":722999.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":706326.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":697027.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":677049.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":652057.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":639795.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":616236.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":595757.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":570125.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":559888.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":551343.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":541069.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24537", "Nombre":"Murcia, Región de. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":758124.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":754552.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":746283.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":738366.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":734035.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":731292.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":731854.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":730929.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":732207.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":731722.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":728488.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":723352.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":714911.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":703110.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":685791.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":673279.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":658743.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":642637.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":629435.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":610757.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":594621.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":579203.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":571240.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":563725.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":556180.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24538", "Nombre":"Navarra, Comunidad Foral de. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":661537.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":661197.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":654214.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":647554.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":643234.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":640647.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":640476.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":640790.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":644477.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":644566.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":642051.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":636924.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":630578.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":620377.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":605876.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":601874.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":593472.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":584734.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":578210.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":569628.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":556263.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":543757.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":538009.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":530819.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":520574.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24539", "Nombre":"Navarra, Comunidad Foral de. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":327465.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":327226.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":323631.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":320469.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":318671.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":317840.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":317885.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":318486.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":320933.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":321453.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":320656.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":318423.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":315486.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":310282.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":302330.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":300917.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":296587.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":292059.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":288991.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":284620.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":277118.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":269826.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":266711.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":262687.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":257718.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24540", "Nombre":"Navarra, Comunidad Foral de. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":334072.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":333971.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":330583.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":327085.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":324563.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":322807.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":322591.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":322304.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":323544.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":323113.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":321395.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":318501.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":315092.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":310095.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":303546.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":300957.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":296885.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":292675.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":289219.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":285008.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":279145.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":273931.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":271298.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":268132.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":262856.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24541", "Nombre":"País Vasco. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":2213993.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":2220504.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2207776.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2199088.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2194158.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2189534.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2189257.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2188985.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":2191682.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":2193093.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":2184606.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":2178339.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":2172175.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2157112.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2141860.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2133684.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2124846.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2115279.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2112204.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2108281.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2101478.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":2098596.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":2100441.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":2098628.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":2098055.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24542", "Nombre":"País Vasco. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1076385.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1079452.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1073074.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1068750.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1066905.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1065580.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1065925.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1066369.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1068746.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1070438.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1066872.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1064708.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1062412.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1055150.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1046795.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1043849.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1040525.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1035863.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1034326.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1032209.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1028392.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1026651.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1028146.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1026915.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1027114.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24543", "Nombre":"País Vasco. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":1137608.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":1141052.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1134702.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1130338.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1127253.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1123954.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1123332.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1122616.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":1122936.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":1122655.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1117734.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1113631.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":1109763.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1101962.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1095065.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":1089835.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":1084321.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1079416.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1077878.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1076072.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":1073086.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":1071945.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":1072295.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":1071713.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":1070941.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24544", "Nombre":"Rioja, La. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":319796.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":319914.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":316798.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":315675.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":315381.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":315794.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":317053.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":319002.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":322027.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":323609.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":322955.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":322415.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":321702.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":317501.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":308968.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":306377.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":301084.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":293553.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":287390.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":281614.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":270400.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":264178.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":265178.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":263644.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":264941.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24545", "Nombre":"Rioja, La. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":157823.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":157835.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":156179.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":155758.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":155508.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":155969.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":156733.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":158090.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":160159.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":161574.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":161582.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":161884.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":162173.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":160342.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":155773.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":154556.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":151730.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":147214.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":143995.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":140780.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":134506.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":130956.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":131518.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":130708.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":131183.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24546", "Nombre":"Rioja, La. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":161973.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":162079.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":160619.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":159917.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":159873.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":159825.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":160320.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":160912.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":161868.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":162035.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":161373.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":160531.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":159529.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":157159.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":153195.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":151821.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":149354.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":146339.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":143395.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":140834.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":135894.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":133222.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":133660.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":132936.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":133758.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24484", "Nombre":"Ceuta. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":83517.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":84202.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":84777.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":85144.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":84959.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":84519.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":84263.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":84963.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":84180.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":84018.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":82376.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":80579.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":78674.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":77389.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76603.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":75861.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":75276.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":74654.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":74931.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":76152.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":75694.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":75241.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":73704.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":72117.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":68796.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24485", "Nombre":"Ceuta. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":42208.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":42542.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":42912.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":43177.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":43034.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":42846.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":42757.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":43354.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":43060.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":42948.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":42165.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":41269.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":40118.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":39385.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":38913.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":38581.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":38315.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":38113.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":38395.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":39195.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":38884.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":38497.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":37115.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":36102.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":34229.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24486", "Nombre":"Ceuta. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":41309.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":41660.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":41865.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":41967.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":41925.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":41673.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":41506.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":41609.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":41120.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":41070.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":40211.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":39310.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":38556.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":38004.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":37690.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":37280.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":36961.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":36541.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":36536.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":36957.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":36810.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":36744.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":36589.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":36015.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":34567.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24490", "Nombre":"Melilla. Total. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":86261.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":87076.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":86487.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":86384.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":86120.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":86026.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":85584.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":84509.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":83679.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":80802.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":78476.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":76034.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":73460.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":71448.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":69440.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":66871.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":65488.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":68016.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":68463.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":69184.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":68789.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":66263.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":56929.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":60108.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":59576.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24491", "Nombre":"Melilla. Hombres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":43603.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":44162.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":43894.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":43765.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":43629.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":43768.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":43593.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":43075.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":43017.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":41569.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":40256.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":38819.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":37244.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":36336.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":35208.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":33962.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":33322.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":34455.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":34737.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":35178.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":35027.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":33976.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":28952.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":30569.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":29647.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP24492", "Nombre":"Melilla. Mujeres. Total habitantes. Personas. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":42658.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":42914.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":42593.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":42619.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":42491.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":42258.0, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":41991.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":41434.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":40662.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":39233.0, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":38220.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":37215.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":36216.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":35112.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":34232.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":32909.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":32166.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":33561.0, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":33726.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":34006.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":33762.0, "Secreto":false}
+,{"Fecha":946681200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2000, "Valor":32287.0, "Secreto":false}
+,{"Fecha":915145200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1999, "Valor":27977.0, "Secreto":false}
+,{"Fecha":883609200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1998, "Valor":29539.0, "Secreto":false}
+,{"Fecha":820450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":1996, "Valor":29929.0, "Secreto":false}
+]
+}
+]

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fiat Credit, Land Scarcity, or Rent Control? — Four-Scale Housing Atlas (v2.0)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --navy: #1b365d;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --crimson: #c53030;
+    --blue: #2563eb;
+    --purple: #6b46c1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1b365d 55%, #0f766e 100%);
+    color: #fff;
+    padding: 26px 24px 20px;
+    border-bottom: 3px solid var(--amber);
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 18px; }
+  .kicker {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #99f6e4; font-weight: 700; margin-bottom: 6px;
+  }
+  header h1 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.95rem); line-height: 1.22; }
+  header p.sub { margin: 0; color: #cbd5e1; max-width: 960px; font-size: 0.94rem; }
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px; margin-top: 18px;
+  }
+  .kpi {
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px; padding: 11px 14px; backdrop-filter: blur(4px);
+  }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #cbd5e1; }
+  .kpi .val { font-size: 1.32rem; font-weight: 800; color: #fff; margin: 2px 0; }
+  .kpi .note { font-size: 11.4px; color: #e2e8f0; }
+
+  nav.tabs {
+    background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+  }
+  .tab-bar { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; }
+  .tab-btn {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.87rem;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+  .tab-btn.active { background: var(--navy); color: #fff; }
+
+  main { padding: 20px 0 42px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.08rem; color: var(--navy); }
+  .card h3 { margin: 0 0 8px; font-size: 0.96rem; color: #1e293b; }
+  .card p.desc { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+  .callout {
+    background: #f0fdfa; border-left: 4px solid var(--teal); padding: 10px 14px;
+    border-radius: 4px; font-size: 0.87rem; color: #134e4a; margin: 10px 0 14px;
+  }
+  .callout.warn { background: #fffbeb; border-left-color: var(--amber); color: #78350f; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 700; cursor: pointer; user-select: none; }
+  th:hover { background: #e2e8f0; }
+  tbody tr:hover { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--crimson); font-weight: 600; }
+  .neg { color: var(--teal); font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .b-sig { background: #dcfce7; color: #166534; }
+  .b-null { background: #f1f5f9; color: #475569; }
+  .b-warn { background: #fef3c7; color: #92400e; }
+
+  .svg-box { width: 100%; overflow-x: auto; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  /* Simulator Controls */
+  .sim-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .preset-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--ink); padding: 6px 11px;
+    border-radius: 6px; font-size: 0.80rem; font-weight: 600; cursor: pointer;
+  }
+  .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .slider-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .s-item label { display: flex; justify-content: space-between; font-size: 0.80rem; font-weight: 600; margin-bottom: 4px; }
+  .s-item input[type=range] { width: 100%; accent-color: var(--navy); }
+  .table-scroll { overflow-x: auto; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 18px 0 32px; color: var(--muted);
+    font-size: 0.80rem; text-align: center;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Open Science Lab · Investigation #13 (v2.0 Peer-Review Hardened) · 100% Real Official Public Data</div>
+    <h1>Fiat Credit, Land Scarcity, or Rent Control? A Four-Scale Empirical Housing Atlas</h1>
+    <p class="sub">Symmetrically testing Austrian/Cantillon monetary expansion, neoclassical user-cost capitalization, urban zoning &amp; permitting bottlenecks, tourist-apartment diversion, and opposite-sign rent regulation across 150 years (JST R6), 58 global economies (BIS), EU-27/Eurozone (Eurostat + ECB), Spain's 17 Autonomous Communities &amp; 46 provinces (INE + AEAT), Spain's 3 Zona Tensionada regions, and Argentina (INDEC).</p>
+    <div class="kpi-strip" id="hero-kpis"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tab-bar">
+    <button class="tab-btn active" data-tab="t1">1. 150-Yr JST &amp; LP-IV</button>
+    <button class="tab-btn" data-tab="t2">2. Global BIS &amp; EU Permits</button>
+    <button class="tab-btn" data-tab="t3">3. Spain 17 CCAA &amp; 46 Prov.</button>
+    <button class="tab-btn" data-tab="t4">4. Zona Tensionada vs. Argentina</button>
+    <button class="tab-btn" data-tab="t5">5. Live 3-Regime Simulator</button>
+    <button class="tab-btn" data-tab="t6">6. Provenance &amp; Audit Notes</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- TAB 1: SCALE 1 JST 150 YEARS -->
+  <section id="t1" class="panel active">
+    <div class="callout" id="callout-t1">Loading Scale 1 JST R6 summary...</div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Exact Accounting Decomposition Across Monetary Regimes</h2>
+        <p class="desc">Δ ln(Real House Price) ≡ Δ ln(Implied Real Rent) + Δ ln(P/R Valuation Multiple). Bretton Woods rose via post-war rent growth/unfreezing; Pure Fiat shifted to predominantly financial P/R valuation expansion.</p>
+        <div class="svg-box" id="svg-jst-regimes"></div>
+      </div>
+      <div class="card">
+        <h2>Causal LP-IV Impulse Responses (−100 bps Trilemma Easing)</h2>
+        <p class="desc">All Peacetime (1870–2020, <code>peacetime_lag2</code> clean mask). Monetary easing lifts P/R multiples and Mortgages/GDP while Business/GDP moves negative and Implied Real Rents remain zero.</p>
+        <div class="svg-box" id="svg-jst-lpiv"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>1972–2020 Pure Fiat Decomposition by Country (JST R6)</h2>
+      <p class="desc">Click column headers to sort. Contrast Spain's valuation-heavy mortgage surge against Japan's flat real house prices despite high mortgage/GDP expansion.</p>
+      <div class="table-scroll"><table id="tbl-jst-countries"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SCALE 2 GLOBAL BIS & EU -->
+  <section id="t2" class="panel">
+    <div class="callout" id="callout-t2">Loading Scale 2 BIS &amp; EU summary...</div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>50-Year BIS Real House Price Divergence (2010 = 100)</h2>
+        <p class="desc" id="desc-bis-lines">Long-run divergence between permissive/polycentric housing supply (Japan, Germany) and supply-constrained booms (UK, Canada, Spain).</p>
+        <div class="svg-box" id="svg-bis-lines"></div>
+      </div>
+      <div class="card">
+        <h2>EU Permit Drought vs. 2015–2025 Real HPI Growth</h2>
+        <p class="desc">Horizontal axis: 2015–25 residential permits vs. unified 2005–08 pre-GFC baseline (%). Color: Eurostat 2022–25 rate-hike performance (red = kept rising, blue = corrected).</p>
+        <div class="svg-box" id="svg-eu-scatter"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>European Policy Models Scorecard (2015–2025, Eurostat + ECB + BIS)</h2>
+      <p class="desc">Click column headers to sort. Note Spain's negative Eurostat <code>CP041</code> real rent reflects 2022–2025 statutory nationwide caps on existing leases (2% RDL 6/2022, 3% Ley 12/2023, IRAV) alongside 5–7 yr LAU lease inertia.</p>
+      <div class="table-scroll"><table id="tbl-eu-scorecard"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SCALE 3A SPAIN 17 CCAA & 46 PROVINCES -->
+  <section id="t3" class="panel">
+    <div class="callout" id="callout-t3">Loading Scale 3A Spain summary...</div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Spain National: Real Prices vs. Wages Amid Loan-Stock Deleveraging</h2>
+        <p class="desc">Official INE <code>IPV/IPC</code> vs. <code>ETCL Wages/IPC</code> alongside real ECB outstanding housing loan stocks (all indexed 2015 = 100; note gross annual new mortgage originations rebounded even as net outstanding stock shrank).</p>
+        <div class="svg-box" id="svg-spain-nat"></div>
+      </div>
+      <div class="card">
+        <h2>46-Province Real Rent Audit: INE Experimental VTE vs. Deflated AEAT IPVA</h2>
+        <p class="desc">INE experimental web-scraped tourist-apartment share (Airbnb/Booking/Vrbo, not license registry) vs. parent-CCAA CPI-deflated AEAT <code>IPVA</code> real rent growth (2015–2024).</p>
+        <div class="svg-box" id="svg-spain-vte"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>All 17 Autonomous Communities Scorecard (2015–2025, INE + AEAT)</h2>
+      <p class="desc">Click column headers to sort. País Vasco and Navarra maintain separate foral tax agencies and are absent from AEAT <code>IPVA</code>. Household stocks strictly aligned to Jan 1, 2022 → Jan 1, 2026.</p>
+      <div class="table-scroll"><table id="tbl-spain-ccaa"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SCALE 3B TWO-WAY RENT CONTROL EXPERIMENTS -->
+  <section id="t4" class="panel">
+    <div class="callout" id="callout-t4">Loading Scale 3B Rent Regulation summary...</div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Spain Zona Tensionada vs. 14 Never-Treated CCAA (Base-2025 IPC 041)</h2>
+        <p class="desc" id="desc-cat-ipc">Shaded bands mark Catalonia Ley 11/2020 (Sep 2020–Mar 2022) and Ley 12/2023 Zona Tensionada (Mar 2024–Nov 2026 across Cataluña, País Vasco, Navarra).</p>
+        <div class="svg-box" id="svg-cat-ipc"></div>
+      </div>
+      <div class="card">
+        <h2>Opposite Sign Policy Audit: Argentina INDEC Pure GBA Real Rent</h2>
+        <p class="desc">Single-country before/after audit (no control group). Official INDEC quarterly GBA Rent CPI deflated by GBA Headline CPI (2023-Q4 = 100), subject to concurrent Dec-2023 FX devaluation, tariff unfreezing, and 2024 recession.</p>
+        <div class="svg-box" id="svg-ar-dnu"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Formal Rent Regulation &amp; Opposite-Sign Policy Audit Summary</h2>
+      <div class="table-scroll"><table id="tbl-rent-summary"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SCALE 4 LIVE 3-REGIME SIMULATOR -->
+  <section id="t5" class="panel">
+    <div class="callout warn" id="callout-t5">Loading v2.0 Simulator anchors...</div>
+    <div class="card">
+      <h2>Interactive Policy &amp; Macro Shock Sandbox (40 Quarters)</h2>
+      <div class="sim-presets" id="sim-presets"></div>
+      <div class="slider-grid">
+        <div class="s-item">
+          <label><span>Real Rate Shock (bps)</span><span id="v-rate">-150 bps</span></label>
+          <input type="range" id="sl-rate" min="-300" max="400" step="25" value="-150" />
+        </div>
+        <div class="s-item">
+          <label><span>Household Demand (%/yr)</span><span id="v-pop">+1.2%/yr</span></label>
+          <input type="range" id="sl-pop" min="0" max="2.5" step="0.1" value="1.2" />
+        </div>
+        <div class="s-item">
+          <label><span>VTE Tourism Shock (pp)</span><span id="v-vte">+1.50 pp</span></label>
+          <input type="range" id="sl-vte" min="0" max="4.0" step="0.25" value="1.5" />
+        </div>
+        <div class="s-item">
+          <label><span>Permitting Reform Boost</span><span id="v-ref">+0.00</span></label>
+          <input type="range" id="sl-ref" min="0" max="1.2" step="0.05" value="0" />
+        </div>
+        <div class="s-item">
+          <label><span>Initial Repressed Rent Gap</span><span id="v-gap">0%</span></label>
+          <input type="range" id="sl-gap" min="-30" max="0" step="2" value="0" />
+        </div>
+        <div class="s-item" style="display:flex;align-items:center;gap:8px;padding-top:16px;">
+          <input type="checkbox" id="chk-lift" style="width:17px;height:17px;accent-color:var(--teal);" />
+          <label for="chk-lift" style="margin:0;cursor:pointer;">Lift Binding Rent Cap (Unfreeze)</label>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Real House Price Index (t = 0 → 100)</h3>
+          <div class="svg-box" id="svg-sim-hp"></div>
+        </div>
+        <div>
+          <h3>Insider Capped Rent vs. Outsider Market Rent &amp; Elastic Rent</h3>
+          <div class="svg-box" id="svg-sim-rent"></div>
+        </div>
+      </div>
+      <div class="table-scroll" style="margin-top:12px;"><table id="tbl-sim-q40"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PROVENANCE & CAVEATS -->
+  <section id="t6" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Official Public Data Provenance (100% Programmatic Harvest)</h2>
+        <p class="desc">Every figure, table, and simulator anchor in this Atlas derives exclusively from live public statistical APIs verified via cryptographic SHA-256 hashes.</p>
+        <ul id="prov-list" style="font-size:0.86rem;padding-left:18px;"></ul>
+      </div>
+      <div class="card">
+        <h2>v2.0 Peer-Review Hardening &amp; Methodological Caveats</h2>
+        <ul style="font-size:0.86rem;padding-left:18px;">
+          <li><strong>Base-2025 INE Upgrade &amp; Zona Tensionada Reversal:</strong> Upgrading from discontinued Base-2021 Table <code>50913</code> (which truncated at Dec 2025) to Base-2025 Table <code>76137</code> (through Nov 2026) and separating all 3 regulated CCAA (<code>Cataluña</code>, <code>País Vasco</code>, <code>Navarra</code>) from 14 never-treated controls revealed statistically significant 33-month CPI rent moderation (<code>−2.41</code> real / <code>−2.29</code> nominal log pts, exact 680-permutation <code>p = 0.0029–0.0074</code>).</li>
+          <li><strong>Stock vs. New-Entrant Flow Indices &amp; IRPF Coverage:</strong> Official CPI rents and AEAT <code>IPVA</code> (individual IRPF filers only, excluding corporate landlords) weight existing leases and understate asking-rent spikes or seasonal/room contract evasion documented in portal micro-studies.</li>
+          <li><strong>Post-GFC Bust-Rebound &amp; Ratio-Denominator Audits:</strong> EU 2015–25 permit correlations partially reflect post-2008 housing bust mean-reversion (<code>r = +0.767</code>; controlling for 2008–15 bust attenuates permits to <code>p = 0.39</code>). Similarly, Spain's bivariate <code>New/HH</code> correlation is dominated by the demographic denominator (<code>1/HH r = −0.772</code>; controlling for population yields <code>p = 0.94</code>).</li>
+          <li><strong>Two-Way Clustering &amp; Single-Country Limits:</strong> Scale 1 Pure Fiat LP-IV reports both country-clustered and conservative Cameron–Gelbach–Miller (Country + Year) standard errors; Argentina <code>DNU 70/2023</code> is a single-country before/after audit lacking an external control group.</li>
+          <li><strong>Research-Only Scope:</strong> Strict educational and scientific analysis—never investment, real-estate, legal, or political advocacy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Open Science Lab · <a href="https://github.com/estevecastells/science/tree/main/13-housing-fiat-supply-audit" target="_blank" rel="noopener">GitHub Repository &amp; Preprint PDF</a> · <a href="../index.html">Back to All Investigations</a> · Research &amp; Educational Scope Only
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fmtPct(v, dec = 1) {
+  if (v == null || Number.isNaN(v)) return "n/a";
+  return (v > 0 ? "+" : "") + Number(v).toFixed(dec) + "%";
+}
+
+function fmtSigned(v, dec = 2) {
+  if (v == null || Number.isNaN(v)) return "n/a";
+  return (v > 0 ? "+" : "") + Number(v).toFixed(dec);
+}
+
+function fmtNum(v, dec = 2) {
+  if (v == null || Number.isNaN(v)) return "n/a";
+  return Number(v).toFixed(dec);
+}
+
+/* ============================================================================
+ * EXACT BIT-FOR-BIT JS PORT OF Module 05 (v2.0) simulate_regime()
+ * Verified against Python to < 1e-9 in tests/test_housing_fiat_supply_audit.py
+ * ============================================================================ */
+function simulateRegimeJS(regimeKey, params, anchors, regimes, horizons = 40) {
+  const reg = regimes[regimeKey];
+  const reform = Number(params.supply_reform_boost || 0.0);
+  const eta_s = Number(reg.supply_elasticity) + reform;
+  const base_build = Number(reg.base_build_q) + 0.10 * reform;
+  const tau_p = Math.max(2.0, Number(reg.permit_lag_q) / (1.0 + 0.6 * reform));
+  const cap_amp = Number(reg.cap_amplification);
+  const rent_cap = params.lift_rent_cap ? null : reg.rent_cap_qoq_pct;
+  const exit_sens = Number(reg.landlord_exit_sens);
+  const w_mkt = Number(reg.price_mkt_rent_weight);
+
+  const pr_per_100bp = Number(anchors.lpiv_fiat_pr_mult_per_100bp);
+  const mort_per_100bp = Number(anchors.lpiv_fiat_mort_gdp_per_100bp);
+  const scarcity_slope = Number(anchors.eu_permit_drought_abs_beta);
+  const pop_rent_beta = Number(anchors.spain_pop_to_rent_beta);
+  const vte_rent_beta_q = Number(anchors.spain_vte_real_to_rent_beta_10y) / 40.0;
+
+  const rate_shock_100 = Number(params.rate_shock_bps || 0.0) / 100.0;
+  const pop_q = Number(params.pop_shock_pct_yr || 0.0) / 4.0;
+  const vte_pp = Number(params.vte_shock_pp || 0.0);
+  const init_gap = Number(params.init_repressed_rent_gap || 0.0);
+
+  let stock_log = 0.0;
+  let demand_log = 0.0;
+  let reg_rent_log = (regimeKey === "inelastic_rent_control" && init_gap < 0.0) ? init_gap : 0.0;
+  let mkt_rent_log = 0.0;
+  let pr_mult_log = 0.0;
+  let mort_gdp_delta = 0.0;
+  let real_wage_log = 0.0;
+  let rental_withdrawal_pct = (regimeKey === "inelastic_rent_control" && init_gap < 0.0) ? (-init_gap * exit_sens) : 0.0;
+
+  const path = [];
+  const r3 = (x) => Math.round(x * 1000) / 1000;
+
+  for (let t = 0; t <= horizons; t++) {
+    const r_active = rate_shock_100 * (1.0 - Math.exp(-t / 3.0)) * Math.pow(0.975, Math.max(t - 16, 0));
+    const eff_rental_stock_log = stock_log - rental_withdrawal_pct;
+    const stock_gap = demand_log - stock_log;
+    const rental_gap = demand_log - eff_rental_stock_log;
+
+    const target_mkt_rent =
+      (1.35 * scarcity_slope + 0.70) * rental_gap
+      + 0.35 * pop_rent_beta * demand_log
+      + vte_rent_beta_q * vte_pp * Math.min(t, 20);
+    mkt_rent_log = 0.72 * mkt_rent_log + 0.28 * target_mkt_rent;
+
+    if (rent_cap === null || rent_cap === undefined) {
+      reg_rent_log = 0.70 * reg_rent_log + 0.30 * mkt_rent_log;
+    } else {
+      const desired_step = 0.30 * (mkt_rent_log - reg_rent_log);
+      const capped_step = Math.min(desired_step, Number(rent_cap));
+      reg_rent_log = reg_rent_log + capped_step;
+    }
+
+    const repression_gap = Math.max(0.0, mkt_rent_log - reg_rent_log);
+    const target_withdrawal = (rent_cap !== null && rent_cap !== undefined) ? (exit_sens * repression_gap) : 0.0;
+    rental_withdrawal_pct = 0.80 * rental_withdrawal_pct + 0.20 * target_withdrawal;
+
+    const target_pr_mult = (-r_active) * pr_per_100bp * cap_amp - 0.12 * rental_withdrawal_pct;
+    pr_mult_log = 0.78 * pr_mult_log + 0.22 * target_pr_mult;
+
+    const target_mort_gdp = (-r_active) * mort_per_100bp;
+    mort_gdp_delta = 0.82 * mort_gdp_delta + 0.18 * target_mort_gdp;
+
+    const eff_rent_for_price = w_mkt * mkt_rent_log + (1.0 - w_mkt) * reg_rent_log;
+    const real_hp_log = eff_rent_for_price + pr_mult_log + 0.45 * scarcity_slope * stock_gap;
+
+    const hp_to_wage_log = real_hp_log - real_wage_log;
+    const shortage_queue_pct = Math.max(0.0, rental_gap + 0.75 * repression_gap);
+
+    path.push({
+      q: t,
+      real_hp_idx: r3(100.0 * Math.exp(real_hp_log / 100.0)),
+      reg_rent_idx: r3(100.0 * Math.exp(reg_rent_log / 100.0)),
+      mkt_rent_idx: r3(100.0 * Math.exp(mkt_rent_log / 100.0)),
+      pr_mult_idx: r3(100.0 * Math.exp(pr_mult_log / 100.0)),
+      hp_to_wage_idx: r3(100.0 * Math.exp(hp_to_wage_log / 100.0)),
+      housing_stock_idx: r3(100.0 * Math.exp(stock_log / 100.0)),
+      mort_gdp_delta_pp: r3(mort_gdp_delta),
+      shortage_queue_pct: r3(shortage_queue_pct),
+      rental_withdrawal_pct: r3(rental_withdrawal_pct),
+    });
+
+    if (t < 24) demand_log += pop_q;
+    real_wage_log += 0.15;
+    const dev_signal = Math.max(0.0, real_hp_log);
+    const new_completions_q = base_build + (eta_s / tau_p) * (dev_signal / 10.0);
+    stock_log = stock_log + Math.max(0.0, new_completions_q);
+  }
+  return path;
+}
+
+/* ---------- Generic Pure-SVG Line Chart Renderer ---------- */
+function renderLineChart(elId, seriesList, opts = {}) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const W = 560, H = 265, pad = { l: 48, r: 16, t: 16, b: 32 };
+  let allX = [], allY = [];
+  seriesList.forEach(s => s.pts.forEach(p => { if (p.y != null && Number.isFinite(p.y)) { allX.push(p.x); allY.push(p.y); } }));
+  if (!allY.length) return;
+  const xMin = opts.xMin != null ? opts.xMin : Math.min(...allX);
+  const xMax = opts.xMax != null ? opts.xMax : Math.max(...allX);
+  let yMin = opts.yMin != null ? opts.yMin : Math.min(...allY);
+  let yMax = opts.yMax != null ? opts.yMax : Math.max(...allY);
+  const padY = (yMax - yMin) * 0.08 || 2;
+  if (opts.yMin == null) yMin -= padY;
+  if (opts.yMax == null) yMax += padY;
+
+  const sx = x => pad.l + ((x - xMin) / (xMax - xMin || 1)) * (W - pad.l - pad.r);
+  const sy = y => H - pad.b - ((y - yMin) / (yMax - yMin || 1)) * (H - pad.t - pad.b);
+
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  (opts.bands || []).forEach(b => {
+    const bx1 = sx(b.x0), bx2 = sx(b.x1);
+    out += `<rect x="${bx1}" y="${pad.t}" width="${Math.max(1, bx2 - bx1)}" height="${H - pad.t - pad.b}" fill="${b.color}" opacity="${b.opacity || 0.14}" />`;
+  });
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMin + (i / 4) * (yMax - yMin);
+    const yp = sy(yv);
+    out += `<line x1="${pad.l}" y1="${yp}" x2="${W - pad.r}" y2="${yp}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${pad.l - 6}" y="${yp + 3}" text-anchor="end" font-size="10" fill="#64748b">${yv.toFixed(opts.yDec != null ? opts.yDec : 0)}</text>`;
+  }
+  if (opts.refY != null && opts.refY >= yMin && opts.refY <= yMax) {
+    const ry = sy(opts.refY);
+    out += `<line x1="${pad.l}" y1="${ry}" x2="${W - pad.r}" y2="${ry}" stroke="#475569" stroke-dasharray="4,3" stroke-width="1"/>`;
+  }
+  const xTicks = opts.xTicks || [0, 0.25, 0.5, 0.75, 1].map(f => ({ x: xMin + f * (xMax - xMin), lbl: Math.round(xMin + f * (xMax - xMin)) }));
+  xTicks.forEach(tk => {
+    const xp = sx(tk.x);
+    out += `<text x="${xp}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">${esc(tk.lbl)}</text>`;
+  });
+  seriesList.forEach(s => {
+    const d = s.pts.filter(p => p.y != null && Number.isFinite(p.y))
+      .map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+    if (d) {
+      out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2.2}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
+    }
+  });
+  out += `</svg><div class="legend-row">`;
+  seriesList.forEach(s => {
+    out += `<span><i class="leg-dot" style="background:${s.color}"></i>${esc(s.label)}</span>`;
+  });
+  out += `</div>`;
+  el.innerHTML = out;
+}
+
+/* ---------- Pure-SVG Scatter Plot Renderer ---------- */
+function renderScatter(elId, pts, opts = {}) {
+  const el = document.getElementById(elId);
+  if (!el || !pts.length) return;
+  const W = 560, H = 275, pad = { l: 48, r: 18, t: 16, b: 36 };
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xMin = Math.min(...xs) - (Math.max(...xs) - Math.min(...xs)) * 0.08;
+  const xMax = Math.max(...xs) + (Math.max(...xs) - Math.min(...xs)) * 0.10;
+  const yMin = Math.min(...ys) - (Math.max(...ys) - Math.min(...ys)) * 0.10;
+  const yMax = Math.max(...ys) + (Math.max(...ys) - Math.min(...ys)) * 0.12;
+  const sx = x => pad.l + ((x - xMin) / (xMax - xMin || 1)) * (W - pad.l - pad.r);
+  const sy = y => H - pad.b - ((y - yMin) / (yMax - yMin || 1)) * (H - pad.t - pad.b);
+
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let num = 0, den = 0;
+  for (let i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) ** 2; }
+  const slope = den ? num / den : 0, intercept = my - slope * mx;
+
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMin + (i / 4) * (yMax - yMin), yp = sy(yv);
+    out += `<line x1="${pad.l}" y1="${yp}" x2="${W - pad.r}" y2="${yp}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    out += `<text x="${pad.l - 6}" y="${yp + 3}" text-anchor="end" font-size="10" fill="#64748b">${yv.toFixed(0)}</text>`;
+  }
+  for (let i = 0; i <= 4; i++) {
+    const xv = xMin + (i / 4) * (xMax - xMin), xp = sx(xv);
+    out += `<text x="${xp}" y="${H - 18}" text-anchor="middle" font-size="10" fill="#64748b">${xv.toFixed(opts.xDec != null ? opts.xDec : 0)}</text>`;
+  }
+  if (opts.xLabel) out += `<text x="${(pad.l + W - pad.r)/2}" y="${H - 3}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${esc(opts.xLabel)}</text>`;
+  out += `<line x1="${sx(xMin)}" y1="${sy(slope * xMin + intercept)}" x2="${sx(xMax)}" y2="${sy(slope * xMax + intercept)}" stroke="#1b365d" stroke-dasharray="5,4" stroke-width="1.5"/>`;
+  pts.forEach(p => {
+    const cx = sx(p.x), cy = sy(p.y);
+    out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.r || 5.2}" fill="${p.color}" stroke="#0f172a" stroke-width="0.7" opacity="0.9"><title>${esc(p.tip || p.lbl)}</title></circle>`;
+    if (p.showLbl) {
+      out += `<text x="${(cx + (p.dx || 6)).toFixed(1)}" y="${(cy + (p.dy || 3)).toFixed(1)}" font-size="9.5" font-weight="${p.bold ? 700 : 500}" fill="#0f172a">${esc(p.lbl)}</text>`;
+    }
+  });
+  out += `</svg>`;
+  el.innerHTML = out;
+}
+
+/* ---------- Sortable Table Builder ---------- */
+function buildSortableTable(tableId, columns, rows, defaultSortCol, defaultAsc = false) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  let sortKey = defaultSortCol, asc = defaultAsc;
+
+  function render() {
+    const sorted = [...rows].sort((a, b) => {
+      const va = a[sortKey], vb = b[sortKey];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      if (typeof va === "number" && typeof vb === "number") return asc ? va - vb : vb - va;
+      return asc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+    let h = "<thead><tr>";
+    columns.forEach(c => {
+      const arrow = c.key === sortKey ? (asc ? " ▲" : " ▼") : "";
+      h += `<th data-k="${esc(c.key)}" class="${c.num ? "num" : ""}">${esc(c.label)}${arrow}</th>`;
+    });
+    h += "</tr></thead><tbody>";
+    sorted.forEach(r => {
+      h += "<tr>";
+      columns.forEach(c => {
+        const val = c.fmt ? c.fmt(r[c.key], r) : esc(r[c.key] == null ? "n/a" : r[c.key]);
+        h += `<td class="${c.num ? "num" : ""}">${val}</td>`;
+      });
+      h += "</tr>";
+    });
+    h += "</tbody>";
+    tbl.innerHTML = h;
+    tbl.querySelectorAll("th").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.getAttribute("data-k");
+        if (sortKey === k) asc = !asc;
+        else { sortKey = k; asc = false; }
+        render();
+      });
+    });
+  }
+  render();
+}
+
+let DATA = null;
+
+function renderHeroKPIs(D) {
+  const fiatH3 = D.scale1_jst.lp_iv_by_era_h3.filter(r => r.sample.includes("Pure Fiat"));
+  const prFiat = fiatH3.find(r => r.outcome === "ln_pr_mult");
+  const rnFiat = fiatH3.find(r => r.outcome === "ln_real_rent");
+  const eu26 = D.scale2_eu_bis.shapley_eu_full_hpi;
+  const hk = D.scale2_eu_bis.hiking_resilience;
+  const sn = D.scale3_spain_rent.spain_national;
+  const ztR = D.scale3_spain_rent.joint_zt3_cum_real;
+  const kpis = [
+    {
+      lbl: "150-Yr Fiat LP-IV (−100bp)",
+      val: `${fmtPct(prFiat.beta_easing_100bp, 2)} P/R`,
+      note: `Real Rent: ${fmtPct(rnFiat.beta_easing_100bp, 2)} (1w AR p=${prFiat.ar_reduced_form_p.toFixed(3)} / 2w ${prFiat.ar_reduced_form_p_twoway.toFixed(2)})`
+    },
+    {
+      lbl: `EU Permits (n=${eu26.n_countries} / Hike 22–25)`,
+      val: `${eu26.shapley_share_of_r2_pct.Physical_Supply_Permits.toFixed(1)}% of R²`,
+      note: `Eurostat 22–25 hike r=${hk.eurostat_2022_25_pearson_r.toFixed(3)} (p=${hk.eurostat_2022_25_pearson_p.toFixed(4)})`
+    },
+    {
+      lbl: "Spain Supply Gap (Jan-1 22–26)",
+      val: `${sn.hh_to_new_sales_ratio_2022_2025.toFixed(2)}× HH/New`,
+      note: `${Math.round(sn.net_hh_formation_2022_2025_jan1 / 1000)}k HH vs ${Math.round(sn.cum_new_home_sales_2022_2025 / 1000)}k new; Loans ${fmtPct(sn.real_ecb_loans_chg_2015_2025_pct, 1)} real`
+    },
+    {
+      lbl: `Spain ZT3 (33 Mo to ${D.scale3_spain_rent.actual_ipc_month_max})`,
+      val: `${fmtSigned(ztR.diff_zt3_vs_nt14_log_pts, 2)} lp Real`,
+      note: `Cat+PV+Nav vs 14 NT: exact 680-perm p=${ztR.exact_680_perm_p_two_sided.toFixed(4)}`
+    },
+  ];
+  document.getElementById("hero-kpis").innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="lbl">${esc(k.lbl)}</div><div class="val">${esc(k.val)}</div><div class="note">${esc(k.note)}</div></div>`
+  ).join("");
+}
+
+function renderTab1(D) {
+  const fiatH3 = D.scale1_jst.lp_iv_by_era_h3.filter(r => r.sample.includes("Pure Fiat"));
+  const prF = fiatH3.find(r => r.outcome === "ln_pr_mult");
+  const rnF = fiatH3.find(r => r.outcome === "ln_real_rent");
+  const mgF = fiatH3.find(r => r.outcome === "mort_gdp");
+  const goldR = D.scale1_jst.regimes.find(r => r.era.includes("Gold"));
+  const fiatR = D.scale1_jst.regimes.find(r => r.era.includes("Pure Fiat"));
+  const qeR = D.scale1_jst.fiat_suberas.find(r => r.era.includes("Post-GFC"));
+  const wPr = D.scale1_jst.gold_vs_fiat_wilcoxon.pr_multiple;
+  document.getElementById("callout-t1").innerHTML =
+    `<strong>Headline Scale 1 Discovery (150 Years, 18 Economies):</strong> Since 1971, median Mortgage/GDP more than tripled (${goldR.mort_gdp_median_pct.toFixed(1)}% → ${fiatR.mort_gdp_median_pct.toFixed(1)}%; ${qeR.mort_gdp_median_pct.toFixed(1)}% in 2008–20 QE/ZIRP) and P/R multiples expanded from ${goldR.pr_multiple_median.toFixed(1)}× to ${qeR.pr_multiple_median.toFixed(1)}× (paired Wilcoxon p = ${wPr.wilcoxon_p_two_sided.toFixed(4)}). In causal <code>JSTtrilemmaIV</code> Pure Fiat LP-IV (h=3, −100 bps), easing causally lifts <strong>Mortgage/GDP (${fmtSigned(mgF.beta_easing_100bp, 2)} pp; 1w AR p=${mgF.ar_reduced_form_p.toFixed(4)}, CGM 2w AR p=${mgF.ar_reduced_form_p_twoway.toFixed(3)})</strong> and <strong>P/R Multiples (${fmtPct(prF.beta_easing_100bp, 2)}; 1w AR p=${prF.ar_reduced_form_p.toFixed(3)}, 2w AR p=${prF.ar_reduced_form_p_twoway.toFixed(2)})</strong> while leaving <strong>Implied Real Rents flat (${fmtPct(rnF.beta_easing_100bp, 2)}, p=${rnF.ar_reduced_form_p.toFixed(2)})</strong>.`;
+
+  const regs = D.scale1_jst.regimes.filter(r => !r.era.includes("Interwar"))
+    .concat(D.scale1_jst.fiat_suberas.filter(r => r.era.includes("Credit Lib")));
+  const W = 560, H = 260, pad = { l: 44, r: 16, t: 22, b: 42 };
+  const yMin = -1.0, yMax = 4.5;
+  const sy = y => H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b);
+  let out = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let yv = -1; yv <= 4; yv += 1) {
+    out += `<line x1="${pad.l}" y1="${sy(yv)}" x2="${W - pad.r}" y2="${sy(yv)}" stroke="${yv === 0 ? "#334155" : "#e2e8f0"}" stroke-width="${yv === 0 ? 1.1 : 0.8}"/>`;
+    out += `<text x="${pad.l - 6}" y="${sy(yv) + 3}" text-anchor="end" font-size="10" fill="#64748b">${yv}%</text>`;
+  }
+  const slot = (W - pad.l - pad.r) / regs.length;
+  const shortLbls = ["Gold Std (1870-13)", "Bretton Woods", "Pure Fiat (72-20)", "Fiat Credit (85-07)"];
+  regs.forEach((r, i) => {
+    const cx = pad.l + (i + 0.5) * slot, bw = 54;
+    const rv = r.implied_real_rent_g_mean_pct_yr, mv = r.pr_multiple_exp_mean_pct_yr, hp = r.real_hp_g_decomp_mean_pct_yr;
+    const ry0 = sy(Math.max(0, rv)), ry1 = sy(Math.min(0, rv));
+    out += `<rect x="${cx - bw/2}" y="${ry0}" width="${bw}" height="${Math.max(1, ry1 - ry0)}" fill="#0d9488"/>`;
+    const baseM = (rv >= 0 && mv >= 0) ? rv : 0;
+    const my0 = sy(Math.max(baseM, baseM + mv)), my1 = sy(Math.min(baseM, baseM + mv));
+    out += `<rect x="${cx - bw/2}" y="${my0}" width="${bw}" height="${Math.max(1, my1 - my0)}" fill="#d97706"/>`;
+    const hy = sy(hp);
+    out += `<polygon points="${cx},${hy-5} ${cx+5},${hy} ${cx},${hy+5} ${cx-5},${hy}" fill="#1b365d"/>`;
+    const topY = sy(Math.max(hp, rv + Math.max(mv, 0), rv)) - 8;
+    out += `<text x="${cx}" y="${topY}" text-anchor="middle" font-size="10" font-weight="700" fill="#1b365d">${fmtPct(hp, 2)}/yr</text>`;
+    out += `<text x="${cx}" y="${H - 18}" text-anchor="middle" font-size="9.5" fill="#334155">${esc(shortLbls[i])}</text>`;
+    out += `<text x="${cx}" y="${H - 5}" text-anchor="middle" font-size="9" fill="#64748b">Mort ${r.mort_gdp_median_pct.toFixed(0)}% | P/R ${r.pr_multiple_median.toFixed(0)}×</text>`;
+  });
+  out += `</svg><div class="legend-row"><span><i class="leg-dot" style="background:#0d9488"></i>Implied Real Rent</span><span><i class="leg-dot" style="background:#d97706"></i>P/R Valuation Expansion</span><span><i class="leg-dot" style="background:#1b365d"></i>Net Real HP Growth</span></div>`;
+  document.getElementById("svg-jst-regimes").innerHTML = out;
+
+  const lp = D.scale1_jst.lp_iv_peacetime;
+  const pick = (outc, col, lbl, dash) => ({
+    color: col, label: lbl, dash: dash || "",
+    pts: lp.filter(r => r.outcome === outc && r.beta_easing_100bp != null).map(r => ({ x: r.horizon, y: r.beta_easing_100bp }))
+  });
+  renderLineChart("svg-jst-lpiv", [
+    pick("ln_pr_mult", "#d97706", "P/R Valuation Multiple (%)"),
+    pick("ln_real_hp", "#1b365d", "Real House Prices (%)"),
+    pick("ln_real_rent", "#0d9488", "Implied Real Rents (%, null)"),
+    pick("mort_gdp", "#6b46c1", "Mortgage/GDP (pp)"),
+    pick("bus_gdp", "#c53030", "Business/GDP (pp, control)", "4,3"),
+  ], { refY: 0, xMin: 0, xMax: 5, xTicks: [0,1,2,3,4,5].map(h => ({ x: h, lbl: `h=${h}` })), yDec: 1 });
+
+  buildSortableTable("tbl-jst-countries", [
+    { key: "country", label: "Economy" },
+    { key: "cum_real_hp_pct_1972_2020", label: "Real HP 1972–2020", num: true, fmt: v => `<span class="${v > 100 ? "pos" : ""}">${fmtPct(v, 1)}</span>` },
+    { key: "decomp_real_rent_log_pts", label: "Rent (log pts)", num: true, fmt: v => fmtSigned(v, 1) },
+    { key: "decomp_pr_mult_log_pts", label: "P/R Mult (log pts)", num: true, fmt: v => fmtSigned(v, 1) },
+    { key: "valuation_share_pct", label: "Valuation Share", num: true, fmt: v => v == null ? "n/a" : `${v.toFixed(1)}%` },
+    { key: "delta_mort_gdp_pp", label: "Δ Mort/GDP (pp)", num: true, fmt: v => fmtSigned(v, 1) },
+  ], D.scale1_jst.country_fiat_decomp, "cum_real_hp_pct_1972_2020", false);
+}
+
+function renderTab2(D) {
+  const eu26 = D.scale2_eu_bis.shapley_eu_full_hpi;
+  const ea19 = D.scale2_eu_bis.shapley_ea_hpi;
+  const hk = D.scale2_eu_bis.hiking_resilience;
+  const gfc = D.scale2_eu_bis.post_gfc_confound_audit;
+  const bisYr = D.scale2_eu_bis.bis_meta.year_max;
+  document.getElementById("callout-t2").innerHTML =
+    `<strong>Headline Scale 2 Discovery (58 BIS Economies 1970–${bisYr} &amp; EU-27 2015–2025):</strong> Across the full EU-26 cross-section (R² = ${eu26.full_r2.toFixed(3)}, adj R² = ${eu26.full_adj_r2.toFixed(3)}), Demographics/Income (${eu26.shapley_share_of_r2_pct.Demographics_Income.toFixed(1)}%) and Permit Drought (${eu26.shapley_share_of_r2_pct.Physical_Supply_Permits.toFixed(1)}%; ρ = ${eu26.bivariate_and_ols.permits_2015_25_vs_pre_gfc_pct.spearman_rho.toFixed(3)}, p = ${eu26.bivariate_and_ols.permits_2015_25_vs_pre_gfc_pct.spearman_p.toFixed(3)}) lead while Credit/Rates represent ${eu26.shapley_share_of_r2_pct.Credit_Rates.toFixed(1)}% (Eurozone n=${ea19.n_countries}: R² = ${ea19.full_r2.toFixed(3)}, adj R² = ${ea19.full_adj_r2.toFixed(3)}). Permit scarcity predicts Eurostat 2022–2025 hiking-cycle resilience (r = ${hk.eurostat_2022_25_pearson_r.toFixed(3)}, p = ${hk.eurostat_2022_25_pearson_p.toFixed(4)}). <em>Confound audit:</em> pre-2015 post-GFC housing busts correlate strongly with permit collapse (r = ${fmtSigned(gfc.corr_2008_15_bust_vs_permits_r, 3)}); controlling for the 2008–15 bust attenuates permits to p = ${gfc.ols_permits_controlling_bust_p_hc3.toFixed(2)}.`;
+
+  const tr = D.scale2_eu_bis.bis_trajectories;
+  const spotMap = {};
+  (D.scale2_eu_bis.bis_spotlight || []).forEach(b => { spotMap[b.iso2] = b; });
+  const specDef = [
+    ["ES", "#c53030", "Spain"],
+    ["GB", "#6b46c1", "UK"],
+    ["CA", "#d97706", "Canada"],
+    ["US", "#2563eb", "USA"],
+    ["DE", "#475569", "Germany"],
+    ["JP", "#0d9488", "Japan"],
+  ];
+  renderLineChart("svg-bis-lines", specDef.map(([k, col, nm]) => {
+    const sp = spotMap[k];
+    const baseYr = sp ? Math.max(1970, sp.year_min) : 1970;
+    const lbl = sp ? `${nm} (${fmtPct(sp.chg_1970_latest_pct, 0)}, ${baseYr}–${sp.year_max})` : nm;
+    return { color: col, label: lbl, pts: (tr[k] || []).map(p => ({ x: p.y, y: p.v })) };
+  }), { refY: 100, xMin: 1975, xMax: bisYr, xTicks: [1975,1985,1995,2005,2015,bisYr].map(y => ({ x: y, lbl: y })) });
+
+  const hiSet = new Set(["PT","IE","NL","ES","AT","DE","FR","SE","IT","FI"]);
+  const pts = D.scale2_eu_bis.eu_cross_section
+    .filter(r => r.permits_2015_25_vs_pre_gfc_pct != null && r.cum_real_hpi_pct != null && r.permits_2015_25_vs_pre_gfc_pct <= 130)
+    .map(r => {
+      const hkVal = r.eurostat_real_hpi_2022_25_pct;
+      const col = hkVal == null ? "#94a3b8" : (hkVal > 4 ? "#c53030" : (hkVal < -6 ? "#2563eb" : "#d97706"));
+      return {
+        x: r.permits_2015_25_vs_pre_gfc_pct, y: r.cum_real_hpi_pct, color: col, lbl: r.geo,
+        showLbl: hiSet.has(r.geo), bold: ["ES","PT","FI","AT","DE","IE"].includes(r.geo),
+        tip: `${r.country}: Permits ${fmtPct(r.permits_2015_25_vs_pre_gfc_pct,1)}, 15–25 Real HPI ${fmtPct(r.cum_real_hpi_pct,1)}, 22–25 Hike ${fmtPct(hkVal,1)}`
+      };
+    });
+  renderScatter("svg-eu-scatter", pts, { xLabel: "2015–25 Building Permits vs. 2005–08 Pre-GFC (%)" });
+
+  buildSortableTable("tbl-eu-scorecard", [
+    { key: "country", label: "Country" },
+    { key: "cum_real_hpi_pct", label: "Real HPI 15–25", num: true, fmt: v => `<span class="${v > 35 ? "pos" : (v < 0 ? "neg" : "")}">${fmtPct(v,1)}</span>` },
+    { key: "eurostat_real_hpi_2022_25_pct", label: "Hike 22–25 HPI", num: true, fmt: v => `<span class="${v > 5 ? "pos" : (v < -5 ? "neg" : "")}">${fmtPct(v,1)}</span>` },
+    { key: "cum_real_rent_pct", label: "Real Rent 15–25", num: true, fmt: v => fmtPct(v,1) },
+    { key: "permits_2015_25_vs_pre_gfc_pct", label: "Permits vs 05–08", num: true, fmt: v => `<span class="${v < -30 ? "pos" : "neg"}">${fmtPct(v,1)}</span>` },
+    { key: "cum_pop_pct", label: "Pop 15–25", num: true, fmt: v => fmtPct(v,2) },
+    { key: "cum_real_housing_loans_pct", label: "Real ECB Loans", num: true, fmt: v => fmtPct(v,1) },
+  ], D.scale2_eu_bis.policy_scorecard, "cum_real_hpi_pct", false);
+}
+
+function renderTab3(D) {
+  const sn = D.scale3_spain_rent.spain_national;
+  const aud = D.scale3_spain_rent.ratio_confound_audit;
+  const p46A = D.scale3_spain_rent.province_46_audit;
+  const popS = D.scale3_spain_rent.shapley_ipva.bivariate_and_ols.pop_growth_2015_25_pct;
+  document.getElementById("callout-t3").innerHTML =
+    `<strong>Headline Scale 3A Discovery (Spain 17 CCAA &amp; 46 Provinces):</strong> Spain's ${fmtPct(sn.ipv_to_wage_wedge_2015_2025_pct, 1)} house-price-to-wage wedge (2015–2025) unfolded while outstanding ECB housing loan stocks <em>shrank</em> €${sn.ecb_es_housing_loans_2010_bn.toFixed(1)}B → €${sn.ecb_es_housing_loans_2025_bn.toFixed(1)}B (${fmtPct(sn.real_ecb_loans_chg_2015_2025_pct, 1)} real), alongside a <strong>${sn.hh_to_new_sales_ratio_2022_2025.toFixed(2)}× gap</strong> (${Math.round(sn.net_hh_formation_2022_2025_jan1 / 1000)}k Jan-1 net households vs. ${Math.round(sn.cum_new_home_sales_2022_2025 / 1000)}k ETDP new-home deeds). Population growth dominates 15-CCAA AEAT real rents (r = ${fmtSigned(popS.pearson_r, 3)}, p &lt; 0.0001; ratio-denominator audit shows <code>New/HH</code> tracks <code>1/HH</code> with ctrl-pop p = ${aud.ols_new_per_hh_controlling_pop_p_hc3.toFixed(2)}). Across 46 provinces, experimental web-scraped VTE (${sn.vte_national_share_2025_pct.toFixed(2)}% nationally) correlates with parent-CCAA deflated real IPVA (r = ${fmtSigned(p46A.vte_vs_real_ipva_15_24_r, 3)}, p = ${p46A.vte_vs_real_ipva_15_24_p.toFixed(4)}; ctrl pop p = ${p46A.ols_p_vte_real_ctrl_pop_hc3.toFixed(2)}).`;
+
+  const ann = sn.annual_series.filter(r => r.year >= 2012 && r.year <= 2025);
+  renderLineChart("svg-spain-nat", [
+    { color: "#c53030", label: "Real House Prices (IPV/IPC, 2015=100)", pts: ann.map(r => ({ x: r.year, y: r.real_ipv_2015_100 })) },
+    { color: "#1b365d", label: "Real Wages (ETCL/IPC, 2015=100)", dash: "5,3", pts: ann.map(r => ({ x: r.year, y: r.real_wage_2015_100 })) },
+    { color: "#d97706", label: "Real ECB ES Housing Loan Stock (2015=100)", dash: "2,2", pts: ann.map(r => ({ x: r.year, y: r.real_ecb_loans_2015_100 })) },
+  ], { refY: 100, xMin: 2012, xMax: 2025, xTicks: [2012,2015,2018,2021,2025].map(y => ({ x: y, lbl: y })) });
+
+  const hiP = new Set(["Málaga","Balears, Illes","Santa Cruz de Tenerife","Valencia/València","Toledo","Barcelona","Madrid","Alicante/Alacant"]);
+  const pPts = D.scale3_spain_rent.province_46_points.map(p => ({
+    x: p.vte_share_mean_pct, y: p.ipva_real_15_24_pct,
+    color: p.is_catalonia ? "#c53030" : "#0d9488", r: p.is_catalonia ? 6 : 4.8,
+    lbl: p.province.split("/")[0].replace(", Illes",""),
+    showLbl: hiP.has(p.province), bold: ["Málaga","Madrid","Barcelona","Valencia/València"].includes(p.province),
+    dx: p.vte_share_mean_pct > 3.5 ? -44 : 6,
+    tip: `${p.province}: VTE ${p.vte_share_mean_pct}%, Real AEAT IPVA 2015–24 ${fmtPct(p.ipva_real_15_24_pct,1)} (Nom ${fmtPct(p.ipva_nom_15_24_pct,1)})`
+  }));
+  renderScatter("svg-spain-vte", pPts, { xLabel: "INE Experimental Tourist Housing Share (VTE %, 2020–25) vs. Real IPVA (%)", xDec: 1 });
+
+  buildSortableTable("tbl-spain-ccaa", [
+    { key: "ccaa", label: "Autonomous Community" },
+    { key: "real_ipv_2015_25_pct", label: "Real IPV 15–25", num: true, fmt: v => `<span class="${v > 40 ? "pos" : ""}">${fmtPct(v,1)}</span>` },
+    { key: "real_ipva_2015_24_pct", label: "AEAT Real IPVA", num: true, fmt: v => fmtPct(v,1) },
+    { key: "pop_growth_2015_25_pct", label: "Pop 15–25", num: true, fmt: v => fmtPct(v,2) },
+    { key: "supply_adequacy_new_per_hh", label: "New / New HH", num: true, fmt: v => `<span class="${v < 0.5 ? "pos" : "neg"}">${fmtNum(v,2)}</span>` },
+    { key: "vte_share_2025_pct", label: "VTE 2025 %", num: true, fmt: v => v == null ? "n/a" : `${v.toFixed(2)}%` },
+    { key: "real_mort_vol_2015_25_pct", label: "Real Mort Vol", num: true, fmt: v => fmtPct(v,1) },
+  ], D.scale3_spain_rent.ccaa_17, "real_ipv_2015_25_pct", false);
+}
+
+function renderTab4(D) {
+  const ztR = D.scale3_spain_rent.joint_zt3_cum_real;
+  const ztN = D.scale3_spain_rent.joint_zt3_cum_nom;
+  const c15R = D.scale3_spain_rent.catalonia_did_phase2_clean15_real;
+  const preT = D.scale3_spain_rent.catalonia_pretrend;
+  const es24 = D.scale3_spain_rent.catalonia_ipva_event_study.find(r => r.year === 2024);
+  const arP = D.scale3_spain_rent.argentina_dnu70.post_dnu_split;
+  const maxMo = D.scale3_spain_rent.actual_ipc_month_max;
+
+  document.getElementById("callout-t4").innerHTML =
+    `<strong>Headline Scale 3B Discovery (v2.0 Full 33-Month Base-2025 Audit through ${esc(maxMo)}):</strong> Separating all 3 Spanish <em>Zona Tensionada</em> regions (Cataluña, País Vasco, Navarra) from 14 never-treated CCAA reveals statistically significant stock-CPI rent moderation over ${c15R.n_post_months} months: <strong>${fmtSigned(ztR.diff_zt3_vs_nt14_log_pts, 2)} real log pts (exact 680-perm p = ${ztR.exact_680_perm_p_two_sided.toFixed(4)})</strong> and <strong>${fmtSigned(ztN.diff_zt3_vs_nt14_log_pts, 2)} nominal log pts (Ranks #1, #2, #3 lowest in Spain; p = ${ztN.exact_680_perm_p_two_sided.toFixed(4)})</strong>. By contrast, individual IRPF-only AEAT <code>IPVA</code> through 2024 (9.5 mo of Phase 2) shows ${fmtSigned(es24.did_cat4_vs_ctrl42_real, 2)} real / ${fmtSigned(es24.did_cat4_vs_ctrl42_nom, 2)} nominal lp (null). On the opposite sign, Argentina's <code>DNU 70/2023</code> repeal triggered INDEC formal-stock mean-reversion (100.0 → ${arP.latest_real_rent_idx_2023q4_100.toFixed(1)}, still below 2019-Q4 ${arP.pre_ley_2019q4_real_rent_idx.toFixed(1)}) as quarterly growth cooled from ${fmtPct(arP.early_2024_mean_real_qoq_pct, 1)} (2024) to ${fmtPct(arP.mature_2025_26_mean_real_qoq_pct, 1)} (2025–26).`;
+
+  document.getElementById("desc-cat-ipc").innerHTML =
+    `Shaded bands mark Ley 11/2020 (Sep 2020–Mar 2022) and Ley 12/2023 Zona Tensionada (Mar 2024–${esc(maxMo)}). 2016–2020 pre-trend vs 14 NT: real ${fmtSigned(preT.real_rent_slope_pct_yr, 3)}%/yr (HAC p=${preT.real_rent_hac_p.toFixed(3)}, passes); nominal ${fmtSigned(preT.nom_rent_slope_pct_yr, 3)}%/yr (p&lt;0.0001, fails).`;
+
+  const cm = D.scale3_spain_rent.catalonia_monthly_series;
+  const idxOf = m => cm.findIndex(r => r.m === m);
+  const ticks = cm.map((r, i) => (r.m.endsWith("-01") && Number(r.m.slice(0,4)) % 2 === 0) ? { x: i, lbl: r.m.slice(0,4) } : null).filter(Boolean);
+  renderLineChart("svg-cat-ipc", [
+    { color: "#6b46c1", label: "ZT3 Mean (Cat + PV + Nav)", w: 2.5, pts: cm.map((r, i) => ({ x: i, y: r.zt3 })) },
+    { color: "#c53030", label: "Cataluña (Treated Mar 2024)", w: 2.1, dash: "4,2", pts: cm.map((r, i) => ({ x: i, y: r.cat })) },
+    { color: "#1b365d", label: "14 Never-Treated CCAA", dash: "5,3", pts: cm.map((r, i) => ({ x: i, y: r.nt14 })) },
+    { color: "#2563eb", label: "Madrid", w: 1.5, pts: cm.map((r, i) => ({ x: i, y: r.mad })) },
+    { color: "#0d9488", label: "Com. Valenciana", w: 1.5, pts: cm.map((r, i) => ({ x: i, y: r.val })) },
+  ], {
+    xMin: 0, xMax: cm.length - 1, xTicks: ticks, yDec: 0,
+    bands: [
+      { x0: idxOf("2020-09"), x1: idxOf("2022-03"), color: "#d97706", opacity: 0.16 },
+      { x0: idxOf("2024-03"), x1: cm.length - 1, color: "#c53030", opacity: 0.14 },
+    ]
+  });
+
+  const ar = D.scale3_spain_rent.argentina_dnu70.quarterly_series;
+  const iLey = ar.findIndex(r => r.period === "2020-Q3");
+  const iDnu = ar.findIndex(r => r.period === "2024-Q1");
+  const arTicks = ar.map((r, i) => (r.period.endsWith("-Q1") && Number(r.period.slice(0,4)) % 2 === 1) ? { x: i, lbl: r.period.slice(0,4) } : null).filter(Boolean);
+  renderLineChart("svg-ar-dnu", [
+    { color: "#1b365d", label: `INDEC Formal Stock Real GBA Rent (2023-Q4=100; dashed = 2019-Q4 ${arP.pre_ley_2019q4_real_rent_idx.toFixed(1)})`, w: 2.5, pts: ar.map((r, i) => ({ x: i, y: r.real_rent_gba_idx_2023q4_100 })) },
+  ], {
+    xMin: 0, xMax: ar.length - 1, xTicks: arTicks, refY: arP.pre_ley_2019q4_real_rent_idx, yMin: 80, yMax: 195,
+    bands: [
+      { x0: iLey, x1: iDnu - 0.5, color: "#d97706", opacity: 0.16 },
+      { x0: iDnu - 0.5, x1: ar.length - 1, color: "#0d9488", opacity: 0.15 },
+    ]
+  });
+
+  const d1 = D.scale3_spain_rent.catalonia_did_phase1;
+  const c15N = D.scale3_spain_rent.catalonia_did_phase2_clean15_nom;
+  const sp = D.scale3_spain_rent.catalonia_spillovers;
+  const itsP = D.scale3_spain_rent.argentina_dnu70.its_hac_real_rent_level;
+  const rows = [
+    { exp: "Joint ZT3 (Cat+PV+Nav vs 14 NT) — Real IPC 041", win: ztR.window, est: `${fmtSigned(ztR.diff_zt3_vs_nt14_log_pts, 2)} lp`, p: `exact C(17,3)=680 perm p = ${ztR.exact_680_perm_p_two_sided.toFixed(4)} (Ranks Nav #1, PV #2, Cat #4)`, tag: "Moderation (Sig)" },
+    { exp: "Joint ZT3 (Cat+PV+Nav vs 14 NT) — Nominal IPC 041", win: ztN.window, est: `${fmtSigned(ztN.diff_zt3_vs_nt14_log_pts, 2)} lp`, p: `exact 680 perm p = ${ztN.exact_680_perm_p_two_sided.toFixed(4)} (Ranks #1, #2, #3 of 17; nom pre-trend fails)`, tag: "Moderation (Sig)" },
+    { exp: "Catalonia Clean-15 (vs 14 NT) — Real / Nom IPC 041", win: c15R.post_window_actual, est: `${fmtSigned(c15R.did_cat_vs_controls_log_pts, 2)} / ${fmtSigned(c15N.did_cat_vs_controls_log_pts, 2)} lp`, p: `Rank 1/15 (2-sided p=${c15R.placebo_perm_p_two_sided.toFixed(3)}, 1-sided p=${c15R.placebo_perm_p_one_sided_lower.toFixed(3)}; vs Mad ${fmtSigned(c15R.did_cat_vs_madrid_log_pts, 2)}, Val ${fmtSigned(c15R.did_cat_vs_valencia_log_pts, 2)})`, tag: "Rank #1 / 15" },
+    { exp: "Catalonia Phase 1 (Ley 11/2020) — Real IPC 041", win: d1.post_window_actual, est: `${fmtSigned(d1.did_cat_vs_controls_log_pts, 2)} lp`, p: `perm p = ${d1.placebo_perm_p_two_sided.toFixed(3)} (rank ${d1.rank_lowest_first}/17)`, tag: "Null" },
+    { exp: "Catalonia 4 Prov — AEAT IRPF IPVA (2024 vs 2019)", win: "2024 vs 2019", est: `${fmtSigned(es24.did_cat4_vs_ctrl42_real, 2)} real / ${fmtSigned(es24.did_cat4_vs_ctrl42_nom, 2)} nom`, p: `2,000-draw perm p = ${es24.p_perm_2000_real.toFixed(3)} real / ${es24.p_perm_2000_nom.toFixed(3)} nom (IRPF-only, 9.5 mo)`, tag: "Null" },
+    { exp: "Catalonia Spillover — Real IPV Purchase Prices", win: sp.real_ipv_2024_25_vs_2017_19.post_years, est: `${fmtSigned(sp.real_ipv_2024_25_vs_2017_19.did_cat_vs_nt14_log_pts, 2)} lp`, p: `clean-15 perm p = ${sp.real_ipv_2024_25_vs_2017_19.placebo_perm_p_two_sided.toFixed(3)}`, tag: "Null" },
+    { exp: "Argentina DNU 70/2023 — INDEC Formal GBA Real Rent", win: `2024-Q1..${arP.latest_quarter}`, est: `100.0 → ${arP.latest_real_rent_idx_2023q4_100.toFixed(1)}`, p: `Piecewise ITS t_post_dnu=${fmtSigned(itsP.params.t_post_dnu, 2)}/q (p<0.0001); below 2019-Q4 (${arP.pre_ley_2019q4_real_rent_idx.toFixed(1)}); QoQ ${fmtPct(arP.early_2024_mean_real_qoq_pct, 1)} → ${fmtPct(arP.mature_2025_26_mean_real_qoq_pct, 1)}`, tag: "Single-Country Audit" },
+  ];
+  buildSortableTable("tbl-rent-summary", [
+    { key: "exp", label: "Experiment & Outcome" },
+    { key: "win", label: "Window" },
+    { key: "est", label: "Estimate", num: true },
+    { key: "p", label: "Inference & Detail" },
+    { key: "tag", label: "Verdict", fmt: v => `<span class="badge ${v.includes("Sig") ? "b-sig" : (v.includes("Null") ? "b-null" : "b-warn")}">${esc(v)}</span>` },
+  ], rows, "exp", true);
+}
+
+function initTab5Simulator(D) {
+  const sim = D.scale4_simulator;
+  const a = sim.anchors;
+  document.getElementById("callout-t5").innerHTML =
+    `<strong>v2.0 Stylized Empirically Anchored Simulator (Bit-for-Bit Python ↔ JS Parity):</strong> Deterministic 40-quarter counterfactual anchored strictly to 5 active empirical parameters from Modules 02–04 (P/R LP-IV <code>${a.lpiv_fiat_pr_mult_per_100bp.toFixed(2)}%</code>, Mort/GDP LP-IV <code>${a.lpiv_fiat_mort_gdp_per_100bp.toFixed(2)} pp</code>, EU n=26 permit slope <code>${a.eu_permit_drought_abs_beta.toFixed(3)}</code>, Spain pop-rent <code>${a.spain_pop_to_rent_beta.toFixed(3)}</code>, deflated real VTE rent <code>${a.spain_vte_real_to_rent_beta_10y.toFixed(2)}</code>). Equal baseline construction across inelastic regimes (2nd-gen caps exempt new builds <em>de jure</em>), DMQ (2019) capped-yield purchase dampening, and strict <em>ceteris paribus</em> Zoning Reform comparison.`;
+
+  const presetsEl = document.getElementById("sim-presets");
+  const scenKeys = Object.keys(sim.scenarios);
+  let activeScen = "cantillon_zoning_combo";
+
+  function applyPreset(sk) {
+    activeScen = sk;
+    const m = sim.scenarios[sk].meta;
+    document.getElementById("sl-rate").value = m.rate_shock_bps;
+    document.getElementById("sl-pop").value = m.pop_shock_pct_yr;
+    document.getElementById("sl-vte").value = m.vte_shock_pp;
+    document.getElementById("sl-ref").value = m.supply_reform_boost;
+    document.getElementById("sl-gap").value = m.init_repressed_rent_gap;
+    document.getElementById("chk-lift").checked = Boolean(m.lift_rent_cap);
+    presetsEl.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.sk === sk));
+    runSimUI();
+  }
+
+  presetsEl.innerHTML = scenKeys.map(sk =>
+    `<button class="preset-btn ${sk === activeScen ? "active" : ""}" data-sk="${esc(sk)}">${esc(sim.scenarios[sk].meta.label)}</button>`
+  ).join("");
+  presetsEl.querySelectorAll(".preset-btn").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.sk)));
+
+  ["sl-rate","sl-pop","sl-vte","sl-ref","sl-gap","chk-lift"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      presetsEl.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      runSimUI();
+    });
+  });
+
+  function runSimUI() {
+    const params = {
+      rate_shock_bps: Number(document.getElementById("sl-rate").value),
+      pop_shock_pct_yr: Number(document.getElementById("sl-pop").value),
+      vte_shock_pp: Number(document.getElementById("sl-vte").value),
+      supply_reform_boost: Number(document.getElementById("sl-ref").value),
+      init_repressed_rent_gap: Number(document.getElementById("sl-gap").value),
+      lift_rent_cap: document.getElementById("chk-lift").checked,
+    };
+    document.getElementById("v-rate").textContent = `${params.rate_shock_bps > 0 ? "+" : ""}${params.rate_shock_bps} bps`;
+    document.getElementById("v-pop").textContent = `+${params.pop_shock_pct_yr.toFixed(1)}%/yr`;
+    document.getElementById("v-vte").textContent = `+${params.vte_shock_pp.toFixed(2)} pp`;
+    document.getElementById("v-ref").textContent = `+${params.supply_reform_boost.toFixed(2)}`;
+    document.getElementById("v-gap").textContent = `${params.init_repressed_rent_gap}%`;
+
+    const pEl = simulateRegimeJS("elastic_supply", params, sim.anchors, sim.regimes, 40);
+    const pIn = simulateRegimeJS("inelastic_fiat_trap", params, sim.anchors, sim.regimes, 40);
+    const pRc = simulateRegimeJS("inelastic_rent_control", params, sim.anchors, sim.regimes, 40);
+
+    const qTicks = [0,10,20,30,40].map(q => ({ x: q, lbl: `Q${q}` }));
+    renderLineChart("svg-sim-hp", [
+      { color: "#0d9488", label: "Elastic Supply (Tokyo/Helsinki)", pts: pEl.map(r => ({ x: r.q, y: r.real_hp_idx })) },
+      { color: "#c53030", label: "Inelastic + Fiat Credit (Spain/PT)", pts: pIn.map(r => ({ x: r.q, y: r.real_hp_idx })) },
+      { color: "#6b46c1", label: "Inelastic + Binding Rent Cap (2nd-Gen)", dash: "5,3", pts: pRc.map(r => ({ x: r.q, y: r.real_hp_idx })) },
+    ], { refY: 100, xMin: 0, xMax: 40, xTicks: qTicks });
+
+    renderLineChart("svg-sim-rent", [
+      { color: "#c53030", label: "Rent-Control Outsider Market Rent", pts: pRc.map(r => ({ x: r.q, y: r.mkt_rent_idx })) },
+      { color: "#6b46c1", label: "Rent-Control Insider Capped Rent", dash: "5,3", pts: pRc.map(r => ({ x: r.q, y: r.reg_rent_idx })) },
+      { color: "#0d9488", label: "Elastic Supply Market Rent", pts: pEl.map(r => ({ x: r.q, y: r.mkt_rent_idx })) },
+    ], { refY: 100, xMin: 0, xMax: 40, xTicks: qTicks });
+
+    const q40Rows = [
+      ["Elastic Permissive Supply", pEl[40]],
+      ["Inelastic Zoning + Fiat Credit", pIn[40]],
+      ["Inelastic Zoning + Rent Cap (2nd-Gen)", pRc[40]],
+    ].map(([nm, e]) => ({
+      regime: nm,
+      hp: e.real_hp_idx - 100,
+      regR: e.reg_rent_idx - 100,
+      mktR: e.mkt_rent_idx - 100,
+      stock: e.housing_stock_idx - 100,
+      queue: e.shortage_queue_pct,
+      exit: e.rental_withdrawal_pct,
+    }));
+    buildSortableTable("tbl-sim-q40", [
+      { key: "regime", label: "Institutional Regime (Q40 Outcomes)" },
+      { key: "hp", label: "Real HP Δ", num: true, fmt: v => `<span class="${v > 10 ? "pos" : (v < 0 ? "neg" : "")}">${fmtPct(v,1)}</span>` },
+      { key: "regR", label: "Insider Rent Δ", num: true, fmt: v => fmtPct(v,1) },
+      { key: "mktR", label: "Market Rent Δ", num: true, fmt: v => `<span class="${v > 10 ? "pos" : ""}">${fmtPct(v,1)}</span>` },
+      { key: "stock", label: "Housing Stock Δ", num: true, fmt: v => `<span class="neg">${fmtPct(v,1)}</span>` },
+      { key: "queue", label: "Scarcity Queue", num: true, fmt: v => `<span class="${v > 8 ? "pos" : ""}">${v.toFixed(1)}%</span>` },
+      { key: "exit", label: "Formal Exit", num: true, fmt: v => `${v.toFixed(1)}%` },
+    ], q40Rows, "hp", false);
+  }
+  applyPreset(activeScen);
+}
+
+function renderTab6(D) {
+  const srcs = D.meta.sources || {};
+  document.getElementById("prov-list").innerHTML = Object.entries(srcs).map(([k, v]) =>
+    `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`
+  ).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+fetch("data.json")
+  .then(r => { if (!r.ok) throw new Error("Failed loading data.json"); return r.json(); })
+  .then(d => {
+    DATA = d;
+    renderHeroKPIs(d);
+    renderTab1(d);
+    renderTab2(d);
+    renderTab3(d);
+    renderTab4(d);
+    initTab5Simulator(d);
+    renderTab6(d);
+  })
+  .catch(err => {
+    document.getElementById("hero-kpis").innerHTML = `<div class="kpi"><div class="val">Data Load Error</div><div class="note">${esc(err.message)}</div></div>`;
+  });
+</script>
+</body>
+</html>

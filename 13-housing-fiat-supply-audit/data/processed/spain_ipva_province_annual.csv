@@ -1,0 +1,687 @@
+province,year,ipva_rent_idx
+Albacete,2011,108.042
+Albacete,2012,105.269
+Albacete,2013,102.385
+Albacete,2014,101.003
+Albacete,2015,100.0
+Albacete,2016,101.322
+Albacete,2017,102.266
+Albacete,2018,103.92
+Albacete,2019,106.825
+Albacete,2020,107.678
+Albacete,2021,110.121
+Albacete,2022,112.628
+Albacete,2023,115.13
+Albacete,2024,118.601
+Alicante/Alacant,2011,103.642
+Alicante/Alacant,2012,101.994
+Alicante/Alacant,2013,99.853
+Alicante/Alacant,2014,99.608
+Alicante/Alacant,2015,100.0
+Alicante/Alacant,2016,101.842
+Alicante/Alacant,2017,103.381
+Alicante/Alacant,2018,105.671
+Alicante/Alacant,2019,108.985
+Alicante/Alacant,2020,109.775
+Alicante/Alacant,2021,112.182
+Alicante/Alacant,2022,115.537
+Alicante/Alacant,2023,119.031
+Alicante/Alacant,2024,124.481
+Almería,2011,108.386
+Almería,2012,105.1
+Almería,2013,101.682
+Almería,2014,100.608
+Almería,2015,100.0
+Almería,2016,101.718
+Almería,2017,102.822
+Almería,2018,104.755
+Almería,2019,107.809
+Almería,2020,109.501
+Almería,2021,111.744
+Almería,2022,114.64
+Almería,2023,117.471
+Almería,2024,121.611
+Asturias,2011,103.079
+Asturias,2012,102.74
+Asturias,2013,100.732
+Asturias,2014,100.339
+Asturias,2015,100.0
+Asturias,2016,101.202
+Asturias,2017,102.187
+Asturias,2018,103.399
+Asturias,2019,105.52
+Asturias,2020,106.446
+Asturias,2021,107.998
+Asturias,2022,109.909
+Asturias,2023,111.921
+Asturias,2024,114.919
+Badajoz,2011,103.637
+Badajoz,2012,102.752
+Badajoz,2013,100.903
+Badajoz,2014,100.279
+Badajoz,2015,100.0
+Badajoz,2016,101.831
+Badajoz,2017,102.726
+Badajoz,2018,104.002
+Badajoz,2019,106.518
+Badajoz,2020,107.611
+Badajoz,2021,109.386
+Badajoz,2022,112.018
+Badajoz,2023,114.436
+Badajoz,2024,118.024
+"Balears, Illes",2011,100.055
+"Balears, Illes",2012,99.158
+"Balears, Illes",2013,98.206
+"Balears, Illes",2014,98.765
+"Balears, Illes",2015,100.0
+"Balears, Illes",2016,102.167
+"Balears, Illes",2017,105.011
+"Balears, Illes",2018,109.221
+"Balears, Illes",2019,113.469
+"Balears, Illes",2020,113.259
+"Balears, Illes",2021,115.745
+"Balears, Illes",2022,120.007
+"Balears, Illes",2023,123.906
+"Balears, Illes",2024,128.808
+Barcelona,2011,104.49
+Barcelona,2012,102.74
+Barcelona,2013,100.077
+Barcelona,2014,99.358
+Barcelona,2015,100.0
+Barcelona,2016,101.801
+Barcelona,2017,104.134
+Barcelona,2018,107.785
+Barcelona,2019,111.871
+Barcelona,2020,113.04
+Barcelona,2021,114.388
+Barcelona,2022,117.306
+Barcelona,2023,120.422
+Barcelona,2024,124.109
+Burgos,2011,105.383
+Burgos,2012,103.795
+Burgos,2013,101.024
+Burgos,2014,100.203
+Burgos,2015,100.0
+Burgos,2016,101.009
+Burgos,2017,102.308
+Burgos,2018,103.874
+Burgos,2019,106.441
+Burgos,2020,107.283
+Burgos,2021,109.116
+Burgos,2022,111.155
+Burgos,2023,113.528
+Burgos,2024,116.764
+Cantabria,2011,105.457
+Cantabria,2012,104.681
+Cantabria,2013,101.486
+Cantabria,2014,100.523
+Cantabria,2015,100.0
+Cantabria,2016,101.771
+Cantabria,2017,103.032
+Cantabria,2018,104.36
+Cantabria,2019,106.722
+Cantabria,2020,107.702
+Cantabria,2021,109.83
+Cantabria,2022,112.429
+Cantabria,2023,115.126
+Cantabria,2024,118.981
+Castellón/Castelló,2011,109.49
+Castellón/Castelló,2012,106.387
+Castellón/Castelló,2013,102.483
+Castellón/Castelló,2014,100.591
+Castellón/Castelló,2015,100.0
+Castellón/Castelló,2016,101.066
+Castellón/Castelló,2017,102.411
+Castellón/Castelló,2018,104.627
+Castellón/Castelló,2019,107.94
+Castellón/Castelló,2020,109.541
+Castellón/Castelló,2021,112.238
+Castellón/Castelló,2022,115.577
+Castellón/Castelló,2023,119.114
+Castellón/Castelló,2024,123.948
+Ceuta,2011,99.348
+Ceuta,2012,99.913
+Ceuta,2013,99.741
+Ceuta,2014,99.539
+Ceuta,2015,100.0
+Ceuta,2016,102.235
+Ceuta,2017,102.59
+Ceuta,2018,103.849
+Ceuta,2019,105.424
+Ceuta,2020,105.383
+Ceuta,2021,106.884
+Ceuta,2022,107.679
+Ceuta,2023,108.542
+Ceuta,2024,110.191
+Ciudad Real,2011,108.967
+Ciudad Real,2012,107.496
+Ciudad Real,2013,103.64
+Ciudad Real,2014,101.888
+Ciudad Real,2015,100.0
+Ciudad Real,2016,101.519
+Ciudad Real,2017,102.058
+Ciudad Real,2018,103.387
+Ciudad Real,2019,105.898
+Ciudad Real,2020,107.075
+Ciudad Real,2021,109.08
+Ciudad Real,2022,111.307
+Ciudad Real,2023,113.239
+Ciudad Real,2024,116.919
+"Coruña, A",2011,103.422
+"Coruña, A",2012,102.89
+"Coruña, A",2013,101.055
+"Coruña, A",2014,100.449
+"Coruña, A",2015,100.0
+"Coruña, A",2016,100.698
+"Coruña, A",2017,101.56
+"Coruña, A",2018,102.727
+"Coruña, A",2019,105.478
+"Coruña, A",2020,106.754
+"Coruña, A",2021,108.809
+"Coruña, A",2022,111.594
+"Coruña, A",2023,114.443
+"Coruña, A",2024,118.719
+Cuenca,2011,113.109
+Cuenca,2012,109.745
+Cuenca,2013,104.203
+Cuenca,2014,101.767
+Cuenca,2015,100.0
+Cuenca,2016,101.679
+Cuenca,2017,102.355
+Cuenca,2018,104.242
+Cuenca,2019,106.78
+Cuenca,2020,107.837
+Cuenca,2021,110.829
+Cuenca,2022,114.335
+Cuenca,2023,117.754
+Cuenca,2024,122.787
+Cáceres,2011,105.165
+Cáceres,2012,104.077
+Cáceres,2013,101.681
+Cáceres,2014,100.693
+Cáceres,2015,100.0
+Cáceres,2016,101.091
+Cáceres,2017,102.367
+Cáceres,2018,103.764
+Cáceres,2019,106.212
+Cáceres,2020,107.052
+Cáceres,2021,109.023
+Cáceres,2022,111.282
+Cáceres,2023,113.584
+Cáceres,2024,117.601
+Cádiz,2011,102.599
+Cádiz,2012,102.12
+Cádiz,2013,100.351
+Cádiz,2014,100.004
+Cádiz,2015,100.0
+Cádiz,2016,102.224
+Cádiz,2017,103.216
+Cádiz,2018,104.693
+Cádiz,2019,107.063
+Cádiz,2020,108.068
+Cádiz,2021,109.905
+Cádiz,2022,112.298
+Cádiz,2023,114.402
+Cádiz,2024,117.852
+Córdoba,2011,104.496
+Córdoba,2012,103.842
+Córdoba,2013,101.086
+Córdoba,2014,100.683
+Córdoba,2015,100.0
+Córdoba,2016,101.251
+Córdoba,2017,102.472
+Córdoba,2018,103.702
+Córdoba,2019,106.498
+Córdoba,2020,106.694
+Córdoba,2021,108.202
+Córdoba,2022,110.124
+Córdoba,2023,111.691
+Córdoba,2024,114.38
+Girona,2011,104.372
+Girona,2012,102.547
+Girona,2013,100.039
+Girona,2014,99.695
+Girona,2015,100.0
+Girona,2016,101.333
+Girona,2017,103.06
+Girona,2018,105.491
+Girona,2019,108.136
+Girona,2020,109.362
+Girona,2021,111.596
+Girona,2022,114.544
+Girona,2023,117.483
+Girona,2024,121.175
+Granada,2011,106.194
+Granada,2012,104.261
+Granada,2013,101.64
+Granada,2014,100.331
+Granada,2015,100.0
+Granada,2016,101.598
+Granada,2017,102.815
+Granada,2018,105.039
+Granada,2019,108.443
+Granada,2020,108.989
+Granada,2021,112.098
+Granada,2022,115.335
+Granada,2023,118.667
+Granada,2024,123.392
+Guadalajara,2011,111.507
+Guadalajara,2012,107.836
+Guadalajara,2013,102.679
+Guadalajara,2014,100.467
+Guadalajara,2015,100.0
+Guadalajara,2016,101.472
+Guadalajara,2017,103.37
+Guadalajara,2018,105.697
+Guadalajara,2019,109.901
+Guadalajara,2020,111.974
+Guadalajara,2021,114.673
+Guadalajara,2022,117.814
+Guadalajara,2023,120.876
+Guadalajara,2024,125.41
+Huelva,2011,106.121
+Huelva,2012,104.253
+Huelva,2013,101.666
+Huelva,2014,100.299
+Huelva,2015,100.0
+Huelva,2016,101.485
+Huelva,2017,102.642
+Huelva,2018,104.709
+Huelva,2019,107.764
+Huelva,2020,108.816
+Huelva,2021,110.673
+Huelva,2022,113.097
+Huelva,2023,115.249
+Huelva,2024,118.614
+Huesca,2011,105.867
+Huesca,2012,103.559
+Huesca,2013,101.506
+Huesca,2014,100.068
+Huesca,2015,100.0
+Huesca,2016,100.809
+Huesca,2017,102.165
+Huesca,2018,104.103
+Huesca,2019,107.192
+Huesca,2020,108.913
+Huesca,2021,111.337
+Huesca,2022,114.415
+Huesca,2023,117.08
+Huesca,2024,120.598
+Jaén,2011,105.081
+Jaén,2012,103.902
+Jaén,2013,101.607
+Jaén,2014,100.843
+Jaén,2015,100.0
+Jaén,2016,101.623
+Jaén,2017,103.137
+Jaén,2018,104.13
+Jaén,2019,106.588
+Jaén,2020,106.932
+Jaén,2021,108.805
+Jaén,2022,110.82
+Jaén,2023,112.037
+Jaén,2024,114.98
+León,2011,102.26
+León,2012,102.306
+León,2013,100.834
+León,2014,100.54
+León,2015,100.0
+León,2016,100.948
+León,2017,101.74
+León,2018,102.666
+León,2019,104.31
+León,2020,105.002
+León,2021,106.586
+León,2022,108.581
+León,2023,110.305
+León,2024,113.361
+Lleida,2011,106.884
+Lleida,2012,104.622
+Lleida,2013,101.608
+Lleida,2014,100.329
+Lleida,2015,100.0
+Lleida,2016,100.945
+Lleida,2017,101.982
+Lleida,2018,103.631
+Lleida,2019,106.135
+Lleida,2020,107.652
+Lleida,2021,110.132
+Lleida,2022,112.888
+Lleida,2023,115.708
+Lleida,2024,119.441
+Lugo,2011,102.94
+Lugo,2012,102.844
+Lugo,2013,100.634
+Lugo,2014,100.213
+Lugo,2015,100.0
+Lugo,2016,100.69
+Lugo,2017,101.294
+Lugo,2018,101.834
+Lugo,2019,104.494
+Lugo,2020,105.314
+Lugo,2021,107.292
+Lugo,2022,109.738
+Lugo,2023,112.278
+Lugo,2024,116.6
+Madrid,2011,105.271
+Madrid,2012,103.681
+Madrid,2013,100.486
+Madrid,2014,99.568
+Madrid,2015,100.0
+Madrid,2016,101.755
+Madrid,2017,103.653
+Madrid,2018,106.485
+Madrid,2019,110.717
+Madrid,2020,111.433
+Madrid,2021,112.539
+Madrid,2022,115.294
+Madrid,2023,118.178
+Madrid,2024,122.246
+Melilla,2011,95.953
+Melilla,2012,99.74
+Melilla,2013,99.498
+Melilla,2014,99.494
+Melilla,2015,100.0
+Melilla,2016,101.022
+Melilla,2017,101.872
+Melilla,2018,103.199
+Melilla,2019,104.31
+Melilla,2020,105.09
+Melilla,2021,105.804
+Melilla,2022,107.011
+Melilla,2023,107.428
+Melilla,2024,108.771
+Murcia,2011,106.614
+Murcia,2012,104.461
+Murcia,2013,101.307
+Murcia,2014,100.279
+Murcia,2015,100.0
+Murcia,2016,101.493
+Murcia,2017,102.814
+Murcia,2018,104.953
+Murcia,2019,108.057
+Murcia,2020,109.418
+Murcia,2021,111.978
+Murcia,2022,114.904
+Murcia,2023,117.657
+Murcia,2024,121.613
+Málaga,2011,103.957
+Málaga,2012,102.252
+Málaga,2013,99.914
+Málaga,2014,99.676
+Málaga,2015,100.0
+Málaga,2016,102.445
+Málaga,2017,104.819
+Málaga,2018,108.35
+Málaga,2019,113.084
+Málaga,2020,113.848
+Málaga,2021,115.982
+Málaga,2022,119.999
+Málaga,2023,124.222
+Málaga,2024,130.319
+Ourense,2011,101.355
+Ourense,2012,101.637
+Ourense,2013,100.567
+Ourense,2014,100.158
+Ourense,2015,100.0
+Ourense,2016,100.68
+Ourense,2017,101.614
+Ourense,2018,102.795
+Ourense,2019,105.283
+Ourense,2020,105.863
+Ourense,2021,107.778
+Ourense,2022,109.81
+Ourense,2023,111.577
+Ourense,2024,114.526
+Palencia,2011,100.787
+Palencia,2012,101.145
+Palencia,2013,99.963
+Palencia,2014,100.106
+Palencia,2015,100.0
+Palencia,2016,102.001
+Palencia,2017,103.057
+Palencia,2018,104.603
+Palencia,2019,106.451
+Palencia,2020,107.371
+Palencia,2021,108.46
+Palencia,2022,109.967
+Palencia,2023,111.606
+Palencia,2024,114.323
+"Palmas, Las",2011,101.246
+"Palmas, Las",2012,100.413
+"Palmas, Las",2013,99.054
+"Palmas, Las",2014,99.31
+"Palmas, Las",2015,100.0
+"Palmas, Las",2016,102.004
+"Palmas, Las",2017,104.351
+"Palmas, Las",2018,107.077
+"Palmas, Las",2019,110.457
+"Palmas, Las",2020,110.376
+"Palmas, Las",2021,112.18
+"Palmas, Las",2022,115.058
+"Palmas, Las",2023,117.851
+"Palmas, Las",2024,121.881
+Pontevedra,2011,103.44
+Pontevedra,2012,102.595
+Pontevedra,2013,100.912
+Pontevedra,2014,100.065
+Pontevedra,2015,100.0
+Pontevedra,2016,100.964
+Pontevedra,2017,101.984
+Pontevedra,2018,103.258
+Pontevedra,2019,105.793
+Pontevedra,2020,107.227
+Pontevedra,2021,109.613
+Pontevedra,2022,112.617
+Pontevedra,2023,115.236
+Pontevedra,2024,118.756
+"Rioja, La",2011,107.642
+"Rioja, La",2012,105.158
+"Rioja, La",2013,101.965
+"Rioja, La",2014,100.105
+"Rioja, La",2015,100.0
+"Rioja, La",2016,101.604
+"Rioja, La",2017,103.018
+"Rioja, La",2018,104.596
+"Rioja, La",2019,107.508
+"Rioja, La",2020,108.712
+"Rioja, La",2021,110.651
+"Rioja, La",2022,113.42
+"Rioja, La",2023,115.998
+"Rioja, La",2024,119.62
+Salamanca,2011,102.959
+Salamanca,2012,102.277
+Salamanca,2013,100.558
+Salamanca,2014,100.289
+Salamanca,2015,100.0
+Salamanca,2016,101.362
+Salamanca,2017,102.636
+Salamanca,2018,104.296
+Salamanca,2019,105.688
+Salamanca,2020,106.046
+Salamanca,2021,108.432
+Salamanca,2022,110.477
+Salamanca,2023,112.647
+Salamanca,2024,116.243
+Santa Cruz de Tenerife,2011,102.893
+Santa Cruz de Tenerife,2012,101.417
+Santa Cruz de Tenerife,2013,99.701
+Santa Cruz de Tenerife,2014,99.67
+Santa Cruz de Tenerife,2015,100.0
+Santa Cruz de Tenerife,2016,101.953
+Santa Cruz de Tenerife,2017,104.261
+Santa Cruz de Tenerife,2018,107.015
+Santa Cruz de Tenerife,2019,111.072
+Santa Cruz de Tenerife,2020,111.733
+Santa Cruz de Tenerife,2021,113.95
+Santa Cruz de Tenerife,2022,117.853
+Santa Cruz de Tenerife,2023,121.556
+Santa Cruz de Tenerife,2024,126.553
+Segovia,2011,105.971
+Segovia,2012,103.959
+Segovia,2013,101.862
+Segovia,2014,100.575
+Segovia,2015,100.0
+Segovia,2016,101.174
+Segovia,2017,101.973
+Segovia,2018,103.114
+Segovia,2019,105.224
+Segovia,2020,106.168
+Segovia,2021,108.508
+Segovia,2022,111.271
+Segovia,2023,113.971
+Segovia,2024,118.038
+Sevilla,2011,105.602
+Sevilla,2012,104.036
+Sevilla,2013,100.633
+Sevilla,2014,100.024
+Sevilla,2015,100.0
+Sevilla,2016,101.78
+Sevilla,2017,103.485
+Sevilla,2018,105.736
+Sevilla,2019,109.582
+Sevilla,2020,110.304
+Sevilla,2021,112.159
+Sevilla,2022,115.092
+Sevilla,2023,117.551
+Sevilla,2024,121.504
+Soria,2011,107.936
+Soria,2012,106.243
+Soria,2013,103.497
+Soria,2014,101.229
+Soria,2015,100.0
+Soria,2016,101.294
+Soria,2017,102.402
+Soria,2018,104.179
+Soria,2019,106.287
+Soria,2020,107.613
+Soria,2021,110.185
+Soria,2022,112.676
+Soria,2023,115.528
+Soria,2024,119.236
+Tarragona,2011,106.696
+Tarragona,2012,104.231
+Tarragona,2013,101.366
+Tarragona,2014,100.185
+Tarragona,2015,100.0
+Tarragona,2016,101.319
+Tarragona,2017,102.878
+Tarragona,2018,104.884
+Tarragona,2019,107.909
+Tarragona,2020,109.192
+Tarragona,2021,111.286
+Tarragona,2022,114.192
+Tarragona,2023,116.859
+Tarragona,2024,120.777
+Teruel,2011,109.753
+Teruel,2012,106.002
+Teruel,2013,102.84
+Teruel,2014,101.149
+Teruel,2015,100.0
+Teruel,2016,101.124
+Teruel,2017,102.145
+Teruel,2018,103.95
+Teruel,2019,106.402
+Teruel,2020,107.723
+Teruel,2021,109.825
+Teruel,2022,112.848
+Teruel,2023,115.056
+Teruel,2024,119.273
+Toledo,2011,111.984
+Toledo,2012,108.585
+Toledo,2013,103.712
+Toledo,2014,101.519
+Toledo,2015,100.0
+Toledo,2016,101.497
+Toledo,2017,103.443
+Toledo,2018,105.463
+Toledo,2019,109.707
+Toledo,2020,111.982
+Toledo,2021,114.842
+Toledo,2022,118.257
+Toledo,2023,121.972
+Toledo,2024,126.637
+Total Nacional,2011,104.761
+Total Nacional,2012,103.193
+Total Nacional,2013,100.493
+Total Nacional,2014,99.741
+Total Nacional,2015,100.0
+Total Nacional,2016,101.681
+Total Nacional,2017,103.528
+Total Nacional,2018,106.247
+Total Nacional,2019,109.999
+Total Nacional,2020,110.942
+Total Nacional,2021,112.694
+Total Nacional,2022,115.684
+Total Nacional,2023,118.727
+Total Nacional,2024,122.92
+Valencia/València,2011,106.805
+Valencia/València,2012,104.421
+Valencia/València,2013,101.207
+Valencia/València,2014,99.827
+Valencia/València,2015,100.0
+Valencia/València,2016,101.694
+Valencia/València,2017,103.619
+Valencia/València,2018,106.386
+Valencia/València,2019,111.078
+Valencia/València,2020,113.196
+Valencia/València,2021,116.489
+Valencia/València,2022,121.038
+Valencia/València,2023,125.943
+Valencia/València,2024,132.773
+Valladolid,2011,104.24
+Valladolid,2012,103.046
+Valladolid,2013,100.918
+Valladolid,2014,100.663
+Valladolid,2015,100.0
+Valladolid,2016,102.137
+Valladolid,2017,103.382
+Valladolid,2018,104.865
+Valladolid,2019,107.961
+Valladolid,2020,108.823
+Valladolid,2021,110.384
+Valladolid,2022,112.687
+Valladolid,2023,114.817
+Valladolid,2024,118.177
+Zamora,2011,104.554
+Zamora,2012,104.326
+Zamora,2013,102.516
+Zamora,2014,100.885
+Zamora,2015,100.0
+Zamora,2016,101.348
+Zamora,2017,101.632
+Zamora,2018,102.297
+Zamora,2019,104.213
+Zamora,2020,104.854
+Zamora,2021,106.592
+Zamora,2022,108.124
+Zamora,2023,109.853
+Zamora,2024,112.947
+Zaragoza,2011,107.977
+Zaragoza,2012,105.742
+Zaragoza,2013,102.035
+Zaragoza,2014,100.492
+Zaragoza,2015,100.0
+Zaragoza,2016,101.055
+Zaragoza,2017,102.209
+Zaragoza,2018,104.228
+Zaragoza,2019,107.48
+Zaragoza,2020,108.524
+Zaragoza,2021,110.697
+Zaragoza,2022,113.464
+Zaragoza,2023,116.136
+Zaragoza,2024,119.826
+Ávila,2011,108.622
+Ávila,2012,106.275
+Ávila,2013,102.606
+Ávila,2014,101.257
+Ávila,2015,100.0
+Ávila,2016,101.512
+Ávila,2017,102.227
+Ávila,2018,104.675
+Ávila,2019,107.705
+Ávila,2020,108.981
+Ávila,2021,111.371
+Ávila,2022,114.48
+Ávila,2023,117.837
+Ávila,2024,122.619

@@ -1,0 +1,2547 @@
+{
+  "module": "03_eu_bis_fiat_credit_vs_permits_horserace",
+  "bis_global": {
+    "n_economies_total": 58,
+    "median_chg_2015_latest_pct": 20.0,
+    "share_rising_2015_latest_pct": 82.8,
+    "median_chg_2022_latest_pct": -1.4,
+    "share_falling_2022_latest_pct": 56.9,
+    "spotlight_table": [
+      {
+        "iso2": "PT",
+        "country": "PT",
+        "year_min": 1988,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 162.0,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 34.7,
+        "chg_2010_latest_pct": 62.0,
+        "chg_2015_latest_pct": 86.2,
+        "chg_2022_latest_pct": 10.4
+      },
+      {
+        "iso2": "NL",
+        "country": "NL",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 124.9,
+        "chg_1970_latest_pct": 284.6,
+        "chg_2000_latest_pct": 42.5,
+        "chg_2010_latest_pct": 24.9,
+        "chg_2015_latest_pct": 52.0,
+        "chg_2022_latest_pct": -1.3
+      },
+      {
+        "iso2": "IE",
+        "country": "IE",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 136.0,
+        "chg_1970_latest_pct": 296.7,
+        "chg_2000_latest_pct": 40.4,
+        "chg_2010_latest_pct": 36.0,
+        "chg_2015_latest_pct": 50.9,
+        "chg_2022_latest_pct": 3.0
+      },
+      {
+        "iso2": "US",
+        "country": "US",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 160.7,
+        "chg_1970_latest_pct": 165.9,
+        "chg_2000_latest_pct": 65.1,
+        "chg_2010_latest_pct": 60.7,
+        "chg_2015_latest_pct": 39.6,
+        "chg_2022_latest_pct": 1.3
+      },
+      {
+        "iso2": "CA",
+        "country": "CA",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 157.4,
+        "chg_1970_latest_pct": 314.0,
+        "chg_2000_latest_pct": 163.4,
+        "chg_2010_latest_pct": 57.4,
+        "chg_2015_latest_pct": 33.2,
+        "chg_2022_latest_pct": -13.3
+      },
+      {
+        "iso2": "ES",
+        "country": "ES",
+        "year_min": 1971,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 90.6,
+        "chg_1970_latest_pct": 213.8,
+        "chg_2000_latest_pct": 50.8,
+        "chg_2010_latest_pct": -9.5,
+        "chg_2015_latest_pct": 29.8,
+        "chg_2022_latest_pct": 6.1
+      },
+      {
+        "iso2": "AU",
+        "country": "AU",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 133.4,
+        "chg_1970_latest_pct": 318.9,
+        "chg_2000_latest_pct": 138.8,
+        "chg_2010_latest_pct": 33.4,
+        "chg_2015_latest_pct": 20.9,
+        "chg_2022_latest_pct": -1.4
+      },
+      {
+        "iso2": "CH",
+        "country": "CH",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 152.2,
+        "chg_1970_latest_pct": 102.7,
+        "chg_2000_latest_pct": 98.0,
+        "chg_2010_latest_pct": 52.2,
+        "chg_2015_latest_pct": 20.4,
+        "chg_2022_latest_pct": 0.7
+      },
+      {
+        "iso2": "JP",
+        "country": "JP",
+        "year_min": 1955,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 121.2,
+        "chg_1970_latest_pct": 18.6,
+        "chg_2000_latest_pct": -13.0,
+        "chg_2010_latest_pct": 21.2,
+        "chg_2015_latest_pct": 19.7,
+        "chg_2022_latest_pct": -0.1
+      },
+      {
+        "iso2": "AT",
+        "country": "AT",
+        "year_min": 1986,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 140.1,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 47.2,
+        "chg_2010_latest_pct": 40.1,
+        "chg_2015_latest_pct": 17.4,
+        "chg_2022_latest_pct": -13.3
+      },
+      {
+        "iso2": "DE",
+        "country": "DE",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 126.7,
+        "chg_1970_latest_pct": 3.1,
+        "chg_2000_latest_pct": 7.0,
+        "chg_2010_latest_pct": 26.7,
+        "chg_2015_latest_pct": 16.0,
+        "chg_2022_latest_pct": -16.9
+      },
+      {
+        "iso2": "GB",
+        "country": "GB",
+        "year_min": 1968,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 111.2,
+        "chg_1970_latest_pct": 398.2,
+        "chg_2000_latest_pct": 69.0,
+        "chg_2010_latest_pct": 11.1,
+        "chg_2015_latest_pct": 7.0,
+        "chg_2022_latest_pct": -8.1
+      },
+      {
+        "iso2": "FR",
+        "country": "FR",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 100.1,
+        "chg_1970_latest_pct": 145.7,
+        "chg_2000_latest_pct": 70.2,
+        "chg_2010_latest_pct": 0.1,
+        "chg_2015_latest_pct": 5.5,
+        "chg_2022_latest_pct": -10.4
+      },
+      {
+        "iso2": "SE",
+        "country": "SE",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 130.0,
+        "chg_1970_latest_pct": 163.8,
+        "chg_2000_latest_pct": 132.5,
+        "chg_2010_latest_pct": 30.1,
+        "chg_2015_latest_pct": -0.4,
+        "chg_2022_latest_pct": -15.2
+      },
+      {
+        "iso2": "IT",
+        "country": "IT",
+        "year_min": 1947,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 72.8,
+        "chg_1970_latest_pct": 78.7,
+        "chg_2000_latest_pct": -5.1,
+        "chg_2010_latest_pct": -27.2,
+        "chg_2015_latest_pct": -7.6,
+        "chg_2022_latest_pct": -2.1
+      },
+      {
+        "iso2": "FI",
+        "country": "FI",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 81.4,
+        "chg_1970_latest_pct": 52.4,
+        "chg_2000_latest_pct": 12.1,
+        "chg_2010_latest_pct": -18.6,
+        "chg_2015_latest_pct": -16.9,
+        "chg_2022_latest_pct": -15.7
+      }
+    ],
+    "top5_2015_latest": [
+      {
+        "iso2": "TR",
+        "country": "TR",
+        "year_min": 2010,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 228.3,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": null,
+        "chg_2010_latest_pct": 128.4,
+        "chg_2015_latest_pct": 90.6,
+        "chg_2022_latest_pct": 19.5
+      },
+      {
+        "iso2": "HU",
+        "country": "HU",
+        "year_min": 1992,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 178.4,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 101.4,
+        "chg_2010_latest_pct": 78.4,
+        "chg_2015_latest_pct": 86.2,
+        "chg_2022_latest_pct": -0.8
+      },
+      {
+        "iso2": "PT",
+        "country": "PT",
+        "year_min": 1988,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 162.0,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 34.7,
+        "chg_2010_latest_pct": 62.0,
+        "chg_2015_latest_pct": 86.2,
+        "chg_2022_latest_pct": 10.4
+      },
+      {
+        "iso2": "IS",
+        "country": "IS",
+        "year_min": 1981,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 202.6,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 131.6,
+        "chg_2010_latest_pct": 102.6,
+        "chg_2015_latest_pct": 70.9,
+        "chg_2022_latest_pct": 0.6
+      },
+      {
+        "iso2": "SI",
+        "country": "SI",
+        "year_min": 2007,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 126.4,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": null,
+        "chg_2010_latest_pct": 26.4,
+        "chg_2015_latest_pct": 57.0,
+        "chg_2022_latest_pct": 5.0
+      }
+    ],
+    "bottom5_2015_latest": [
+      {
+        "iso2": "HK",
+        "country": "HK",
+        "year_min": 1980,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 136.5,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 120.4,
+        "chg_2010_latest_pct": 36.5,
+        "chg_2015_latest_pct": -14.7,
+        "chg_2022_latest_pct": -22.2
+      },
+      {
+        "iso2": "FI",
+        "country": "FI",
+        "year_min": 1970,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 81.4,
+        "chg_1970_latest_pct": 52.4,
+        "chg_2000_latest_pct": 12.1,
+        "chg_2010_latest_pct": -18.6,
+        "chg_2015_latest_pct": -16.9,
+        "chg_2022_latest_pct": -15.7
+      },
+      {
+        "iso2": "MA",
+        "country": "MA",
+        "year_min": 2007,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 78.7,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": null,
+        "chg_2010_latest_pct": -21.3,
+        "chg_2015_latest_pct": -17.9,
+        "chg_2022_latest_pct": -6.4
+      },
+      {
+        "iso2": "BR",
+        "country": "BR",
+        "year_min": 2001,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 91.3,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 78.8,
+        "chg_2010_latest_pct": -8.7,
+        "chg_2015_latest_pct": -19.2,
+        "chg_2022_latest_pct": 0.8
+      },
+      {
+        "iso2": "PE",
+        "country": "PE",
+        "year_min": 1998,
+        "year_max": 2024,
+        "real_hpi_latest_2010_100": 108.8,
+        "chg_1970_latest_pct": null,
+        "chg_2000_latest_pct": 31.8,
+        "chg_2010_latest_pct": 8.8,
+        "chg_2015_latest_pct": -23.5,
+        "chg_2022_latest_pct": -6.7
+      }
+    ]
+  },
+  "eu_panel_models": {
+    "eu27_twfe_all": {
+      "real_hpi_g": {
+        "n_obs": 323,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.6563,
+        "r2_within": 0.2538,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -1.3143,
+            "se": 0.4772,
+            "t": -2.75,
+            "p": 0.01305970488544241
+          },
+          "lag1_permits_g": {
+            "beta": 0.0753,
+            "se": 0.0164,
+            "t": 4.6,
+            "p": 0.00022410841115857755
+          },
+          "lag1_pop_g": {
+            "beta": 0.2158,
+            "se": 0.5578,
+            "t": 0.39,
+            "p": 0.7033975032055234
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.2609,
+            "se": 0.1849,
+            "t": 1.41,
+            "p": 0.17538163908524285
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0039,
+            "se": 0.0254,
+            "t": 0.15,
+            "p": 0.8809223171575896
+          },
+          "lag1_real_constr_g": {
+            "beta": 0.2283,
+            "se": 0.1085,
+            "t": 2.1,
+            "p": 0.04976385654159362
+          }
+        }
+      },
+      "real_rent_g": {
+        "n_obs": 359,
+        "n_countries": 20,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.4592,
+        "r2_within": 0.2364,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -0.619,
+            "se": 0.4171,
+            "t": -1.48,
+            "p": 0.15421004787076012
+          },
+          "lag1_permits_g": {
+            "beta": 0.0209,
+            "se": 0.011,
+            "t": 1.9,
+            "p": 0.07225195992916575
+          },
+          "lag1_pop_g": {
+            "beta": 0.5198,
+            "se": 0.2747,
+            "t": 1.89,
+            "p": 0.073746507740288
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.3423,
+            "se": 0.0994,
+            "t": 3.44,
+            "p": 0.002721827475238223
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0032,
+            "se": 0.021,
+            "t": 0.15,
+            "p": 0.8797689306216142
+          },
+          "lag1_real_constr_g": {
+            "beta": 0.3249,
+            "se": 0.143,
+            "t": 2.27,
+            "p": 0.034893777672779826
+          }
+        }
+      },
+      "pr_ratio_g": {
+        "n_obs": 323,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.5152,
+        "r2_within": 0.0587,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": 0.0195,
+            "se": 0.5765,
+            "t": 0.03,
+            "p": 0.9734148351398093
+          },
+          "lag1_permits_g": {
+            "beta": 0.0621,
+            "se": 0.0192,
+            "t": 3.24,
+            "p": 0.004542977564285083
+          },
+          "lag1_pop_g": {
+            "beta": -0.1618,
+            "se": 0.6983,
+            "t": -0.23,
+            "p": 0.8193603803052504
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": -0.0916,
+            "se": 0.2029,
+            "t": -0.45,
+            "p": 0.6571253973652229
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.0189,
+            "se": 0.0356,
+            "t": -0.53,
+            "p": 0.6025907746126211
+          },
+          "lag1_real_constr_g": {
+            "beta": -0.0594,
+            "se": 0.1835,
+            "t": -0.32,
+            "p": 0.7499243583416615
+          }
+        }
+      }
+    },
+    "eu27_twfe_all_std": {
+      "real_hpi_g": {
+        "n_obs": 323,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.6563,
+        "r2_within": 0.2538,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -1.2962,
+            "se": 0.4707,
+            "t": -2.75,
+            "p": 0.013059704885441802
+          },
+          "lag1_permits_g": {
+            "beta": 1.8587,
+            "se": 0.4044,
+            "t": 4.6,
+            "p": 0.00022410841115863206
+          },
+          "lag1_pop_g": {
+            "beta": 0.2098,
+            "se": 0.5423,
+            "t": 0.39,
+            "p": 0.7033975032055212
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.9314,
+            "se": 0.6602,
+            "t": 1.41,
+            "p": 0.17538163908525073
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0819,
+            "se": 0.5389,
+            "t": 0.15,
+            "p": 0.8809223171576754
+          },
+          "lag1_real_constr_g": {
+            "beta": 0.6846,
+            "se": 0.3255,
+            "t": 2.1,
+            "p": 0.049763856541583815
+          }
+        }
+      },
+      "real_rent_g": {
+        "n_obs": 359,
+        "n_countries": 20,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.4592,
+        "r2_within": 0.2364,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -0.7344,
+            "se": 0.4949,
+            "t": -1.48,
+            "p": 0.15421004787076442
+          },
+          "lag1_permits_g": {
+            "beta": 0.518,
+            "se": 0.2721,
+            "t": 1.9,
+            "p": 0.07225195992916221
+          },
+          "lag1_pop_g": {
+            "beta": 0.4884,
+            "se": 0.258,
+            "t": 1.89,
+            "p": 0.07374650774028237
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 1.2846,
+            "se": 0.373,
+            "t": 3.44,
+            "p": 0.0027218274752374362
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0706,
+            "se": 0.4606,
+            "t": 0.15,
+            "p": 0.8797689306216495
+          },
+          "lag1_real_constr_g": {
+            "beta": 0.944,
+            "se": 0.4155,
+            "t": 2.27,
+            "p": 0.034893777672780346
+          }
+        }
+      },
+      "pr_ratio_g": {
+        "n_obs": 323,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.5152,
+        "r2_within": 0.0587,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": 0.0192,
+            "se": 0.5686,
+            "t": 0.03,
+            "p": 0.9734148351398054
+          },
+          "lag1_permits_g": {
+            "beta": 1.5322,
+            "se": 0.4729,
+            "t": 3.24,
+            "p": 0.004542977564285742
+          },
+          "lag1_pop_g": {
+            "beta": -0.1573,
+            "se": 0.6789,
+            "t": -0.23,
+            "p": 0.8193603803052442
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": -0.3269,
+            "se": 0.7244,
+            "t": -0.45,
+            "p": 0.6571253973652065
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.3998,
+            "se": 0.7544,
+            "t": -0.53,
+            "p": 0.6025907746125736
+          },
+          "lag1_real_constr_g": {
+            "beta": -0.1781,
+            "se": 0.5503,
+            "t": -0.32,
+            "p": 0.749924358341688
+          }
+        }
+      }
+    },
+    "eu27_twfe_precovid": {
+      "real_hpi_g": {
+        "n_obs": 216,
+        "n_countries": 18,
+        "year_min": 2007,
+        "year_max": 2019,
+        "r2_total": 0.6728,
+        "r2_within": 0.2654,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -1.3667,
+            "se": 0.3565,
+            "t": -3.83,
+            "p": 0.001329830056186215
+          },
+          "lag1_permits_g": {
+            "beta": 0.0715,
+            "se": 0.0207,
+            "t": 3.45,
+            "p": 0.0030776706818404437
+          },
+          "lag1_pop_g": {
+            "beta": -0.5767,
+            "se": 0.8439,
+            "t": -0.68,
+            "p": 0.5035762552476465
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.046,
+            "se": 0.2562,
+            "t": 0.18,
+            "p": 0.8596690659111162
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.1064,
+            "se": 0.0756,
+            "t": 1.41,
+            "p": 0.17703479248609114
+          },
+          "lag1_real_constr_g": {
+            "beta": 0.2459,
+            "se": 0.168,
+            "t": 1.46,
+            "p": 0.16158680958215435
+          }
+        }
+      },
+      "real_rent_g": {
+        "n_obs": 246,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2019,
+        "r2_total": 0.4285,
+        "r2_within": 0.2677,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -0.4842,
+            "se": 0.4,
+            "t": -1.21,
+            "p": 0.2417660402475911
+          },
+          "lag1_permits_g": {
+            "beta": 0.0249,
+            "se": 0.013,
+            "t": 1.92,
+            "p": 0.0707641534930241
+          },
+          "lag1_pop_g": {
+            "beta": 0.8376,
+            "se": 0.5569,
+            "t": 1.5,
+            "p": 0.1499368947541443
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.3679,
+            "se": 0.0926,
+            "t": 3.97,
+            "p": 0.0008887192004692654
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0297,
+            "se": 0.0493,
+            "t": 0.6,
+            "p": 0.5541548170518462
+          },
+          "lag1_real_constr_g": {
+            "beta": 0.388,
+            "se": 0.2964,
+            "t": 1.31,
+            "p": 0.20701802343975792
+          }
+        }
+      },
+      "pr_ratio_g": {
+        "n_obs": 216,
+        "n_countries": 18,
+        "year_min": 2007,
+        "year_max": 2019,
+        "r2_total": 0.5404,
+        "r2_within": 0.0684,
+        "coefs": {
+          "lag1_d1_lt_yield": {
+            "beta": -0.2086,
+            "se": 0.4423,
+            "t": -0.47,
+            "p": 0.6432326496280544
+          },
+          "lag1_permits_g": {
+            "beta": 0.053,
+            "se": 0.0215,
+            "t": 2.47,
+            "p": 0.02437520336553451
+          },
+          "lag1_pop_g": {
+            "beta": -1.2967,
+            "se": 1.0009,
+            "t": -1.3,
+            "p": 0.212471925644785
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": -0.3275,
+            "se": 0.2721,
+            "t": -1.2,
+            "p": 0.24517130738289056
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0335,
+            "se": 0.1002,
+            "t": 0.33,
+            "p": 0.7422223961598515
+          },
+          "lag1_real_constr_g": {
+            "beta": -0.0436,
+            "se": 0.3511,
+            "t": -0.12,
+            "p": 0.9025475077225844
+          }
+        }
+      }
+    },
+    "eurozone_ecb_twfe_all": {
+      "real_hpi_g": {
+        "n_obs": 316,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.6203,
+        "r2_within": 0.2776,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": -2.4921,
+            "se": 0.8077,
+            "t": -3.09,
+            "p": 0.0063798644566699664
+          },
+          "lag1_real_loans_g": {
+            "beta": -0.0014,
+            "se": 0.0834,
+            "t": -0.02,
+            "p": 0.9867921711496439
+          },
+          "lag1_permits_g": {
+            "beta": 0.0679,
+            "se": 0.0114,
+            "t": 5.93,
+            "p": 1.2931847942769352e-05
+          },
+          "lag1_pop_g": {
+            "beta": 0.7565,
+            "se": 0.7367,
+            "t": 1.03,
+            "p": 0.3180909563705339
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.5225,
+            "se": 0.0827,
+            "t": 6.32,
+            "p": 5.882246176001663e-06
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.0048,
+            "se": 0.0213,
+            "t": -0.22,
+            "p": 0.8246620381443854
+          }
+        }
+      },
+      "real_rent_g": {
+        "n_obs": 339,
+        "n_countries": 20,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.4524,
+        "r2_within": 0.2021,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": 0.559,
+            "se": 0.5961,
+            "t": 0.94,
+            "p": 0.36013820727496615
+          },
+          "lag1_real_loans_g": {
+            "beta": -0.0318,
+            "se": 0.0408,
+            "t": -0.78,
+            "p": 0.4461341202078146
+          },
+          "lag1_permits_g": {
+            "beta": 0.0258,
+            "se": 0.0134,
+            "t": 1.92,
+            "p": 0.06943432988670718
+          },
+          "lag1_pop_g": {
+            "beta": -0.0418,
+            "se": 0.4263,
+            "t": -0.1,
+            "p": 0.9228762366273602
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.5282,
+            "se": 0.1296,
+            "t": 4.08,
+            "p": 0.000644923226166502
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.0012,
+            "se": 0.0193,
+            "t": -0.06,
+            "p": 0.9526380486200237
+          }
+        }
+      },
+      "pr_ratio_g": {
+        "n_obs": 316,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.5228,
+        "r2_within": 0.1162,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": -3.2489,
+            "se": 0.7054,
+            "t": -4.61,
+            "p": 0.00021939692742459072
+          },
+          "lag1_real_loans_g": {
+            "beta": 0.0082,
+            "se": 0.0757,
+            "t": 0.11,
+            "p": 0.9146372292490045
+          },
+          "lag1_permits_g": {
+            "beta": 0.043,
+            "se": 0.02,
+            "t": 2.15,
+            "p": 0.0452318262247986
+          },
+          "lag1_pop_g": {
+            "beta": 0.9561,
+            "se": 0.6156,
+            "t": 1.55,
+            "p": 0.13782332222254132
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": -0.0419,
+            "se": 0.168,
+            "t": -0.25,
+            "p": 0.8059495352657965
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.0191,
+            "se": 0.0249,
+            "t": -0.77,
+            "p": 0.4519441146540555
+          }
+        }
+      }
+    },
+    "eurozone_ecb_twfe_all_std": {
+      "real_hpi_g": {
+        "n_obs": 316,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.6203,
+        "r2_within": 0.2776,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": -1.7211,
+            "se": 0.5578,
+            "t": -3.09,
+            "p": 0.006379864456669517
+          },
+          "lag1_real_loans_g": {
+            "beta": -0.0106,
+            "se": 0.6342,
+            "t": -0.02,
+            "p": 0.9867921711496769
+          },
+          "lag1_permits_g": {
+            "beta": 1.5277,
+            "se": 0.2575,
+            "t": 5.93,
+            "p": 1.2931847942748264e-05
+          },
+          "lag1_pop_g": {
+            "beta": 0.7546,
+            "se": 0.7349,
+            "t": 1.03,
+            "p": 0.31809095637053975
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 1.9129,
+            "se": 0.3026,
+            "t": 6.32,
+            "p": 5.882246175999942e-06
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.1077,
+            "se": 0.4793,
+            "t": -0.22,
+            "p": 0.8246620381442883
+          }
+        }
+      },
+      "real_rent_g": {
+        "n_obs": 339,
+        "n_countries": 20,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.4524,
+        "r2_within": 0.2021,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": 0.3873,
+            "se": 0.4131,
+            "t": 0.94,
+            "p": 0.3601382072749652
+          },
+          "lag1_real_loans_g": {
+            "beta": -0.2579,
+            "se": 0.3315,
+            "t": -0.78,
+            "p": 0.4461341202078195
+          },
+          "lag1_permits_g": {
+            "beta": 0.5809,
+            "se": 0.3019,
+            "t": 1.92,
+            "p": 0.06943432988671669
+          },
+          "lag1_pop_g": {
+            "beta": -0.0404,
+            "se": 0.4122,
+            "t": -0.1,
+            "p": 0.9228762366273727
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 1.9613,
+            "se": 0.4812,
+            "t": 4.08,
+            "p": 0.0006449232261664618
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.0277,
+            "se": 0.4598,
+            "t": -0.06,
+            "p": 0.9526380486200456
+          }
+        }
+      },
+      "pr_ratio_g": {
+        "n_obs": 316,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2025,
+        "r2_total": 0.5228,
+        "r2_within": 0.1162,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": -2.2438,
+            "se": 0.4872,
+            "t": -4.61,
+            "p": 0.00021939692742451485
+          },
+          "lag1_real_loans_g": {
+            "beta": 0.0626,
+            "se": 0.5757,
+            "t": 0.11,
+            "p": 0.914637229248994
+          },
+          "lag1_permits_g": {
+            "beta": 0.9669,
+            "se": 0.4493,
+            "t": 2.15,
+            "p": 0.045231826224777845
+          },
+          "lag1_pop_g": {
+            "beta": 0.9538,
+            "se": 0.6141,
+            "t": 1.55,
+            "p": 0.13782332222253948
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": -0.1533,
+            "se": 0.6151,
+            "t": -0.25,
+            "p": 0.8059495352658081
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.431,
+            "se": 0.5606,
+            "t": -0.77,
+            "p": 0.45194411465400064
+          }
+        }
+      }
+    },
+    "eurozone_ecb_twfe_precovid": {
+      "real_hpi_g": {
+        "n_obs": 203,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2019,
+        "r2_total": 0.6383,
+        "r2_within": 0.2523,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": -1.7476,
+            "se": 0.837,
+            "t": -2.09,
+            "p": 0.05128534599235211
+          },
+          "lag1_real_loans_g": {
+            "beta": 0.0131,
+            "se": 0.0983,
+            "t": 0.13,
+            "p": 0.8953629657757445
+          },
+          "lag1_permits_g": {
+            "beta": 0.0567,
+            "se": 0.0134,
+            "t": 4.22,
+            "p": 0.0005166770803321433
+          },
+          "lag1_pop_g": {
+            "beta": -0.3844,
+            "se": 0.8115,
+            "t": -0.47,
+            "p": 0.6414488736560473
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.5418,
+            "se": 0.2222,
+            "t": 2.44,
+            "p": 0.02532244350208094
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0483,
+            "se": 0.0429,
+            "t": 1.13,
+            "p": 0.27416521317993475
+          }
+        }
+      },
+      "real_rent_g": {
+        "n_obs": 220,
+        "n_countries": 20,
+        "year_min": 2007,
+        "year_max": 2019,
+        "r2_total": 0.4938,
+        "r2_within": 0.288,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": 0.6923,
+            "se": 0.7348,
+            "t": 0.94,
+            "p": 0.357982409470892
+          },
+          "lag1_real_loans_g": {
+            "beta": 0.0072,
+            "se": 0.0425,
+            "t": 0.17,
+            "p": 0.8680061874127223
+          },
+          "lag1_permits_g": {
+            "beta": 0.0195,
+            "se": 0.015,
+            "t": 1.3,
+            "p": 0.20866772324748498
+          },
+          "lag1_pop_g": {
+            "beta": 0.4818,
+            "se": 0.6489,
+            "t": 0.74,
+            "p": 0.46685330630072036
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": 0.8215,
+            "se": 0.177,
+            "t": 4.64,
+            "p": 0.0001782628042694621
+          },
+          "lag1_tour_pc_g": {
+            "beta": 0.0627,
+            "se": 0.0515,
+            "t": 1.22,
+            "p": 0.23845402285902514
+          }
+        }
+      },
+      "pr_ratio_g": {
+        "n_obs": 203,
+        "n_countries": 19,
+        "year_min": 2007,
+        "year_max": 2019,
+        "r2_total": 0.5524,
+        "r2_within": 0.1064,
+        "coefs": {
+          "lag1_d1_mort_rate": {
+            "beta": -2.5243,
+            "se": 0.7224,
+            "t": -3.49,
+            "p": 0.0025905736059921173
+          },
+          "lag1_real_loans_g": {
+            "beta": 0.0025,
+            "se": 0.1,
+            "t": 0.03,
+            "p": 0.9802013967182595
+          },
+          "lag1_permits_g": {
+            "beta": 0.0466,
+            "se": 0.0188,
+            "t": 2.48,
+            "p": 0.023262864039326814
+          },
+          "lag1_pop_g": {
+            "beta": -0.8375,
+            "se": 0.5689,
+            "t": -1.47,
+            "p": 0.15828487296225202
+          },
+          "lag1_rgdp_pc_g": {
+            "beta": -0.3514,
+            "se": 0.2655,
+            "t": -1.32,
+            "p": 0.20220044873403806
+          },
+          "lag1_tour_pc_g": {
+            "beta": -0.0375,
+            "se": 0.0673,
+            "t": -0.56,
+            "p": 0.5844627663768188
+          }
+        }
+      }
+    },
+    "interaction_ea_ratecut_x_scarcity": {
+      "n_obs": 326,
+      "n_countries": 19,
+      "year_min": 2006,
+      "year_max": 2025,
+      "r2_total": 0.614,
+      "r2_within": 0.2661,
+      "coefs": {
+        "rate_cut_100bp": {
+          "beta": 2.5603,
+          "se": 0.7151,
+          "t": 3.58,
+          "p": 0.002138430973113995
+        },
+        "permit_scarcity_z": {
+          "beta": 2.57,
+          "se": 1.0064,
+          "t": 2.55,
+          "p": 0.01994913608585288
+        },
+        "inter_ratecut_x_scarcity": {
+          "beta": -1.1661,
+          "se": 0.5264,
+          "t": -2.22,
+          "p": 0.03989610407010183
+        },
+        "lag1_real_loans_g": {
+          "beta": 0.0887,
+          "se": 0.1113,
+          "t": 0.8,
+          "p": 0.4360639880097014
+        },
+        "lag1_pop_g": {
+          "beta": 1.7264,
+          "se": 0.61,
+          "t": 2.83,
+          "p": 0.011095682943490824
+        },
+        "lag1_rgdp_pc_g": {
+          "beta": 0.6575,
+          "se": 0.109,
+          "t": 6.03,
+          "p": 1.0596794199850865e-05
+        }
+      }
+    },
+    "interaction_ea_loans_x_scarcity": {
+      "n_obs": 326,
+      "n_countries": 19,
+      "year_min": 2006,
+      "year_max": 2025,
+      "r2_total": 0.606,
+      "r2_within": 0.2509,
+      "coefs": {
+        "lag1_real_loans_g": {
+          "beta": 0.0836,
+          "se": 0.1076,
+          "t": 0.78,
+          "p": 0.44718313131208665
+        },
+        "permit_scarcity_z": {
+          "beta": 2.4851,
+          "se": 1.0276,
+          "t": 2.42,
+          "p": 0.026413900394205034
+        },
+        "inter_loans_x_scarcity": {
+          "beta": -0.0339,
+          "se": 0.0636,
+          "t": -0.53,
+          "p": 0.6004450944175853
+        },
+        "rate_cut_100bp": {
+          "beta": 2.6527,
+          "se": 0.7086,
+          "t": 3.74,
+          "p": 0.0014875744241640244
+        },
+        "lag1_pop_g": {
+          "beta": 1.9132,
+          "se": 0.548,
+          "t": 3.49,
+          "p": 0.0026076488231410516
+        },
+        "lag1_rgdp_pc_g": {
+          "beta": 0.6694,
+          "se": 0.099,
+          "t": 6.76,
+          "p": 2.468557144622582e-06
+        }
+      }
+    },
+    "interaction_eu27_yieldcut_x_scarcity": {
+      "n_obs": 466,
+      "n_countries": 26,
+      "year_min": 2006,
+      "year_max": 2025,
+      "r2_total": 0.6108,
+      "r2_within": 0.1845,
+      "coefs": {
+        "yield_cut_100bp": {
+          "beta": 1.7901,
+          "se": 0.4742,
+          "t": 3.78,
+          "p": 0.0008803347427457962
+        },
+        "permit_scarcity_z": {
+          "beta": 1.3469,
+          "se": 0.5928,
+          "t": 2.27,
+          "p": 0.03193693650918369
+        },
+        "inter_yieldcut_x_scarcity": {
+          "beta": -0.3946,
+          "se": 0.3223,
+          "t": -1.22,
+          "p": 0.23225951254268157
+        },
+        "lag1_pop_g": {
+          "beta": 0.6133,
+          "se": 0.675,
+          "t": 0.91,
+          "p": 0.37218793105715464
+        },
+        "lag1_rgdp_pc_g": {
+          "beta": 0.5339,
+          "se": 0.1374,
+          "t": 3.89,
+          "p": 0.0006615947627753632
+        }
+      }
+    }
+  },
+  "eu_2015_2025_cross_section": {
+    "n_eu_countries": 28,
+    "shapley_eu_real_hpi": {
+      "n_countries": 17,
+      "full_r2": 0.5778,
+      "full_adj_r2": 0.3244,
+      "shapley_r2_abs": {
+        "Credit_Rates": 0.0528,
+        "Physical_Supply_Permits": 0.3783,
+        "Demographics_Income": 0.0527,
+        "Tourism_Intensity": 0.007,
+        "Construction_Costs": 0.0869
+      },
+      "shapley_share_of_r2_pct": {
+        "Credit_Rates": 9.1,
+        "Physical_Supply_Permits": 65.5,
+        "Demographics_Income": 9.1,
+        "Tourism_Intensity": 1.2,
+        "Construction_Costs": 15.0
+      },
+      "bivariate_and_ols": {
+        "mean_real_lt_yield_pct": {
+          "pearson_r": -0.072,
+          "pearson_p": 0.7848005764054083,
+          "spearman_rho": -0.11,
+          "spearman_p": 0.6734589975422938,
+          "ols_beta": -9.5139,
+          "ols_p_hc3": 0.35209781799163464
+        },
+        "permits_2015_25_vs_pre_gfc_pct": {
+          "pearson_r": -0.614,
+          "pearson_p": 0.008703816298924924,
+          "spearman_rho": -0.681,
+          "spearman_p": 0.0025966031357252646,
+          "ols_beta": -0.5501,
+          "ols_p_hc3": 0.05986294730907213
+        },
+        "cum_pop_pct": {
+          "pearson_r": -0.048,
+          "pearson_p": 0.8550484711733446,
+          "spearman_rho": -0.086,
+          "spearman_p": 0.7433950261372769,
+          "ols_beta": 1.9248,
+          "ols_p_hc3": 0.6458583922523562
+        },
+        "cum_rgdp_pc_pct": {
+          "pearson_r": 0.258,
+          "pearson_p": 0.31793569790760556,
+          "spearman_rho": 0.397,
+          "spearman_p": 0.11454177561107581,
+          "ols_beta": -0.2196,
+          "ols_p_hc3": 0.8293984406877983
+        },
+        "tour_nights_per_cap": {
+          "pearson_r": -0.019,
+          "pearson_p": 0.9408248080522545,
+          "spearman_rho": 0.056,
+          "spearman_p": 0.8298485835353617,
+          "ols_beta": -1.6604,
+          "ols_p_hc3": 0.7970922081282432
+        },
+        "cum_real_constr_cost_pct": {
+          "pearson_r": 0.278,
+          "pearson_p": 0.28035501262554785,
+          "spearman_rho": 0.367,
+          "spearman_p": 0.14774102013503015,
+          "ols_beta": 0.7914,
+          "ols_p_hc3": 0.2612450304372713
+        }
+      }
+    },
+    "shapley_eu_real_rent": {
+      "n_countries": 17,
+      "full_r2": 0.4035,
+      "full_adj_r2": 0.0456,
+      "shapley_r2_abs": {
+        "Credit_Rates": 0.0265,
+        "Physical_Supply_Permits": 0.0066,
+        "Demographics_Income": 0.2628,
+        "Tourism_Intensity": 0.0808,
+        "Construction_Costs": 0.0268
+      },
+      "shapley_share_of_r2_pct": {
+        "Credit_Rates": 6.6,
+        "Physical_Supply_Permits": 1.6,
+        "Demographics_Income": 65.1,
+        "Tourism_Intensity": 20.0,
+        "Construction_Costs": 6.6
+      },
+      "bivariate_and_ols": {
+        "mean_real_lt_yield_pct": {
+          "pearson_r": 0.144,
+          "pearson_p": 0.5800409088985745,
+          "spearman_rho": 0.23,
+          "spearman_p": 0.3736648667172987,
+          "ols_beta": -2.4517,
+          "ols_p_hc3": 0.43361500441048983
+        },
+        "permits_2015_25_vs_pre_gfc_pct": {
+          "pearson_r": -0.131,
+          "pearson_p": 0.6163063269966667,
+          "spearman_rho": -0.083,
+          "spearman_p": 0.750504450153402,
+          "ols_beta": -0.008,
+          "ols_p_hc3": 0.9438537831150434
+        },
+        "cum_pop_pct": {
+          "pearson_r": 0.375,
+          "pearson_p": 0.13767691640338697,
+          "spearman_rho": 0.265,
+          "spearman_p": 0.3045422200057607,
+          "ols_beta": 0.7807,
+          "ols_p_hc3": 0.5724165537383411
+        },
+        "cum_rgdp_pc_pct": {
+          "pearson_r": 0.449,
+          "pearson_p": 0.07047677346946125,
+          "spearman_rho": 0.532,
+          "spearman_p": 0.027987612204855013,
+          "ols_beta": 0.3725,
+          "ols_p_hc3": 0.3707660473286192
+        },
+        "tour_nights_per_cap": {
+          "pearson_r": 0.391,
+          "pearson_p": 0.12053387362576802,
+          "spearman_rho": 0.277,
+          "spearman_p": 0.2818431625140768,
+          "ols_beta": 0.002,
+          "ols_p_hc3": 0.9994348024233498
+        },
+        "cum_real_constr_cost_pct": {
+          "pearson_r": 0.156,
+          "pearson_p": 0.5507231254667405,
+          "spearman_rho": 0.278,
+          "spearman_p": 0.2793243673778815,
+          "ols_beta": 0.1258,
+          "ols_p_hc3": 0.7423003060208411
+        }
+      }
+    },
+    "shapley_eu_full_n26_real_hpi": {
+      "n_countries": 26,
+      "full_r2": 0.3328,
+      "full_adj_r2": 0.166,
+      "shapley_r2_abs": {
+        "Credit_Rates": 0.0343,
+        "Physical_Supply_Permits": 0.1417,
+        "Demographics_Income": 0.1544,
+        "Tourism_Intensity": 0.0024
+      },
+      "shapley_share_of_r2_pct": {
+        "Credit_Rates": 10.3,
+        "Physical_Supply_Permits": 42.6,
+        "Demographics_Income": 46.4,
+        "Tourism_Intensity": 0.7
+      },
+      "bivariate_and_ols": {
+        "mean_real_lt_yield_pct": {
+          "pearson_r": -0.045,
+          "pearson_p": 0.8262271833453426,
+          "spearman_rho": -0.039,
+          "spearman_p": 0.8513711309126146,
+          "ols_beta": -8.1054,
+          "ols_p_hc3": 0.3043287674928633
+        },
+        "permits_2015_25_vs_pre_gfc_pct": {
+          "pearson_r": -0.409,
+          "pearson_p": 0.03789507580751649,
+          "spearman_rho": -0.466,
+          "spearman_p": 0.01640571524702318,
+          "ols_beta": -0.3055,
+          "ols_p_hc3": 0.0900614781152147
+        },
+        "cum_pop_pct": {
+          "pearson_r": -0.089,
+          "pearson_p": 0.666953996795585,
+          "spearman_rho": -0.142,
+          "spearman_p": 0.4893263613991061,
+          "ols_beta": 0.1943,
+          "ols_p_hc3": 0.7895047660140382
+        },
+        "cum_rgdp_pc_pct": {
+          "pearson_r": 0.41,
+          "pearson_p": 0.03753589768940816,
+          "spearman_rho": 0.536,
+          "spearman_p": 0.004792600082709963,
+          "ols_beta": 0.8454,
+          "ols_p_hc3": 0.06107296434195079
+        },
+        "tour_nights_per_cap": {
+          "pearson_r": 0.044,
+          "pearson_p": 0.8328689012490886,
+          "spearman_rho": 0.042,
+          "spearman_p": 0.8383810584311924,
+          "ols_beta": -0.3715,
+          "ols_p_hc3": 0.7938146210648083
+        }
+      }
+    },
+    "shapley_eu_full_n26_real_rent": {
+      "n_countries": 26,
+      "full_r2": 0.5471,
+      "full_adj_r2": 0.4339,
+      "shapley_r2_abs": {
+        "Credit_Rates": 0.0189,
+        "Physical_Supply_Permits": 0.0106,
+        "Demographics_Income": 0.4917,
+        "Tourism_Intensity": 0.0259
+      },
+      "shapley_share_of_r2_pct": {
+        "Credit_Rates": 3.5,
+        "Physical_Supply_Permits": 1.9,
+        "Demographics_Income": 89.9,
+        "Tourism_Intensity": 4.7
+      },
+      "bivariate_and_ols": {
+        "mean_real_lt_yield_pct": {
+          "pearson_r": 0.191,
+          "pearson_p": 0.34920576706576345,
+          "spearman_rho": 0.334,
+          "spearman_p": 0.09537792896348797,
+          "ols_beta": -1.4394,
+          "ols_p_hc3": 0.449448545243346
+        },
+        "permits_2015_25_vs_pre_gfc_pct": {
+          "pearson_r": -0.167,
+          "pearson_p": 0.41552362114040237,
+          "spearman_rho": -0.079,
+          "spearman_p": 0.7025451576841953,
+          "ols_beta": -0.0046,
+          "ols_p_hc3": 0.9419063803995842
+        },
+        "cum_pop_pct": {
+          "pearson_r": 0.255,
+          "pearson_p": 0.20805621558852916,
+          "spearman_rho": 0.111,
+          "spearman_p": 0.588940668990549,
+          "ols_beta": 0.6794,
+          "ols_p_hc3": 0.016595990377975055
+        },
+        "cum_rgdp_pc_pct": {
+          "pearson_r": 0.635,
+          "pearson_p": 0.0004912398545906875,
+          "spearman_rho": 0.631,
+          "spearman_p": 0.0005411425256025757,
+          "ols_beta": 0.6622,
+          "ols_p_hc3": 3.592422328320698e-05
+        },
+        "tour_nights_per_cap": {
+          "pearson_r": 0.234,
+          "pearson_p": 0.25013546954947186,
+          "spearman_rho": 0.181,
+          "spearman_p": 0.3766149064336453,
+          "ols_beta": -0.2659,
+          "ols_p_hc3": 0.6610787045343738
+        }
+      }
+    },
+    "shapley_eurozone_real_hpi": {
+      "n_countries": 19,
+      "full_r2": 0.2829,
+      "full_adj_r2": 0.0072,
+      "shapley_r2_abs": {
+        "ECB_Mortgage_Credit": 0.02,
+        "Physical_Supply_Permits": 0.095,
+        "Demographics_Income": 0.1565,
+        "Tourism_Intensity": 0.0115
+      },
+      "shapley_share_of_r2_pct": {
+        "ECB_Mortgage_Credit": 7.1,
+        "Physical_Supply_Permits": 33.6,
+        "Demographics_Income": 55.3,
+        "Tourism_Intensity": 4.0
+      },
+      "bivariate_and_ols": {
+        "cum_real_housing_loans_pct": {
+          "pearson_r": 0.058,
+          "pearson_p": 0.8134439297717302,
+          "spearman_rho": 0.092,
+          "spearman_p": 0.707522362183538,
+          "ols_beta": 0.183,
+          "ols_p_hc3": 0.6329443752691448
+        },
+        "permits_2015_25_vs_pre_gfc_pct": {
+          "pearson_r": -0.356,
+          "pearson_p": 0.13418447276162976,
+          "spearman_rho": -0.362,
+          "spearman_p": 0.12825528640977735,
+          "ols_beta": -0.2402,
+          "ols_p_hc3": 0.45716207591107927
+        },
+        "cum_pop_pct": {
+          "pearson_r": 0.061,
+          "pearson_p": 0.8034754125267706,
+          "spearman_rho": 0.039,
+          "spearman_p": 0.8753438786249873,
+          "ols_beta": 0.1975,
+          "ols_p_hc3": 0.8611353053410399
+        },
+        "cum_rgdp_pc_pct": {
+          "pearson_r": 0.467,
+          "pearson_p": 0.04377014085675333,
+          "spearman_rho": 0.614,
+          "spearman_p": 0.005161852692152184,
+          "ols_beta": 0.657,
+          "ols_p_hc3": 0.2680914564932493
+        },
+        "tour_nights_per_cap": {
+          "pearson_r": 0.135,
+          "pearson_p": 0.5813006850632076,
+          "spearman_rho": 0.165,
+          "spearman_p": 0.49988058994796,
+          "ols_beta": -0.4498,
+          "ols_p_hc3": 0.8163553380836791
+        }
+      }
+    },
+    "shapley_eurozone_real_rent": {
+      "n_countries": 19,
+      "full_r2": 0.5855,
+      "full_adj_r2": 0.4261,
+      "shapley_r2_abs": {
+        "ECB_Mortgage_Credit": 0.032,
+        "Physical_Supply_Permits": 0.0214,
+        "Demographics_Income": 0.4817,
+        "Tourism_Intensity": 0.0504
+      },
+      "shapley_share_of_r2_pct": {
+        "ECB_Mortgage_Credit": 5.5,
+        "Physical_Supply_Permits": 3.7,
+        "Demographics_Income": 82.3,
+        "Tourism_Intensity": 8.6
+      },
+      "bivariate_and_ols": {
+        "cum_real_housing_loans_pct": {
+          "pearson_r": 0.198,
+          "pearson_p": 0.4154819734536517,
+          "spearman_rho": 0.111,
+          "spearman_p": 0.6496500455541045,
+          "ols_beta": 0.0455,
+          "ols_p_hc3": 0.8084830970841943
+        },
+        "permits_2015_25_vs_pre_gfc_pct": {
+          "pearson_r": -0.155,
+          "pearson_p": 0.5272493130370157,
+          "spearman_rho": -0.054,
+          "spearman_p": 0.8276973707670302,
+          "ols_beta": 0.0265,
+          "ols_p_hc3": 0.8416931060838652
+        },
+        "cum_pop_pct": {
+          "pearson_r": 0.381,
+          "pearson_p": 0.10736835694195887,
+          "spearman_rho": 0.375,
+          "spearman_p": 0.11319758006806786,
+          "ols_beta": 0.6103,
+          "ols_p_hc3": 0.15939817160145864
+        },
+        "cum_rgdp_pc_pct": {
+          "pearson_r": 0.664,
+          "pearson_p": 0.0019301221412219279,
+          "spearman_rho": 0.584,
+          "spearman_p": 0.008624534642976706,
+          "ols_beta": 0.6881,
+          "ols_p_hc3": 0.026613432302572848
+        },
+        "tour_nights_per_cap": {
+          "pearson_r": 0.301,
+          "pearson_p": 0.2102253085567725,
+          "spearman_rho": 0.437,
+          "spearman_p": 0.06146904161184654,
+          "ols_beta": -0.425,
+          "ols_p_hc3": 0.6261715240679391
+        }
+      }
+    },
+    "post_gfc_confound_audit": {
+      "n_countries": 23,
+      "corr_2008_15_bust_vs_permits_r": 0.767,
+      "corr_2008_15_bust_vs_permits_p": 1.972753188314826e-05,
+      "corr_2008_15_bust_vs_2015_25_rebound_r": -0.563,
+      "corr_2008_15_bust_vs_2015_25_rebound_p": 0.0051671520331316445,
+      "ols_permits_controlling_bust_beta": -0.2693,
+      "ols_permits_controlling_bust_p_hc3": 0.3861200382881955,
+      "ols_bust_beta": -0.5239,
+      "ols_bust_p_hc3": 0.1739475464465775,
+      "full_cycle_2008_25_vs_permits_r": 0.176,
+      "full_cycle_2008_25_vs_permits_p": 0.42149185489277446,
+      "full_cycle_2008_25_vs_permits_rho": 0.248,
+      "full_cycle_2008_25_vs_permits_rho_p": 0.25359075389738345
+    },
+    "hiking_cycle_2022_25_permit_resilience": {
+      "n_european_countries_bis_2022_24": 27,
+      "bis_2022_24_pearson_r": -0.545,
+      "bis_2022_24_pearson_p": 0.003314762073125095,
+      "bis_2022_24_spearman_rho": -0.511,
+      "bis_2022_24_spearman_p": 0.006406670369144549,
+      "n_european_countries_eurostat_2022_25": 27,
+      "eurostat_2022_25_pearson_r": -0.591,
+      "eurostat_2022_25_pearson_p": 0.0011648739413878796,
+      "eurostat_2022_25_spearman_rho": -0.61,
+      "eurostat_2022_25_spearman_p": 0.0007347256559509088,
+      "note": "27 European economies (26 EU + Norway, excl. Greece which lacks Eurostat prc_hpi_a); BIS annual ends 2024."
+    },
+    "policy_models_scorecard": [
+      {
+        "geo": "PT",
+        "country": "Portugal",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 111.4,
+        "cum_real_rent_pct": 9.2,
+        "cum_pr_div_pct": 102.1,
+        "real_hpi_2008_15_pct": -13.7,
+        "real_hpi_2008_25_pct": 82.4,
+        "eurostat_real_hpi_2022_25_pct": 25.6,
+        "cum_pop_pct": 9.54,
+        "cum_rgdp_pc_pct": 19.7,
+        "cum_permits_pct": 374.7,
+        "permits_2015_25_vs_pre_gfc_pct": -62.0,
+        "mean_real_lt_yield_pct": 0.07,
+        "mean_ecb_mort_rate_pct": 2.09,
+        "cum_real_housing_loans_pct": -8.2,
+        "tour_nights_per_cap": 6.5,
+        "cum_tour_pc_pct": 37.5,
+        "cum_real_constr_cost_pct": 17.6,
+        "housing_overburden_latest_pct": 6.3
+      },
+      {
+        "geo": "IE",
+        "country": "Ireland",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 61.8,
+        "cum_real_rent_pct": 42.4,
+        "cum_pr_div_pct": 19.4,
+        "real_hpi_2008_15_pct": -34.3,
+        "real_hpi_2008_25_pct": 6.2,
+        "eurostat_real_hpi_2022_25_pct": 10.5,
+        "cum_pop_pct": 16.3,
+        "cum_rgdp_pc_pct": 57.8,
+        "cum_permits_pct": 168.6,
+        "permits_2015_25_vs_pre_gfc_pct": -62.0,
+        "mean_real_lt_yield_pct": -0.51,
+        "mean_ecb_mort_rate_pct": 3.24,
+        "cum_real_housing_loans_pct": 0.1,
+        "tour_nights_per_cap": 6.29,
+        "cum_tour_pc_pct": 22.6,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 5.3
+      },
+      {
+        "geo": "NL",
+        "country": "Netherlands",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 58.4,
+        "cum_real_rent_pct": -4.9,
+        "cum_pr_div_pct": 63.2,
+        "real_hpi_2008_15_pct": -23.9,
+        "real_hpi_2008_25_pct": 20.5,
+        "eurostat_real_hpi_2022_25_pct": 4.1,
+        "cum_pop_pct": 6.76,
+        "cum_rgdp_pc_pct": 12.9,
+        "cum_permits_pct": 8.9,
+        "permits_2015_25_vs_pre_gfc_pct": -31.4,
+        "mean_real_lt_yield_pct": -1.81,
+        "mean_ecb_mort_rate_pct": 2.7,
+        "cum_real_housing_loans_pct": 11.3,
+        "tour_nights_per_cap": 6.84,
+        "cum_tour_pc_pct": 32.3,
+        "cum_real_constr_cost_pct": 5.6,
+        "housing_overburden_latest_pct": 6.5
+      },
+      {
+        "geo": "ES",
+        "country": "Spain",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 42.6,
+        "cum_real_rent_pct": -10.3,
+        "cum_pr_div_pct": 52.9,
+        "real_hpi_2008_15_pct": -37.0,
+        "real_hpi_2008_25_pct": -10.1,
+        "eurostat_real_hpi_2022_25_pct": 16.5,
+        "cum_pop_pct": 5.82,
+        "cum_rgdp_pc_pct": 14.3,
+        "cum_permits_pct": 454.8,
+        "permits_2015_25_vs_pre_gfc_pct": -82.4,
+        "mean_real_lt_yield_pct": -0.32,
+        "mean_ecb_mort_rate_pct": 2.29,
+        "cum_real_housing_loans_pct": -26.5,
+        "tour_nights_per_cap": 8.91,
+        "cum_tour_pc_pct": 14.2,
+        "cum_real_constr_cost_pct": 5.5,
+        "housing_overburden_latest_pct": 7.2
+      },
+      {
+        "geo": "AT",
+        "country": "Austria",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 20.2,
+        "cum_real_rent_pct": 5.9,
+        "cum_pr_div_pct": 14.3,
+        "real_hpi_2008_15_pct": null,
+        "real_hpi_2008_25_pct": null,
+        "eurostat_real_hpi_2022_25_pct": -13.6,
+        "cum_pop_pct": 7.13,
+        "cum_rgdp_pc_pct": 5.5,
+        "cum_permits_pct": -39.5,
+        "permits_2015_25_vs_pre_gfc_pct": 43.7,
+        "mean_real_lt_yield_pct": -1.91,
+        "mean_ecb_mort_rate_pct": 2.26,
+        "cum_real_housing_loans_pct": 2.5,
+        "tour_nights_per_cap": 12.85,
+        "cum_tour_pc_pct": 8.5,
+        "cum_real_constr_cost_pct": 2.5,
+        "housing_overburden_latest_pct": 6.1
+      },
+      {
+        "geo": "DE",
+        "country": "Germany",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 15.8,
+        "cum_real_rent_pct": -10.6,
+        "cum_pr_div_pct": 26.4,
+        "real_hpi_2008_15_pct": 11.1,
+        "real_hpi_2008_25_pct": 28.6,
+        "eurostat_real_hpi_2022_25_pct": -16.3,
+        "cum_pop_pct": 2.93,
+        "cum_rgdp_pc_pct": 5.8,
+        "cum_permits_pct": -26.6,
+        "permits_2015_25_vs_pre_gfc_pct": 44.7,
+        "mean_real_lt_yield_pct": -1.79,
+        "mean_ecb_mort_rate_pct": 2.31,
+        "cum_real_housing_loans_pct": 14.9,
+        "tour_nights_per_cap": 4.68,
+        "cum_tour_pc_pct": 13.1,
+        "cum_real_constr_cost_pct": 11.4,
+        "housing_overburden_latest_pct": 11.2
+      },
+      {
+        "geo": "FR",
+        "country": "France",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 2.3,
+        "cum_real_rent_pct": -11.8,
+        "cum_pr_div_pct": 14.1,
+        "real_hpi_2008_15_pct": -9.0,
+        "real_hpi_2008_25_pct": -7.0,
+        "eurostat_real_hpi_2022_25_pct": -11.5,
+        "cum_pop_pct": 3.65,
+        "cum_rgdp_pc_pct": 8.4,
+        "cum_permits_pct": -13.7,
+        "permits_2015_25_vs_pre_gfc_pct": -25.7,
+        "mean_real_lt_yield_pct": -0.73,
+        "mean_ecb_mort_rate_pct": 2.0,
+        "cum_real_housing_loans_pct": 16.7,
+        "tour_nights_per_cap": 6.13,
+        "cum_tour_pc_pct": 8.0,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 6.4
+      },
+      {
+        "geo": "SE",
+        "country": "Sweden",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 0.8,
+        "cum_real_rent_pct": -5.2,
+        "cum_pr_div_pct": 6.0,
+        "real_hpi_2008_15_pct": 39.7,
+        "real_hpi_2008_25_pct": 40.8,
+        "eurostat_real_hpi_2022_25_pct": -13.6,
+        "cum_pop_pct": 8.62,
+        "cum_rgdp_pc_pct": 7.8,
+        "cum_permits_pct": -38.5,
+        "permits_2015_25_vs_pre_gfc_pct": 58.2,
+        "mean_real_lt_yield_pct": -1.56,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 5.69,
+        "cum_tour_pc_pct": 6.5,
+        "cum_real_constr_cost_pct": 9.5,
+        "housing_overburden_latest_pct": 10.8
+      },
+      {
+        "geo": "IT",
+        "country": "Italy",
+        "year_end": 2025,
+        "cum_real_hpi_pct": -6.5,
+        "cum_real_rent_pct": -9.4,
+        "cum_pr_div_pct": 2.9,
+        "real_hpi_2008_15_pct": null,
+        "real_hpi_2008_25_pct": null,
+        "eurostat_real_hpi_2022_25_pct": -0.1,
+        "cum_pop_pct": -2.24,
+        "cum_rgdp_pc_pct": 15.1,
+        "cum_permits_pct": 20.9,
+        "permits_2015_25_vs_pre_gfc_pct": -78.5,
+        "mean_real_lt_yield_pct": 0.43,
+        "mean_ecb_mort_rate_pct": 2.39,
+        "cum_real_housing_loans_pct": -2.1,
+        "tour_nights_per_cap": 6.78,
+        "cum_tour_pc_pct": 21.3,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 5.0
+      },
+      {
+        "geo": "FI",
+        "country": "Finland",
+        "year_end": 2025,
+        "cum_real_hpi_pct": -18.8,
+        "cum_real_rent_pct": -3.0,
+        "cum_pr_div_pct": -15.9,
+        "real_hpi_2008_15_pct": 1.0,
+        "real_hpi_2008_25_pct": -18.1,
+        "eurostat_real_hpi_2022_25_pct": -17.2,
+        "cum_pop_pct": 3.0,
+        "cum_rgdp_pc_pct": 6.7,
+        "cum_permits_pct": -52.4,
+        "permits_2015_25_vs_pre_gfc_pct": 8.0,
+        "mean_real_lt_yield_pct": -0.65,
+        "mean_ecb_mort_rate_pct": 1.75,
+        "cum_real_housing_loans_pct": -5.3,
+        "tour_nights_per_cap": 3.77,
+        "cum_tour_pc_pct": 12.2,
+        "cum_real_constr_cost_pct": 0.1,
+        "housing_overburden_latest_pct": 4.7
+      }
+    ],
+    "full_cross_section": [
+      {
+        "geo": "PT",
+        "country": "Portugal",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 111.4,
+        "cum_real_rent_pct": 9.2,
+        "cum_pr_div_pct": 102.1,
+        "real_hpi_2008_15_pct": -13.7,
+        "real_hpi_2008_25_pct": 82.4,
+        "eurostat_real_hpi_2022_25_pct": 25.6,
+        "cum_pop_pct": 9.54,
+        "cum_rgdp_pc_pct": 19.7,
+        "cum_permits_pct": 374.7,
+        "permits_2015_25_vs_pre_gfc_pct": -62.0,
+        "mean_real_lt_yield_pct": 0.07,
+        "mean_ecb_mort_rate_pct": 2.09,
+        "cum_real_housing_loans_pct": -8.2,
+        "tour_nights_per_cap": 6.5,
+        "cum_tour_pc_pct": 37.5,
+        "cum_real_constr_cost_pct": 17.6,
+        "housing_overburden_latest_pct": 6.3
+      },
+      {
+        "geo": "HU",
+        "country": "Hungary",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 110.7,
+        "cum_real_rent_pct": 18.1,
+        "cum_pr_div_pct": 92.7,
+        "real_hpi_2008_15_pct": -18.9,
+        "real_hpi_2008_25_pct": 70.9,
+        "eurostat_real_hpi_2022_25_pct": 13.6,
+        "cum_pop_pct": -2.82,
+        "cum_rgdp_pc_pct": 31.0,
+        "cum_permits_pct": 130.6,
+        "permits_2015_25_vs_pre_gfc_pct": -36.3,
+        "mean_real_lt_yield_pct": -0.6,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 2.93,
+        "cum_tour_pc_pct": 18.3,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 5.3
+      },
+      {
+        "geo": "IS",
+        "country": "Iceland",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 99.0,
+        "cum_real_rent_pct": 32.9,
+        "cum_pr_div_pct": 66.1,
+        "real_hpi_2008_15_pct": -16.5,
+        "real_hpi_2008_25_pct": 66.2,
+        "eurostat_real_hpi_2022_25_pct": 4.6,
+        "cum_pop_pct": 18.34,
+        "cum_rgdp_pc_pct": 9.1,
+        "cum_permits_pct": null,
+        "permits_2015_25_vs_pre_gfc_pct": null,
+        "mean_real_lt_yield_pct": null,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 20.26,
+        "cum_tour_pc_pct": null,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 13.1
+      },
+      {
+        "geo": "BG",
+        "country": "Bulgaria",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 74.9,
+        "cum_real_rent_pct": 4.3,
+        "cum_pr_div_pct": 70.6,
+        "real_hpi_2008_15_pct": -38.1,
+        "real_hpi_2008_25_pct": 8.2,
+        "eurostat_real_hpi_2022_25_pct": 27.1,
+        "cum_pop_pct": -8.43,
+        "cum_rgdp_pc_pct": 41.4,
+        "cum_permits_pct": 188.4,
+        "permits_2015_25_vs_pre_gfc_pct": -30.1,
+        "mean_real_lt_yield_pct": -1.19,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 3.61,
+        "cum_tour_pc_pct": 40.9,
+        "cum_real_constr_cost_pct": 86.7,
+        "housing_overburden_latest_pct": 6.9
+      },
+      {
+        "geo": "LT",
+        "country": "Lithuania",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 65.5,
+        "cum_real_rent_pct": 17.6,
+        "cum_pr_div_pct": 47.8,
+        "real_hpi_2008_15_pct": -32.4,
+        "real_hpi_2008_25_pct": 11.8,
+        "eurostat_real_hpi_2022_25_pct": 16.7,
+        "cum_pop_pct": -1.23,
+        "cum_rgdp_pc_pct": 39.4,
+        "cum_permits_pct": 16.5,
+        "permits_2015_25_vs_pre_gfc_pct": -3.5,
+        "mean_real_lt_yield_pct": -2.81,
+        "mean_ecb_mort_rate_pct": 2.93,
+        "cum_real_housing_loans_pct": 57.3,
+        "tour_nights_per_cap": 2.65,
+        "cum_tour_pc_pct": 33.1,
+        "cum_real_constr_cost_pct": 11.2,
+        "housing_overburden_latest_pct": 5.7
+      },
+      {
+        "geo": "HR",
+        "country": "Croatia",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 64.8,
+        "cum_real_rent_pct": 6.3,
+        "cum_pr_div_pct": 58.5,
+        "real_hpi_2008_15_pct": -28.0,
+        "real_hpi_2008_25_pct": 18.7,
+        "eurostat_real_hpi_2022_25_pct": 19.7,
+        "cum_pop_pct": -7.33,
+        "cum_rgdp_pc_pct": 51.6,
+        "cum_permits_pct": 216.4,
+        "permits_2015_25_vs_pre_gfc_pct": -38.3,
+        "mean_real_lt_yield_pct": -0.41,
+        "mean_ecb_mort_rate_pct": 3.5,
+        "cum_real_housing_loans_pct": 27.2,
+        "tour_nights_per_cap": 20.61,
+        "cum_tour_pc_pct": 42.1,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 3.2
+      },
+      {
+        "geo": "SI",
+        "country": "Slovenia",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 64.0,
+        "cum_real_rent_pct": 32.7,
+        "cum_pr_div_pct": 31.3,
+        "real_hpi_2008_15_pct": -29.5,
+        "real_hpi_2008_25_pct": 15.7,
+        "eurostat_real_hpi_2022_25_pct": 10.4,
+        "cum_pop_pct": 3.3,
+        "cum_rgdp_pc_pct": 28.6,
+        "cum_permits_pct": 62.9,
+        "permits_2015_25_vs_pre_gfc_pct": -53.4,
+        "mean_real_lt_yield_pct": -0.87,
+        "mean_ecb_mort_rate_pct": 2.63,
+        "cum_real_housing_loans_pct": 29.1,
+        "tour_nights_per_cap": 6.49,
+        "cum_tour_pc_pct": 59.9,
+        "cum_real_constr_cost_pct": 24.7,
+        "housing_overburden_latest_pct": 3.5
+      },
+      {
+        "geo": "IE",
+        "country": "Ireland",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 61.8,
+        "cum_real_rent_pct": 42.4,
+        "cum_pr_div_pct": 19.4,
+        "real_hpi_2008_15_pct": -34.3,
+        "real_hpi_2008_25_pct": 6.2,
+        "eurostat_real_hpi_2022_25_pct": 10.5,
+        "cum_pop_pct": 16.3,
+        "cum_rgdp_pc_pct": 57.8,
+        "cum_permits_pct": 168.6,
+        "permits_2015_25_vs_pre_gfc_pct": -62.0,
+        "mean_real_lt_yield_pct": -0.51,
+        "mean_ecb_mort_rate_pct": 3.24,
+        "cum_real_housing_loans_pct": 0.1,
+        "tour_nights_per_cap": 6.29,
+        "cum_tour_pc_pct": 22.6,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 5.3
+      },
+      {
+        "geo": "NL",
+        "country": "Netherlands",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 58.4,
+        "cum_real_rent_pct": -4.9,
+        "cum_pr_div_pct": 63.2,
+        "real_hpi_2008_15_pct": -23.9,
+        "real_hpi_2008_25_pct": 20.5,
+        "eurostat_real_hpi_2022_25_pct": 4.1,
+        "cum_pop_pct": 6.76,
+        "cum_rgdp_pc_pct": 12.9,
+        "cum_permits_pct": 8.9,
+        "permits_2015_25_vs_pre_gfc_pct": -31.4,
+        "mean_real_lt_yield_pct": -1.81,
+        "mean_ecb_mort_rate_pct": 2.7,
+        "cum_real_housing_loans_pct": 11.3,
+        "tour_nights_per_cap": 6.84,
+        "cum_tour_pc_pct": 32.3,
+        "cum_real_constr_cost_pct": 5.6,
+        "housing_overburden_latest_pct": 6.5
+      },
+      {
+        "geo": "CZ",
+        "country": "Czechia",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 57.9,
+        "cum_real_rent_pct": -4.6,
+        "cum_pr_div_pct": 62.5,
+        "real_hpi_2008_15_pct": -9.7,
+        "real_hpi_2008_25_pct": 42.6,
+        "eurostat_real_hpi_2022_25_pct": -3.1,
+        "cum_pop_pct": 3.52,
+        "cum_rgdp_pc_pct": 16.8,
+        "cum_permits_pct": 39.7,
+        "permits_2015_25_vs_pre_gfc_pct": -17.0,
+        "mean_real_lt_yield_pct": -1.7,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 4.67,
+        "cum_tour_pc_pct": 17.5,
+        "cum_real_constr_cost_pct": 3.8,
+        "housing_overburden_latest_pct": 8.2
+      },
+      {
+        "geo": "ES",
+        "country": "Spain",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 42.6,
+        "cum_real_rent_pct": -10.3,
+        "cum_pr_div_pct": 52.9,
+        "real_hpi_2008_15_pct": -37.0,
+        "real_hpi_2008_25_pct": -10.1,
+        "eurostat_real_hpi_2022_25_pct": 16.5,
+        "cum_pop_pct": 5.82,
+        "cum_rgdp_pc_pct": 14.3,
+        "cum_permits_pct": 454.8,
+        "permits_2015_25_vs_pre_gfc_pct": -82.4,
+        "mean_real_lt_yield_pct": -0.32,
+        "mean_ecb_mort_rate_pct": 2.29,
+        "cum_real_housing_loans_pct": -26.5,
+        "tour_nights_per_cap": 8.91,
+        "cum_tour_pc_pct": 14.2,
+        "cum_real_constr_cost_pct": 5.5,
+        "housing_overburden_latest_pct": 7.2
+      },
+      {
+        "geo": "LV",
+        "country": "Latvia",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 41.9,
+        "cum_real_rent_pct": -15.3,
+        "cum_pr_div_pct": 57.2,
+        "real_hpi_2008_15_pct": -36.7,
+        "real_hpi_2008_25_pct": -10.2,
+        "eurostat_real_hpi_2022_25_pct": 1.4,
+        "cum_pop_pct": -6.32,
+        "cum_rgdp_pc_pct": 26.9,
+        "cum_permits_pct": 200.2,
+        "permits_2015_25_vs_pre_gfc_pct": -63.6,
+        "mean_real_lt_yield_pct": -2.29,
+        "mean_ecb_mort_rate_pct": 3.37,
+        "cum_real_housing_loans_pct": -18.5,
+        "tour_nights_per_cap": 2.26,
+        "cum_tour_pc_pct": 20.7,
+        "cum_real_constr_cost_pct": 15.6,
+        "housing_overburden_latest_pct": 5.7
+      },
+      {
+        "geo": "PL",
+        "country": "Poland",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 41.1,
+        "cum_real_rent_pct": 13.0,
+        "cum_pr_div_pct": 28.0,
+        "real_hpi_2008_15_pct": null,
+        "real_hpi_2008_25_pct": null,
+        "eurostat_real_hpi_2022_25_pct": 10.5,
+        "cum_pop_pct": -3.97,
+        "cum_rgdp_pc_pct": 45.0,
+        "cum_permits_pct": 43.8,
+        "permits_2015_25_vs_pre_gfc_pct": 40.1,
+        "mean_real_lt_yield_pct": -0.11,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 2.23,
+        "cum_tour_pc_pct": 42.3,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 4.1
+      },
+      {
+        "geo": "MT",
+        "country": "Malta",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 37.8,
+        "cum_real_rent_pct": 21.6,
+        "cum_pr_div_pct": 16.2,
+        "real_hpi_2008_15_pct": -6.2,
+        "real_hpi_2008_25_pct": 29.3,
+        "eurostat_real_hpi_2022_25_pct": 8.5,
+        "cum_pop_pct": 30.87,
+        "cum_rgdp_pc_pct": 34.7,
+        "cum_permits_pct": 212.1,
+        "permits_2015_25_vs_pre_gfc_pct": -3.4,
+        "mean_real_lt_yield_pct": -0.42,
+        "mean_ecb_mort_rate_pct": 2.32,
+        "cum_real_housing_loans_pct": 87.0,
+        "tour_nights_per_cap": 17.55,
+        "cum_tour_pc_pct": -1.1,
+        "cum_real_constr_cost_pct": 15.6,
+        "housing_overburden_latest_pct": 6.0
+      },
+      {
+        "geo": "SK",
+        "country": "Slovakia",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 36.8,
+        "cum_real_rent_pct": -14.5,
+        "cum_pr_div_pct": 51.4,
+        "real_hpi_2008_15_pct": -21.9,
+        "real_hpi_2008_25_pct": 6.9,
+        "eurostat_real_hpi_2022_25_pct": -2.4,
+        "cum_pop_pct": -0.04,
+        "cum_rgdp_pc_pct": 22.1,
+        "cum_permits_pct": -29.1,
+        "permits_2015_25_vs_pre_gfc_pct": -4.9,
+        "mean_real_lt_yield_pct": -2.15,
+        "mean_ecb_mort_rate_pct": 2.28,
+        "cum_real_housing_loans_pct": 48.8,
+        "tour_nights_per_cap": 2.47,
+        "cum_tour_pc_pct": 20.4,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 3.5
+      },
+      {
+        "geo": "EE",
+        "country": "Estonia",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 35.8,
+        "cum_real_rent_pct": 1.7,
+        "cum_pr_div_pct": 34.1,
+        "real_hpi_2008_15_pct": -11.3,
+        "real_hpi_2008_25_pct": 20.5,
+        "eurostat_real_hpi_2022_25_pct": -0.4,
+        "cum_pop_pct": 4.32,
+        "cum_rgdp_pc_pct": 17.0,
+        "cum_permits_pct": 19.8,
+        "permits_2015_25_vs_pre_gfc_pct": -23.9,
+        "mean_real_lt_yield_pct": -4.25,
+        "mean_ecb_mort_rate_pct": 3.12,
+        "cum_real_housing_loans_pct": 29.1,
+        "tour_nights_per_cap": 4.46,
+        "cum_tour_pc_pct": 9.8,
+        "cum_real_constr_cost_pct": -9.4,
+        "housing_overburden_latest_pct": 8.8
+      },
+      {
+        "geo": "LU",
+        "country": "Luxembourg",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 29.1,
+        "cum_real_rent_pct": -10.5,
+        "cum_pr_div_pct": 39.5,
+        "real_hpi_2008_15_pct": 15.6,
+        "real_hpi_2008_25_pct": 49.3,
+        "eurostat_real_hpi_2022_25_pct": -18.8,
+        "cum_pop_pct": 21.14,
+        "cum_rgdp_pc_pct": 0.3,
+        "cum_permits_pct": -17.9,
+        "permits_2015_25_vs_pre_gfc_pct": 7.4,
+        "mean_real_lt_yield_pct": -1.23,
+        "mean_ecb_mort_rate_pct": 2.25,
+        "cum_real_housing_loans_pct": 33.9,
+        "tour_nights_per_cap": 4.96,
+        "cum_tour_pc_pct": -3.6,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 8.1
+      },
+      {
+        "geo": "CY",
+        "country": "Cyprus",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 27.8,
+        "cum_real_rent_pct": 9.4,
+        "cum_pr_div_pct": 18.4,
+        "real_hpi_2008_15_pct": -27.8,
+        "real_hpi_2008_25_pct": -7.7,
+        "eurostat_real_hpi_2022_25_pct": 14.3,
+        "cum_pop_pct": 14.19,
+        "cum_rgdp_pc_pct": 53.6,
+        "cum_permits_pct": 406.2,
+        "permits_2015_25_vs_pre_gfc_pct": -55.5,
+        "mean_real_lt_yield_pct": 1.21,
+        "mean_ecb_mort_rate_pct": 2.99,
+        "cum_real_housing_loans_pct": -37.1,
+        "tour_nights_per_cap": 16.04,
+        "cum_tour_pc_pct": 19.3,
+        "cum_real_constr_cost_pct": 10.8,
+        "housing_overburden_latest_pct": 2.4
+      },
+      {
+        "geo": "DK",
+        "country": "Denmark",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 26.0,
+        "cum_real_rent_pct": -3.1,
+        "cum_pr_div_pct": 29.1,
+        "real_hpi_2008_15_pct": -8.9,
+        "real_hpi_2008_25_pct": 14.7,
+        "eurostat_real_hpi_2022_25_pct": 0.5,
+        "cum_pop_pct": 5.88,
+        "cum_rgdp_pc_pct": 18.8,
+        "cum_permits_pct": -6.4,
+        "permits_2015_25_vs_pre_gfc_pct": 15.9,
+        "mean_real_lt_yield_pct": -0.85,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 5.81,
+        "cum_tour_pc_pct": 22.7,
+        "cum_real_constr_cost_pct": 7.8,
+        "housing_overburden_latest_pct": 14.7
+      },
+      {
+        "geo": "AT",
+        "country": "Austria",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 20.2,
+        "cum_real_rent_pct": 5.9,
+        "cum_pr_div_pct": 14.3,
+        "real_hpi_2008_15_pct": null,
+        "real_hpi_2008_25_pct": null,
+        "eurostat_real_hpi_2022_25_pct": -13.6,
+        "cum_pop_pct": 7.13,
+        "cum_rgdp_pc_pct": 5.5,
+        "cum_permits_pct": -39.5,
+        "permits_2015_25_vs_pre_gfc_pct": 43.7,
+        "mean_real_lt_yield_pct": -1.91,
+        "mean_ecb_mort_rate_pct": 2.26,
+        "cum_real_housing_loans_pct": 2.5,
+        "tour_nights_per_cap": 12.85,
+        "cum_tour_pc_pct": 8.5,
+        "cum_real_constr_cost_pct": 2.5,
+        "housing_overburden_latest_pct": 6.1
+      },
+      {
+        "geo": "NO",
+        "country": "Norway",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 16.1,
+        "cum_real_rent_pct": -8.5,
+        "cum_pr_div_pct": 24.7,
+        "real_hpi_2008_15_pct": 29.1,
+        "real_hpi_2008_25_pct": 50.0,
+        "eurostat_real_hpi_2022_25_pct": -0.8,
+        "cum_pop_pct": 8.3,
+        "cum_rgdp_pc_pct": 9.5,
+        "cum_permits_pct": -33.5,
+        "permits_2015_25_vs_pre_gfc_pct": -10.0,
+        "mean_real_lt_yield_pct": null,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 6.19,
+        "cum_tour_pc_pct": 13.7,
+        "cum_real_constr_cost_pct": 9.7,
+        "housing_overburden_latest_pct": 13.5
+      },
+      {
+        "geo": "DE",
+        "country": "Germany",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 15.8,
+        "cum_real_rent_pct": -10.6,
+        "cum_pr_div_pct": 26.4,
+        "real_hpi_2008_15_pct": 11.1,
+        "real_hpi_2008_25_pct": 28.6,
+        "eurostat_real_hpi_2022_25_pct": -16.3,
+        "cum_pop_pct": 2.93,
+        "cum_rgdp_pc_pct": 5.8,
+        "cum_permits_pct": -26.6,
+        "permits_2015_25_vs_pre_gfc_pct": 44.7,
+        "mean_real_lt_yield_pct": -1.79,
+        "mean_ecb_mort_rate_pct": 2.31,
+        "cum_real_housing_loans_pct": 14.9,
+        "tour_nights_per_cap": 4.68,
+        "cum_tour_pc_pct": 13.1,
+        "cum_real_constr_cost_pct": 11.4,
+        "housing_overburden_latest_pct": 11.2
+      },
+      {
+        "geo": "BE",
+        "country": "Belgium",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 6.9,
+        "cum_real_rent_pct": -3.8,
+        "cum_pr_div_pct": 10.8,
+        "real_hpi_2008_15_pct": 0.1,
+        "real_hpi_2008_25_pct": 7.0,
+        "eurostat_real_hpi_2022_25_pct": -0.9,
+        "cum_pop_pct": 5.75,
+        "cum_rgdp_pc_pct": 10.4,
+        "cum_permits_pct": -9.0,
+        "permits_2015_25_vs_pre_gfc_pct": -8.2,
+        "mean_real_lt_yield_pct": -1.57,
+        "mean_ecb_mort_rate_pct": 2.34,
+        "cum_real_housing_loans_pct": 40.6,
+        "tour_nights_per_cap": 3.35,
+        "cum_tour_pc_pct": 11.1,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 6.7
+      },
+      {
+        "geo": "RO",
+        "country": "Romania",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 3.0,
+        "cum_real_rent_pct": -2.2,
+        "cum_pr_div_pct": 5.2,
+        "real_hpi_2008_15_pct": null,
+        "real_hpi_2008_25_pct": null,
+        "eurostat_real_hpi_2022_25_pct": -7.5,
+        "cum_pop_pct": -4.16,
+        "cum_rgdp_pc_pct": 42.7,
+        "cum_permits_pct": 32.9,
+        "permits_2015_25_vs_pre_gfc_pct": 12.9,
+        "mean_real_lt_yield_pct": 0.76,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 1.35,
+        "cum_tour_pc_pct": 34.4,
+        "cum_real_constr_cost_pct": 44.2,
+        "housing_overburden_latest_pct": 5.0
+      },
+      {
+        "geo": "FR",
+        "country": "France",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 2.3,
+        "cum_real_rent_pct": -11.8,
+        "cum_pr_div_pct": 14.1,
+        "real_hpi_2008_15_pct": -9.0,
+        "real_hpi_2008_25_pct": -7.0,
+        "eurostat_real_hpi_2022_25_pct": -11.5,
+        "cum_pop_pct": 3.65,
+        "cum_rgdp_pc_pct": 8.4,
+        "cum_permits_pct": -13.7,
+        "permits_2015_25_vs_pre_gfc_pct": -25.7,
+        "mean_real_lt_yield_pct": -0.73,
+        "mean_ecb_mort_rate_pct": 2.0,
+        "cum_real_housing_loans_pct": 16.7,
+        "tour_nights_per_cap": 6.13,
+        "cum_tour_pc_pct": 8.0,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 6.4
+      },
+      {
+        "geo": "SE",
+        "country": "Sweden",
+        "year_end": 2025,
+        "cum_real_hpi_pct": 0.8,
+        "cum_real_rent_pct": -5.2,
+        "cum_pr_div_pct": 6.0,
+        "real_hpi_2008_15_pct": 39.7,
+        "real_hpi_2008_25_pct": 40.8,
+        "eurostat_real_hpi_2022_25_pct": -13.6,
+        "cum_pop_pct": 8.62,
+        "cum_rgdp_pc_pct": 7.8,
+        "cum_permits_pct": -38.5,
+        "permits_2015_25_vs_pre_gfc_pct": 58.2,
+        "mean_real_lt_yield_pct": -1.56,
+        "mean_ecb_mort_rate_pct": null,
+        "cum_real_housing_loans_pct": null,
+        "tour_nights_per_cap": 5.69,
+        "cum_tour_pc_pct": 6.5,
+        "cum_real_constr_cost_pct": 9.5,
+        "housing_overburden_latest_pct": 10.8
+      },
+      {
+        "geo": "IT",
+        "country": "Italy",
+        "year_end": 2025,
+        "cum_real_hpi_pct": -6.5,
+        "cum_real_rent_pct": -9.4,
+        "cum_pr_div_pct": 2.9,
+        "real_hpi_2008_15_pct": null,
+        "real_hpi_2008_25_pct": null,
+        "eurostat_real_hpi_2022_25_pct": -0.1,
+        "cum_pop_pct": -2.24,
+        "cum_rgdp_pc_pct": 15.1,
+        "cum_permits_pct": 20.9,
+        "permits_2015_25_vs_pre_gfc_pct": -78.5,
+        "mean_real_lt_yield_pct": 0.43,
+        "mean_ecb_mort_rate_pct": 2.39,
+        "cum_real_housing_loans_pct": -2.1,
+        "tour_nights_per_cap": 6.78,
+        "cum_tour_pc_pct": 21.3,
+        "cum_real_constr_cost_pct": null,
+        "housing_overburden_latest_pct": 5.0
+      },
+      {
+        "geo": "FI",
+        "country": "Finland",
+        "year_end": 2025,
+        "cum_real_hpi_pct": -18.8,
+        "cum_real_rent_pct": -3.0,
+        "cum_pr_div_pct": -15.9,
+        "real_hpi_2008_15_pct": 1.0,
+        "real_hpi_2008_25_pct": -18.1,
+        "eurostat_real_hpi_2022_25_pct": -17.2,
+        "cum_pop_pct": 3.0,
+        "cum_rgdp_pc_pct": 6.7,
+        "cum_permits_pct": -52.4,
+        "permits_2015_25_vs_pre_gfc_pct": 8.0,
+        "mean_real_lt_yield_pct": -0.65,
+        "mean_ecb_mort_rate_pct": 1.75,
+        "cum_real_housing_loans_pct": -5.3,
+        "tour_nights_per_cap": 3.77,
+        "cum_tour_pc_pct": 12.2,
+        "cum_real_constr_cost_pct": 0.1,
+        "housing_overburden_latest_pct": 4.7
+      }
+    ]
+  }
+}

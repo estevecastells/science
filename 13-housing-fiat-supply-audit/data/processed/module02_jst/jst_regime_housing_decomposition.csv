@@ -1,0 +1,5 @@
+era,n_country_years_peace,n_decomp_obs,n_decomp_countries,real_hp_g_all_mean_pct_yr,real_hp_g_decomp_mean_pct_yr,implied_real_rent_g_mean_pct_yr,pr_multiple_exp_mean_pct_yr,identity_residual_pct_yr,valuation_share_of_hp_growth_pct,non_ipolated_n,non_ipolated_real_rent_g_pct_yr,non_ipolated_pr_mult_g_pct_yr,hp_to_wage_drift_pct_yr,rent_to_wage_drift_pct_yr,rental_yield_median_pct,pr_multiple_median,mort_gdp_median_pct,bus_gdp_median_pct,real_ltrate_median_pct
+Gold Standard (1870-1913),774,323,11,1.161,1.127,0.336,0.791,0.0,70.2,323,0.336,0.791,-0.159,-0.907,5.66,17.67,10.85,24.83,3.6
+Interwar & World Wars (1914-1945),321,212,13,1.004,1.703,4.417,-2.714,-0.0,-159.4,212,4.417,-2.714,-0.22,3.106,5.71,17.52,12.12,32.54,4.92
+Bretton Woods (1946-1971),432,278,14,3.392,2.949,3.557,-0.608,0.0,-20.6,278,3.557,-0.608,0.057,0.246,5.06,19.77,11.88,28.71,2.19
+Pure Fiat Era (1972-2020),882,762,16,1.891,1.752,0.659,1.094,0.0,62.4,762,0.659,1.094,0.63,-0.538,4.19,23.86,35.44,39.13,2.32
