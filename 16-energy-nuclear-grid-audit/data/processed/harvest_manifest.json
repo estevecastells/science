@@ -1,0 +1,169 @@
+{
+  "sources": {
+    "owid_energy_data.csv": {
+      "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+      "bytes": 9229369,
+      "sha256": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76"
+    },
+    "eurostat_nrg_pc_205_med.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&nrg_cons=MWH500-1999&unit=KWH&currency=EUR&sinceTimePeriod=2008-S1",
+      "bytes": 65914,
+      "sha256": "e074ee8c0d7b4690956975b47cd9c057d94b95757b856dff6e878e40494b9f95"
+    },
+    "eurostat_nrg_pc_205_large.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&nrg_cons=MWH20000-69999&unit=KWH&currency=EUR&sinceTimePeriod=2008-S1",
+      "bytes": 62786,
+      "sha256": "bda530b2316f76bfb1d1aafc1a3f4d0fd61aa8ab41619d95b1300169c74e1ffc"
+    },
+    "eurostat_nrg_pc_204_hh.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=en&nrg_cons=KWH2500-4999&unit=KWH&currency=EUR&sinceTimePeriod=2008-S1",
+      "bytes": 67128,
+      "sha256": "5b4c9af8e53fcc4ef1b578bcd8d6cb80b08340c393a06befccf9cb61206b0c57"
+    },
+    "eurostat_nrg_pc_203_gas.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_203?format=JSON&lang=en&nrg_cons=GJ10000-99999&unit=KWH&currency=EUR&sinceTimePeriod=2008-S1",
+      "bytes": 56813,
+      "sha256": "59f5e672b5ca1f8167decdfa42608a96ef976c0e28d1cfeb22947a0384e4556a"
+    },
+    "eurostat_sts_inpr_a.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&lang=en&nace_r2=B-D&nace_r2=C17&nace_r2=C20&nace_r2=C23&nace_r2=C24&unit=I21&s_adj=CA&sinceTimePeriod=2008",
+      "bytes": 39259,
+      "sha256": "8307b8ef283e5fa625a4690b5663c10c1c8fc5b69a107e17b4f42b448f0128d0"
+    },
+    "eurostat_nrg_bal_c_elec.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&lang=en&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GEP&siec=E7000&unit=GWH&sinceTimePeriod=2005",
+      "bytes": 39040,
+      "sha256": "ffc30448a0f3b69ea53e563871af0fc595e945c6809e776ec66b71dc8dedd8f0"
+    },
+    "ree_gen_2014.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2014-01-01T00:00&end_date=2014-12-31T23:59&time_trunc=month",
+      "bytes": 25640,
+      "sha256": "da5e4c48a8164ce8ff3426fd769c677154cfed337cda391944c55557c500cd56"
+    },
+    "ree_gen_2015.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2015-01-01T00:00&end_date=2015-12-31T23:59&time_trunc=month",
+      "bytes": 25492,
+      "sha256": "1035ea0526d5147780e417bf599d5d6ef4fe1c2be9a4be45c277a6a1c5b337a6"
+    },
+    "ree_gen_2016.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2016-01-01T00:00&end_date=2016-12-31T23:59&time_trunc=month",
+      "bytes": 25422,
+      "sha256": "b6194e4eb513eeda0139ab64b3aca85a5cce3b9e0b05a0168321bfd5469c293b"
+    },
+    "ree_gen_2017.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2017-01-01T00:00&end_date=2017-12-31T23:59&time_trunc=month",
+      "bytes": 25491,
+      "sha256": "70b5fa6f1a4e2c02c2d6cef65f8d508a071677357a84e9219ad78df10a2cdae9"
+    },
+    "ree_gen_2018.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2018-01-01T00:00&end_date=2018-12-31T23:59&time_trunc=month",
+      "bytes": 25565,
+      "sha256": "c729a56a82ec44b66ece0b6425eb0794b5e2920ca2185a556cd9ed2ccc538cab"
+    },
+    "ree_gen_2019.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2019-01-01T00:00&end_date=2019-12-31T23:59&time_trunc=month",
+      "bytes": 25722,
+      "sha256": "e5df82f2a74ac5c578660ec76e237e88fbae7140ab53c3fc44fac74147fef26a"
+    },
+    "ree_gen_2020.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2020-01-01T00:00&end_date=2020-12-31T23:59&time_trunc=month",
+      "bytes": 25532,
+      "sha256": "e87b07df19af8b3e43906e86dd5096b7f6b365042795b149b1125ccf15530b38"
+    },
+    "ree_gen_2021.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2021-01-01T00:00&end_date=2021-12-31T23:59&time_trunc=month",
+      "bytes": 25314,
+      "sha256": "3267ac869dde68e2829ad11d520c5db2e688464be98137b6d14afcb76abfc6b8"
+    },
+    "ree_gen_2022.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2022-01-01T00:00&end_date=2022-12-31T23:59&time_trunc=month",
+      "bytes": 25276,
+      "sha256": "7bde7f7be3b34d16cedfcc2b1e2756dada6af4287f1b0c02033dab3f3b2f7f86"
+    },
+    "ree_gen_2023.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2023-01-01T00:00&end_date=2023-12-31T23:59&time_trunc=month",
+      "bytes": 25200,
+      "sha256": "1113927ca6a9ce4c2054afaaf9fb8faef2e8683b9f3f1b91fd3c58e4c663360c"
+    },
+    "ree_gen_2024.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2024-01-01T00:00&end_date=2024-12-31T23:59&time_trunc=month",
+      "bytes": 25522,
+      "sha256": "869c118e989f0837f1ed0d599d01c5d21f47d1e4154a890942ef19e48441b391"
+    },
+    "ree_gen_2025.json": {
+      "url": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion?start_date=2025-01-01T00:00&end_date=2025-12-31T23:59&time_trunc=month",
+      "bytes": 25271,
+      "sha256": "1e400e424c0fcf157fc6cba1183866255a11f0554d69cc176c1c1f25dca8ad04"
+    },
+    "ree_hourly_prices_2024_01.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-01-01T00:00&end_date=2024-01-31T23:59&time_trunc=hour",
+      "bytes": 136484,
+      "sha256": "76e7dd55f3d434f81646c9769f9094b6124dd94116975fccefd093ab9fd4b071"
+    },
+    "ree_hourly_prices_2024_02.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-02-01T00:00&end_date=2024-02-29T23:59&time_trunc=hour",
+      "bytes": 126065,
+      "sha256": "ef8bce162e0f5b21bcf7285a44f7fb4a6de3b4187dc86fba569b567497214042"
+    },
+    "ree_hourly_prices_2024_03.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-03-01T00:00&end_date=2024-03-31T23:59&time_trunc=hour",
+      "bytes": 130797,
+      "sha256": "58870d2e555d7a964117d8ce5b33c8aa1e9b98828988c5081e798623dff19a2f"
+    },
+    "ree_hourly_prices_2024_04.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-04-01T00:00&end_date=2024-04-30T23:59&time_trunc=hour",
+      "bytes": 126148,
+      "sha256": "89fbd2031cfe38e3a8faad96150146da14333ffde36d557679348fa53d660533"
+    },
+    "ree_hourly_prices_2024_05.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-05-01T00:00&end_date=2024-05-31T23:59&time_trunc=hour",
+      "bytes": 133442,
+      "sha256": "a44f13d9a9412ce49011f4e08404dda62a348d39901199919d054d0eb9b69b60"
+    },
+    "ree_hourly_prices_2024_06.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-06-01T00:00&end_date=2024-06-30T23:59&time_trunc=hour",
+      "bytes": 130858,
+      "sha256": "b1c41ab6cdd2c1d1da6d911e5060bb6f97148612a39aa3f5d49d87a7c3ab3a4e"
+    },
+    "ree_hourly_prices_2024_07.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-07-01T00:00&end_date=2024-07-31T23:59&time_trunc=hour",
+      "bytes": 135712,
+      "sha256": "cd48b1336e0aa7d0355cccef8875a5bc6351a0b370aa56bf8fb643a3600ece39"
+    },
+    "ree_hourly_prices_2024_08.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-08-01T00:00&end_date=2024-08-31T23:59&time_trunc=hour",
+      "bytes": 135666,
+      "sha256": "5396be70d990540c9861ce9e72b6352d8afdf74dc5cdd1fd1d7ab8f3ef06275c"
+    },
+    "ree_hourly_prices_2024_09.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-09-01T00:00&end_date=2024-09-30T23:59&time_trunc=hour",
+      "bytes": 130822,
+      "sha256": "e6200851c1d286bc2032bccd48fe135df48c16a72f4ca94dcd2c1aec62013c03"
+    },
+    "ree_hourly_prices_2024_10.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-10-01T00:00&end_date=2024-10-31T23:59&time_trunc=hour",
+      "bytes": 136212,
+      "sha256": "2e42315e1574b40cc6b297715bb77cbe05d5b69b14583d1ea96016bad1f8e925"
+    },
+    "ree_hourly_prices_2024_11.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-11-01T00:00&end_date=2024-11-30T23:59&time_trunc=hour",
+      "bytes": 132651,
+      "sha256": "5c122bdf74012232a2c6367c30adc4e675d9e7b40d4de19baaacf0218c0181f7"
+    },
+    "ree_hourly_prices_2024_12.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2024-12-01T00:00&end_date=2024-12-31T23:59&time_trunc=hour",
+      "bytes": 137035,
+      "sha256": "2e811860b2463b644d69fcddf110e8c59c931b0a2c8f757c26c2a2edf30e7444"
+    },
+    "ree_hourly_prices_2025_04.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2025-04-01T00:00&end_date=2025-04-30T23:59&time_trunc=hour",
+      "bytes": 287273,
+      "sha256": "be011d40045e34e6b55ec554e1e647c9ce8658fba22a27a77e50db050d8c8298"
+    },
+    "ree_hourly_prices_2025_05.json": {
+      "url": "https://apidatos.ree.es/en/datos/mercados/precios-mercados-tiempo-real?start_date=2025-05-01T00:00&end_date=2025-05-31T23:59&time_trunc=hour",
+      "bytes": 298239,
+      "sha256": "ba1523cafc2f63d2c94af957627a9764f31bd61baf644cfc0d0cffbe28341050"
+    }
+  }
+}

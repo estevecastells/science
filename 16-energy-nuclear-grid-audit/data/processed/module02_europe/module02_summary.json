@@ -1,0 +1,883 @@
+{
+  "module": "02_europe_grid_prices_carbon_industry_audit",
+  "n_europe_countries": 32,
+  "n_owid_countries_with_co2_2023_2024": 210,
+  "test1_carbon_decarbonization": {
+    "n_cs": 32,
+    "r_firm_low_carbon_vs_co2": -0.6573,
+    "p_firm_low_carbon_vs_co2": 4.4e-05,
+    "r_disp_low_carbon_vs_co2": -0.6561,
+    "p_disp_low_carbon_vs_co2": 4.6e-05,
+    "r_vre_vs_co2": -0.0141,
+    "p_vre_vs_co2": 0.938911,
+    "ols_co2_cs_2023_2024": {
+      "valid": true,
+      "n": 32,
+      "df_resid": 29,
+      "r2": 0.8753,
+      "adj_r2": 0.8667,
+      "coefs": {
+        "firm_low_carbon_share_elec": {
+          "beta": -6.70793,
+          "se_hc3": 0.62796,
+          "t": -10.682,
+          "p_t": 0.0
+        },
+        "vre_share_elec": {
+          "beta": -8.64844,
+          "se_hc3": 1.07878,
+          "t": -8.017,
+          "p_t": 0.0
+        }
+      }
+    },
+    "panel_2wfe_co2_2008_2024": {
+      "valid": true,
+      "n_obs": 544,
+      "n_countries": 32,
+      "dropped_countries": [],
+      "r2": 0.9812,
+      "coefs": {
+        "nuclear_share_elec": {
+          "beta": -5.37627,
+          "se": 0.70592,
+          "t": -7.616,
+          "p_t_cluster": 0.0
+        },
+        "hydro_share_elec": {
+          "beta": -4.8546,
+          "se": 0.8161,
+          "t": -5.949,
+          "p_t_cluster": 0.0
+        },
+        "vre_share_elec": {
+          "beta": -5.61668,
+          "se": 1.4174,
+          "t": -3.963,
+          "p_t_cluster": 0.00041
+        }
+      }
+    },
+    "panel_2wfe_co2_with_biofuel_ctrl": {
+      "valid": true,
+      "n_obs": 544,
+      "n_countries": 32,
+      "dropped_countries": [],
+      "r2": 0.9813,
+      "coefs": {
+        "nuclear_share_elec": {
+          "beta": -5.38214,
+          "se": 0.69726,
+          "t": -7.719,
+          "p_t_cluster": 0.0
+        },
+        "hydro_share_elec": {
+          "beta": -4.82504,
+          "se": 0.90121,
+          "t": -5.354,
+          "p_t_cluster": 1e-05
+        },
+        "vre_share_elec": {
+          "beta": -5.80731,
+          "se": 1.12965,
+          "t": -5.141,
+          "p_t_cluster": 1e-05
+        },
+        "biofuel_share_elec": {
+          "beta": 0.70763,
+          "se": 2.57561,
+          "t": 0.275,
+          "p_t_cluster": 0.78534
+        }
+      }
+    },
+    "grids_below_100_gco2": [
+      {
+        "iso3": "ISL",
+        "country": "Iceland",
+        "carbon_intensity_elec": 27.79,
+        "nuclear_share_elec": 0.0,
+        "hydro_share_elec": 70.92,
+        "geothermal_other_share_elec": 29.01,
+        "firm_low_carbon_share_elec": 99.92,
+        "disp_low_carbon_share_elec": 70.92,
+        "vre_share_elec": 0.08,
+        "elec_ind_med_x_vat_eur_mwh": 85.42
+      },
+      {
+        "iso3": "NOR",
+        "country": "Norway",
+        "carbon_intensity_elec": 30.06,
+        "nuclear_share_elec": 0.0,
+        "hydro_share_elec": 88.9,
+        "geothermal_other_share_elec": 0.0,
+        "firm_low_carbon_share_elec": 88.9,
+        "disp_low_carbon_share_elec": 88.9,
+        "vre_share_elec": 9.48,
+        "elec_ind_med_x_vat_eur_mwh": 88.05
+      },
+      {
+        "iso3": "CHE",
+        "country": "Switzerland",
+        "carbon_intensity_elec": 34.7,
+        "nuclear_share_elec": 32.72,
+        "hydro_share_elec": 55.35,
+        "geothermal_other_share_elec": 1.41,
+        "firm_low_carbon_share_elec": 89.48,
+        "disp_low_carbon_share_elec": 88.07,
+        "vre_share_elec": 7.14,
+        "elec_ind_med_x_vat_eur_mwh": null
+      },
+      {
+        "iso3": "SWE",
+        "country": "Sweden",
+        "carbon_intensity_elec": 36.66,
+        "nuclear_share_elec": 29.31,
+        "hydro_share_elec": 38.7,
+        "geothermal_other_share_elec": 0.0,
+        "firm_low_carbon_share_elec": 68.01,
+        "disp_low_carbon_share_elec": 68.01,
+        "vre_share_elec": 24.21,
+        "elec_ind_med_x_vat_eur_mwh": 94.12
+      },
+      {
+        "iso3": "FRA",
+        "country": "France",
+        "carbon_intensity_elec": 46.87,
+        "nuclear_share_elec": 66.46,
+        "hydro_share_elec": 11.72,
+        "geothermal_other_share_elec": 0.11,
+        "firm_low_carbon_share_elec": 78.28,
+        "disp_low_carbon_share_elec": 78.18,
+        "vre_share_elec": 13.3,
+        "elec_ind_med_x_vat_eur_mwh": 206.22
+      },
+      {
+        "iso3": "FIN",
+        "country": "Finland",
+        "carbon_intensity_elec": 73.92,
+        "nuclear_share_elec": 40.79,
+        "hydro_share_elec": 17.98,
+        "geothermal_other_share_elec": 0.0,
+        "firm_low_carbon_share_elec": 58.77,
+        "disp_low_carbon_share_elec": 58.77,
+        "vre_share_elec": 22.64,
+        "elec_ind_med_x_vat_eur_mwh": 87.45
+      }
+    ],
+    "n_grids_below_100": 6,
+    "n_below_100_with_firm_ge_50": 6,
+    "n_below_100_with_disp_gt_50": 6,
+    "denmark_2024_bioenergy_audit": {
+      "total_lifecycle_co2_g_kwh": 131.8,
+      "vre_share_pct": 69.0,
+      "biofuel_share_pct": 20.1,
+      "fossil_share_pct": 10.8,
+      "owid_bio_230g_contribution": 46.3,
+      "approx_excl_bio_co2_g_kwh": 85.5
+    }
+  },
+  "test2_price_decomposition": {
+    "precrisis_1719_ind_xtax": {
+      "valid": true,
+      "n": 27,
+      "df_resid": 23,
+      "r2": 0.0492,
+      "adj_r2": -0.0749,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": 0.03742,
+          "se_hc3": 0.37208,
+          "t": 0.101,
+          "p_t": 0.92075
+        },
+        "firm_low_carbon_share_elec": {
+          "beta": -0.09998,
+          "se_hc3": 0.15986,
+          "t": -0.625,
+          "p_t": 0.53786
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.2989,
+          "se_hc3": 1.13811,
+          "t": 0.263,
+          "p_t": 0.79518
+        }
+      }
+    },
+    "precrisis_1719_ind_xvat": {
+      "valid": true,
+      "n": 27,
+      "df_resid": 23,
+      "r2": 0.0468,
+      "adj_r2": -0.0776,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": 0.04373,
+          "se_hc3": 0.59678,
+          "t": 0.073,
+          "p_t": 0.94222
+        },
+        "firm_low_carbon_share_elec": {
+          "beta": -0.18207,
+          "se_hc3": 0.22624,
+          "t": -0.805,
+          "p_t": 0.42919
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": -0.17814,
+          "se_hc3": 1.80943,
+          "t": -0.098,
+          "p_t": 0.92243
+        }
+      }
+    },
+    "postcrisis_2324_ind_xtax": {
+      "valid": true,
+      "n": 26,
+      "df_resid": 22,
+      "r2": 0.0283,
+      "adj_r2": -0.1043,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -0.18198,
+          "se_hc3": 0.94919,
+          "t": -0.192,
+          "p_t": 0.84972
+        },
+        "firm_low_carbon_share_elec": {
+          "beta": -0.22222,
+          "se_hc3": 0.75947,
+          "t": -0.293,
+          "p_t": 0.77257
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.58727,
+          "se_hc3": 1.13181,
+          "t": 0.519,
+          "p_t": 0.60903
+        }
+      }
+    },
+    "postcrisis_2324_ind_xvat": {
+      "valid": true,
+      "n": 26,
+      "df_resid": 22,
+      "r2": 0.1292,
+      "adj_r2": 0.0105,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -0.97673,
+          "se_hc3": 0.92798,
+          "t": -1.053,
+          "p_t": 0.30398
+        },
+        "firm_low_carbon_share_elec": {
+          "beta": -0.84763,
+          "se_hc3": 0.69499,
+          "t": -1.22,
+          "p_t": 0.23552
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 1.03966,
+          "se_hc3": 1.09099,
+          "t": 0.953,
+          "p_t": 0.35097
+        }
+      }
+    },
+    "postcrisis_2324_ind_lrg_xvat": {
+      "valid": true,
+      "n": 26,
+      "df_resid": 22,
+      "r2": 0.2005,
+      "adj_r2": 0.0915,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -1.32935,
+          "se_hc3": 0.68449,
+          "t": -1.942,
+          "p_t": 0.06504
+        },
+        "firm_low_carbon_share_elec": {
+          "beta": -0.86719,
+          "se_hc3": 0.50558,
+          "t": -1.715,
+          "p_t": 0.10036
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.64457,
+          "se_hc3": 0.90727,
+          "t": 0.71,
+          "p_t": 0.48489
+        }
+      }
+    },
+    "panel_2wfe_ind_xtax": {
+      "valid": true,
+      "n_obs": 448,
+      "n_countries": 27,
+      "dropped_countries": [
+        "CHE",
+        "CYP",
+        "ISL",
+        "MLT",
+        "NOR"
+      ],
+      "r2": 0.8143,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": 0.00922,
+          "se": 0.25443,
+          "t": 0.036,
+          "p_t_cluster": 0.97138
+        },
+        "nuclear_share_elec": {
+          "beta": -0.35139,
+          "se": 0.27367,
+          "t": -1.284,
+          "p_t_cluster": 0.21048
+        },
+        "hydro_share_elec": {
+          "beta": -0.29966,
+          "se": 0.30079,
+          "t": -0.996,
+          "p_t_cluster": 0.32831
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.92099,
+          "se": 0.40072,
+          "t": 2.298,
+          "p_t_cluster": 0.02984
+        }
+      }
+    },
+    "panel_2wfe_ind_xvat": {
+      "valid": true,
+      "n_obs": 450,
+      "n_countries": 27,
+      "dropped_countries": [
+        "CHE",
+        "CYP",
+        "ISL",
+        "MLT",
+        "NOR"
+      ],
+      "r2": 0.8272,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -0.10354,
+          "se": 0.31545,
+          "t": -0.328,
+          "p_t_cluster": 0.74537
+        },
+        "nuclear_share_elec": {
+          "beta": -0.41358,
+          "se": 0.2877,
+          "t": -1.438,
+          "p_t_cluster": 0.16249
+        },
+        "hydro_share_elec": {
+          "beta": -0.51378,
+          "se": 0.37472,
+          "t": -1.371,
+          "p_t_cluster": 0.18206
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.72748,
+          "se": 0.37896,
+          "t": 1.92,
+          "p_t_cluster": 0.06594
+        }
+      }
+    },
+    "panel_2wfe_ind_lrg_xtax": {
+      "valid": true,
+      "n_obs": 447,
+      "n_countries": 27,
+      "dropped_countries": [
+        "CHE",
+        "CYP",
+        "ISL",
+        "MLT",
+        "NOR"
+      ],
+      "r2": 0.8483,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -0.30805,
+          "se": 0.21252,
+          "t": -1.449,
+          "p_t_cluster": 0.15916
+        },
+        "nuclear_share_elec": {
+          "beta": -0.19822,
+          "se": 0.24524,
+          "t": -0.808,
+          "p_t_cluster": 0.42628
+        },
+        "hydro_share_elec": {
+          "beta": 0.03994,
+          "se": 0.28802,
+          "t": 0.139,
+          "p_t_cluster": 0.89077
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.68161,
+          "se": 0.30855,
+          "t": 2.209,
+          "p_t_cluster": 0.03619
+        }
+      }
+    },
+    "panel_2wfe_ind_lrg_xvat": {
+      "valid": true,
+      "n_obs": 449,
+      "n_countries": 27,
+      "dropped_countries": [
+        "CHE",
+        "CYP",
+        "ISL",
+        "MLT",
+        "NOR"
+      ],
+      "r2": 0.8491,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -0.41925,
+          "se": 0.24928,
+          "t": -1.682,
+          "p_t_cluster": 0.10457
+        },
+        "nuclear_share_elec": {
+          "beta": -0.2651,
+          "se": 0.27358,
+          "t": -0.969,
+          "p_t_cluster": 0.34148
+        },
+        "hydro_share_elec": {
+          "beta": -0.22653,
+          "se": 0.29515,
+          "t": -0.768,
+          "p_t_cluster": 0.44969
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.59471,
+          "se": 0.29544,
+          "t": 2.013,
+          "p_t_cluster": 0.05458
+        }
+      }
+    },
+    "panel_2wfe_hh_itax": {
+      "valid": true,
+      "n_obs": 450,
+      "n_countries": 27,
+      "dropped_countries": [
+        "CHE",
+        "CYP",
+        "ISL",
+        "MLT",
+        "NOR"
+      ],
+      "r2": 0.8532,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": 0.06822,
+          "se": 0.49322,
+          "t": 0.138,
+          "p_t_cluster": 0.89105
+        },
+        "nuclear_share_elec": {
+          "beta": -0.55176,
+          "se": 0.43527,
+          "t": -1.268,
+          "p_t_cluster": 0.21617
+        },
+        "hydro_share_elec": {
+          "beta": 0.09922,
+          "se": 0.29312,
+          "t": 0.338,
+          "p_t_cluster": 0.73771
+        },
+        "gas_ind_x_tax_eur_mwh": {
+          "beta": 0.93593,
+          "se": 0.41701,
+          "t": 2.244,
+          "p_t_cluster": 0.03354
+        }
+      }
+    },
+    "panel_2wfe_ind_levy": {
+      "valid": true,
+      "n_obs": 513,
+      "n_countries": 31,
+      "dropped_countries": [
+        "CHE"
+      ],
+      "r2": 0.556,
+      "coefs": {
+        "vre_share_elec": {
+          "beta": -0.09817,
+          "se": 0.24655,
+          "t": -0.398,
+          "p_t_cluster": 0.69332
+        },
+        "nuclear_share_elec": {
+          "beta": -0.0633,
+          "se": 0.09099,
+          "t": -0.696,
+          "p_t_cluster": 0.49198
+        },
+        "hydro_share_elec": {
+          "beta": -0.17273,
+          "se": 0.20841,
+          "t": -0.829,
+          "p_t_cluster": 0.41378
+        }
+      }
+    },
+    "negative_crisis_levy_audit": {
+      "n_country_years_xvat_lt_xtax_2021_2024": 12,
+      "min_levy_wedge_eur_mwh": -116.15,
+      "affected_countries": [
+        "BGR",
+        "GRC",
+        "HUN",
+        "IRL",
+        "LTU",
+        "LVA",
+        "PRT"
+      ]
+    }
+  },
+  "test3_energy_intensive_industry": {
+    "n_countries_elec_ge3_sectors": 21,
+    "r_ei_vs_elec_xvat": -0.1308,
+    "p_ei_vs_elec_xvat": 0.57194,
+    "rho_ei_vs_elec_xvat": -0.2338,
+    "p_rho_ei_vs_elec_xvat": 0.30779,
+    "excl_tur_elec_xvat": {
+      "n": 20,
+      "r": -0.007,
+      "p_r": 0.97667,
+      "rho": -0.1955,
+      "p_rho": 0.40882
+    },
+    "large_industry_bes_ar_xvat": {
+      "n": 21,
+      "r": -0.0145,
+      "p_r": 0.95011,
+      "rho": -0.0792,
+      "p_rho": 0.73285
+    },
+    "strict_4of4_sectors_elec_xvat": {
+      "n": 19,
+      "r": -0.2906,
+      "p_r": 0.22749,
+      "rho": -0.3684,
+      "p_rho": 0.12065
+    },
+    "n_countries_gas": 20,
+    "r_ei_vs_gas_xtax": -0.0499,
+    "p_ei_vs_gas_xtax": 0.83442,
+    "rho_ei_vs_gas_xtax": 0.0466,
+    "ols_ei_chg_on_elec_only": {
+      "valid": true,
+      "n": 21,
+      "df_resid": 19,
+      "r2": 0.0171,
+      "adj_r2": -0.0346,
+      "coefs": {
+        "elec_ind_x_vat_2224": {
+          "beta": -0.03593,
+          "se_hc3": 0.06523,
+          "t": -0.551,
+          "p_t": 0.58817
+        }
+      }
+    },
+    "ols_ei_chg_on_elec_and_gas": {
+      "valid": true,
+      "n": 20,
+      "df_resid": 17,
+      "r2": 0.0394,
+      "adj_r2": -0.0736,
+      "coefs": {
+        "elec_ind_x_vat_2224": {
+          "beta": -0.05709,
+          "se_hc3": 0.09615,
+          "t": -0.594,
+          "p_t": 0.56047
+        },
+        "gas_ind_x_tax_2224": {
+          "beta": -0.09898,
+          "se_hc3": 0.36229,
+          "t": -0.273,
+          "p_t": 0.78799
+        }
+      }
+    },
+    "ols_total_ind_on_elec_and_gas": {
+      "valid": true,
+      "n": 20,
+      "df_resid": 17,
+      "r2": 0.0405,
+      "adj_r2": -0.0724,
+      "coefs": {
+        "elec_ind_x_vat_2224": {
+          "beta": -0.06408,
+          "se_hc3": 0.08831,
+          "t": -0.726,
+          "p_t": 0.47795
+        },
+        "gas_ind_x_tax_2224": {
+          "beta": -0.06816,
+          "se_hc3": 0.28978,
+          "t": -0.235,
+          "p_t": 0.81686
+        }
+      }
+    },
+    "ireland_excluded_reason": "IRL reports only 1/4 EI sectors (C23 minerals; C17/C20/C24 all missing in Eurostat sts_inpr_a)"
+  },
+  "archetype_summary": [
+    {
+      "grid_archetype": "Hydro / Geo Baseload",
+      "n_countries": 5,
+      "mean_co2_g_kwh": 94.99,
+      "mean_firm_lc_pct": 69.42,
+      "mean_disp_lc_pct": 63.61,
+      "mean_vre_pct": 12.32,
+      "mean_ind_xtax_eur_mwh": 149.95,
+      "mean_ind_xvat_eur_mwh": 154.87,
+      "mean_ind_lrg_xvat_eur_mwh": 148.01,
+      "mean_hh_itax_eur_mwh": 208.04,
+      "mean_ei_ind_chg1924_pct": 0.03
+    },
+    {
+      "grid_archetype": "Nuclear Core",
+      "n_countries": 10,
+      "mean_co2_g_kwh": 158.39,
+      "mean_firm_lc_pct": 61.76,
+      "mean_disp_lc_pct": 61.6,
+      "mean_vre_pct": 15.0,
+      "mean_ind_xtax_eur_mwh": 164.05,
+      "mean_ind_xvat_eur_mwh": 176.37,
+      "mean_ind_lrg_xvat_eur_mwh": 146.08,
+      "mean_hh_itax_eur_mwh": 229.33,
+      "mean_ei_ind_chg1924_pct": -10.06
+    },
+    {
+      "grid_archetype": "High-VRE Transition",
+      "n_countries": 9,
+      "mean_co2_g_kwh": 210.36,
+      "mean_firm_lc_pct": 10.23,
+      "mean_disp_lc_pct": 10.17,
+      "mean_vre_pct": 48.59,
+      "mean_ind_xtax_eur_mwh": 174.32,
+      "mean_ind_xvat_eur_mwh": 184.99,
+      "mean_ind_lrg_xvat_eur_mwh": 146.02,
+      "mean_hh_itax_eur_mwh": 276.71,
+      "mean_ei_ind_chg1924_pct": -2.95
+    },
+    {
+      "grid_archetype": "Mixed Grid",
+      "n_countries": 3,
+      "mean_co2_g_kwh": 280.93,
+      "mean_firm_lc_pct": 22.0,
+      "mean_disp_lc_pct": 22.0,
+      "mean_vre_pct": 26.91,
+      "mean_ind_xtax_eur_mwh": 145.82,
+      "mean_ind_xvat_eur_mwh": 160.21,
+      "mean_ind_lrg_xvat_eur_mwh": 147.3,
+      "mean_hh_itax_eur_mwh": 207.01,
+      "mean_ei_ind_chg1924_pct": -6.46
+    },
+    {
+      "grid_archetype": "Fossil-Heavy",
+      "n_countries": 5,
+      "mean_co2_g_kwh": 485.32,
+      "mean_firm_lc_pct": 9.03,
+      "mean_disp_lc_pct": 7.98,
+      "mean_vre_pct": 19.45,
+      "mean_ind_xtax_eur_mwh": 148.88,
+      "mean_ind_xvat_eur_mwh": 189.64,
+      "mean_ind_lrg_xvat_eur_mwh": 163.12,
+      "mean_hh_itax_eur_mwh": 216.61,
+      "mean_ei_ind_chg1924_pct": 8.76
+    }
+  ],
+  "archetype_summary_excl_tur": [
+    {
+      "grid_archetype": "Hydro / Geo Baseload",
+      "n_countries": 5,
+      "mean_co2_g_kwh": 94.99,
+      "mean_firm_lc_pct": 69.42,
+      "mean_disp_lc_pct": 63.61,
+      "mean_vre_pct": 12.32,
+      "mean_ind_xtax_eur_mwh": 149.95,
+      "mean_ind_xvat_eur_mwh": 154.87,
+      "mean_ind_lrg_xvat_eur_mwh": 148.01,
+      "mean_hh_itax_eur_mwh": 208.04,
+      "mean_ei_ind_chg1924_pct": 0.03
+    },
+    {
+      "grid_archetype": "Nuclear Core",
+      "n_countries": 10,
+      "mean_co2_g_kwh": 158.39,
+      "mean_firm_lc_pct": 61.76,
+      "mean_disp_lc_pct": 61.6,
+      "mean_vre_pct": 15.0,
+      "mean_ind_xtax_eur_mwh": 164.05,
+      "mean_ind_xvat_eur_mwh": 176.37,
+      "mean_ind_lrg_xvat_eur_mwh": 146.08,
+      "mean_hh_itax_eur_mwh": 229.33,
+      "mean_ei_ind_chg1924_pct": -10.06
+    },
+    {
+      "grid_archetype": "High-VRE Transition",
+      "n_countries": 9,
+      "mean_co2_g_kwh": 210.36,
+      "mean_firm_lc_pct": 10.23,
+      "mean_disp_lc_pct": 10.17,
+      "mean_vre_pct": 48.59,
+      "mean_ind_xtax_eur_mwh": 174.32,
+      "mean_ind_xvat_eur_mwh": 184.99,
+      "mean_ind_lrg_xvat_eur_mwh": 146.02,
+      "mean_hh_itax_eur_mwh": 276.71,
+      "mean_ei_ind_chg1924_pct": -2.95
+    },
+    {
+      "grid_archetype": "Mixed Grid",
+      "n_countries": 3,
+      "mean_co2_g_kwh": 280.93,
+      "mean_firm_lc_pct": 22.0,
+      "mean_disp_lc_pct": 22.0,
+      "mean_vre_pct": 26.91,
+      "mean_ind_xtax_eur_mwh": 145.82,
+      "mean_ind_xvat_eur_mwh": 160.21,
+      "mean_ind_lrg_xvat_eur_mwh": 147.3,
+      "mean_hh_itax_eur_mwh": 207.01,
+      "mean_ei_ind_chg1924_pct": -6.46
+    },
+    {
+      "grid_archetype": "Fossil-Heavy",
+      "n_countries": 4,
+      "mean_co2_g_kwh": 486.22,
+      "mean_firm_lc_pct": 5.29,
+      "mean_disp_lc_pct": 4.75,
+      "mean_vre_pct": 19.99,
+      "mean_ind_xtax_eur_mwh": 159.59,
+      "mean_ind_xvat_eur_mwh": 210.34,
+      "mean_ind_lrg_xvat_eur_mwh": 180.87,
+      "mean_hh_itax_eur_mwh": 255.06,
+      "mean_ei_ind_chg1924_pct": 2.01
+    }
+  ],
+  "global_major_grids_benchmark": {
+    "n_major_grids_ge_30twh": 71,
+    "n_below_100_gco2": 8,
+    "n_below_100_with_firm_ge_50": 8,
+    "n_below_100_with_disp_ge_50": 8,
+    "pct_below_100_relying_on_firm_ge_50": 100.0,
+    "countries_below_100_ge_30twh": [
+      {
+        "iso_code": "PRY",
+        "country": "Paraguay",
+        "electricity_generation": 47.72,
+        "carbon_intensity_elec": 24.64,
+        "firm_low_carbon_share_elec": 99.49,
+        "nuclear_share_elec": 0.0,
+        "hydro_share_elec": 99.49,
+        "geothermal_other_share_elec": 0.0
+      },
+      {
+        "iso_code": "NOR",
+        "country": "Norway",
+        "electricity_generation": 155.37,
+        "carbon_intensity_elec": 30.06,
+        "firm_low_carbon_share_elec": 88.9,
+        "nuclear_share_elec": 0.0,
+        "hydro_share_elec": 88.9,
+        "geothermal_other_share_elec": 0.0
+      },
+      {
+        "iso_code": "CHE",
+        "country": "Switzerland",
+        "electricity_generation": 74.22,
+        "carbon_intensity_elec": 34.7,
+        "firm_low_carbon_share_elec": 89.48,
+        "nuclear_share_elec": 32.72,
+        "hydro_share_elec": 55.35,
+        "geothermal_other_share_elec": 1.41
+      },
+      {
+        "iso_code": "SWE",
+        "country": "Sweden",
+        "electricity_generation": 169.1,
+        "carbon_intensity_elec": 36.66,
+        "firm_low_carbon_share_elec": 68.01,
+        "nuclear_share_elec": 29.31,
+        "hydro_share_elec": 38.7,
+        "geothermal_other_share_elec": 0.0
+      },
+      {
+        "iso_code": "FRA",
+        "country": "France",
+        "electricity_generation": 540.26,
+        "carbon_intensity_elec": 46.87,
+        "firm_low_carbon_share_elec": 78.28,
+        "nuclear_share_elec": 66.46,
+        "hydro_share_elec": 11.72,
+        "geothermal_other_share_elec": 0.11
+      },
+      {
+        "iso_code": "FIN",
+        "country": "Finland",
+        "electricity_generation": 82.04,
+        "carbon_intensity_elec": 73.92,
+        "firm_low_carbon_share_elec": 58.77,
+        "nuclear_share_elec": 40.79,
+        "hydro_share_elec": 17.98,
+        "geothermal_other_share_elec": 0.0
+      },
+      {
+        "iso_code": "VEN",
+        "country": "Venezuela",
+        "electricity_generation": 76.04,
+        "carbon_intensity_elec": 88.86,
+        "firm_low_carbon_share_elec": 90.7,
+        "nuclear_share_elec": 0.0,
+        "hydro_share_elec": 90.7,
+        "geothermal_other_share_elec": 0.0
+      },
+      {
+        "iso_code": "NZL",
+        "country": "New Zealand",
+        "electricity_generation": 43.45,
+        "carbon_intensity_elec": 99.61,
+        "firm_low_carbon_share_elec": 76.31,
+        "nuclear_share_elec": 0.0,
+        "hydro_share_elec": 57.15,
+        "geothermal_other_share_elec": 19.16
+      }
+    ],
+    "n_eu_overlap_in_global_30twh": 5,
+    "sensitivity_ge_10twh_n_below_100": 17,
+    "sensitivity_ge_10twh_firm_ge_50": 16,
+    "sensitivity_ge_10twh_exceptions_below_50_firm": [
+      {
+        "iso_code": "URY",
+        "country": "Uruguay",
+        "electricity_generation": 13.1,
+        "carbon_intensity_elec": 91.34,
+        "hydro_share_elec": 30.56,
+        "geothermal_other_share_elec": 0.0,
+        "biofuel_share_elec": 23.23,
+        "vre_share_elec": 41.87,
+        "firm_low_carbon_share_elec": 30.56
+      }
+    ]
+  }
+}

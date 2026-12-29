@@ -1,0 +1,31 @@
+scenario,architecture,label,standalone_lcoe_eur_mwh,overbuild_curtail_eur_mwh,storage_firming_eur_mwh,backup_capacity_eur_mwh,grid_balancing_eur_mwh,lfscoe_total_eur_mwh,integration_premium_eur_mwh,co2_intensity_g_kwh,nuclear_cf_pct,grid_25yr_cost_bn_eur,gas_import_twh_th_yr,nuclear_plus_lto_pct,emp_capture_pressure_eur_mwh
+empirical_baseline,lto_noak_nuclear_vre_hybrid,Existing LTO + Serial NOAK Nuclear + 50% VRE,61.69,1.7,7.21,2.26,14.4,87.25,25.57,35.9,74.5,589.0,24.5,45.0,9.24
+empirical_baseline,greenfield_noak_nuclear_vre,Greenfield NOAK Nuclear + 50% VRE (0% LTO),70.08,1.7,7.21,2.26,14.4,95.65,25.57,35.9,74.5,645.6,24.5,45.0,9.24
+empirical_baseline,vre_plus_gas_backup,70% Wind/Solar + CCGT Gas Backup,68.07,4.46,5.77,5.93,18.9,103.12,35.05,127.2,65.5,696.1,147.3,0.0,18.12
+empirical_baseline,vre_plus_bess_95pct,95% Wind/Solar + Diurnal BESS + Multi-Day LDES,49.86,26.2,46.34,3.31,27.9,153.61,103.75,45.2,65.0,1036.9,24.5,0.0,33.37
+empirical_baseline,foak_new_nuclear_heavy,Western FOAK New Nuclear (EPR/Hinkley Benchmark),131.6,0.21,2.88,0.74,10.8,146.24,14.64,32.8,85.8,987.1,24.5,70.0,2.31
+gas_crisis_shock,lto_noak_nuclear_vre_hybrid,Existing LTO + Serial NOAK Nuclear + 50% VRE,66.96,1.7,7.21,2.26,14.4,92.53,25.57,35.9,74.5,624.6,24.5,45.0,9.24
+gas_crisis_shock,greenfield_noak_nuclear_vre,Greenfield NOAK Nuclear + 50% VRE (0% LTO),75.36,1.7,7.21,2.26,14.4,100.93,25.57,35.9,74.5,681.3,24.5,45.0,9.24
+gas_crisis_shock,vre_plus_gas_backup,70% Wind/Solar + CCGT Gas Backup,99.73,4.46,5.77,5.93,18.9,134.79,35.05,127.2,65.5,909.8,147.3,0.0,18.12
+gas_crisis_shock,vre_plus_bess_95pct,95% Wind/Solar + Diurnal BESS + Multi-Day LDES,55.14,26.2,46.34,3.31,27.9,158.89,103.75,45.2,65.0,1072.5,24.5,0.0,33.37
+gas_crisis_shock,foak_new_nuclear_heavy,Western FOAK New Nuclear (EPR/Hinkley Benchmark),136.88,0.21,2.88,0.74,10.8,151.51,14.64,32.8,85.8,1022.7,24.5,70.0,2.31
+cheap_gas_low_carbon_price,lto_noak_nuclear_vre_hybrid,Existing LTO + Serial NOAK Nuclear + 50% VRE,60.98,1.63,7.21,2.26,12.8,84.88,23.9,35.9,74.5,573.0,24.5,45.0,8.88
+cheap_gas_low_carbon_price,greenfield_noak_nuclear_vre,Greenfield NOAK Nuclear + 50% VRE (0% LTO),71.89,1.63,7.21,2.26,12.8,95.79,23.9,35.9,74.5,646.6,24.5,45.0,8.88
+cheap_gas_low_carbon_price,vre_plus_gas_backup,70% Wind/Solar + CCGT Gas Backup,48.79,4.28,5.77,5.93,16.8,81.57,32.78,127.2,65.5,550.6,147.3,0.0,17.41
+cheap_gas_low_carbon_price,vre_plus_bess_95pct,95% Wind/Solar + Diurnal BESS + Multi-Day LDES,45.26,25.17,46.18,3.31,24.8,144.71,99.46,45.2,65.0,976.8,24.5,0.0,32.06
+cheap_gas_low_carbon_price,foak_new_nuclear_heavy,Western FOAK New Nuclear (EPR/Hinkley Benchmark),146.63,0.2,2.88,0.74,9.6,160.06,13.43,32.8,85.8,1080.4,24.5,70.0,2.22
+bess_breakthrough_nuc_overrun,lto_noak_nuclear_vre_hybrid,Existing LTO + Serial NOAK Nuclear + 50% VRE,72.86,1.17,2.27,2.43,9.6,88.33,15.47,35.9,74.5,596.2,24.5,45.0,6.38
+bess_breakthrough_nuc_overrun,greenfield_noak_nuclear_vre,Greenfield NOAK Nuclear + 50% VRE (0% LTO),93.73,1.17,2.27,2.43,9.6,109.2,15.47,35.9,74.5,737.1,24.5,45.0,6.38
+bess_breakthrough_nuc_overrun,vre_plus_gas_backup,70% Wind/Solar + CCGT Gas Backup,66.62,3.07,1.82,6.37,12.6,90.49,23.86,127.2,65.5,610.8,147.3,0.0,12.5
+bess_breakthrough_nuc_overrun,vre_plus_bess_95pct,95% Wind/Solar + Diurnal BESS + Multi-Day LDES,38.91,18.08,20.06,3.56,18.6,99.22,60.3,45.2,65.0,669.7,24.5,0.0,23.03
+bess_breakthrough_nuc_overrun,foak_new_nuclear_heavy,Western FOAK New Nuclear (EPR/Hinkley Benchmark),228.9,0.15,0.91,0.8,7.2,237.95,9.05,32.8,85.8,1606.2,24.5,70.0,1.59
+deep_decarb_ets160,lto_noak_nuclear_vre_hybrid,Existing LTO + Serial NOAK Nuclear + 50% VRE,61.86,1.56,6.23,2.26,14.4,86.31,24.45,35.9,74.5,582.6,24.5,45.0,8.52
+deep_decarb_ets160,greenfield_noak_nuclear_vre,Greenfield NOAK Nuclear + 50% VRE (0% LTO),70.26,1.56,6.23,2.26,14.4,94.71,24.45,35.9,74.5,639.3,24.5,45.0,8.52
+deep_decarb_ets160,vre_plus_gas_backup,70% Wind/Solar + CCGT Gas Backup,76.81,4.1,4.98,5.93,18.9,110.72,33.91,127.2,65.5,747.4,147.3,0.0,16.69
+deep_decarb_ets160,vre_plus_bess_95pct,95% Wind/Solar + Diurnal BESS + Multi-Day LDES,48.53,24.13,40.91,3.31,27.9,144.79,96.26,45.2,65.0,977.3,24.5,0.0,30.74
+deep_decarb_ets160,foak_new_nuclear_heavy,Western FOAK New Nuclear (EPR/Hinkley Benchmark),132.61,0.2,2.49,0.74,10.8,146.84,14.23,32.8,85.8,991.2,24.5,70.0,2.13
+high_wacc_capital_crunch,lto_noak_nuclear_vre_hybrid,Existing LTO + Serial NOAK Nuclear + 50% VRE,77.44,2.11,8.66,2.79,14.4,105.4,27.96,35.9,74.5,711.5,24.5,45.0,11.48
+high_wacc_capital_crunch,greenfield_noak_nuclear_vre,Greenfield NOAK Nuclear + 50% VRE (0% LTO),92.08,2.11,8.66,2.79,14.4,120.04,27.96,35.9,74.5,810.3,24.5,45.0,11.48
+high_wacc_capital_crunch,vre_plus_gas_backup,70% Wind/Solar + CCGT Gas Backup,77.1,5.53,6.93,7.31,18.9,115.77,38.67,127.2,65.5,781.4,147.3,0.0,22.5
+high_wacc_capital_crunch,vre_plus_bess_95pct,95% Wind/Solar + Diurnal BESS + Multi-Day LDES,60.69,32.54,58.37,4.08,27.9,183.58,122.89,45.2,65.0,1239.1,24.5,0.0,41.45
+high_wacc_capital_crunch,foak_new_nuclear_heavy,Western FOAK New Nuclear (EPR/Hinkley Benchmark),199.63,0.26,3.46,0.91,10.8,215.07,15.44,32.8,85.8,1451.7,24.5,70.0,2.87

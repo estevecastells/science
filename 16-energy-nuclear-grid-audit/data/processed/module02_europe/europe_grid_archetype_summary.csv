@@ -1,0 +1,6 @@
+grid_archetype,n_countries,mean_co2_g_kwh,mean_firm_lc_pct,mean_disp_lc_pct,mean_vre_pct,mean_ind_xtax_eur_mwh,mean_ind_xvat_eur_mwh,mean_ind_lrg_xvat_eur_mwh,mean_hh_itax_eur_mwh,mean_ei_ind_chg1924_pct
+Hydro / Geo Baseload,5,94.99,69.42,63.61,12.32,149.95,154.87,148.01,208.04,0.03
+Nuclear Core,10,158.39,61.76,61.6,15.0,164.05,176.37,146.08,229.33,-10.06
+High-VRE Transition,9,210.36,10.23,10.17,48.59,174.32,184.99,146.02,276.71,-2.95
+Mixed Grid,3,280.93,22.0,22.0,26.91,145.82,160.21,147.3,207.01,-6.46
+Fossil-Heavy,5,485.32,9.03,7.98,19.45,148.88,189.64,163.12,216.61,8.76

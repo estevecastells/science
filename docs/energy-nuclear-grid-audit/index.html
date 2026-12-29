@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuclear Baseload, Intermittent Renewables &amp; Industrial Grid Costs (v2.0) — Open Science Atlas</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
+      --navy: #1e3a5f; --teal: #0f766e; --crimson: #b91c1c; --amber: #d97706; --blue: #2563eb; --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%); color: #fff; padding: 26px 24px 22px; border-bottom: 3px solid #f59e0b; }
+    .h-wrap, .wrap { max-width: 1260px; margin: 0 auto; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; font-weight: 700; }
+    h1 { margin: 4px 0 6px; font-size: 1.72rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 16px; color: #cbd5e1; font-size: 0.92rem; max-width: 980px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 11px 13px; }
+    .kpi .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: #cbd5e1; font-weight: 600; }
+    .kpi .val { font-size: 1.28rem; font-weight: 800; color: #fff; margin: 2px 0; }
+    .kpi .note { font-size: 0.71rem; color: #e2e8f0; line-height: 1.32; }
+    nav.tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .tab-row { max-width: 1260px; margin: 0 auto; display: flex; gap: 6px; padding: 9px 20px; overflow-x: auto; }
+    .tab-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+    .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    main.wrap { padding: 20px 20px 50px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .callout { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid var(--teal); border-radius: 8px; padding: 12px 15px; margin-bottom: 16px; font-size: 0.88rem; }
+    .callout.warn { background: #fffbeb; border-color: #fde68a; border-left-color: var(--amber); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); margin-bottom: 16px; }
+    .card h2 { margin: 0 0 4px; font-size: 1.02rem; color: var(--navy); }
+    .card .desc { margin: 0 0 10px; font-size: 0.81rem; color: var(--muted); }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 6.5px 7.5px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: var(--navy); cursor: pointer; user-select: none; white-space: nowrap; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: #f8fafc; }
+    .pos { color: var(--teal); font-weight: 700; }
+    .neg { color: var(--crimson); font-weight: 700; }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 14px; }
+    @media (max-width: 960px) { .ctrl-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .ctrl-grid { grid-template-columns: 1fr; } }
+    .ctrl { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; gap: 6px; }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .preset-btn { border: 1px solid #cbd5e1; background: #fff; color: var(--navy); padding: 6px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .preset-btn:hover, .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .sim-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 1080px) { .sim-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .sim-cards { grid-template-columns: 1fr; } }
+    .sim-card { border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 9px; padding: 10px 11px; background: #fff; }
+    .sim-card h3 { margin: 0 0 6px; font-size: 0.82rem; line-height: 1.25; }
+    .sim-kv { display: flex; justify-content: space-between; font-size: 0.75rem; padding: 2px 0; border-bottom: 1px dashed #f1f5f9; }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px; font-size: 0.73rem; color: var(--muted); margin-top: 6px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.79rem; border-top: 1px solid var(--line); background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-wrap">
+      <div class="kicker">Open Science Lab &middot; Investigation #16 (v2.0 Peer-Review Hardened) &middot; Empirical Energy Economics &amp; Power-Systems Audit</div>
+      <h1>Nuclear Baseload, Intermittent Renewables &amp; Industrial Grid Costs</h1>
+      <p class="sub">Four-scale empirical audit across 32 European &amp; 210 global grids (OWID/Ember &amp; Eurostat), Germany&rsquo;s <em>Atomausstieg</em> vs. France, Sweden &amp; Denmark (incl. BesAR/ARENH bands &amp; July 2022 EEG abolition), Spain&rsquo;s exact 8,784-hour REE duck curve &amp; post-April 28, 2025 blackout CCGT surge, and a de-rigged 5-architecture LFSCOE simulator.</p>
+      <div class="kpi-grid" id="kpi-strip"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="t1">1. Europe-32 &amp; Firm Floor</button>
+      <button class="tab-btn" data-tab="t2">2. Germany vs. France &amp; Nordics</button>
+      <button class="tab-btn" data-tab="t3">3. Deindustrialization Confound</button>
+      <button class="tab-btn" data-tab="t4">4. Spain REE Duck Curve &amp; Almaraz</button>
+      <button class="tab-btn" data-tab="t5">5. 5-Arch Live LFSCOE Simulator</button>
+      <button class="tab-btn" data-tab="t6">6. Synthesis &amp; Provenance</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="t1" class="panel active">
+      <div class="callout" id="t1-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Firm Low-Carbon (Nuclear+Hydro+Geo) vs. Grid CO2 (32 European Grids)</h2>
+          <p class="desc" id="t1-disp-desc"></p>
+          <div id="t1-disp-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Intermittent VRE Share vs. Grid CO2 (Marginal vs. Floor)</h2>
+          <p class="desc" id="t1-vre-desc"></p>
+          <div id="t1-vre-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>32-Country European Electricity Grid Scorecard (2023&ndash;2024, Sortable)</h2>
+        <div class="tbl-wrap"><table id="t1-eu-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t2" class="panel">
+      <div class="callout" id="t2-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Grid Carbon Intensity Trajectories (2005&ndash;2024): DEU vs. FRA, SWE, ESP, DNK</h2>
+          <p class="desc" id="t2-co2-desc"></p>
+          <div id="t2-co2-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Cross-Border Physical Electricity Trade Shift (2008&ndash;2024, TWh; &lt;0 = Exporter)</h2>
+          <p class="desc" id="t2-trade-desc"></p>
+          <div id="t2-trade-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Nine-Country Natural Experiment Scorecard (Incl. Large Industry BesAR/ARENH, Sortable)</h2>
+        <div class="tbl-wrap"><table id="t2-sc9-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t3" class="panel">
+      <div class="callout warn" id="t3-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Industrial Power Prices Incl. Policy Levies (Med X_VAT, 2008&ndash;2024)</h2>
+          <p class="desc" id="t3-px-desc"></p>
+          <div id="t3-px-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Honest Null: 2022&ndash;24 Industrial Power Price vs. EI Output Chg (&ge;3/4 Sectors)</h2>
+          <p class="desc" id="t3-ei-desc"></p>
+          <div id="t3-ei-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>European Grid Archetypes: Carbon, Medium &amp; Large Industrial Bills &amp; EI Performance</h2>
+        <div class="tbl-wrap"><table id="t3-arch-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t4" class="panel">
+      <div class="callout" id="t4-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Spain REE 24-Hour Wholesale Duck Curve (8,784 Exact Hrs 2024 &amp; Spring 2025)</h2>
+          <p class="desc" id="t4-duck-desc"></p>
+          <div id="t4-duck-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Spain Annual Generation Transition (2014&ndash;2025, REE Official TWh)</h2>
+          <p class="desc" id="t4-mix-desc"></p>
+          <div id="t4-mix-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Almaraz (2027&ndash;28) &amp; Full Spanish Nuclear Fleet (2027&ndash;35) Marginal Replacement Counterfactual</h2>
+        <div class="tbl-wrap"><table id="t4-cf-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t5" class="panel">
+      <div class="callout" id="t5-callout"></div>
+      <div class="card">
+        <h2>De-Rigged 5-Architecture Full-System LFSCOE Simulator (v2.0)</h2>
+        <p class="desc">Exact bit-for-bit JavaScript port of Module 05 v2.0 (Greenfield 0% LTO architecture, exact fuel pricing, endogenous nuclear load-following CF, split Diurnal BESS + Multi-Day LDES/H2, non-double-counted firm capacity, C1-smooth VRE curve). Stress-test all 7 engineering/economic levers live:</p>
+        <div class="preset-row" id="sim-presets"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label><span>Natural Gas (EUR/MWh_th)</span><span id="v-gas">40</span></label><input id="s-gas" type="range" min="15" max="120" step="1" value="40" /></div>
+          <div class="ctrl"><label><span>EU ETS Carbon (EUR/tCO2)</span><span id="v-ets">70</span></label><input id="s-ets" type="range" min="0" max="200" step="5" value="70" /></div>
+          <div class="ctrl"><label><span>BESS Capex (EUR/kWh)</span><span id="v-bess">220</span></label><input id="s-bess" type="range" min="50" max="350" step="5" value="220" /></div>
+          <div class="ctrl"><label><span>VRE Capex (EUR/kW)</span><span id="v-vre">1050</span></label><input id="s-vre" type="range" min="500" max="1500" step="25" value="1050" /></div>
+          <div class="ctrl"><label><span>NOAK Nuclear (EUR/kW)</span><span id="v-nuc">5200</span></label><input id="s-nuc" type="range" min="3500" max="11000" step="100" value="5200" /></div>
+          <div class="ctrl"><label><span>WACC Financing (%)</span><span id="v-wacc">6.5%</span></label><input id="s-wacc" type="range" min="3.0" max="11.0" step="0.5" value="6.5" /></div>
+          <div class="ctrl"><label><span>Grid Base Cost (EUR/MWh)</span><span id="v-grid">18</span></label><input id="s-grid" type="range" min="8" max="30" step="1" value="18" /></div>
+        </div>
+        <div class="sim-cards" id="sim-cards"></div>
+        <div class="grid2">
+          <div id="sim-stack-chart"></div>
+          <div id="sim-curve-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Symmetric 6-Scenario Full-System LFSCOE Matrix Across 5 Architectures (EUR/MWh)</h2>
+        <div class="tbl-wrap"><table id="t5-mat-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t6" class="panel">
+      <div class="callout" id="t6-callout"></div>
+      <div class="card">
+        <h2>Cryptographic Open-Data Provenance (SHA-256)</h2>
+        <p class="desc" id="t6-prov-desc"></p>
+        <div class="tbl-wrap"><table id="t6-prov-tbl"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Open Science Lab &middot; Investigation #16 (Nuclear Baseload, Intermittent Renewables &amp; Industrial Grid Costs, v2.0) &middot; Empirical energy economics research &amp; educational software only; not investment, regulatory, or engineering advice.
+  </footer>
+
+<script>
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fmt(v, d, suf) {
+  if (v == null || Number.isNaN(Number(v))) return "—";
+  return Number(v).toFixed(d) + (suf || "");
+}
+function fmtSigned(v, d, suf) {
+  if (v == null || Number.isNaN(Number(v))) return "—";
+  const n = Number(v);
+  return (n >= 0 ? "+" : "") + n.toFixed(d) + (suf || "");
+}
+
+/* =========================================================================
+   EXACT BIT-FOR-BIT JS PORT OF Python Module 05 v2.0 simulate_grid_architecture()
+   ========================================================================= */
+function roundPy(val, digits) {
+  if (!Number.isFinite(val) || val === 0) return 0;
+  const sign = val < 0 ? -1 : 1;
+  const av = Math.abs(val);
+  const f = Math.pow(10, digits);
+  const scaled = av * f;
+  const fl = Math.floor(scaled);
+  const frac = scaled - fl;
+  if (Math.abs(frac - 0.5) < 1e-12) {
+    const exact = av.toFixed(digits + 16);
+    const dot = exact.indexOf(".");
+    const rem = exact.slice(dot + 1 + digits);
+    const head = Number(rem[0]);
+    const rest = rem.slice(1).replace(/0+$/, "");
+    if (head > 5 || (head === 5 && rest.length > 0)) return (sign * (fl + 1)) / f;
+    if (head < 5) return (sign * fl) / f;
+    return (sign * ((fl % 2 === 0) ? fl : fl + 1)) / f;
+  }
+  return (sign * Math.round(scaled)) / f;
+}
+
+function crf(r, n) {
+  if (r <= 1e-9) return 1.0 / n;
+  return (r * Math.pow(1.0 + r, n)) / (Math.pow(1.0 + r, n) - 1.0);
+}
+
+function vreCurveParams(v) {
+  const excess = Math.max(0.0, v - 0.55) / 0.40;
+  const bess_hrs = 0.4 + 4.6 * Math.pow(v, 2.2) / Math.pow(0.95, 2.2);
+  const ldes_hrs = v > 0.55 ? 48.0 * Math.pow(excess, 3.0) : 0.0;
+  const overbuild = 1.02 + 0.14 * Math.pow(v, 2.0) + (v > 0.55 ? 0.5036 * Math.pow(excess, 2.5) : 0.0);
+  const grid_mult = 0.70 + 0.8947 * v;
+  return { bess_hrs, ldes_hrs, overbuild, grid_mult };
+}
+
+function simulateGridArchitecture(archKey, params, anchors, architecturesObj, archOverride) {
+  const a = archOverride != null ? archOverride : architecturesObj[archKey];
+  const gas_p = params.gas_price_eur_mwh_th != null ? Number(params.gas_price_eur_mwh_th) : 40.0;
+  const ets_p = params.ets_co2_eur_t != null ? Number(params.ets_co2_eur_t) : 70.0;
+  const bess_capex = params.bess_capex_eur_kwh != null ? Number(params.bess_capex_eur_kwh) : 220.0;
+  const vre_capex = params.vre_capex_eur_kw != null ? Number(params.vre_capex_eur_kw) : 1050.0;
+  const noak_capex = params.noak_nuc_capex_eur_kw != null ? Number(params.noak_nuc_capex_eur_kw) : 5200.0;
+  const wacc = (params.wacc_pct != null ? Number(params.wacc_pct) : 6.5) / 100.0;
+  const grid_base = params.grid_integration_base_eur != null ? Number(params.grid_integration_base_eur) : 18.0;
+
+  const emp_nuc_sh = Number(anchors.esp_2024_nuclear_share_pct) / 100.0;
+  const cap_ratio = Number(anchors.esp_2024_solar_capture_ratio);
+
+  const vre_sh = Number(a.vre_share);
+  const gas_sh = Number(a.gas_share);
+  let lto_sh, nuc_sh;
+  if (a.uses_empirical_lto) {
+    lto_sh = emp_nuc_sh;
+    nuc_sh = Math.max(0.0, 1.0 - vre_sh - lto_sh - gas_sh);
+  } else {
+    lto_sh = Number(a.lto_share);
+    nuc_sh = Number(a.nuclear_share);
+  }
+
+  const vre_lcoe = (vre_capex * crf(wacc, 25.0) + 18.0) / (8760.0 * 0.28) * 1000.0;
+  const nuc_cf = Math.max(0.65, 0.88 - 0.45 * Math.max(0.0, vre_sh - 0.20));
+
+  const occ_nuc = noak_capex * Number(a.nuc_capex_mult);
+  const idc_mult = Math.pow(1.0 + wacc, 0.5 * Number(a.build_years));
+  const nuc_lcoe = (occ_nuc * idc_mult * crf(wacc, 50.0)) / (8760.0 * nuc_cf) * 1000.0 + 22.0;
+  const lto_lcoe = (1100.0 * crf(wacc, 20.0)) / (8760.0 * nuc_cf) * 1000.0 + 30.0;
+
+  const ccgt_cf = Math.max(0.12, Math.min(0.60, gas_sh * 1.4));
+  const ccgt_co2_t = 0.37;
+  const ccgt_lcoe = (900.0 * crf(wacc, 30.0) + 24.0) / (8760.0 * ccgt_cf) * 1000.0 + (gas_p / 0.55) + (ets_p * ccgt_co2_t) + 4.0;
+
+  const standalone_lcoe = vre_sh * vre_lcoe + nuc_sh * nuc_lcoe + lto_sh * lto_lcoe + gas_sh * ccgt_lcoe;
+  const overbuild_cost = vre_sh * vre_lcoe * (Number(a.overbuild_factor) - 1.0);
+
+  const bess_hrs = Number(a.bess_hours_storage);
+  const ldes_hrs = Number(a.ldes_hours_storage);
+  const bess_cost = (bess_hrs * bess_capex * crf(wacc, 15.0) * 1.08) / 8760.0 * 1000.0;
+  let ldes_cost = 0.0;
+  if (ldes_hrs > 0.0) {
+    const ldes_energy_capex = 0.22 * bess_capex;
+    const ldes_power_kw = Math.min(0.65, ldes_hrs / 72.0);
+    const ldes_capex_kw = ldes_hrs * ldes_energy_capex + ldes_power_kw * 750.0;
+    ldes_cost = (ldes_capex_kw * crf(wacc, 25.0) * 1.06) / 8760.0 * 1000.0;
+    ldes_cost += (0.10 * vre_sh * Math.min(1.0, ldes_hrs / 48.0)) * vre_lcoe;
+  }
+  const storage_cost = bess_cost + ldes_cost;
+
+  const firm_cap_paid = (nuc_sh + lto_sh) / nuc_cf + (gas_sh / ccgt_cf);
+  const storage_elcc = Math.min(0.30, bess_hrs * 0.05) + Math.min(0.45, ldes_hrs * 0.008);
+  const firm_gap = Math.max(0.0, 1.35 - firm_cap_paid - storage_elcc);
+  const backup_cap_cost = firm_gap * (900.0 * crf(wacc, 30.0) + 28.0) / 8760.0 * 1000.0;
+  const grid_cost = grid_base * Number(a.grid_upgrade_mult);
+
+  const lfscoe = standalone_lcoe + overbuild_cost + storage_cost + backup_cap_cost + grid_cost;
+  const co2_g_kwh = gas_sh * 370.0 + vre_sh * 22.0 + (nuc_sh + lto_sh) * 12.0 + (bess_hrs * 0.40 + ldes_hrs * 0.08);
+  const cost_25yr_bn = (lfscoe * 270.0 * 25.0) / 1000.0;
+  const gas_import_twh_th_yr = (270.0 * gas_sh) / 0.55;
+  const emp_capture_pressure = vre_sh * vre_lcoe * Math.max(0.0, 1.0 - cap_ratio) * (vre_sh / 0.42);
+
+  return {
+    standalone_lcoe_eur_mwh: roundPy(standalone_lcoe, 2),
+    overbuild_curtail_eur_mwh: roundPy(overbuild_cost, 2),
+    storage_firming_eur_mwh: roundPy(storage_cost, 2),
+    backup_capacity_eur_mwh: roundPy(backup_cap_cost, 2),
+    grid_balancing_eur_mwh: roundPy(grid_cost, 2),
+    lfscoe_total_eur_mwh: roundPy(lfscoe, 2),
+    integration_premium_eur_mwh: roundPy(lfscoe - standalone_lcoe, 2),
+    co2_intensity_g_kwh: roundPy(co2_g_kwh, 1),
+    nuclear_cf_pct: roundPy(nuc_cf * 100.0, 1),
+    grid_25yr_cost_bn_eur: roundPy(cost_25yr_bn, 1),
+    gas_import_twh_th_yr: roundPy(gas_import_twh_th_yr, 1),
+    nuclear_plus_lto_pct: roundPy((nuc_sh + lto_sh) * 100.0, 1),
+    emp_capture_pressure_eur_mwh: roundPy(emp_capture_pressure, 2)
+  };
+}
+
+function buildSortableTable(el, cols, rows, initCol, initDesc) {
+  let sortCol = initCol != null ? initCol : 0;
+  let sortDesc = initDesc != null ? initDesc : false;
+  function render() {
+    const sorted = [...rows].sort((a, b) => {
+      const va = a[cols[sortCol].key], vb = b[cols[sortCol].key];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      const cmp = typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb));
+      return sortDesc ? -cmp : cmp;
+    });
+    let h = "<thead><tr>" + cols.map((c, idx) => `<th class="${c.num ? "num" : ""}" data-i="${idx}">${esc(c.label)}${idx === sortCol ? (sortDesc ? " &#9662;" : " &#9652;") : ""}</th>`).join("") + "</tr></thead><tbody>";
+    for (const r of sorted) {
+      h += "<tr>" + cols.map((c) => {
+        const raw = r[c.key];
+        const cls = c.cls ? c.cls(raw, r) : (c.num ? "num" : "");
+        const txt = c.fmt ? c.fmt(raw, r) : esc(raw == null ? "—" : raw);
+        return `<td class="${cls}">${txt}</td>`;
+      }).join("") + "</tr>";
+    }
+    h += "</tbody>";
+    el.innerHTML = h;
+    el.querySelectorAll("th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const idx = Number(th.dataset.i);
+        if (idx === sortCol) sortDesc = !sortDesc; else { sortCol = idx; sortDesc = !!cols[idx].num; }
+        render();
+      });
+    });
+  }
+  render();
+}
+
+function svgScatter(pts, opts) {
+  const W = 560, H = 310, ml = 54, mr = 22, mt = 18, mb = 40;
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  let x0 = opts.xMin != null ? opts.xMin : Math.min(...xs);
+  let x1 = opts.xMax != null ? opts.xMax : Math.max(...xs);
+  let y0 = opts.yMin != null ? opts.yMin : Math.min(...ys);
+  let y1 = opts.yMax != null ? opts.yMax : Math.max(...ys);
+  if (x1 <= x0) x1 = x0 + 1;
+  if (y1 <= y0) y1 = y0 + 1;
+  const px = (x) => ml + ((x - x0) / (x1 - x0)) * (W - ml - mr);
+  const py = (y) => H - mb - ((y - y0) / (y1 - y0)) * (H - mt - mb);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const yv = y0 + (i / 4) * (y1 - y0), yy = py(yv);
+    s += `<line x1="${ml}" y1="${yy}" x2="${W - mr}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<text x="${ml - 7}" y="${yy + 3}" text-anchor="end" font-size="9.5" fill="#64748b">${esc(Math.round(yv))}</text>`;
+    const xv = x0 + (i / 4) * (x1 - x0), xx = px(xv);
+    s += `<line x1="${xx}" y1="${mt}" x2="${xx}" y2="${H - mb}" stroke="#f1f5f9" stroke-width="1"/>`;
+    s += `<text x="${xx}" y="${H - mb + 14}" text-anchor="middle" font-size="9.5" fill="#64748b">${esc(Math.round(xv))}</text>`;
+  }
+  if (opts.hLine != null && opts.hLine >= y0 && opts.hLine <= y1) {
+    const yy = py(opts.hLine);
+    s += `<line x1="${ml}" y1="${yy}" x2="${W - mr}" y2="${yy}" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+    if (opts.hLineLabel) s += `<text x="${W - mr - 4}" y="${yy - 4}" text-anchor="end" font-size="8.8" fill="#0f766e" font-weight="700">${esc(opts.hLineLabel)}</text>`;
+  }
+  if (opts.vLine != null && opts.vLine >= x0 && opts.vLine <= x1) {
+    const xx = px(opts.vLine);
+    s += `<line x1="${xx}" y1="${mt}" x2="${xx}" y2="${H - mb}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>`;
+  }
+  for (const p of pts) {
+    const cx = px(p.x), cy = py(p.y);
+    s += `<circle cx="${cx}" cy="${cy}" r="${p.r || 5}" fill="${p.color}" fill-opacity="0.86" stroke="#fff" stroke-width="1"><title>${esc(p.tip || p.label)}</title></circle>`;
+    if (p.showLabel) {
+      const anchor = cx > W - 65 ? "end" : "start";
+      const dx = anchor === "end" ? -7 : 7;
+      s += `<text x="${cx + dx}" y="${cy + 3}" text-anchor="${anchor}" font-size="8.5" font-weight="700" fill="#0f172a">${esc(p.label)}</text>`;
+    }
+  }
+  s += `<text x="${(ml + W - mr) / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">${esc(opts.xLabel || "")}</text>`;
+  s += `<text x="14" y="${(mt + H - mb) / 2}" text-anchor="middle" font-size="10" fill="#334155" font-weight="600" transform="rotate(-90 14 ${(mt + H - mb) / 2})">${esc(opts.yLabel || "")}</text>`;
+  s += "</svg>";
+  if (opts.legend) {
+    s += `<div class="legend">${opts.legend.map((l) => `<span class="leg-item"><span class="leg-dot" style="background:${l.color}"></span>${esc(l.label)}</span>`).join("")}</div>`;
+  }
+  return s;
+}
+
+function svgMultiLine(series, opts) {
+  const W = 560, H = 310, ml = 54, mr = 22, mt = 18, mb = 38;
+  const allX = series.flatMap((sr) => sr.pts.map((p) => p.x));
+  const allY = series.flatMap((sr) => sr.pts.map((p) => p.y));
+  const x0 = opts.xMin != null ? opts.xMin : Math.min(...allX);
+  const x1 = opts.xMax != null ? opts.xMax : Math.max(...allX);
+  const y0 = opts.yMin != null ? opts.yMin : Math.min(...allY);
+  const y1 = opts.yMax != null ? opts.yMax : Math.max(...allY);
+  const px = (x) => ml + ((x - x0) / Math.max(1e-9, x1 - x0)) * (W - ml - mr);
+  const py = (y) => H - mb - ((y - y0) / Math.max(1e-9, y1 - y0)) * (H - mt - mb);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const yv = y0 + (i / 4) * (y1 - y0), yy = py(yv);
+    s += `<line x1="${ml}" y1="${yy}" x2="${W - mr}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<text x="${ml - 7}" y="${yy + 3}" text-anchor="end" font-size="9.5" fill="#64748b">${esc(Math.round(yv))}</text>`;
+  }
+  const xTicks = opts.xTicks || [x0, Math.round((x0 + x1) / 2), x1];
+  for (const xv of xTicks) {
+    const xx = px(xv);
+    s += `<line x1="${xx}" y1="${mt}" x2="${xx}" y2="${H - mb}" stroke="#f1f5f9" stroke-width="1"/>`;
+    s += `<text x="${xx}" y="${H - mb + 14}" text-anchor="middle" font-size="9.5" fill="#64748b">${esc(xv)}</text>`;
+  }
+  if (opts.zeroLine && y0 < 0 && y1 > 0) {
+    const yy = py(0);
+    s += `<line x1="${ml}" y1="${yy}" x2="${W - mr}" y2="${yy}" stroke="#475569" stroke-width="1.1"/>`;
+  }
+  if (opts.vLine != null && opts.vLine >= x0 && opts.vLine <= x1) {
+    const xx = px(opts.vLine);
+    s += `<line x1="${xx}" y1="${mt}" x2="${xx}" y2="${H - mb}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.1"/>`;
+  }
+  for (const sr of series) {
+    if (!sr.pts.length) continue;
+    const d = sr.pts.map((p, i) => `${i === 0 ? "M" : "L"}${px(p.x).toFixed(1)},${py(p.y).toFixed(1)}`).join(" ");
+    s += `<path d="${d}" fill="none" stroke="${sr.color}" stroke-width="${sr.width || 2.3}" ${sr.dash ? `stroke-dasharray="${sr.dash}"` : ""}/>`;
+  }
+  s += `<text x="${(ml + W - mr) / 2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">${esc(opts.xLabel || "")}</text>`;
+  s += `<text x="14" y="${(mt + H - mb) / 2}" text-anchor="middle" font-size="10" fill="#334155" font-weight="600" transform="rotate(-90 14 ${(mt + H - mb) / 2})">${esc(opts.yLabel || "")}</text>`;
+  s += "</svg>";
+  s += `<div class="legend">${series.map((sr) => `<span class="leg-item"><span class="leg-dot" style="background:${sr.color}"></span>${esc(sr.label)}</span>`).join("")}</div>`;
+  return s;
+}
+
+function svgStackedBars(items, segs, opts) {
+  const W = 560, H = 310, ml = 54, mr = 16, mt = 24, mb = 52;
+  const maxVal = Math.max(opts.yMax || 200, ...items.map((it) => it.total * 1.15));
+  const bw = ((W - ml - mr) / items.length) * 0.56;
+  const step = (W - ml - mr) / items.length;
+  const py = (y) => H - mb - (y / maxVal) * (H - mt - mb);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const yv = (i / 4) * maxVal, yy = py(yv);
+    s += `<line x1="${ml}" y1="${yy}" x2="${W - mr}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<text x="${ml - 7}" y="${yy + 3}" text-anchor="end" font-size="9.5" fill="#64748b">${esc(Math.round(yv))}</text>`;
+  }
+  items.forEach((it, idx) => {
+    const x = ml + idx * step + (step - bw) / 2;
+    let acc = 0;
+    for (const sg of segs) {
+      const val = Math.max(0, Number(it[sg.key] || 0));
+      const yTop = py(acc + val), yBot = py(acc);
+      s += `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, yBot - yTop).toFixed(1)}" fill="${sg.color}"><title>${esc(it.label)}: ${esc(sg.label)} ${val.toFixed(1)} EUR/MWh</title></rect>`;
+      acc += val;
+    }
+    const cx = x + bw / 2;
+    s += `<text x="${cx.toFixed(1)}" y="${(py(acc) - 5).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">${esc(it.total.toFixed(1))} (${esc(it.co2.toFixed(1))}g)</text>`;
+    const lines = it.shortLabel.split("\n");
+    lines.forEach((ln, li) => {
+      s += `<text x="${cx.toFixed(1)}" y="${H - mb + 14 + li * 11}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">${esc(ln)}</text>`;
+    });
+  });
+  s += `<text x="14" y="${(mt + H - mb) / 2}" text-anchor="middle" font-size="10" fill="#334155" font-weight="600" transform="rotate(-90 14 ${(mt + H - mb) / 2})">${esc(opts.yLabel || "EUR/MWh")}</text>`;
+  s += "</svg>";
+  s += `<div class="legend">${segs.map((sg) => `<span class="leg-item"><span class="leg-dot" style="background:${sg.color}"></span>${esc(sg.label)}</span>`).join("")}</div>`;
+  return s;
+}
+
+const ARCH_COLORS = {
+  "Hydro / Geo Baseload": "#0f766e",
+  "Nuclear Core": "#2563eb",
+  "High-VRE Transition": "#d97706",
+  "Mixed Grid": "#7c3aed",
+  "Fossil-Heavy": "#b91c1c"
+};
+
+function signedCls(v) {
+  return v == null ? "num" : (Number(v) >= 0 ? "num pos" : "num neg");
+}
+
+function renderAtlas(D) {
+  const K = D.kpis;
+  const m2 = D.module02.summary;
+  const m3 = D.module03.summary;
+  const m4 = D.module04.summary;
+  const m5 = D.module05;
+
+  const t1c = m2.test1_carbon_decarbonization;
+  const gb = m2.global_major_grids_benchmark;
+  const t2p = m2.test2_price_decomposition;
+  const t3i = m2.test3_energy_intensive_industry;
+  const deu = m3.germany_atomausstieg;
+  const did = m3.pre_gas_shock_did_2010_2019;
+  const fr = m3.dual_confound_audit.france_2022_corrosion_outage;
+  const sh = m4.hourly_2024_duck_curve;
+  const bo = m4.april_28_2025_blackout_operacion_reforzada;
+
+  // KPI Strip (100% dynamic from data.json!)
+  const kpis = [
+    { lbl: "Firm Low-Carbon Floor", val: `${K.eu_below_100_firm_share} EU`, note: `100% EU (${K.eu_below_100_firm_share}) & global >=30TWh (${K.global_below_100_firm_share}) <100g use >=50% Nuc+Hyd+Geo (r=${fmt(K.r_firm_co2, 3)})` },
+    { lbl: "Germany vs. France CO2", val: `${fmt(K.deu_vs_fra_co2_ratio, 2)}x`, note: `DEU ${fmt(K.deu_co2_2024, 1)}g vs FRA ${fmt(K.fra_co2_2024, 1)}g; +${fmt(K.deu_trade_swing_1024, 1)} TWh shift from 2010 (+${fmt(K.deu_trade_swing_1724, 1)} from 2017)` },
+    { lbl: "Spain 2024 Solar Capture", val: `-${fmt(K.esp_2024_solar_disc_pct, 1)}%`, note: `${K.esp_2024_hrs_le0} hrs <=0 EUR (${fmt(sh.solar_capture_price_2024_eur_mwh, 1)} vs ${fmt(sh.baseload_spot_2024_eur_mwh, 1)}); May-Oct 25 CCGT +${fmt(K.esp_2025_post_bo_ccgt_yoy, 1)}%` },
+    { lbl: "Baseline LFSCOE Winner", val: `${fmt(K.hybrid_lfscoe_base, 1)} EUR`, note: `LTO+NOAK+VRE vs GF-NOAK (${fmt(K.greenfield_lfscoe_base, 1)}), 95% VRE (${fmt(K.vre_bess_lfscoe_base, 1)}) & FOAK (${fmt(K.foak_lfscoe_base, 1)})` },
+    { lbl: "2035 BESS / Cheap Gas", val: `${fmt(K.vre_bess_breakthrough, 1)} EUR`, note: `95% VRE beats GF-NOAK (${fmt(K.greenfield_overrun, 1)}) & FOAK (${fmt(K.foak_overrun, 1)}); VRE+Gas wins Cheap Gas (${fmt(K.vre_gas_cheap_gas, 1)})` }
+  ];
+  document.getElementById("kpi-strip").innerHTML = kpis.map((k) =>
+    `<div class="kpi"><div class="lbl">${esc(k.lbl)}</div><div class="val">${esc(k.val)}</div><div class="note">${esc(k.note)}</div></div>`
+  ).join("");
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById(b.dataset.tab).classList.add("active");
+    });
+  });
+
+  // TAB 1: Europe-32 & Firm Low-Carbon Floor
+  const w2co2 = t1c.panel_2wfe_co2_2008_2024;
+  const w2gas = t2p.panel_2wfe_ind_xtax;
+  const w2lrg = t2p.panel_2wfe_ind_lrg_xtax;
+  document.getElementById("t1-callout").innerHTML =
+    `<strong>Scale 1 Verdict:</strong> Within countries (2008&ndash;2024 2WFE, n = ${w2co2.n_obs}, ${w2co2.n_countries} economies), +1 pp of VRE (${fmt(w2co2.coefs.vre_share_elec.beta, 2)} g/pp, p = ${fmt(w2co2.coefs.vre_share_elec.p_t_cluster, 5)}) and Nuclear (${fmt(w2co2.coefs.nuclear_share_elec.beta, 2)} g/pp) cut carbon similarly on the margin. <strong>Yet in levels (2023&ndash;2024), 100% of European (${t1c.n_below_100_with_firm_ge_50}/${t1c.n_grids_below_100}), 100% of global &ge;30 TWh (${gb.n_below_100_with_firm_ge_50}/${gb.n_below_100_gco2}), and ${gb.sensitivity_ge_10twh_firm_ge_50}/${gb.sensitivity_ge_10twh_n_below_100} global &ge;10 TWh grids below 100 gCO2/kWh rely on &ge;50% Firm Low-Carbon (Nuclear+Hydro+Geo)</strong> (r = ${fmt(t1c.r_firm_low_carbon_vs_co2, 3)}, p = ${fmt(t1c.p_firm_low_carbon_vs_co2, 5)}). Short-run European bills track natural gas across both medium (+${fmt(w2gas.coefs.gas_ind_x_tax_eur_mwh.beta, 2)}, p = ${fmt(w2gas.coefs.gas_ind_x_tax_eur_mwh.p_t_cluster, 3)}) and large BesAR (+${fmt(w2lrg.coefs.gas_ind_x_tax_eur_mwh.beta, 2)}, p = ${fmt(w2lrg.coefs.gas_ind_x_tax_eur_mwh.p_t_cluster, 3)}, n = ${w2gas.n_countries} countries) bands.`;
+
+  const hiLabs = new Set(["FRA", "SWE", "NOR", "CHE", "ISL", "FIN", "DEU", "DNK", "ESP", "POL", "ITA", "IRL"]);
+  document.getElementById("t1-disp-desc").textContent = `32 European economies (2023-24). Every grid below 100 gCO2/kWh sits >=50% Nuclear+Hydro+Geothermal (Iceland includes 29.0% geothermal).`;
+  document.getElementById("t1-disp-chart").innerHTML = svgScatter(
+    D.module02.europe32.filter((r) => r.firm_low_carbon_share_elec != null && r.carbon_intensity_elec != null).map((r) => ({
+      x: r.firm_low_carbon_share_elec, y: r.carbon_intensity_elec, label: r.iso3,
+      showLabel: hiLabs.has(r.iso3), color: ARCH_COLORS[r.grid_archetype] || "#475569",
+      tip: `${r.country} (${r.grid_archetype}): Firm LC ${fmt(r.firm_low_carbon_share_elec, 1)}%, CO2 ${fmt(r.carbon_intensity_elec, 1)} g/kWh`
+    })),
+    { xMin: -2, xMax: 104, yMin: 0, yMax: 660, xLabel: "Firm Low-Carbon Share (Nuclear + Hydro + Geo, %)", yLabel: "Grid CO2 (g/kWh)", hLine: 100, hLineLabel: "100 gCO2/kWh Deep-Clean Floor", vLine: 50,
+      legend: Object.entries(ARCH_COLORS).map(([label, color]) => ({ label, color })) }
+  );
+
+  document.getElementById("t1-vre-desc").textContent = `Raw VRE vs CO2 r = ${fmt(t1c.r_vre_vs_co2, 3)} (p = ${fmt(t1c.p_vre_vs_co2, 3)}); controlling for Firm LC, VRE strongly lowers CO2 (t = ${fmt(t1c.ols_co2_cs_2023_2024.coefs.vre_share_elec.t, 2)}). Denmark's 131.8g includes ~46.3g OWID lifecycle bioenergy (~85.5g non-bio).`;
+  document.getElementById("t1-vre-chart").innerHTML = svgScatter(
+    D.module02.europe32.filter((r) => r.vre_share_elec != null && r.carbon_intensity_elec != null).map((r) => ({
+      x: r.vre_share_elec, y: r.carbon_intensity_elec, label: r.iso3,
+      showLabel: hiLabs.has(r.iso3), color: ARCH_COLORS[r.grid_archetype] || "#475569",
+      tip: `${r.country}: VRE ${fmt(r.vre_share_elec, 1)}%, CO2 ${fmt(r.carbon_intensity_elec, 1)} g/kWh, HH I_TAX ${fmt(r.elec_hh_i_tax_eur_mwh, 1)} EUR`
+    })),
+    { xMin: -2, xMax: 75, yMin: 0, yMax: 660, xLabel: "Intermittent Wind + Solar VRE Share (%)", yLabel: "Grid CO2 (g/kWh)", hLine: 100, hLineLabel: "100 gCO2/kWh Deep-Clean Floor" }
+  );
+
+  buildSortableTable(document.getElementById("t1-eu-tbl"), [
+    { key: "country", label: "Country" },
+    { key: "grid_archetype", label: "Archetype" },
+    { key: "carbon_intensity_elec", label: "CO2 (g)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "firm_low_carbon_share_elec", label: "Firm LC (%)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "nuclear_share_elec", label: "Nuclear (%)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "vre_share_elec", label: "VRE (%)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "elec_ind_med_x_vat_eur_mwh", label: "Med X_VAT", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "elec_ind_lrg_x_vat_eur_mwh", label: "Large X_VAT", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "elec_hh_i_tax_eur_mwh", label: "HH I_TAX", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "ind_energy_intensive_avg_chg1924_pct", label: "EI 19-24 (%)", num: true, fmt: (v) => fmtSigned(v, 1, "%"), cls: signedCls }
+  ], D.module02.europe32, 2, false);
+
+  // TAB 2: Germany vs France & Nordics
+  const lrg1019 = did.large_industry_besar_2010_2019_xvat.did_eur_mwh;
+  const lrg1024 = did.large_industry_post_exit_2010_2024_xvat.did_eur_mwh;
+  document.getElementById("t2-callout").innerHTML =
+    `<strong>Scale 2 Verdict:</strong> Germany retired ${fmt(deu.nuclear_twh_2010, 1)} TWh/yr of nuclear (${fmt(deu.forgone_nuclear_cum_2011_2024_twh, 1)} TWh constant-2010 upper bound; ${fmt(deu.forgone_nuclear_demand_scaled_twh, 1)} TWh demand-scaled) while lifting VRE to ${fmt(deu.vre_share_2024_pct, 1)}%, yet stayed <strong>${fmt(deu.deu_vs_fra_co2_ratio_2024, 2)}x dirtier than France</strong> and shifted net trade <strong>+${fmt(deu.trade_swing_2010_to_2024_twh, 1)} TWh from 2010 (+${fmt(deu.trade_swing_2017_to_2024_twh, 1)} TWh from 2017)</strong> to +${fmt(deu.net_elec_imports_2024_twh, 1)} TWh. Pre-crisis 2010&rarr;19 DiD (DEU vs FRA): medium <code>X_VAT</code> jumped ${fmtSigned(did.did_xvat_deu_vs_fra_eur_mwh, 2)} EUR (<code>X_TAX</code> ${fmt(did.did_xtax_deu_vs_fra_eur_mwh, 2)}, +${fmt(did.policy_levy_wedge_eur_mwh, 2)} levy wedge), whereas <code>BesAR</code>-shielded large industry rose only ${fmtSigned(lrg1019, 2)} EUR before jumping to <strong>${fmtSigned(lrg1024, 2)} EUR</strong> by 2024 (after July 2022 EEG abolition shifted ~18&ndash;20 Bn/yr onto the federal KTF budget).`;
+
+  const peers = [
+    { iso: "DEU", label: "Germany (0% Nuc)", color: "#b91c1c", w: 2.7 },
+    { iso: "FRA", label: "France (68% Nuc)", color: "#2563eb", w: 2.5 },
+    { iso: "SWE", label: "Sweden (Nuc+Hyd)", color: "#0f766e", w: 2.2 },
+    { iso: "ESP", label: "Spain (Nuc+VRE)", color: "#d97706", w: 2.0 },
+    { iso: "DNK", label: "Denmark (69% VRE+Cable)", color: "#7c3aed", w: 1.9, dash: "4 3" }
+  ];
+  const traj = D.module03.trajectories;
+  document.getElementById("t2-co2-desc").textContent = `OWID/Ember annual grid CO2 intensity (gCO2/kWh), 2005-2024. Vertical dashed line marks 2011 Fukushima nuclear exit decision.`;
+  document.getElementById("t2-co2-chart").innerHTML = svgMultiLine(
+    peers.map((p) => ({
+      label: p.label, color: p.color, width: p.w, dash: p.dash,
+      pts: traj.filter((r) => r.iso3 === p.iso && r.carbon_intensity_elec != null).map((r) => ({ x: r.year, y: r.carbon_intensity_elec }))
+    })),
+    { xMin: 2005, xMax: 2024, yMin: 0, yMax: 650, xTicks: [2005, 2010, 2015, 2020, 2024], vLine: 2011, xLabel: "Year", yLabel: "Grid CO2 (g/kWh)" }
+  );
+
+  document.getElementById("t2-trade-desc").textContent = `Eurostat nrg_bal_c net electricity imports (TWh). Negative = net exporter; France's 2022 outage (-${Math.abs(fr.fra_nuclear_drop_twh).toFixed(1)} TWh / ${fr.fra_nuclear_drop_pct}%) flipped it to +${fmt(fr.fra_net_imports_2022_twh, 2)} TWh before rebounding to ${fmt(fr.fra_net_imports_2024_twh, 1)} TWh in 2024.`;
+  document.getElementById("t2-trade-chart").innerHTML = svgMultiLine(
+    peers.slice(0, 4).map((p) => ({
+      label: p.label, color: p.color, width: p.w,
+      pts: traj.filter((r) => r.iso3 === p.iso && r.year >= 2008 && r.net_elec_imports_twh != null).map((r) => ({ x: r.year, y: r.net_elec_imports_twh }))
+    })),
+    { xMin: 2008, xMax: 2024, yMin: -98, yMax: 42, xTicks: [2008, 2012, 2016, 2020, 2024], zeroLine: true, xLabel: "Year", yLabel: "Net Imports (TWh; <0 Exporter)" }
+  );
+
+  buildSortableTable(document.getElementById("t2-sc9-tbl"), [
+    { key: "country", label: "Country" },
+    { key: "nuclear_2010_pct", label: "Nuc 10%", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "nuclear_2024_pct", label: "Nuc 24%", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "vre_2024_pct", label: "VRE 24%", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "co2_2024_g", label: "CO2 24", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "elec_ind_xvat_2024", label: "Med X_VAT", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "elec_ind_lrg_xvat_2024", label: "Lrg X_VAT", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "elec_hh_itax_2024", label: "HH I_TAX", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "net_imp_2010_twh", label: "Imp 10", num: true, fmt: (v) => fmtSigned(v, 1) },
+    { key: "net_imp_2024_twh", label: "Imp 24", num: true, fmt: (v) => fmtSigned(v, 1) },
+    { key: "ei_chg_1924_pct", label: "EI 19-24", num: true, fmt: (v) => fmtSigned(v, 1, "%"), cls: signedCls },
+    { key: "total_ind_chg_1924_pct", label: "Tot 19-24", num: true, fmt: (v) => fmtSigned(v, 1, "%"), cls: signedCls }
+  ], D.module03.scorecard9, 4, false);
+
+  // TAB 3: Deindustrialization Confound
+  const gs = m3.dual_confound_audit.russian_gas_shock_2022;
+  document.getElementById("t3-callout").innerHTML =
+    `<strong>Honest Confound Verdict:</strong> Energy-intensive indices (&ge;3/4 sectors, excluding 1-sector Ireland and retaining Norway) contracted symmetrically across Germany (${fmt(gs.deu_ei_chg_1924_pct, 1)}%), France (${fmt(gs.fra_ei_chg_1924_pct, 1)}%), and low-cost Sweden (${fmt(gs.swe_ei_chg_1924_pct, 1)}%, driven by C23 ${fmt(gs.swe_minerals_c23_chg_1924_pct, 1)}% &amp; C24 ${fmt(gs.swe_metals_c24_chg_1924_pct, 1)}%; Sweden lacks C20 chemicals, where DEU fell ${fmt(gs.deu_chem_c20_chg_1924_pct, 1)}% vs FRA ${fmt(gs.fra_chem_c20_chg_1924_pct, 1)}%). Cross-EU (n = ${t3i.n_countries_elec_ge3_sectors}): Med <code>X_VAT</code> r = ${fmtSigned(t3i.r_ei_vs_elec_xvat, 3)} (p = ${fmt(t3i.p_ei_vs_elec_xvat, 3)}, &rho; = ${fmtSigned(t3i.rho_ei_vs_elec_xvat, 3)}); Large <code>BesAR</code> r = ${fmtSigned(t3i.large_industry_bes_ar_xvat.r, 3)} (p = ${fmt(t3i.large_industry_bes_ar_xvat.p_r, 3)}); strict 4/4 sectors r = ${fmtSigned(t3i.strict_4of4_sectors_elec_xvat.r, 3)} (NS).`;
+
+  document.getElementById("t3-px-desc").textContent = `Eurostat nrg_pc_205 medium-industrial bills incl. non-recoverable levies (X_VAT, EUR/MWh). Note 2010-2019 EEG wedge vs. post-2022 gas + Netzentgelte surge.`;
+  document.getElementById("t3-px-chart").innerHTML = svgMultiLine(
+    peers.map((p) => ({
+      label: p.label, color: p.color, width: p.w, dash: p.dash,
+      pts: traj.filter((r) => r.iso3 === p.iso && r.year >= 2008 && r.elec_ind_med_x_vat_eur_mwh != null).map((r) => ({ x: r.year, y: r.elec_ind_med_x_vat_eur_mwh }))
+    })),
+    { xMin: 2008, xMax: 2024, yMin: 50, yMax: 280, xTicks: [2008, 2012, 2016, 2020, 2024], vLine: 2022, xLabel: "Year", yLabel: "Ind. Price X_VAT (EUR/MWh)" }
+  );
+
+  const eiPts = D.module02.europe32.filter((r) => r.elec_ind_x_vat_2224 != null && r.ind_energy_intensive_avg_chg1924_pct != null);
+  document.getElementById("t3-ei-desc").textContent = `Cross-EU r = ${fmtSigned(t3i.r_ei_vs_elec_xvat, 3)} (p = ${fmt(t3i.p_ei_vs_elec_xvat, 3)}, n = ${t3i.n_countries_elec_ge3_sectors}; Norway included, 1-sector Ireland C23-only excluded).`;
+  document.getElementById("t3-ei-chart").innerHTML = svgScatter(
+    eiPts.map((r) => ({
+      x: r.elec_ind_x_vat_2224, y: r.ind_energy_intensive_avg_chg1924_pct, label: r.iso3,
+      showLabel: new Set(["DEU", "FRA", "SWE", "FIN", "NOR", "ESP", "DNK", "POL", "ITA", "GRC", "TUR"]).has(r.iso3),
+      color: ARCH_COLORS[r.grid_archetype] || "#475569",
+      tip: `${r.country}: 2022-24 Ind X_VAT ${fmt(r.elec_ind_x_vat_2224, 1)} EUR, EI Chg ${fmtSigned(r.ind_energy_intensive_avg_chg1924_pct, 1, "%")}`
+    })),
+    { xMin: 60, xMax: 282, yMin: -25, yMax: 32, xLabel: "2022-2024 Mean Ind. Power Price X_VAT (EUR/MWh)", yLabel: "EI Output Chg 2019-2024 (%)", hLine: 0, hLineLabel: "0% Baseline" }
+  );
+
+  buildSortableTable(document.getElementById("t3-arch-tbl"), [
+    { key: "grid_archetype", label: "Grid Archetype" },
+    { key: "n_countries", label: "Countries", num: true, fmt: (v) => fmt(v, 0) },
+    { key: "mean_co2_g_kwh", label: "Mean CO2 (g)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_firm_lc_pct", label: "Firm LC (%)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_vre_pct", label: "VRE (%)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_ind_xtax_eur_mwh", label: "Med X_TAX", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_ind_xvat_eur_mwh", label: "Med X_VAT", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_ind_lrg_xvat_eur_mwh", label: "Lrg X_VAT", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_hh_itax_eur_mwh", label: "HH I_TAX", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "mean_ei_ind_chg1924_pct", label: "EI Chg (%)", num: true, fmt: (v) => fmtSigned(v, 2, "%"), cls: signedCls }
+  ], D.module02.archetypes, 2, false);
+
+  // TAB 4: Spain REE Duck Curve & April 28, 2025 Post-Blackout Audit
+  document.getElementById("t4-callout").innerHTML =
+    `<strong>Scale 3 Verdict (Official REE ${sh.n_hours_2024.toLocaleString("en-US")} Exact Hrs):</strong> Spain&rsquo;s 2024 baseload spot averaged ${fmt(sh.baseload_spot_2024_eur_mwh, 2)} EUR/MWh, yet the monthly-PV-weighted clear-sky solar capture proxy fell to <strong>${fmt(sh.solar_capture_price_2024_eur_mwh, 2)} EUR/MWh (-${fmt(sh.solar_cannibalization_discount_pct, 1)}%)</strong>, with ${sh.hours_le_0_eur_2024} hours &le;0 EUR (${sh.hours_neg_eur_2024} negative) and evening peaks (${fmt(sh.evening_19_22_spot_2024, 2)}) hitting <strong>${fmt(sh.evening_to_midday_ratio_2024, 2)}x</strong> midday. Spring (Apr&ndash;May) &le;0 hours grew +${fmt(sh.spring_hrs_le0_growth_pct, 1)}% in 2025 (${sh.spring_aprmay_2024_hrs_le0} &rarr; ${sh.spring_aprmay_2025_hrs_le0}; ${sh.spring_2025_min_hour}:00 mean <strong>${fmt(sh.spring_2025_min_hourly_mean_eur_mwh, 2)} EUR</strong>). Following the <strong>April 28, 2025 Iberian blackout</strong>, May&ndash;Oct 2025 CCGT gas surged <strong>+${fmt(bo.ccgt_may_oct_yoy_pct, 1)}% YoY</strong> (${fmt(bo.ccgt_may_oct_2024_twh, 2)} &rarr; ${fmt(bo.ccgt_may_oct_2025_twh, 2)} TWh) under REE&rsquo;s synchronous-inertia <em>operaci&oacute;n reforzada</em>.`;
+
+  const dc = D.module04.duck_curve;
+  document.getElementById("t4-duck-desc").textContent = `Official REE hourly prices (EUR/MWh). Regulated PVPC (+${fmt(sh.pvpc_minus_spot_spread_eur_mwh, 2)} EUR spread) reflects RD 446/2023 (25% OMIP futures in 2024), 3-period TOU tolls & rising REE ancillary/constraint costs.`;
+  document.getElementById("t4-duck-chart").innerHTML = svgMultiLine([
+    { label: `PVPC Retail 2024 (${fmt(sh.pvpc_2024_eur_mwh, 1)})`, color: "#7c3aed", width: 2.0, dash: "4 3", pts: dc.map((r) => ({ x: r.hour, y: r.pvpc_2024_all })) },
+    { label: "Spot Nov-Dec 2024 (Gas Peak)", color: "#b91c1c", width: 2.1, dash: "2 2", pts: dc.map((r) => ({ x: r.hour, y: r.spot_2024_autumn_novdec })) },
+    { label: `Spot Full-Year 2024 (${fmt(sh.baseload_spot_2024_eur_mwh, 1)})`, color: "#1e3a5f", width: 2.8, pts: dc.map((r) => ({ x: r.hour, y: r.spot_2024_all })) },
+    { label: "Spot Apr-May 2024", color: "#0f766e", width: 2.0, pts: dc.map((r) => ({ x: r.hour, y: r.spot_2024_spring_aprmay })) },
+    { label: `Spot Apr-May 2025 (${fmt(sh.spring_2025_min_hourly_mean_eur_mwh, 1)} @ ${sh.spring_2025_min_hour}:00)`, color: "#d97706", width: 2.4, pts: dc.map((r) => ({ x: r.hour, y: r.spot_2025_spring_aprmay })) }
+  ], { xMin: 0, xMax: 23, yMin: -10, yMax: 205, xTicks: [0, 4, 8, 12, 16, 20, 23], zeroLine: true, xLabel: "Hour of Day (Local Time, REE)", yLabel: "Hourly Price (EUR/MWh)" });
+
+  const mix = D.module04.annual_mix;
+  const sm = m4.spain_mix_shift;
+  document.getElementById("t4-mix-desc").textContent = `Official REE generation (2014-2025, TWh). Coal fell ${fmt(sm.coal_2014_twh, 1)} -> ${fmt(sm.coal_2025_twh, 2)} TWh, PV grew ${fmt(sm.solar_pv_2014_twh, 1)} -> ${fmt(sm.solar_pv_2025_twh, 1)} TWh (+${fmt(sm.solar_thermal_2024_twh, 1)} TWh CSP), Nuclear stayed ~${fmt(sm.nuclear_2024_twh, 1)} TWh, CCGT rebounded to ${fmt(sm.ccgt_gas_2025_twh, 1)} TWh in 2025.`;
+  document.getElementById("t4-mix-chart").innerHTML = svgMultiLine([
+    { label: "Wind", color: "#0f766e", width: 2.3, pts: mix.map((r) => ({ x: r.year, y: r.wind })) },
+    { label: "Nuclear Baseload", color: "#2563eb", width: 2.6, pts: mix.map((r) => ({ x: r.year, y: r.nuclear })) },
+    { label: "Solar PV", color: "#d97706", width: 2.4, pts: mix.map((r) => ({ x: r.year, y: r.solar_pv })) },
+    { label: "CCGT Gas (Post-Blackout Rebound)", color: "#b91c1c", width: 2.0, dash: "4 3", pts: mix.map((r) => ({ x: r.year, y: r.ccgt_gas })) },
+    { label: "Coal (Phased Out)", color: "#64748b", width: 1.8, dash: "2 2", pts: mix.map((r) => ({ x: r.year, y: r.coal })) }
+  ], { xMin: 2014, xMax: 2025, yMin: 0, yMax: 72, xTicks: [2014, 2016, 2018, 2020, 2022, 2025], xLabel: "Year (REE apidatos.ree.es)", yLabel: "Annual Generation (TWh)" });
+
+  buildSortableTable(document.getElementById("t4-cf-tbl"), [
+    { key: "scope", label: "Closure Scope" },
+    { key: "pathway", label: "Replacement Pathway" },
+    { key: "twh_replaced", label: "TWh/yr", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "add_co2_mt_yr", label: "Add CO2 (Mt/yr)", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "add_gas_bcm_yr", label: "Add Gas (bcm)", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "implied_lcoe_firm_eur_mwh", label: "Firm Cost (EUR)", num: true, fmt: (v) => fmt(v, 1) },
+    { key: "annual_system_cost_bn_eur", label: "Annual (Bn EUR)", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "annual_delta_vs_lto_bn_eur", label: "Delta vs Social LTO", num: true, fmt: (v) => fmtSigned(v, 2, " Bn"), cls: (v) => v == null ? "num" : (Number(v) <= 0.01 ? "num pos" : "num neg") },
+    { key: "upfront_capex_est_bn_eur", label: "Upfront Capex", num: true, fmt: (v) => fmt(v, 2, " Bn") }
+  ], D.module04.counterfactual, 0, false);
+
+  // TAB 5: 5-Architecture Live LFSCOE Simulator
+  const scenKeys = Object.keys(m5.scenarios);
+  const presetRow = document.getElementById("sim-presets");
+  const sliders = {
+    gas_price_eur_mwh_th: document.getElementById("s-gas"),
+    ets_co2_eur_t: document.getElementById("s-ets"),
+    bess_capex_eur_kwh: document.getElementById("s-bess"),
+    vre_capex_eur_kw: document.getElementById("s-vre"),
+    noak_nuc_capex_eur_kw: document.getElementById("s-nuc"),
+    wacc_pct: document.getElementById("s-wacc"),
+    grid_integration_base_eur: document.getElementById("s-grid")
+  };
+  const archMeta = [
+    { key: "lto_noak_nuclear_vre_hybrid", short: "LTO+NOAK\n+50% VRE", color: "#2563eb" },
+    { key: "greenfield_noak_nuclear_vre", short: "Greenfield\nNOAK+VRE", color: "#7c3aed" },
+    { key: "vre_plus_gas_backup", short: "70% VRE\n+CCGT Gas", color: "#d97706" },
+    { key: "foak_new_nuclear_heavy", short: "FOAK New\nNuclear", color: "#b91c1c" },
+    { key: "vre_plus_bess_95pct", short: "95% VRE\n+BESS/LDES", color: "#0f766e" }
+  ];
+  const presetLabels = {
+    empirical_baseline: "Empirical Baseline",
+    gas_crisis_shock: "Gas Crisis (95 EUR)",
+    cheap_gas_low_carbon_price: "Cheap Gas (18 EUR)",
+    bess_breakthrough_nuc_overrun: "2035 BESS 65 + Nuc Overrun",
+    deep_decarb_ets160: "Deep Decarb (ETS 160)",
+    high_wacc_capital_crunch: "High WACC (9.5%)"
+  };
+
+  function getParams() {
+    return {
+      gas_price_eur_mwh_th: Number(sliders.gas_price_eur_mwh_th.value),
+      ets_co2_eur_t: Number(sliders.ets_co2_eur_t.value),
+      bess_capex_eur_kwh: Number(sliders.bess_capex_eur_kwh.value),
+      vre_capex_eur_kw: Number(sliders.vre_capex_eur_kw.value),
+      noak_nuc_capex_eur_kw: Number(sliders.noak_nuc_capex_eur_kw.value),
+      wacc_pct: Number(sliders.wacc_pct.value),
+      grid_integration_base_eur: Number(sliders.grid_integration_base_eur.value)
+    };
+  }
+
+  function renderSim() {
+    const P = getParams();
+    document.getElementById("v-gas").textContent = `${P.gas_price_eur_mwh_th}`;
+    document.getElementById("v-ets").textContent = `${P.ets_co2_eur_t}`;
+    document.getElementById("v-bess").textContent = `${P.bess_capex_eur_kwh}`;
+    document.getElementById("v-vre").textContent = `${P.vre_capex_eur_kw}`;
+    document.getElementById("v-nuc").textContent = `${P.noak_nuc_capex_eur_kw}`;
+    document.getElementById("v-wacc").textContent = `${P.wacc_pct.toFixed(1)}%`;
+    document.getElementById("v-grid").textContent = `${P.grid_integration_base_eur}`;
+
+    const results = archMeta.map((am) => ({
+      ...am,
+      label: m5.architectures[am.key].label,
+      res: simulateGridArchitecture(am.key, P, m5.anchors, m5.architectures)
+    }));
+    const bestAll = [...results].sort((a, b) => a.res.lfscoe_total_eur_mwh - b.res.lfscoe_total_eur_mwh)[0];
+    const bestGF = [...results].filter((x) => x.key !== "lto_noak_nuclear_vre_hybrid").sort((a, b) => a.res.lfscoe_total_eur_mwh - b.res.lfscoe_total_eur_mwh)[0];
+    document.getElementById("t5-callout").innerHTML =
+      `<strong>Live Frontier Winners:</strong> Overall lowest cost = <strong>${esc(bestAll.label)}</strong> at <strong>${fmt(bestAll.res.lfscoe_total_eur_mwh, 2)} EUR/MWh</strong> (${fmt(bestAll.res.co2_intensity_g_kwh, 1)} gCO2/kWh). For greenfield / non-LTO states (0% existing nuclear) = <strong>${esc(bestGF.label)}</strong> at <strong>${fmt(bestGF.res.lfscoe_total_eur_mwh, 2)} EUR/MWh</strong> (${fmt(bestGF.res.co2_intensity_g_kwh, 1)} g).`;
+
+    document.getElementById("sim-cards").innerHTML = results.map((item) => {
+      const r = item.res;
+      return `<div class="sim-card" style="border-top-color:${item.color}">
+        <h3>${esc(item.label)}</h3>
+        <div class="sim-kv"><span>Full LFSCOE</span><strong>${fmt(r.lfscoe_total_eur_mwh, 2)} EUR</strong></div>
+        <div class="sim-kv"><span>Standalone LCOE</span><span>${fmt(r.standalone_lcoe_eur_mwh, 2)} EUR</span></div>
+        <div class="sim-kv"><span>Integration Prem.</span><strong>+${fmt(r.integration_premium_eur_mwh, 2)} EUR</strong></div>
+        <div class="sim-kv"><span>Grid CO2</span><span>${fmt(r.co2_intensity_g_kwh, 1)} g/kWh</span></div>
+        <div class="sim-kv"><span>25-Yr Cost</span><span>${fmt(r.grid_25yr_cost_bn_eur, 1)} Bn</span></div>
+      </div>`;
+    }).join("");
+
+    document.getElementById("sim-stack-chart").innerHTML = svgStackedBars(
+      results.map((it) => ({
+        label: it.label, shortLabel: it.short,
+        standalone: it.res.standalone_lcoe_eur_mwh,
+        overbuild: it.res.overbuild_curtail_eur_mwh,
+        storage: it.res.storage_firming_eur_mwh,
+        backup: it.res.backup_capacity_eur_mwh,
+        grid: it.res.grid_balancing_eur_mwh,
+        total: it.res.lfscoe_total_eur_mwh,
+        co2: it.res.co2_intensity_g_kwh
+      })),
+      [
+        { key: "standalone", label: "Standalone LCOE", color: "#1e3a5f" },
+        { key: "overbuild", label: "Overbuild & Curtail.", color: "#d97706" },
+        { key: "storage", label: "Diurnal BESS + LDES", color: "#0f766e" },
+        { key: "backup", label: "Residual Firm Cap.", color: "#b91c1c" },
+        { key: "grid", label: "Grid & Inertia", color: "#64748b" }
+      ],
+      { yLabel: "Full System Cost (EUR/MWh)" }
+    );
+
+    const curvePts = [30, 45, 60, 70, 75, 85, 90, 95, 98].map((vp) => {
+      const v = vp / 100.0;
+      const cp = vreCurveParams(v);
+      const tmp = {
+        vre_share: v, nuclear_share: 0.0, lto_share: 0.0, gas_share: roundPy(1.0 - v, 4),
+        bess_hours_storage: roundPy(cp.bess_hrs, 4), ldes_hours_storage: roundPy(cp.ldes_hrs, 4),
+        overbuild_factor: roundPy(cp.overbuild, 4), nuc_capex_mult: 1.0, build_years: 3.0,
+        grid_upgrade_mult: roundPy(cp.grid_mult, 4), uses_empirical_lto: false
+      };
+      const rv = simulateGridArchitecture("_tmp", P, m5.anchors, m5.architectures, tmp);
+      return { vp, standalone: rv.standalone_lcoe_eur_mwh, total: rv.lfscoe_total_eur_mwh };
+    });
+    const minCurveY = Math.max(0, Math.floor(Math.min(...curvePts.map((p) => p.standalone)) * 0.85));
+    const maxCurveY = Math.max(185, Math.ceil(Math.max(...curvePts.map((p) => p.total)) * 1.1));
+    document.getElementById("sim-curve-chart").innerHTML = svgMultiLine([
+      { label: "Full-System LFSCOE (EUR/MWh)", color: "#b91c1c", width: 2.8, pts: curvePts.map((p) => ({ x: p.vp, y: p.total })) },
+      { label: "Standalone LCOE Only (EUR/MWh)", color: "#1e3a5f", width: 2.2, dash: "4 3", pts: curvePts.map((p) => ({ x: p.vp, y: p.standalone })) }
+    ], { xMin: 30, xMax: 98, yMin: minCurveY, yMax: maxCurveY, xTicks: [30, 45, 60, 75, 90, 98], vLine: 75, xLabel: "VRE Penetration Share (% — C1-Smooth Wall Beyond 75%)", yLabel: "EUR/MWh" });
+  }
+
+  scenKeys.forEach((sck, idx) => {
+    const sc = m5.scenarios[sck].meta;
+    const btn = document.createElement("button");
+    btn.className = "preset-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = presetLabels[sck] || sc.label;
+    btn.addEventListener("click", () => {
+      presetRow.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.keys(sliders).forEach((k) => { sliders[k].value = sc[k]; });
+      renderSim();
+    });
+    presetRow.appendChild(btn);
+  });
+  Object.values(sliders).forEach((sl) => sl.addEventListener("input", () => {
+    presetRow.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+    renderSim();
+  }));
+  renderSim();
+
+  const matRows = scenKeys.map((sck) => {
+    const sv = m5.scenarios[sck];
+    return {
+      scenario: sv.meta.label,
+      hybrid: sv.results.lto_noak_nuclear_vre_hybrid.lfscoe_total_eur_mwh,
+      gf: sv.results.greenfield_noak_nuclear_vre.lfscoe_total_eur_mwh,
+      gas: sv.results.vre_plus_gas_backup.lfscoe_total_eur_mwh,
+      bess: sv.results.vre_plus_bess_95pct.lfscoe_total_eur_mwh,
+      foak: sv.results.foak_new_nuclear_heavy.lfscoe_total_eur_mwh
+    };
+  });
+  buildSortableTable(document.getElementById("t5-mat-tbl"), [
+    { key: "scenario", label: "Symmetric Stress Scenario" },
+    { key: "hybrid", label: "LTO+NOAK+VRE", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "gf", label: "Greenfield NOAK", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "gas", label: "70% VRE + Gas", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "bess", label: "95% VRE + LDES", num: true, fmt: (v) => fmt(v, 2) },
+    { key: "foak", label: "FOAK Nuclear", num: true, fmt: (v) => fmt(v, 2) }
+  ], matRows, 1, false);
+
+  // TAB 6: Synthesis & Provenance (100% dynamic!)
+  document.getElementById("t6-callout").innerHTML =
+    `<strong>Four-Scale Synthesis (v2.0):</strong> Real public grid data rejects both extreme slogans. <strong>Why firm low-carbon baseload matters:</strong> 100% of European (${K.eu_below_100_firm_share}), 100% of global &ge;30 TWh (${K.global_below_100_firm_share}), and ${gb.sensitivity_ge_10twh_firm_ge_50}/${gb.sensitivity_ge_10twh_n_below_100} global &ge;10 TWh grids &lt;100 gCO2/kWh rely on &ge;50% Nuclear+Hydro+Geo; Germany stayed ${fmt(K.deu_vs_fra_co2_ratio, 2)}x dirtier than France with a +${fmt(K.deu_trade_swing_1024, 1)} TWh shift from 2010; Spain&rsquo;s ${sh.n_hours_2024.toLocaleString("en-US")}-hour REE market exhibits ${K.esp_2024_hrs_le0} zero/negative hours (-${fmt(K.esp_2024_solar_disc_pct, 1)}% seasonal solar capture) and a +${fmt(K.esp_2025_post_bo_ccgt_yoy, 1)}% May&ndash;Oct 2025 post-blackout CCGT surge. <strong>Why renewables &amp; cost discipline challenge nuclear triumphalism:</strong> VRE cuts carbon as fast as nuclear on the margin, short-run bills track natural gas (p = ${fmt(w2gas.coefs.gas_ind_x_tax_eur_mwh.p_t_cluster, 3)}), EI industry contracted symmetrically across DEU/FRA/SWE (cross-EU r = ${fmtSigned(t3i.r_ei_vs_elec_xvat, 3)}, p = ${fmt(t3i.p_ei_vs_elec_xvat, 3)}), France suffered a ${fmt(fr.fra_nuclear_drop_pct, 1)}% 2022 outage, 70% VRE+Gas wins Cheap Gas (${fmt(K.vre_gas_cheap_gas, 1)} EUR), and 2035 Solar+BESS/LDES (${fmt(K.vre_bess_breakthrough, 1)} EUR) beats Greenfield NOAK (${fmt(K.greenfield_overrun, 1)}) and Western FOAK overruns (${fmt(K.foak_overrun, 1)} EUR).`;
+
+  document.getElementById("t6-prov-desc").textContent = `All ${D.meta.n_raw_files} official raw API files cached locally with SHA-256 checksums (OWID/Ember, Eurostat SDMX, Spain REE apidatos.ree.es).`;
+  buildSortableTable(document.getElementById("t6-prov-tbl"), [
+    { key: "file", label: "Cached Raw Official File" },
+    { key: "bytes", label: "Size (Bytes)", num: true, fmt: (v) => Number(v).toLocaleString("en-US") },
+    { key: "sha256", label: "SHA-256 Prefix" },
+    { key: "url", label: "Official Source Endpoint" }
+  ], D.provenance, 0, false);
+}
+
+async function init() {
+  const resp = await fetch("data.json");
+  const D = await resp.json();
+  renderAtlas(D);
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("DOMContentLoaded", init);
+}
+</script>
+</body>
+</html>

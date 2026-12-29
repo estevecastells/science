@@ -1,0 +1,272 @@
+{
+  "module": "04_spain_ree_duck_curve_and_almaraz_counterfactual",
+  "spain_mix_shift": {
+    "2014_total_twh": 263.096,
+    "2024_total_twh": 262.441,
+    "2025_total_twh": 273.195,
+    "nuclear_2014_twh": 54.781,
+    "nuclear_2024_twh": 52.391,
+    "nuclear_2024_pct": 19.963,
+    "nuclear_2025_twh": 51.847,
+    "nuclear_2025_pct": 18.978,
+    "solar_pv_2014_twh": 8.208,
+    "solar_pv_2024_twh": 44.628,
+    "solar_pv_2024_pct": 17.005,
+    "solar_pv_2025_twh": 50.727,
+    "solar_pv_2025_pct": 18.568,
+    "solar_thermal_2024_twh": 4.127,
+    "solar_thermal_2025_twh": 3.682,
+    "wind_2024_twh": 60.893,
+    "wind_2024_pct": 23.203,
+    "coal_2014_twh": 43.246,
+    "coal_2024_twh": 3.03,
+    "coal_2025_twh": 1.414,
+    "ccgt_gas_2024_twh": 35.755,
+    "ccgt_gas_2025_twh": 45.734
+  },
+  "hourly_2024_duck_curve": {
+    "n_hours_2024": 8784,
+    "baseload_spot_2024_eur_mwh": 63.04,
+    "pvpc_2024_eur_mwh": 127.79,
+    "pvpc_minus_spot_spread_eur_mwh": 64.74,
+    "solar_capture_price_2024_eur_mwh": 39.94,
+    "solar_capture_ratio_2024": 0.634,
+    "solar_cannibalization_discount_pct": 36.6,
+    "solar_capture_flat_month_sensitivity_eur_mwh": 44.58,
+    "solar_capture_flat_month_ratio": 0.707,
+    "midday_11_16_spot_2024": 40.21,
+    "evening_19_22_spot_2024": 88.07,
+    "evening_to_midday_ratio_2024": 2.19,
+    "hours_le_0_eur_2024": 784,
+    "hours_neg_eur_2024": 247,
+    "hours_le_5_eur_2024": 1690,
+    "hours_ge_100_eur_2024": 2261,
+    "pct_hours_le_0_2024": 8.93,
+    "spring_aprmay_2024_hrs_le0": 373,
+    "spring_aprmay_2025_hrs_le0": 448,
+    "spring_hrs_le0_growth_pct": 20.1,
+    "spring_aprmay_2024_midday_eur": 4.69,
+    "spring_aprmay_2025_midday_eur": -1.52,
+    "spring_aprmay_2025_evening_eur": 49.94,
+    "spring_2025_min_hour": 15,
+    "spring_2025_min_hourly_mean_eur_mwh": -2.51
+  },
+  "april_28_2025_blackout_operacion_reforzada": {
+    "ccgt_jan_apr_2024_twh": 9.82,
+    "ccgt_jan_apr_2025_twh": 11.49,
+    "ccgt_jan_apr_yoy_pct": 17.0,
+    "ccgt_may_oct_2024_twh": 16.63,
+    "ccgt_may_oct_2025_twh": 25.16,
+    "ccgt_may_oct_delta_twh": 8.54,
+    "ccgt_may_oct_yoy_pct": 51.4,
+    "ccgt_full_year_yoy_pct": 27.9,
+    "apr_29_30_2025_midday_pvpc_max_eur": 159.52,
+    "apr_29_30_2025_midday_spot_min_eur": -1.9,
+    "monthly_ccgt_yoy": [
+      {
+        "month": 1,
+        "ccgt_2024_twh": 3.407,
+        "ccgt_2025_twh": 3.424,
+        "yoy_pct": 0.5
+      },
+      {
+        "month": 2,
+        "ccgt_2024_twh": 2.133,
+        "ccgt_2025_twh": 3.04,
+        "yoy_pct": 42.5
+      },
+      {
+        "month": 3,
+        "ccgt_2024_twh": 2.224,
+        "ccgt_2025_twh": 2.488,
+        "yoy_pct": 11.9
+      },
+      {
+        "month": 4,
+        "ccgt_2024_twh": 2.058,
+        "ccgt_2025_twh": 2.541,
+        "yoy_pct": 23.5
+      },
+      {
+        "month": 5,
+        "ccgt_2024_twh": 1.999,
+        "ccgt_2025_twh": 3.266,
+        "yoy_pct": 63.4
+      },
+      {
+        "month": 6,
+        "ccgt_2024_twh": 2.12,
+        "ccgt_2025_twh": 4.54,
+        "yoy_pct": 114.1
+      },
+      {
+        "month": 7,
+        "ccgt_2024_twh": 3.253,
+        "ccgt_2025_twh": 4.23,
+        "yoy_pct": 30.0
+      },
+      {
+        "month": 8,
+        "ccgt_2024_twh": 3.509,
+        "ccgt_2025_twh": 4.197,
+        "yoy_pct": 19.6
+      },
+      {
+        "month": 9,
+        "ccgt_2024_twh": 2.891,
+        "ccgt_2025_twh": 3.734,
+        "yoy_pct": 29.2
+      },
+      {
+        "month": 10,
+        "ccgt_2024_twh": 2.853,
+        "ccgt_2025_twh": 5.196,
+        "yoy_pct": 82.1
+      },
+      {
+        "month": 11,
+        "ccgt_2024_twh": 4.126,
+        "ccgt_2025_twh": 4.167,
+        "yoy_pct": 1.0
+      },
+      {
+        "month": 12,
+        "ccgt_2024_twh": 5.182,
+        "ccgt_2025_twh": 4.912,
+        "yoy_pct": -5.2
+      }
+    ]
+  },
+  "nuclear_closure_counterfactual": [
+    {
+      "scope": "Almaraz I+II Closure (2027-28)",
+      "pathway": "Baseline: LTO Extension (Social Resource Cost)",
+      "twh_replaced": 15.31,
+      "gas_share_pct": 0.0,
+      "add_co2_mt_yr": 0.0,
+      "add_gas_twh_th_yr": 0.0,
+      "add_gas_bcm_yr": 0.0,
+      "implied_lcoe_firm_eur_mwh": 44.0,
+      "annual_system_cost_bn_eur": 0.67,
+      "annual_delta_vs_lto_bn_eur": 0.0,
+      "upfront_capex_est_bn_eur": 0.92
+    },
+    {
+      "scope": "Almaraz I+II Closure (2027-28)",
+      "pathway": "Sensitivity: LTO (Private Taxed incl. Ecotaxes)",
+      "twh_replaced": 15.31,
+      "gas_share_pct": 0.0,
+      "add_co2_mt_yr": 0.0,
+      "add_gas_twh_th_yr": 0.0,
+      "add_gas_bcm_yr": 0.0,
+      "implied_lcoe_firm_eur_mwh": 62.0,
+      "annual_system_cost_bn_eur": 0.95,
+      "annual_delta_vs_lto_bn_eur": 0.28,
+      "upfront_capex_est_bn_eur": 0.92
+    },
+    {
+      "scope": "Almaraz I+II Closure (2027-28)",
+      "pathway": "Path A: 100% CCGT Gas Replacement (Existing Fleet)",
+      "twh_replaced": 15.31,
+      "gas_share_pct": 100.0,
+      "add_co2_mt_yr": 5.66,
+      "add_gas_twh_th_yr": 27.8,
+      "add_gas_bcm_yr": 2.64,
+      "implied_lcoe_firm_eur_mwh": 104.6,
+      "annual_system_cost_bn_eur": 1.6,
+      "annual_delta_vs_lto_bn_eur": 0.93,
+      "upfront_capex_est_bn_eur": 0.0
+    },
+    {
+      "scope": "Almaraz I+II Closure (2027-28)",
+      "pathway": "Path B: 55% VRE + 45% CCGT Transitional",
+      "twh_replaced": 15.31,
+      "gas_share_pct": 45.0,
+      "add_co2_mt_yr": 2.55,
+      "add_gas_twh_th_yr": 12.5,
+      "add_gas_bcm_yr": 1.19,
+      "implied_lcoe_firm_eur_mwh": 84.5,
+      "annual_system_cost_bn_eur": 1.29,
+      "annual_delta_vs_lto_bn_eur": 0.62,
+      "upfront_capex_est_bn_eur": 4.9
+    },
+    {
+      "scope": "Almaraz I+II Closure (2027-28)",
+      "pathway": "Path C: 90% VRE + 8-hr BESS + 10% CCGT (Marginal)",
+      "twh_replaced": 15.31,
+      "gas_share_pct": 10.0,
+      "add_co2_mt_yr": 0.57,
+      "add_gas_twh_th_yr": 2.8,
+      "add_gas_bcm_yr": 0.26,
+      "implied_lcoe_firm_eur_mwh": 96.0,
+      "annual_system_cost_bn_eur": 1.47,
+      "annual_delta_vs_lto_bn_eur": 0.8,
+      "upfront_capex_est_bn_eur": 11.02
+    },
+    {
+      "scope": "Full Spain Nuclear Fleet (2027-35)",
+      "pathway": "Baseline: LTO Extension (Social Resource Cost)",
+      "twh_replaced": 52.39,
+      "gas_share_pct": 0.0,
+      "add_co2_mt_yr": 0.0,
+      "add_gas_twh_th_yr": 0.0,
+      "add_gas_bcm_yr": 0.0,
+      "implied_lcoe_firm_eur_mwh": 44.0,
+      "annual_system_cost_bn_eur": 2.31,
+      "annual_delta_vs_lto_bn_eur": 0.0,
+      "upfront_capex_est_bn_eur": 3.14
+    },
+    {
+      "scope": "Full Spain Nuclear Fleet (2027-35)",
+      "pathway": "Sensitivity: LTO (Private Taxed incl. Ecotaxes)",
+      "twh_replaced": 52.39,
+      "gas_share_pct": 0.0,
+      "add_co2_mt_yr": 0.0,
+      "add_gas_twh_th_yr": 0.0,
+      "add_gas_bcm_yr": 0.0,
+      "implied_lcoe_firm_eur_mwh": 62.0,
+      "annual_system_cost_bn_eur": 3.25,
+      "annual_delta_vs_lto_bn_eur": 0.94,
+      "upfront_capex_est_bn_eur": 3.14
+    },
+    {
+      "scope": "Full Spain Nuclear Fleet (2027-35)",
+      "pathway": "Path A: 100% CCGT Gas Replacement (Existing Fleet)",
+      "twh_replaced": 52.39,
+      "gas_share_pct": 100.0,
+      "add_co2_mt_yr": 19.38,
+      "add_gas_twh_th_yr": 95.3,
+      "add_gas_bcm_yr": 9.03,
+      "implied_lcoe_firm_eur_mwh": 104.6,
+      "annual_system_cost_bn_eur": 5.48,
+      "annual_delta_vs_lto_bn_eur": 3.17,
+      "upfront_capex_est_bn_eur": 0.0
+    },
+    {
+      "scope": "Full Spain Nuclear Fleet (2027-35)",
+      "pathway": "Path B: 55% VRE + 45% CCGT Transitional",
+      "twh_replaced": 52.39,
+      "gas_share_pct": 45.0,
+      "add_co2_mt_yr": 8.72,
+      "add_gas_twh_th_yr": 42.9,
+      "add_gas_bcm_yr": 4.06,
+      "implied_lcoe_firm_eur_mwh": 84.5,
+      "annual_system_cost_bn_eur": 4.43,
+      "annual_delta_vs_lto_bn_eur": 2.12,
+      "upfront_capex_est_bn_eur": 16.77
+    },
+    {
+      "scope": "Full Spain Nuclear Fleet (2027-35)",
+      "pathway": "Path C: 90% VRE + 8-hr BESS + 10% CCGT (Marginal)",
+      "twh_replaced": 52.39,
+      "gas_share_pct": 10.0,
+      "add_co2_mt_yr": 1.94,
+      "add_gas_twh_th_yr": 9.5,
+      "add_gas_bcm_yr": 0.9,
+      "implied_lcoe_firm_eur_mwh": 96.0,
+      "annual_system_cost_bn_eur": 5.03,
+      "annual_delta_vs_lto_bn_eur": 2.72,
+      "upfront_capex_est_bn_eur": 37.72
+    }
+  ]
+}

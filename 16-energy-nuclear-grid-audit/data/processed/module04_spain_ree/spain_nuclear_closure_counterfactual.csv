@@ -1,0 +1,11 @@
+scope,pathway,twh_replaced,gas_share_pct,add_co2_mt_yr,add_gas_twh_th_yr,add_gas_bcm_yr,implied_lcoe_firm_eur_mwh,annual_system_cost_bn_eur,annual_delta_vs_lto_bn_eur,upfront_capex_est_bn_eur
+Almaraz I+II Closure (2027-28),Baseline: LTO Extension (Social Resource Cost),15.31,0.0,0.0,0.0,0.0,44.0,0.67,0.0,0.92
+Almaraz I+II Closure (2027-28),Sensitivity: LTO (Private Taxed incl. Ecotaxes),15.31,0.0,0.0,0.0,0.0,62.0,0.95,0.28,0.92
+Almaraz I+II Closure (2027-28),Path A: 100% CCGT Gas Replacement (Existing Fleet),15.31,100.0,5.66,27.8,2.64,104.6,1.6,0.93,0.0
+Almaraz I+II Closure (2027-28),Path B: 55% VRE + 45% CCGT Transitional,15.31,45.0,2.55,12.5,1.19,84.5,1.29,0.62,4.9
+Almaraz I+II Closure (2027-28),Path C: 90% VRE + 8-hr BESS + 10% CCGT (Marginal),15.31,10.0,0.57,2.8,0.26,96.0,1.47,0.8,11.02
+Full Spain Nuclear Fleet (2027-35),Baseline: LTO Extension (Social Resource Cost),52.39,0.0,0.0,0.0,0.0,44.0,2.31,0.0,3.14
+Full Spain Nuclear Fleet (2027-35),Sensitivity: LTO (Private Taxed incl. Ecotaxes),52.39,0.0,0.0,0.0,0.0,62.0,3.25,0.94,3.14
+Full Spain Nuclear Fleet (2027-35),Path A: 100% CCGT Gas Replacement (Existing Fleet),52.39,100.0,19.38,95.3,9.03,104.6,5.48,3.17,0.0
+Full Spain Nuclear Fleet (2027-35),Path B: 55% VRE + 45% CCGT Transitional,52.39,45.0,8.72,42.9,4.06,84.5,4.43,2.12,16.77
+Full Spain Nuclear Fleet (2027-35),Path C: 90% VRE + 8-hr BESS + 10% CCGT (Marginal),52.39,10.0,1.94,9.5,0.9,96.0,5.03,2.72,37.72
