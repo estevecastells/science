@@ -1,0 +1,541 @@
+[{"COD":"CRE47525", "Nombre":"Total Nacional. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.6, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.7, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.4, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":6.4, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6.7, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.9, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.4, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.9, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.9, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.1, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.5, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.4, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-2.9, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.6, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.1, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.8, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.8, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.5, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.6, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.1, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.9, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.8, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47524", "Nombre":"Andalucía. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":3.2, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":4.2, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.7, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":5.4, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6.5, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.8, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.9, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.5, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.5, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.4, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3.8, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.7, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.9, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.5, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.3, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-1.3, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.1, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.1, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.5, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.4, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.4, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":4.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3.6, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47523", "Nombre":"Aragón. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.5, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.8, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.2, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":3.6, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":5.5, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-8.5, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.1, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.6, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.5, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.6, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":1.9, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.2, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":0.5, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-4.4, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.6, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.3, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.3, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.7, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3.9, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.1, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.6, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.7, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3.7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47522", "Nombre":"Asturias, Principado de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":1.8, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":2.6, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.7, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":4.8, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":5.4, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.3, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.3, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1.6, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.1, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1.4, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.8, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":-0.1, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-3.0, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.9, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.9, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.6, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.9, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.8, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.0, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.1, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.3, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.2, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47521", "Nombre":"Balears, Illes. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.5, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.9, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":3.5, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":16.1, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":11.5, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-22.7, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.9, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":3.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":4.2, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.3, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":3.2, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.2, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-1.3, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.1, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-0.6, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.1, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.6, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.6, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3.6, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.7, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.1, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1.2, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":0.7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47520", "Nombre":"Canarias. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.2, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.8, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":3.7, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":12.7, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":8.6, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-18.8, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.6, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.4, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.7, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.5, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.9, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":0.7, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-0.8, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-2.4, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.5, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.8, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.5, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":-0.2, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2.8, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2.8, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":1.7, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3.1, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.1, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47519", "Nombre":"Cantabria. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":1.6, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":2.9, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.9, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":4.7, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":7.1, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-9.9, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.3, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.2, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.4, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.5, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.5, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-3.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-2.4, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-2.1, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-0.3, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.6, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.7, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.1, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.1, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.1, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":1.4, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.9, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47518", "Nombre":"Castilla y León. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.6, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.4, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.6, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":4.0, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":5.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-8.6, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":0.7, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.9, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":1.2, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.3, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.9, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":0.4, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-2.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.7, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.3, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.2, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.2, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":2.8, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":2.5, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.3, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.5, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.6, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47517", "Nombre":"Castilla - La Mancha. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.5, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.9, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":0.1, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":3.2, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":5.7, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-7.9, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.8, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.0, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3.2, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.1, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":-1.3, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-0.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-5.1, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.5, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-0.2, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.1, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":2.2, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.4, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":5.1, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":4.3, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.9, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":4.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":4.3, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47516", "Nombre":"Cataluña. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.4, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.7, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.8, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":6.4, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":7.2, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-11.9, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.2, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.3, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.8, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3.2, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.5, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.9, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.2, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-2.8, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.5, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.5, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.7, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.2, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.4, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.5, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.2, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.6, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47515", "Nombre":"Comunitat Valenciana. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.4, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.3, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.4, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":5.5, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":7.6, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.5, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.0, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.2, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.4, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.3, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3.8, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2.3, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.2, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.9, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.6, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-0.4, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-5.8, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":0.5, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.2, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.4, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.1, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.5, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.9, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":5.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47514", "Nombre":"Extremadura. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":3.1, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.6, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.0, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":2.2, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":4.4, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-9.3, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.9, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1.6, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.7, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1.4, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3.2, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":0.2, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-0.7, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.2, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.9, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":1.0, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.1, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.3, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.7, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3.5, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.4, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.9, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3.4, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47513", "Nombre":"Galicia. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.8, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":3.0, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.8, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":5.4, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-8.9, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.4, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.1, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.5, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.6, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.8, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":0.8, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-2.5, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.6, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.5, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.7, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.6, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.3, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.4, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.7, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.8, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.6, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47512", "Nombre":"Madrid, Comunidad de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.7, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":4.2, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":3.3, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":8.1, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6.4, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.2, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.9, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":3.0, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.8, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3.9, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.5, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.7, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.8, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-1.5, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":0.8, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.4, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-2.2, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.5, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.8, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.8, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":4.5, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.6, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47511", "Nombre":"Murcia, Región de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":3.7, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":4.5, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.0, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":4.0, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":7.2, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-8.9, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.3, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":-0.2, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.1, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":3.6, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":7.6, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2.4, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-2.8, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.0, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.2, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-5.1, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.4, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.1, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":4.2, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.8, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":3.7, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":3.7, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":4.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47510", "Nombre":"Navarra, Comunidad Foral de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.1, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":2.6, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.4, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":5.3, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6.9, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.1, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":2.3, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1.9, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":3.6, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.5, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3.5, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":2.0, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-1.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.2, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":0.3, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.6, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.9, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.3, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.0, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.1, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.3, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.9, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.9, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47509", "Nombre":"País Vasco. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":1.8, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":2.2, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.8, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":6.4, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":6.4, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-10.3, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.5, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.1, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.4, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.6, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":4.0, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.8, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-2.1, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-1.8, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-0.7, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.8, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-3.8, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.2, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.0, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":3.7, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.3, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":2.7, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":2.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":1.6, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":3.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47508", "Nombre":"Rioja, La. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.9, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":1.8, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.2, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":5.6, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":5.0, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-8.7, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.4, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":1.9, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":0.8, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1.7, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":3.7, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.2, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":-2.6, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-3.5, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":-1.2, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":0.7, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.4, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":1.6, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.9, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":4.3, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":3.6, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":3.6, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":4.0, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":2.2, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":2.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47507", "Nombre":"Ceuta. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.8, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":1.4, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":1.5, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":3.3, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":3.6, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-8.8, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.1, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.1, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.3, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":1.8, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.8, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":-0.3, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":0.8, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-1.9, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":0.7, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-1.4, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.2, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":-1.6, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":-0.2, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":-1.4, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":-1.6, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":-1.8, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":-0.3, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":-2.2, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":-3.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47506", "Nombre":"Melilla. Tasa de Variación Interanual. Producto interior bruto a precios de mercado. Índices de volumen encadenados. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1735686000000, "FK_TipoDato":3, "FK_Periodo":28, "Anyo":2025, "Valor":2.8, "Secreto":false}
+,{"Fecha":1704063600000, "FK_TipoDato":2, "FK_Periodo":28, "Anyo":2024, "Valor":1.9, "Secreto":false}
+,{"Fecha":1672527600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2023, "Valor":2.1, "Secreto":false}
+,{"Fecha":1640991600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2022, "Valor":3.0, "Secreto":false}
+,{"Fecha":1609455600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2021, "Valor":3.3, "Secreto":false}
+,{"Fecha":1577833200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2020, "Valor":-9.0, "Secreto":false}
+,{"Fecha":1546297200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2019, "Valor":1.6, "Secreto":false}
+,{"Fecha":1514761200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2018, "Valor":2.4, "Secreto":false}
+,{"Fecha":1483225200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2017, "Valor":2.4, "Secreto":false}
+,{"Fecha":1451602800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2016, "Valor":2.3, "Secreto":false}
+,{"Fecha":1420066800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2015, "Valor":2.9, "Secreto":false}
+,{"Fecha":1388530800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2014, "Valor":1.5, "Secreto":false}
+,{"Fecha":1356994800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2013, "Valor":0.6, "Secreto":false}
+,{"Fecha":1325372400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2012, "Valor":-1.8, "Secreto":false}
+,{"Fecha":1293836400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2011, "Valor":1.3, "Secreto":false}
+,{"Fecha":1262300400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2010, "Valor":-2.4, "Secreto":false}
+,{"Fecha":1230764400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2009, "Valor":-4.0, "Secreto":false}
+,{"Fecha":1199142000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2008, "Valor":-2.0, "Secreto":false}
+,{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":-1.9, "Secreto":false}
+,{"Fecha":1136070000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2006, "Valor":-1.3, "Secreto":false}
+,{"Fecha":1104534000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2005, "Valor":-1.3, "Secreto":false}
+,{"Fecha":1072911600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2004, "Valor":-1.8, "Secreto":false}
+,{"Fecha":1041375600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2003, "Valor":-0.8, "Secreto":false}
+,{"Fecha":1009839600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2002, "Valor":-3.0, "Secreto":false}
+,{"Fecha":978303600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2001, "Valor":-3.2, "Secreto":false}
+]
+}
+]

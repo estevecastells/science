@@ -1,0 +1,606 @@
+{
+  "module": "02_jst_150yr_fiscal_growth_audit_v2",
+  "era_summary": [
+    {
+      "era": "Gold Standard (1870-1913)",
+      "n_country_years": 695,
+      "n_countries": 17,
+      "mean_rev_gdp_pct": 7.16,
+      "median_rev_gdp_pct": 6.64,
+      "mean_exp_gdp_pct": 7.49,
+      "mean_iy_pct": 13.49,
+      "mean_rgdp_pc_growth_pct": 1.38,
+      "median_rgdp_pc_growth_pct": 1.37
+    },
+    {
+      "era": "Interwar & Wars (1914-1949)",
+      "n_country_years": 553,
+      "n_countries": 18,
+      "mean_rev_gdp_pct": 12.68,
+      "median_rev_gdp_pct": 11.46,
+      "mean_exp_gdp_pct": 16.62,
+      "mean_iy_pct": 14.93,
+      "mean_rgdp_pc_growth_pct": 1.11,
+      "median_rgdp_pc_growth_pct": 2.0
+    },
+    {
+      "era": "Post-War Expansion (1950-1984)",
+      "n_country_years": 626,
+      "n_countries": 18,
+      "mean_rev_gdp_pct": 19.98,
+      "median_rev_gdp_pct": 19.25,
+      "mean_exp_gdp_pct": 21.24,
+      "mean_iy_pct": 23.82,
+      "mean_rgdp_pc_growth_pct": 3.19,
+      "median_rgdp_pc_growth_pct": 3.17
+    },
+    {
+      "era": "Modern Mature State (1985-2020)",
+      "n_country_years": 646,
+      "n_countries": 18,
+      "mean_rev_gdp_pct": 24.73,
+      "median_rev_gdp_pct": 24.41,
+      "mean_exp_gdp_pct": 26.6,
+      "mean_iy_pct": 22.59,
+      "mean_rgdp_pc_growth_pct": 1.46,
+      "median_rgdp_pc_growth_pct": 1.61
+    },
+    {
+      "era": "Modern Combined (1950-2020)",
+      "n_country_years": 1272,
+      "n_countries": 18,
+      "mean_rev_gdp_pct": 22.39,
+      "median_rev_gdp_pct": 21.24,
+      "mean_exp_gdp_pct": 23.95,
+      "mean_iy_pct": 23.19,
+      "mean_rgdp_pc_growth_pct": 2.32,
+      "median_rgdp_pc_growth_pct": 2.19
+    },
+    {
+      "era": "All Peacetime (1870-2020)",
+      "n_country_years": 2325,
+      "n_countries": 18,
+      "mean_rev_gdp_pct": 16.27,
+      "median_rev_gdp_pct": 13.6,
+      "mean_exp_gdp_pct": 17.45,
+      "mean_iy_pct": 19.3,
+      "mean_rgdp_pc_growth_pct": 2.02,
+      "median_rgdp_pc_growth_pct": 2.03
+    }
+  ],
+  "nonoverlap_regressions": {
+    "5yr_peacetime_1870_2020": {
+      "raw_bivariate_r": 0.0763,
+      "raw_bivariate_p": 0.11656,
+      "n_raw": 424,
+      "linear_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 407,
+        "n_entities": 18,
+        "r2": 0.5336,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": -0.00402,
+            "se": 0.02217,
+            "t": -0.181,
+            "p_t_cluster": 0.85844
+          },
+          "ln_rgdpmad": {
+            "beta": -0.98002,
+            "se": 0.50228,
+            "t": -1.951,
+            "p_t_cluster": 0.06772
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00753,
+            "se": 0.00266,
+            "t": -2.828,
+            "p_t_cluster": 0.01161
+          }
+        }
+      },
+      "quadratic_rev_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 407,
+        "n_entities": 18,
+        "r2": 0.5398,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": -0.10441,
+            "se": 0.07329,
+            "t": -1.425,
+            "p_t_cluster": 0.17239
+          },
+          "rev_gdp_sq": {
+            "beta": 0.00197,
+            "se": 0.00124,
+            "t": 1.582,
+            "p_t_cluster": 0.13203
+          },
+          "ln_rgdpmad": {
+            "beta": -1.20039,
+            "se": 0.50705,
+            "t": -2.367,
+            "p_t_cluster": 0.03004
+          },
+          "debt_gdp_pct": {
+            "beta": -0.0059,
+            "se": 0.00277,
+            "t": -2.127,
+            "p_t_cluster": 0.04838
+          }
+        }
+      },
+      "implied_rev_peak_pct_gdp": null,
+      "quadratic_exp_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 407,
+        "n_entities": 18,
+        "r2": 0.5418,
+        "coefs": {
+          "exp_gdp_pct": {
+            "beta": -0.09017,
+            "se": 0.06472,
+            "t": -1.393,
+            "p_t_cluster": 0.18149
+          },
+          "exp_gdp_sq": {
+            "beta": 0.00205,
+            "se": 0.00119,
+            "t": 1.727,
+            "p_t_cluster": 0.10236
+          },
+          "ln_rgdpmad": {
+            "beta": -1.06867,
+            "se": 0.45669,
+            "t": -2.34,
+            "p_t_cluster": 0.03174
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00627,
+            "se": 0.00293,
+            "t": -2.139,
+            "p_t_cluster": 0.04723
+          }
+        }
+      }
+    },
+    "5yr_modern_1950_2020": {
+      "raw_bivariate_r": -0.1656,
+      "raw_bivariate_p": 0.00856,
+      "n_raw": 251,
+      "linear_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 250,
+        "n_entities": 18,
+        "r2": 0.6759,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": 0.05253,
+            "se": 0.02752,
+            "t": 1.909,
+            "p_t_cluster": 0.07335
+          },
+          "ln_rgdpmad": {
+            "beta": -2.66714,
+            "se": 1.13295,
+            "t": -2.354,
+            "p_t_cluster": 0.03085
+          },
+          "debt_gdp_pct": {
+            "beta": -0.01017,
+            "se": 0.00321,
+            "t": -3.172,
+            "p_t_cluster": 0.00557
+          }
+        }
+      },
+      "quadratic_rev_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 250,
+        "n_entities": 18,
+        "r2": 0.6762,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": 0.02098,
+            "se": 0.08161,
+            "t": 0.257,
+            "p_t_cluster": 0.80018
+          },
+          "rev_gdp_sq": {
+            "beta": 0.00054,
+            "se": 0.00121,
+            "t": 0.445,
+            "p_t_cluster": 0.66173
+          },
+          "ln_rgdpmad": {
+            "beta": -2.69686,
+            "se": 1.0985,
+            "t": -2.455,
+            "p_t_cluster": 0.02515
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00994,
+            "se": 0.00287,
+            "t": -3.469,
+            "p_t_cluster": 0.00294
+          }
+        }
+      },
+      "implied_rev_peak_pct_gdp": null,
+      "quadratic_exp_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 250,
+        "n_entities": 18,
+        "r2": 0.6856,
+        "coefs": {
+          "exp_gdp_pct": {
+            "beta": -0.08979,
+            "se": 0.10352,
+            "t": -0.867,
+            "p_t_cluster": 0.39783
+          },
+          "exp_gdp_sq": {
+            "beta": 0.00251,
+            "se": 0.00175,
+            "t": 1.439,
+            "p_t_cluster": 0.16821
+          },
+          "ln_rgdpmad": {
+            "beta": -2.58427,
+            "se": 1.18871,
+            "t": -2.174,
+            "p_t_cluster": 0.04412
+          },
+          "debt_gdp_pct": {
+            "beta": -0.01,
+            "se": 0.00337,
+            "t": -2.964,
+            "p_t_cluster": 0.00869
+          }
+        }
+      }
+    },
+    "10yr_peacetime_1870_2020": {
+      "raw_bivariate_r": 0.0684,
+      "raw_bivariate_p": 0.3362,
+      "n_raw": 200,
+      "linear_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 192,
+        "n_entities": 18,
+        "r2": 0.6319,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": 0.01682,
+            "se": 0.02862,
+            "t": 0.587,
+            "p_t_cluster": 0.56459
+          },
+          "ln_rgdpmad": {
+            "beta": -1.12291,
+            "se": 0.47022,
+            "t": -2.388,
+            "p_t_cluster": 0.02881
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00972,
+            "se": 0.00332,
+            "t": -2.928,
+            "p_t_cluster": 0.00938
+          }
+        }
+      },
+      "quadratic_rev_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 192,
+        "n_entities": 18,
+        "r2": 0.6467,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": -0.11809,
+            "se": 0.1052,
+            "t": -1.123,
+            "p_t_cluster": 0.27723
+          },
+          "rev_gdp_sq": {
+            "beta": 0.0026,
+            "se": 0.00185,
+            "t": 1.402,
+            "p_t_cluster": 0.17888
+          },
+          "ln_rgdpmad": {
+            "beta": -1.36645,
+            "se": 0.49003,
+            "t": -2.788,
+            "p_t_cluster": 0.01261
+          },
+          "debt_gdp_pct": {
+            "beta": -0.0079,
+            "se": 0.0038,
+            "t": -2.08,
+            "p_t_cluster": 0.05295
+          }
+        }
+      },
+      "implied_rev_peak_pct_gdp": null,
+      "quadratic_exp_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 192,
+        "n_entities": 18,
+        "r2": 0.6645,
+        "coefs": {
+          "exp_gdp_pct": {
+            "beta": -0.16662,
+            "se": 0.10105,
+            "t": -1.649,
+            "p_t_cluster": 0.11755
+          },
+          "exp_gdp_sq": {
+            "beta": 0.0037,
+            "se": 0.00201,
+            "t": 1.844,
+            "p_t_cluster": 0.0827
+          },
+          "ln_rgdpmad": {
+            "beta": -1.29525,
+            "se": 0.44611,
+            "t": -2.903,
+            "p_t_cluster": 0.00989
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00675,
+            "se": 0.00414,
+            "t": -1.628,
+            "p_t_cluster": 0.12196
+          }
+        }
+      }
+    },
+    "10yr_modern_1950_2020": {
+      "raw_bivariate_r": -0.1648,
+      "raw_bivariate_p": 0.06623,
+      "n_raw": 125,
+      "linear_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 124,
+        "n_entities": 18,
+        "r2": 0.7831,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": 0.08982,
+            "se": 0.04261,
+            "t": 2.108,
+            "p_t_cluster": 0.05017
+          },
+          "ln_rgdpmad": {
+            "beta": -3.26656,
+            "se": 0.60746,
+            "t": -5.377,
+            "p_t_cluster": 5e-05
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00716,
+            "se": 0.00299,
+            "t": -2.396,
+            "p_t_cluster": 0.02836
+          }
+        }
+      },
+      "quadratic_rev_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 124,
+        "n_entities": 18,
+        "r2": 0.7867,
+        "coefs": {
+          "rev_gdp_pct": {
+            "beta": 0.00054,
+            "se": 0.10692,
+            "t": 0.005,
+            "p_t_cluster": 0.99604
+          },
+          "rev_gdp_sq": {
+            "beta": 0.00154,
+            "se": 0.002,
+            "t": 0.769,
+            "p_t_cluster": 0.45229
+          },
+          "ln_rgdpmad": {
+            "beta": -3.39336,
+            "se": 0.55794,
+            "t": -6.082,
+            "p_t_cluster": 1e-05
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00671,
+            "se": 0.00274,
+            "t": -2.447,
+            "p_t_cluster": 0.02556
+          }
+        }
+      },
+      "implied_rev_peak_pct_gdp": null,
+      "quadratic_exp_2wfe_conv_debt": {
+        "valid": true,
+        "n_obs": 124,
+        "n_entities": 18,
+        "r2": 0.8046,
+        "coefs": {
+          "exp_gdp_pct": {
+            "beta": -0.18556,
+            "se": 0.13154,
+            "t": -1.411,
+            "p_t_cluster": 0.17638
+          },
+          "exp_gdp_sq": {
+            "beta": 0.00445,
+            "se": 0.00262,
+            "t": 1.699,
+            "p_t_cluster": 0.10756
+          },
+          "ln_rgdpmad": {
+            "beta": -3.4168,
+            "se": 0.65866,
+            "t": -5.187,
+            "p_t_cluster": 7e-05
+          },
+          "debt_gdp_pct": {
+            "beta": -0.00534,
+            "se": 0.00347,
+            "t": -1.541,
+            "p_t_cluster": 0.14184
+          }
+        }
+      }
+    }
+  },
+  "investment_channel_5yr": {
+    "peacetime_1870_2020": {
+      "valid": true,
+      "n_obs": 384,
+      "n_entities": 18,
+      "r2": 0.7656,
+      "coefs": {
+        "rev_gdp_pct": {
+          "beta": -0.06933,
+          "se": 0.05979,
+          "t": -1.16,
+          "p_t_cluster": 0.26224
+        },
+        "ln_rgdpmad": {
+          "beta": 2.48337,
+          "se": 1.95965,
+          "t": 1.267,
+          "p_t_cluster": 0.22215
+        },
+        "debt_gdp_pct": {
+          "beta": -0.02144,
+          "se": 0.01259,
+          "t": -1.703,
+          "p_t_cluster": 0.10674
+        }
+      }
+    },
+    "modern_1950_2020": {
+      "valid": true,
+      "n_obs": 249,
+      "n_entities": 18,
+      "r2": 0.5908,
+      "coefs": {
+        "rev_gdp_pct": {
+          "beta": -0.08617,
+          "se": 0.10806,
+          "t": -0.797,
+          "p_t_cluster": 0.4362
+        },
+        "ln_rgdpmad": {
+          "beta": 5.26334,
+          "se": 2.21082,
+          "t": 2.381,
+          "p_t_cluster": 0.02924
+        },
+        "debt_gdp_pct": {
+          "beta": -0.04296,
+          "se": 0.009,
+          "t": -4.776,
+          "p_t_cluster": 0.00018
+        }
+      }
+    }
+  },
+  "modern_rev_gdp_bins": [
+    {
+      "rev_gdp_bin": "<15% GDP",
+      "n_blocks": 61,
+      "mean_rev_gdp_pct": 11.59,
+      "raw_fwd_5yr_growth_pct": 2.59,
+      "conv_adj_5yr_growth_pct": 2.27,
+      "mean_fwd_iy_pct": 25.13
+    },
+    {
+      "rev_gdp_bin": "15-22% GDP",
+      "n_blocks": 72,
+      "mean_rev_gdp_pct": 18.42,
+      "raw_fwd_5yr_growth_pct": 2.66,
+      "conv_adj_5yr_growth_pct": 2.31,
+      "mean_fwd_iy_pct": 22.97
+    },
+    {
+      "rev_gdp_bin": "22-28% GDP",
+      "n_blocks": 56,
+      "mean_rev_gdp_pct": 24.75,
+      "raw_fwd_5yr_growth_pct": 1.71,
+      "conv_adj_5yr_growth_pct": 1.98,
+      "mean_fwd_iy_pct": 22.49
+    },
+    {
+      "rev_gdp_bin": "28-34% GDP",
+      "n_blocks": 34,
+      "mean_rev_gdp_pct": 30.8,
+      "raw_fwd_5yr_growth_pct": 2.33,
+      "conv_adj_5yr_growth_pct": 2.48,
+      "mean_fwd_iy_pct": 22.86
+    },
+    {
+      "rev_gdp_bin": ">34% GDP",
+      "n_blocks": 27,
+      "mean_rev_gdp_pct": 39.39,
+      "raw_fwd_5yr_growth_pct": 1.72,
+      "conv_adj_5yr_growth_pct": 2.63,
+      "mean_fwd_iy_pct": 21.86
+    }
+  ],
+  "fiscal_change_episodes_1952_2015": {
+    "n_hikes_ge_2p5pp": 78,
+    "n_cuts_le_m2p5pp": 54,
+    "mean_fwd_g5_after_hike": 2.13,
+    "mean_fwd_g5_after_cut": 2.09,
+    "regression_2wfe": {
+      "valid": true,
+      "n_obs": 1142,
+      "n_entities": 18,
+      "r2": 0.6752,
+      "coefs": {
+        "big_hike": {
+          "beta": -0.24213,
+          "se": 0.14392,
+          "t": -1.682,
+          "p_t_cluster": 0.11078
+        },
+        "big_cut": {
+          "beta": 0.05286,
+          "se": 0.15002,
+          "t": 0.352,
+          "p_t_cluster": 0.72888
+        },
+        "lag_g2": {
+          "beta": 0.15617,
+          "se": 0.07265,
+          "t": 2.15,
+          "p_t_cluster": 0.04627
+        },
+        "ln_rgdpmad": {
+          "beta": -3.11532,
+          "se": 1.05842,
+          "t": -2.943,
+          "p_t_cluster": 0.00909
+        },
+        "debt_gdp_pct": {
+          "beta": -0.00556,
+          "se": 0.00231,
+          "t": -2.408,
+          "p_t_cluster": 0.02766
+        }
+      }
+    }
+  },
+  "country_cross_section_1985_2019": {
+    "n_countries": 18,
+    "rev_gdp_beta": 0.0263,
+    "rev_gdp_se": 0.0208,
+    "rev_gdp_t": 1.259,
+    "rev_gdp_p_t": 0.2271,
+    "ln_init_gdp_beta": -1.4632,
+    "r2": 0.4162
+  }
+}

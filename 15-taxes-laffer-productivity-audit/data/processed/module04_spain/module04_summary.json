@@ -1,0 +1,589 @@
+{
+  "module": "04_spain_17ccaa_fiscal_competition_audit_v2",
+  "n_ccaas": 17,
+  "pension_denominator_audit": {
+    "primary_only_corr_with_pension_share_r": 0.3899,
+    "primary_only_p": 0.1218,
+    "totinc_corr_with_pension_share_r": -0.0253,
+    "totinc_p": 0.9231,
+    "asturias_resid_prim_only_pp": 2.31,
+    "asturias_resid_totinc_pp": 0.8
+  },
+  "madrid_vs_cataluna": {
+    "madrid_gdp_share_2000": 17.51,
+    "madrid_gdp_share_2024": 19.93,
+    "madrid_share_gain_0024_pp": 2.42,
+    "cataluna_gdp_share_2000": 18.93,
+    "cataluna_gdp_share_2024": 18.98,
+    "cataluna_share_shift_0024_pp": 0.05,
+    "madrid_gfcf_2024": 27.54,
+    "cataluna_gfcf_2024": 16.87,
+    "madrid_firms10k_2024": 38.38,
+    "cataluna_firms10k_2024": 28.33,
+    "madrid_eff_tax_resid_totinc_pp": 1.32,
+    "cataluna_eff_tax_resid_totinc_pp": 0.99,
+    "madrid_mig_internal_2125": -2.42,
+    "cataluna_mig_internal_2125": -0.88
+  },
+  "cross_section_all17": {
+    "real_gdp_growth_1124": {
+      "r_stat_hist1522": -0.2759,
+      "p_stat_hist1522": 0.28369,
+      "r_eff_tax_resid_totinc": 0.3127,
+      "p_eff_tax_resid_totinc": 0.22174,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 17,
+        "r2": 0.1993,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": -0.13601,
+            "se_hc3": 0.25611,
+            "t": -0.531,
+            "p_t": 0.6037
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 0.82722,
+            "se_hc3": 0.61515,
+            "t": 1.345,
+            "p_t": 0.20009
+          }
+        }
+      }
+    },
+    "gfcf_gdp_1524": {
+      "r_stat_hist1522": -0.1265,
+      "p_stat_hist1522": 0.62855,
+      "r_eff_tax_resid_totinc": -0.0508,
+      "p_eff_tax_resid_totinc": 0.84648,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 17,
+        "r2": 0.2537,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": -0.17174,
+            "se_hc3": 1.29982,
+            "t": -0.132,
+            "p_t": 0.89676
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 5.7807,
+            "se_hc3": 4.22889,
+            "t": 1.367,
+            "p_t": 0.19319
+          }
+        }
+      }
+    },
+    "new_firms_10k_1524": {
+      "r_stat_hist1522": -0.2135,
+      "p_stat_hist1522": 0.41057,
+      "r_eff_tax_resid_totinc": 0.6653,
+      "p_eff_tax_resid_totinc": 0.00356,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 17,
+        "r2": 0.1647,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": -1.4599,
+            "se_hc3": 6.01799,
+            "t": -0.243,
+            "p_t": 0.81184
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 12.00996,
+            "se_hc3": 14.74047,
+            "t": 0.815,
+            "p_t": 0.42885
+          }
+        }
+      }
+    },
+    "mig_internal_2125": {
+      "r_stat_hist1522": 0.3426,
+      "p_stat_hist1522": 0.17829,
+      "r_eff_tax_resid_totinc": -0.073,
+      "p_eff_tax_resid_totinc": 0.78067,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 17,
+        "r2": 0.2192,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 0.52683,
+            "se_hc3": 0.8421,
+            "t": 0.626,
+            "p_t": 0.54163
+          },
+          "ln_gdp_pc_2011": {
+            "beta": -2.21507,
+            "se_hc3": 2.48711,
+            "t": -0.891,
+            "p_t": 0.38818
+          }
+        }
+      }
+    },
+    "mig_total_2125": {
+      "r_stat_hist1522": 0.1075,
+      "p_stat_hist1522": 0.68119,
+      "r_eff_tax_resid_totinc": 0.437,
+      "p_eff_tax_resid_totinc": 0.07943,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 17,
+        "r2": 0.0515,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 0.59303,
+            "se_hc3": 1.31952,
+            "t": 0.449,
+            "p_t": 0.66
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 3.40186,
+            "se_hc3": 5.70381,
+            "t": 0.596,
+            "p_t": 0.56042
+          }
+        }
+      }
+    }
+  },
+  "cross_section_excl_madrid16": {
+    "real_gdp_growth_1124": {
+      "r_stat_hist1522": 0.164,
+      "p_stat_hist1522": 0.5439,
+      "r_eff_tax_resid_totinc": 0.0883,
+      "p_eff_tax_resid_totinc": 0.74504,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 16,
+        "r2": 0.0495,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 0.08534,
+            "se_hc3": 0.29764,
+            "t": 0.287,
+            "p_t": 0.77885
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 0.35608,
+            "se_hc3": 0.57489,
+            "t": 0.619,
+            "p_t": 0.54636
+          }
+        }
+      }
+    },
+    "gfcf_gdp_1524": {
+      "r_stat_hist1522": 0.342,
+      "p_stat_hist1522": 0.19476,
+      "r_eff_tax_resid_totinc": -0.3503,
+      "p_eff_tax_resid_totinc": 0.18342,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 16,
+        "r2": 0.1899,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 0.98082,
+            "se_hc3": 0.86834,
+            "t": 1.13,
+            "p_t": 0.27909
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 3.32746,
+            "se_hc3": 3.84864,
+            "t": 0.865,
+            "p_t": 0.40294
+          }
+        }
+      }
+    },
+    "new_firms_10k_1524": {
+      "r_stat_hist1522": 0.4172,
+      "p_stat_hist1522": 0.10787,
+      "r_eff_tax_resid_totinc": 0.5378,
+      "p_eff_tax_resid_totinc": 0.03165,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 16,
+        "r2": 0.1741,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 4.24345,
+            "se_hc3": 2.72777,
+            "t": 1.556,
+            "p_t": 0.14379
+          },
+          "ln_gdp_pc_2011": {
+            "beta": -0.12969,
+            "se_hc3": 8.6762,
+            "t": -0.015,
+            "p_t": 0.9883
+          }
+        }
+      }
+    },
+    "mig_internal_2125": {
+      "r_stat_hist1522": -0.1432,
+      "p_stat_hist1522": 0.59674,
+      "r_eff_tax_resid_totinc": 0.2893,
+      "p_eff_tax_resid_totinc": 0.27721,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 16,
+        "r2": 0.0285,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": -0.23599,
+            "se_hc3": 0.77782,
+            "t": -0.303,
+            "p_t": 0.76639
+          },
+          "ln_gdp_pc_2011": {
+            "beta": -0.5914,
+            "se_hc3": 2.2489,
+            "t": -0.263,
+            "p_t": 0.79669
+          }
+        }
+      }
+    },
+    "mig_total_2125": {
+      "r_stat_hist1522": 0.2793,
+      "p_stat_hist1522": 0.29484,
+      "r_eff_tax_resid_totinc": 0.4362,
+      "p_eff_tax_resid_totinc": 0.09117,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 16,
+        "r2": 0.0818,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 1.61652,
+            "se_hc3": 1.90007,
+            "t": 0.851,
+            "p_t": 0.4103
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 1.22334,
+            "se_hc3": 7.85948,
+            "t": 0.156,
+            "p_t": 0.8787
+          }
+        }
+      }
+    }
+  },
+  "cross_section_common_excl_madrid14": {
+    "real_gdp_growth_1124": {
+      "r_stat_hist1522": 0.1428,
+      "p_stat_hist1522": 0.62625,
+      "r_eff_tax_resid_totinc": 0.2176,
+      "p_eff_tax_resid_totinc": 0.45482,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 14,
+        "r2": 0.0386,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 0.08439,
+            "se_hc3": 0.332,
+            "t": 0.254,
+            "p_t": 0.80404
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 0.40265,
+            "se_hc3": 0.94844,
+            "t": 0.425,
+            "p_t": 0.67936
+          }
+        }
+      }
+    },
+    "gfcf_gdp_1524": {
+      "r_stat_hist1522": 0.252,
+      "p_stat_hist1522": 0.38477,
+      "r_eff_tax_resid_totinc": -0.2566,
+      "p_eff_tax_resid_totinc": 0.37585,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 14,
+        "r2": 0.1333,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 0.64228,
+            "se_hc3": 0.91318,
+            "t": 0.703,
+            "p_t": 0.49646
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 3.51357,
+            "se_hc3": 5.08985,
+            "t": 0.69,
+            "p_t": 0.5043
+          }
+        }
+      }
+    },
+    "new_firms_10k_1524": {
+      "r_stat_hist1522": 0.5139,
+      "p_stat_hist1522": 0.06013,
+      "r_eff_tax_resid_totinc": 0.5247,
+      "p_eff_tax_resid_totinc": 0.05408,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 14,
+        "r2": 0.3273,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 4.62996,
+            "se_hc3": 2.89909,
+            "t": 1.597,
+            "p_t": 0.13856
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 9.96978,
+            "se_hc3": 10.61452,
+            "t": 0.939,
+            "p_t": 0.36777
+          }
+        }
+      }
+    },
+    "mig_internal_2125": {
+      "r_stat_hist1522": -0.0943,
+      "p_stat_hist1522": 0.74848,
+      "r_eff_tax_resid_totinc": 0.15,
+      "p_eff_tax_resid_totinc": 0.60875,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 14,
+        "r2": 0.0159,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": -0.23858,
+            "se_hc3": 0.82768,
+            "t": -0.288,
+            "p_t": 0.77852
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 0.67391,
+            "se_hc3": 3.20101,
+            "t": 0.211,
+            "p_t": 0.8371
+          }
+        }
+      }
+    },
+    "mig_total_2125": {
+      "r_stat_hist1522": 0.3221,
+      "p_stat_hist1522": 0.26134,
+      "r_eff_tax_resid_totinc": 0.4288,
+      "p_eff_tax_resid_totinc": 0.12607,
+      "ols_ctrl_init_gdp": {
+        "valid": true,
+        "n": 14,
+        "r2": 0.1889,
+        "coefs": {
+          "statutory_hist_1522_z": {
+            "beta": 1.58462,
+            "se_hc3": 1.95386,
+            "t": 0.811,
+            "p_t": 0.43455
+          },
+          "ln_gdp_pc_2011": {
+            "beta": 7.15132,
+            "se_hc3": 8.45728,
+            "t": 0.846,
+            "p_t": 0.4158
+          }
+        }
+      }
+    }
+  },
+  "andalucia_2019_2024_did": {
+    "comparators_common_regime": [
+      "Catalu\u00f1a",
+      "Asturias",
+      "Arag\u00f3n"
+    ],
+    "esa2010_note": "INE CRE 80156 tracks ESA 2010 D.5 (IRPF + Patrimonio) and excludes Inheritance/Gift Tax ISD (D.91).",
+    "metrics": {
+      "real_gdp_growth_pct": {
+        "andalucia_pre_1418": 2.58,
+        "andalucia_post_1924": 1.48,
+        "comparators_pre_1418": 2.22,
+        "comparators_post_1924": 1.26,
+        "did_vs_3common_hightax": -0.13,
+        "did_vs_15_non_madrid": -0.05,
+        "pre_trend_placebo_1415_vs_1718": -0.53,
+        "andalucia_rank_of_16": 9,
+        "perm_p_one_sided_16": 0.5625,
+        "perm_p_two_sided_16": 0.875,
+        "top5_non_madrid_deltas": [
+          {
+            "ccaa": "Canarias",
+            "delta": -0.51
+          },
+          {
+            "ccaa": "Asturias",
+            "delta": -0.64
+          },
+          {
+            "ccaa": "La Rioja",
+            "delta": -0.64
+          },
+          {
+            "ccaa": "Castilla y Le\u00f3n",
+            "delta": -0.92
+          },
+          {
+            "ccaa": "Galicia",
+            "delta": -0.94
+          }
+        ]
+      },
+      "new_firms_per_10k": {
+        "andalucia_pre_1418": 18.96,
+        "andalucia_post_1924": 20.15,
+        "comparators_pre_1418": 18.03,
+        "comparators_post_1924": 16.93,
+        "did_vs_3common_hightax": 2.29,
+        "did_vs_15_non_madrid": 1.92,
+        "pre_trend_placebo_1415_vs_1718": 0.19,
+        "andalucia_rank_of_16": 1,
+        "perm_p_one_sided_16": 0.0625,
+        "perm_p_two_sided_16": 0.0625,
+        "top5_non_madrid_deltas": [
+          {
+            "ccaa": "Andaluc\u00eda",
+            "delta": 1.19
+          },
+          {
+            "ccaa": "Comunitat Valenciana",
+            "delta": 1.01
+          },
+          {
+            "ccaa": "Illes Balears",
+            "delta": 0.34
+          },
+          {
+            "ccaa": "Extremadura",
+            "delta": 0.19
+          },
+          {
+            "ccaa": "Castilla-La Mancha",
+            "delta": 0.12
+          }
+        ]
+      },
+      "gfcf_gdp_pct": {
+        "andalucia_pre_1418": 17.63,
+        "andalucia_post_1924": 17.58,
+        "comparators_pre_1418": 18.9,
+        "comparators_post_1924": 19.83,
+        "did_vs_3common_hightax": -0.99,
+        "did_vs_15_non_madrid": -1.36,
+        "pre_trend_placebo_1415_vs_1718": -0.67,
+        "andalucia_rank_of_16": 13,
+        "perm_p_one_sided_16": 0.8125,
+        "perm_p_two_sided_16": 0.4375,
+        "top5_non_madrid_deltas": [
+          {
+            "ccaa": "Illes Balears",
+            "delta": 7.44
+          },
+          {
+            "ccaa": "Navarra",
+            "delta": 4.23
+          },
+          {
+            "ccaa": "Cantabria",
+            "delta": 4.06
+          },
+          {
+            "ccaa": "Asturias",
+            "delta": 2.15
+          },
+          {
+            "ccaa": "Comunitat Valenciana",
+            "delta": 1.6
+          }
+        ]
+      },
+      "hh_direct_tax_idx18": {
+        "andalucia_pre_1418": 90.13,
+        "andalucia_post_1924": 131.07,
+        "comparators_pre_1418": 92.03,
+        "comparators_post_1924": 124.07,
+        "did_vs_3common_hightax": 8.9,
+        "did_vs_15_non_madrid": 5.79,
+        "pre_trend_placebo_1415_vs_1718": 2.91,
+        "andalucia_rank_of_16": 1,
+        "perm_p_one_sided_16": 0.0625,
+        "perm_p_two_sided_16": 0.1875,
+        "top5_non_madrid_deltas": [
+          {
+            "ccaa": "Andaluc\u00eda",
+            "delta": 40.94
+          },
+          {
+            "ccaa": "Regi\u00f3n de Murcia",
+            "delta": 40.18
+          },
+          {
+            "ccaa": "Comunitat Valenciana",
+            "delta": 40.17
+          },
+          {
+            "ccaa": "Castilla-La Mancha",
+            "delta": 40.1
+          },
+          {
+            "ccaa": "Illes Balears",
+            "delta": 39.59
+          }
+        ]
+      },
+      "hh_eff_direct_tax_totinc_pct": {
+        "andalucia_pre_1418": 7.84,
+        "andalucia_post_1924": 9.0,
+        "comparators_pre_1418": 9.86,
+        "comparators_post_1924": 10.87,
+        "did_vs_3common_hightax": 0.15,
+        "did_vs_15_non_madrid": 0.11,
+        "pre_trend_placebo_1415_vs_1718": 0.06,
+        "andalucia_rank_of_16": 5,
+        "perm_p_one_sided_16": 0.3125,
+        "perm_p_two_sided_16": 0.6875,
+        "top5_non_madrid_deltas": [
+          {
+            "ccaa": "Navarra",
+            "delta": 1.56
+          },
+          {
+            "ccaa": "Illes Balears",
+            "delta": 1.44
+          },
+          {
+            "ccaa": "Catalu\u00f1a",
+            "delta": 1.41
+          },
+          {
+            "ccaa": "Comunitat Valenciana",
+            "delta": 1.28
+          },
+          {
+            "ccaa": "Andaluc\u00eda",
+            "delta": 1.16
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "sources": {
+    "JSTdatasetR6.xlsx": {
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "bytes": 1408158,
+      "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+    },
+    "oecd_cit_stat_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_TAX_CIT@DF_CIT?dimensions=%7B%22MEASURE%22%3A%5B%22CIT_C%22%5D%2C%22TARGETING%22%3A%5B%22ST%22%5D%2C%22SECTOR%22%3A%5B%22S13%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 276115,
+      "sha256": "4cd80cd6b7792d837f1a394762650d62dbd1b5e7bb62f4ef43f50d0c6914273d"
+    },
+    "oecd_pit_top_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH?dimensions=%7B%22MEASURE%22%3A%5B%22TS_PIT%22%2C%22TS_PIT_TH%22%2C%22PIT_SSC_R_TH%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 278932,
+      "sha256": "66866bf695df11099ed37d46c22664b1e10b299b79f0ff099847dc3b2db8031c"
+    },
+    "oecd_tax_wages_v2_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_TAX_WAGES_COMP@DF_TW_COMP?dimensions=%7B%22MEASURE%22%3A%5B%22AV_TW%22%2C%22MR_TW_PE%22%2C%22AV_R_EMPER_SSC%22%2C%22AV_R_EMPEE_SSC%22%2C%22AV_ITR%22%5D%2C%22HOUSEHOLD_TYPE%22%3A%5B%22S_C0%22%5D%2C%22INCOME_PRINCIPAL%22%3A%5B%22AW100%22%2C%22AW167%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 666301,
+      "sha256": "f3c57902a593d91fd20b822319cb196c67d639686520ef951a5e11670b383b25"
+    },
+    "oecd_rev_gdp_v2_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_REV_COMP_OECD@DF_RSOECD?dimensions=%7B%22MEASURE%22%3A%5B%22TAX_REV%22%5D%2C%22SECTOR%22%3A%5B%22S13%22%5D%2C%22STANDARD_REVENUE%22%3A%5B%22_T%22%2C%22T_1100%22%2C%22T_1200%22%2C%22T_2000%22%2C%22T_4000%22%2C%22T_4200%22%2C%22T_4210%22%2C%22T_4220%22%2C%22T_4300%22%2C%22T_5000%22%2C%22T_5111%22%5D%2C%22UNIT_MEASURE%22%3A%5B%22PT_B1GQ%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 1225641,
+      "sha256": "d9f9b2ba6f6a2654a173c056e98ecc72b7ae427dbf5ef8bbe15a394c6abae6c6"
+    },
+    "oecd_etr_corp_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_ETR@DF_ETR_BASELINE?dimensions=%7B%22MEASURE%22%3A%5B%22EATR%22%2C%22EMTR%22%5D%2C%22ETR_SCENARIO%22%3A%5B%22FIXED%22%5D%2C%22ETR_TAX_TYPE%22%3A%5B%22AWS%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 354988,
+      "sha256": "155ab0d476892075a9252abac1592d45814c6957f921dae3937a2cd75a699141"
+    },
+    "oecd_hours_worked_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_HW@DF_AVG_ANN_HRS_WKD?dimensions=%7B%22WORKER_STATUS%22%3A%5B%22_T%22%5D%2C%22WORK_PERIOD%22%3A%5B%22A%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 158524,
+      "sha256": "8908dbc38ea8742767702599dc180d5cc0ebde1b7c9b6ea6e66e40776c9be0b0"
+    },
+    "oecd_pdb_levels_v2_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_PDB@DF_PDB_LV?dimensions=%7B%22MEASURE%22%3A%5B%22GDPHRS%22%2C%22GNIHRS%22%2C%22GDPPOP%22%5D%2C%22PRICE_BASE%22%3A%5B%22Q%22%2C%22V%22%5D%2C%22ACTIVITY%22%3A%5B%22_T%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 767914,
+      "sha256": "1b98d2479ef721556e452b03c217d148e09d86cc5d4e91dacc8fa94ffb278641"
+    },
+    "oecd_pdb_growth_p0.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_PDB@DF_PDB_GR?dimensions=%7B%22MEASURE%22%3A%5B%22MFPH%22%2C%22GDPHRS%22%2C%22HRSPOP%22%5D%2C%22ACTIVITY%22%3A%5B%22_T%22%5D%2C%22TRANSFORMATION%22%3A%5B%22GY%22%5D%7D&observations=1&limit=1000&offset=0",
+      "bytes": 313022,
+      "sha256": "78706c328cf3bfdd64d08245a428597aa12eecd00bdc56c9439f3c067f77e1cb"
+    },
+    "eurostat_gfcf_gdp.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=en&unit=PC_GDP&na_item=P51G&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CH&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IS&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=NO&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=UK&geo=EU27_2020",
+      "bytes": 13288,
+      "sha256": "6bc86f1490c9c552c953936b118c4d3eba5b14bbdac49c8657dd8af51d092892"
+    },
+    "eurostat_lprod_hw.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?format=JSON&lang=en&unit=I15&na_item=RLPR_HW&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CH&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IS&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=NO&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=UK&geo=EU27_2020",
+      "bytes": 15323,
+      "sha256": "d83d7600e2aae8a92155a058f1b50a19c4fea340daba0daf118c1e0bed4d7897"
+    },
+    "eurostat_tax_total.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&unit=PC_GDP&sector=S13&na_item=D2_D5_D91_D61_M_D995&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CH&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IS&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=NO&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=UK&geo=EU27_2020",
+      "bytes": 13113,
+      "sha256": "2619c1db97cc10a33cfe0291aa7872e1b7787b207f1a983a0d02d0a1e7459cd2"
+    },
+    "eurostat_tax_cit.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&unit=PC_GDP&sector=S13&na_item=D51B&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CH&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IS&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=NO&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=UK&geo=EU27_2020",
+      "bytes": 11107,
+      "sha256": "5a3077c064f0f0fc43dbf2e17e48cb59d810edd96cbca6f47884429c745c650d"
+    },
+    "eurostat_tax_vat.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&unit=PC_GDP&sector=S13&na_item=D211&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CH&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IS&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=NO&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=UK&geo=EU27_2020",
+      "bytes": 12182,
+      "sha256": "6bef2a813fdf27cefbc39d0e921ed916a3254f8a6ba41985f909e72f0881dcab"
+    },
+    "wdi_NY.GDP.PCAP.KD.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/NY.GDP.PCAP.KD?format=json&per_page=10000&date=1980:2025",
+      "bytes": 443225,
+      "sha256": "ff649b22ad592c89032d95f8af4ae2ec2649748b5c50a240e70a5ebda420ee71"
+    },
+    "wdi_NE.GDI.FTOT.ZS.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/NE.GDI.FTOT.ZS?format=json&per_page=10000&date=1980:2025",
+      "bytes": 454748,
+      "sha256": "8695c22e8a192dfacc998a0b906f771ed9c9a7da918e1c3dce493049164abf50"
+    },
+    "wdi_BX.KLT.DINV.WD.GD.ZS.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/BX.KLT.DINV.WD.GD.ZS?format=json&per_page=10000&date=1980:2025",
+      "bytes": 484621,
+      "sha256": "939634cfc62e5a80180a9cebfcf83c8aef3e0fce0aff0f2a29c5f814214d5853"
+    },
+    "wdi_GB.XPD.RSDV.GD.ZS.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/GB.XPD.RSDV.GD.ZS?format=json&per_page=10000&date=1980:2025",
+      "bytes": 455694,
+      "sha256": "6f22b7582693fc7b14d4f3e498d8da9d770789bf49a7d6c8c073f87ccf8622cc"
+    },
+    "wdi_SL.TLF.ACTI.ZS.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/SL.TLF.ACTI.ZS?format=json&per_page=10000&date=1980:2025",
+      "bytes": 544440,
+      "sha256": "c4435030d38deff2e95a5d19cf49284a8b42168f56531b1bc877ba556f24748c"
+    },
+    "wdi_NY.GNP.MKTP.CD.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/NY.GNP.MKTP.CD?format=json&per_page=10000&date=1980:2025",
+      "bytes": 409344,
+      "sha256": "1779466307ed94b20dad99e0bf6aa871183024f70338c42319d8bd16826922f9"
+    },
+    "wdi_NY.GDP.MKTP.CD.json": {
+      "url": "https://api.worldbank.org/v2/country/AUS;AUT;BEL;CAN;CHE;CHL;COL;CRI;CZE;DEU;DNK;ESP;EST;FIN;FRA;GBR;GRC;HUN;IRL;ISL;ISR;ITA;JPN;KOR;LTU;LUX;LVA;MEX;NLD;NOR;NZL;POL;PRT;SVK;SVN;SWE;TUR;USA;BGR;HRV;CYP;MLT;ROU/indicator/NY.GDP.MKTP.CD?format=json&per_page=10000&date=1980:2025",
+      "bytes": 409458,
+      "sha256": "f57e4aa7eef66bb9fd370206bd75f5e4ecb0437d6896d449c8c22afd9eaa9088"
+    },
+    "vdem_rule_of_law_owid.csv": {
+      "url": "https://ourworldindata.org/grapher/rule-of-law-index.csv?v=1&csvType=full&useColumnShortNames=true",
+      "bytes": 1138642,
+      "sha256": "85fe1d462de3eeb13f601e55decf712a4ac391dce6abb1b5fce0338cc050ab8d"
+    },
+    "vdem_corruption_owid.csv": {
+      "url": "https://ourworldindata.org/grapher/political-corruption-index.csv?v=1&csvType=full&useColumnShortNames=true",
+      "bytes": 924897,
+      "sha256": "1b78f12283dfdc74a0a55af291246c96c5d19e8e95c432443cd5c65263d99368"
+    },
+    "ine_cre_gdp_pc_82285.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/82285?nult=30",
+      "bytes": 537955,
+      "sha256": "00738fc3a69a00aa30ec7c0d0698d9edc11e213ef45460c1d213901f6452a00f"
+    },
+    "ine_cre_gdp_tot_82284.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/82284?nult=30",
+      "bytes": 446479,
+      "sha256": "394eaeef82d6fe2beef257bbe7b6875817b8f56f59cdbbf55beaab13bf2cd6c7"
+    },
+    "ine_cre_gdp_vol_82286.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/82286?nult=30",
+      "bytes": 55141,
+      "sha256": "3b6e7772abf5b8613b5bdbd511ffbbac92c02f2e18fe74e06160c4f6c2da7949"
+    },
+    "ine_cre_gfcf_83850.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/83850?nult=30",
+      "bytes": 62820,
+      "sha256": "be24b05f8018b18bf30e7369d41998c5447dbfae9a607fe9bc30bbff44a937db"
+    },
+    "ine_cre_prod_45600.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/45600?nult=30",
+      "bytes": 25722,
+      "sha256": "f3b14a694ff103526c0919b89b384be6f0e7268519682e5c1327927d7974afc8"
+    },
+    "ine_cre_hh_tax_80156.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/80156?nult=30",
+      "bytes": 538197,
+      "sha256": "ad10d94b4a6e3d304a7ca4325e2f0f4317ab72f2e6a7adb5ca85f9a299283818"
+    },
+    "ine_sm_created_49259.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/49259?nult=180",
+      "bytes": 2478226,
+      "sha256": "1ff94e859ca10db470b15f41bf84b6027e5cbabbab45f7ae51e97c47371bb2c2"
+    },
+    "ine_emcr_saldos_69762.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69762?nult=15",
+      "bytes": 7288161,
+      "sha256": "4c5705a684e38650d47c2e59ec8f09ef40b1853b6a6c9d7012cd9bb9289b8122"
+    }
+  }
+}

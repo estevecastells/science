@@ -1,0 +1,6 @@
+rev_gdp_bin,n_blocks,mean_rev_gdp_pct,raw_fwd_5yr_growth_pct,conv_adj_5yr_growth_pct,mean_fwd_iy_pct
+<15% GDP,61,11.59,2.59,2.27,25.13
+15-22% GDP,72,18.42,2.66,2.31,22.97
+22-28% GDP,56,24.75,1.71,1.98,22.49
+28-34% GDP,34,30.8,2.33,2.48,22.86
+>34% GDP,27,39.39,1.72,2.63,21.86
