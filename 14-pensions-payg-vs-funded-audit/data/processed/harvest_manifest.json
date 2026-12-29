@@ -1,0 +1,30 @@
+{
+  "investigation": "14-pensions-payg-vs-funded-audit",
+  "harvested_utc": "2026-12-29T21:26:22.086662+00:00",
+  "datasets": {
+    "jst_r6": {
+      "source": "Jord\u00e0-Schularick-Taylor Macrohistory Database R6 (1870-2020, 18 advanced economies; QJE 2019 Rate of Return on Everything)",
+      "rows": 2718,
+      "raw_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d"
+    },
+    "eurostat": {
+      "source": "Eurostat JSON-stat API (proj_23ndbi EUROPOP2023, spr_exp_pens, gov_10a_exp GF1002, ilc_pnp3, ilc_pnp2, ilc_li02, demo_mlexpec, lfsi_emp_a, demo_find, nasa_10_f_bs F63, demo_pjanind)",
+      "rows_proj": 14694,
+      "rows_panel": 1129
+    },
+    "oecd_fps": {
+      "source": "OECD Global Pension Statistics via DBnomics API (OECD/DSD_FP@DF_FPS: Total Funded Assets 1000, Contributions 3100, Benefits 4000 % GDP, through 2024)",
+      "rows": 843,
+      "countries": 38
+    },
+    "world_bank_wdi": {
+      "source": "World Bank WDI API (SP.POP.DPND.OL, SP.DYN.TFRT.IN, SP.DYN.LE00.IN, NY.GNS.ICTR.ZS, NY.GDP.PCAP.KD, 1960-2025)",
+      "rows": 2772
+    },
+    "ine_spain": {
+      "source": "INE Spain Official Tempus API (PROP 36670/36712/36775/36769 2026-2076, IDB 67305/77156 through 2026, EAES 28201/28191)",
+      "nat_dep_years": "2026-2076",
+      "rows_wages_age": 102
+    }
+  }
+}

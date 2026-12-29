@@ -1,0 +1,361 @@
+[{"COD":"PROP90171", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Total Nacional. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":44.78332, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":43.62279, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":42.479809, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":41.426754, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":40.394584, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":39.411209, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":38.490829, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":37.618589, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":36.801143, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":35.987658, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":35.253698, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":34.55031, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":33.803939, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":33.209257, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":32.696645, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":32.229804, "Secreto":false}
+]
+}
+,{"COD":"PROP90170", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Andalucía. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":46.157191, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":44.788082, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":43.451745, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":42.198057, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":40.957234, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":39.765071, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":38.610113, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":37.477893, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":36.369424, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":35.2281, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":34.193862, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":33.173325, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":32.068592, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":31.148752, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":30.363622, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":29.626578, "Secreto":false}
+]
+}
+,{"COD":"PROP90169", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Aragón. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":47.208751, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":46.119874, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":45.093319, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":44.146713, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":43.168543, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":42.273224, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":41.417959, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":40.671414, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":39.956015, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":39.243788, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":38.593515, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":38.004806, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":37.330796, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":36.761557, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":36.261631, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":35.799726, "Secreto":false}
+]
+}
+,{"COD":"PROP90168", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Asturias, Principado de. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":65.446229, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":63.649353, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":61.924161, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":60.427261, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":58.891343, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":57.465561, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":56.25059, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":55.102665, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":54.084651, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":52.979379, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":51.995963, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":51.016866, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":49.938041, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":49.046906, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":48.138318, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":47.235753, "Secreto":false}
+]
+}
+,{"COD":"PROP90167", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Balears, Illes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":34.242154, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":33.383415, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":32.500373, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":31.679355, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":30.862655, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":30.095143, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":29.398907, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":28.7593, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":28.163866, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":27.579722, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":27.047162, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":26.549642, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":26.02423, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":25.606899, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":25.273804, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":24.981722, "Secreto":false}
+]
+}
+,{"COD":"PROP90166", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Canarias. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":44.267101, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":42.963942, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":41.598476, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":40.206511, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":38.817589, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":37.461545, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":36.174331, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":34.966817, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":33.862866, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":32.745962, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":31.667362, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":30.595562, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":29.500492, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":28.561393, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":27.668697, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":26.878646, "Secreto":false}
+]
+}
+,{"COD":"PROP90165", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Cantabria. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":58.071652, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":56.300267, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":54.673522, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":53.137841, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":51.628342, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":50.290185, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":48.901898, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":47.670433, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":46.533871, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":45.380897, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":44.262384, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":43.233512, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":42.307508, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":41.370692, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":40.526783, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":39.688529, "Secreto":false}
+]
+}
+,{"COD":"PROP90164", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Castilla y León. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":63.56226, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":62.140729, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":60.692949, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":59.345013, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":58.018577, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":56.690699, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":55.448635, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":54.171107, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":52.960186, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":51.77771, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":50.67563, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":49.544967, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":48.342957, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":47.306498, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":46.334998, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":45.426489, "Secreto":false}
+]
+}
+,{"COD":"PROP90163", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Castilla - La Mancha. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":46.044598, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":44.835073, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":43.632654, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":42.498829, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":41.400476, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":40.348639, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":39.283427, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":38.253393, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":37.244595, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":36.278012, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":35.393595, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":34.509301, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":33.543447, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":32.748325, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":32.066432, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":31.373291, "Secreto":false}
+]
+}
+,{"COD":"PROP90162", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Cataluña. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":38.669184, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":37.731249, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":36.812488, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":35.985657, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":35.194303, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":34.465452, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":33.793025, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":33.205165, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":32.672189, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":32.144857, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":31.688072, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":31.274938, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":30.842153, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":30.577085, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":30.368066, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":30.218455, "Secreto":false}
+]
+}
+,{"COD":"PROP90161", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Comunitat Valenciana. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":42.785471, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":41.710094, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":40.636112, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":39.677767, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":38.740166, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":37.831593, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":36.979507, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":36.17456, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":35.42826, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":34.679694, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":34.028659, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":33.426579, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":32.778188, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":32.278071, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":31.857124, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":31.492112, "Secreto":false}
+]
+}
+,{"COD":"PROP90160", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Extremadura. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":59.297817, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":57.684766, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":56.117246, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":54.530948, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":52.958246, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":51.399677, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":49.933389, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":48.41716, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":46.911706, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":45.418412, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":43.964428, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":42.504957, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":40.896772, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":39.506436, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":38.238199, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":37.041742, "Secreto":false}
+]
+}
+,{"COD":"PROP90159", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Galicia. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":60.711586, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":58.912152, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":57.269109, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":55.811809, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":54.384642, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":53.070288, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":51.854003, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":50.672179, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":49.58709, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":48.571816, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":47.668289, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":46.858068, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":46.065607, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":45.417808, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":44.804374, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":44.166449, "Secreto":false}
+]
+}
+,{"COD":"PROP90158", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Madrid, Comunidad de. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":38.530384, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":37.514121, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":36.495647, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":35.569859, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":34.67761, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":33.827104, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":33.071148, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":32.369439, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":31.727393, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":31.126505, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":30.608796, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":30.117684, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":29.628704, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":29.259052, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":28.969225, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":28.75446, "Secreto":false}
+]
+}
+,{"COD":"PROP90157", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Murcia, Región de. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":38.670637, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":37.557728, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":36.448719, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":35.439866, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":34.472983, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":33.547044, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":32.634094, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":31.767246, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":30.924345, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":30.068515, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":29.261096, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":28.539855, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":27.79493, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":27.170685, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":26.695541, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":26.216173, "Secreto":false}
+]
+}
+,{"COD":"PROP90156", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Navarra, Comunidad Foral de. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":44.726538, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":43.631081, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":42.585863, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":41.643199, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":40.741268, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":39.82731, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":38.965943, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":38.133387, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":37.41738, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":36.706182, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":36.038211, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":35.418843, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":34.767721, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":34.224962, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":33.747609, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":33.276734, "Secreto":false}
+]
+}
+,{"COD":"PROP90155", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. País Vasco. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":52.542826, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":51.293344, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":50.087497, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":48.965831, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":47.854119, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":46.796637, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":45.868955, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":44.979867, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":44.173763, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":43.362994, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":42.587542, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":41.813321, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":40.964598, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":40.284461, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":39.697409, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":39.138051, "Secreto":false}
+]
+}
+,{"COD":"PROP90154", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Rioja, La. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":48.134746, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":46.957053, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":45.844435, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":44.849815, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":43.858513, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":42.953808, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":42.141863, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":41.296886, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":40.568464, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":39.767934, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":39.109988, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":38.480626, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":37.777557, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":37.228356, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":36.69711, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":36.126324, "Secreto":false}
+]
+}
+,{"COD":"PROP90153", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Ceuta. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":31.695873, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":30.668476, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":29.7983, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":29.012276, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":28.131125, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":27.374144, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":26.612411, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":25.941696, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":25.368053, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":24.690152, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":24.036856, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":23.504376, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":22.624548, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":22.050946, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":21.367644, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":20.870413, "Secreto":false}
+]
+}
+,{"COD":"PROP90152", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a corto plazo. Melilla. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":30.983753, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":30.110775, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":29.216649, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":28.522661, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":27.731967, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":26.912936, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":26.201051, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":25.413823, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":24.779009, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":24.017492, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":23.288549, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":22.604848, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":21.916786, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":21.345459, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":20.789195, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":20.257324, "Secreto":false}
+]
+}
+]

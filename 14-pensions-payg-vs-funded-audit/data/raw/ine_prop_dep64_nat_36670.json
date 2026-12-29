@@ -1,0 +1,54 @@
+[{"COD":"PROP7467", "Nombre":"Tasa de dependencia de la población mayor de 64 años. Proyección a largo plazo. Total Nacional. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":3345058800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2076, "Valor":53.482428, "Secreto":false}
+,{"Fecha":3313522800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2075, "Valor":53.1003, "Secreto":false}
+,{"Fecha":3281986800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2074, "Valor":52.703245, "Secreto":false}
+,{"Fecha":3250450800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2073, "Valor":52.245637, "Secreto":false}
+,{"Fecha":3218828400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2072, "Valor":51.882931, "Secreto":false}
+,{"Fecha":3187292400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2071, "Valor":51.554589, "Secreto":false}
+,{"Fecha":3155756400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2070, "Valor":51.297867, "Secreto":false}
+,{"Fecha":3124220400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2069, "Valor":51.086418, "Secreto":false}
+,{"Fecha":3092598000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2068, "Valor":50.934676, "Secreto":false}
+,{"Fecha":3061062000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2067, "Valor":50.878282, "Secreto":false}
+,{"Fecha":3029526000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2066, "Valor":50.86722, "Secreto":false}
+,{"Fecha":2997990000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2065, "Valor":50.882385, "Secreto":false}
+,{"Fecha":2966367600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2064, "Valor":50.973454, "Secreto":false}
+,{"Fecha":2934831600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2063, "Valor":51.136259, "Secreto":false}
+,{"Fecha":2903295600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2062, "Valor":51.289857, "Secreto":false}
+,{"Fecha":2871759600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2061, "Valor":51.480193, "Secreto":false}
+,{"Fecha":2840137200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2060, "Valor":51.678062, "Secreto":false}
+,{"Fecha":2808601200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2059, "Valor":51.859973, "Secreto":false}
+,{"Fecha":2777065200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2058, "Valor":51.987053, "Secreto":false}
+,{"Fecha":2745529200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2057, "Valor":52.05982, "Secreto":false}
+,{"Fecha":2713906800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2056, "Valor":52.14341, "Secreto":false}
+,{"Fecha":2682370800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2055, "Valor":52.200316, "Secreto":false}
+,{"Fecha":2650834800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2054, "Valor":52.220004, "Secreto":false}
+,{"Fecha":2619298800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2053, "Valor":52.195583, "Secreto":false}
+,{"Fecha":2587676400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2052, "Valor":52.136479, "Secreto":false}
+,{"Fecha":2556140400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2051, "Valor":52.012783, "Secreto":false}
+,{"Fecha":2524604400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2050, "Valor":51.80591, "Secreto":false}
+,{"Fecha":2493068400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2049, "Valor":51.498657, "Secreto":false}
+,{"Fecha":2461446000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2048, "Valor":51.10287, "Secreto":false}
+,{"Fecha":2429910000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2047, "Valor":50.555248, "Secreto":false}
+,{"Fecha":2398374000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2046, "Valor":49.878398, "Secreto":false}
+,{"Fecha":2366838000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2045, "Valor":49.057726, "Secreto":false}
+,{"Fecha":2335215600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2044, "Valor":48.141258, "Secreto":false}
+,{"Fecha":2303679600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2043, "Valor":47.077284, "Secreto":false}
+,{"Fecha":2272143600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2042, "Valor":45.962149, "Secreto":false}
+,{"Fecha":2240607600000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2041, "Valor":44.78332, "Secreto":false}
+,{"Fecha":2208985200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2040, "Valor":43.62279, "Secreto":false}
+,{"Fecha":2177449200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2039, "Valor":42.479809, "Secreto":false}
+,{"Fecha":2145913200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2038, "Valor":41.426754, "Secreto":false}
+,{"Fecha":2114377200000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2037, "Valor":40.394584, "Secreto":false}
+,{"Fecha":2082754800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2036, "Valor":39.411209, "Secreto":false}
+,{"Fecha":2051218800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2035, "Valor":38.490829, "Secreto":false}
+,{"Fecha":2019682800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2034, "Valor":37.618589, "Secreto":false}
+,{"Fecha":1988146800000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2033, "Valor":36.801143, "Secreto":false}
+,{"Fecha":1956524400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2032, "Valor":35.987658, "Secreto":false}
+,{"Fecha":1924988400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2031, "Valor":35.253698, "Secreto":false}
+,{"Fecha":1893452400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2030, "Valor":34.55031, "Secreto":false}
+,{"Fecha":1861916400000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2029, "Valor":33.803939, "Secreto":false}
+,{"Fecha":1830294000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2028, "Valor":33.209257, "Secreto":false}
+,{"Fecha":1798758000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2027, "Valor":32.696645, "Secreto":false}
+,{"Fecha":1767222000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2026, "Valor":32.229804, "Secreto":false}
+]
+}
+]

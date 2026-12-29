@@ -1,0 +1,2757 @@
+region,year,dep64_hist_pct
+Albacete,1975,19.17
+Albacete,1976,19.49
+Albacete,1977,19.65
+Albacete,1978,19.94
+Albacete,1979,20.16
+Albacete,1980,20.46
+Albacete,1981,20.71
+Albacete,1982,20.6
+Albacete,1983,20.58
+Albacete,1984,20.45
+Albacete,1985,20.33
+Albacete,1986,20.41
+Albacete,1987,20.76
+Albacete,1988,21.29
+Albacete,1989,21.77
+Albacete,1990,22.34
+Albacete,1991,22.93
+Albacete,1992,23.38
+Albacete,1993,23.72
+Albacete,1994,24.16
+Albacete,1995,24.64
+Albacete,1996,25.28
+Albacete,1997,25.75
+Albacete,1998,26.24
+Albacete,1999,26.64
+Albacete,2000,26.98
+Albacete,2001,27.4
+Albacete,2002,27.8
+Albacete,2003,27.8
+Albacete,2004,27.58
+Albacete,2005,26.88
+Albacete,2006,27.28
+Albacete,2007,26.87
+Albacete,2008,26.51
+Albacete,2009,26.54
+Albacete,2010,26.77
+Albacete,2011,26.98
+Albacete,2012,27.04
+Albacete,2013,27.25
+Albacete,2014,27.86
+Albacete,2015,28.15
+Albacete,2016,28.52
+Albacete,2017,28.72
+Albacete,2018,29.07
+Albacete,2019,29.45
+Albacete,2020,29.66
+Albacete,2021,29.56
+Albacete,2022,29.96
+Albacete,2023,30.39
+Albacete,2024,31.1
+Albacete,2025,31.98
+Albacete,2026,32.69
+Alicante/Alacant,1975,17.11
+Alicante/Alacant,1976,17.22
+Alicante/Alacant,1977,17.16
+Alicante/Alacant,1978,17.29
+Alicante/Alacant,1979,17.29
+Alicante/Alacant,1980,17.37
+Alicante/Alacant,1981,17.48
+Alicante/Alacant,1982,17.47
+Alicante/Alacant,1983,17.32
+Alicante/Alacant,1984,17.3
+Alicante/Alacant,1985,17.38
+Alicante/Alacant,1986,17.62
+Alicante/Alacant,1987,18.05
+Alicante/Alacant,1988,18.59
+Alicante/Alacant,1989,19.0
+Alicante/Alacant,1990,19.5
+Alicante/Alacant,1991,20.01
+Alicante/Alacant,1992,20.35
+Alicante/Alacant,1993,20.52
+Alicante/Alacant,1994,20.81
+Alicante/Alacant,1995,21.06
+Alicante/Alacant,1996,21.51
+Alicante/Alacant,1997,21.8
+Alicante/Alacant,1998,22.12
+Alicante/Alacant,1999,22.59
+Alicante/Alacant,2000,23.0
+Alicante/Alacant,2001,23.48
+Alicante/Alacant,2002,23.94
+Alicante/Alacant,2003,23.86
+Alicante/Alacant,2004,23.8
+Alicante/Alacant,2005,23.53
+Alicante/Alacant,2006,24.05
+Alicante/Alacant,2007,24.1
+Alicante/Alacant,2008,24.21
+Alicante/Alacant,2009,24.85
+Alicante/Alacant,2010,25.74
+Alicante/Alacant,2011,26.55
+Alicante/Alacant,2012,27.3
+Alicante/Alacant,2013,28.14
+Alicante/Alacant,2014,29.02
+Alicante/Alacant,2015,29.61
+Alicante/Alacant,2016,29.93
+Alicante/Alacant,2017,30.3
+Alicante/Alacant,2018,30.62
+Alicante/Alacant,2019,30.76
+Alicante/Alacant,2020,30.91
+Alicante/Alacant,2021,31.26
+Alicante/Alacant,2022,31.98
+Alicante/Alacant,2023,32.14
+Alicante/Alacant,2024,32.13
+Alicante/Alacant,2025,32.41
+Alicante/Alacant,2026,32.64
+Almería,1975,16.92
+Almería,1976,17.28
+Almería,1977,17.36
+Almería,1978,17.58
+Almería,1979,17.57
+Almería,1980,17.85
+Almería,1981,18.02
+Almería,1982,17.83
+Almería,1983,17.64
+Almería,1984,17.44
+Almería,1985,17.37
+Almería,1986,17.36
+Almería,1987,17.45
+Almería,1988,17.79
+Almería,1989,17.99
+Almería,1990,18.22
+Almería,1991,18.61
+Almería,1992,18.73
+Almería,1993,18.84
+Almería,1994,18.92
+Almería,1995,18.96
+Almería,1996,19.18
+Almería,1997,19.26
+Almería,1998,19.44
+Almería,1999,19.59
+Almería,2000,19.71
+Almería,2001,19.89
+Almería,2002,19.78
+Almería,2003,19.67
+Almería,2004,19.33
+Almería,2005,18.41
+Almería,2006,18.16
+Almería,2007,18.07
+Almería,2008,17.95
+Almería,2009,18.05
+Almería,2010,18.38
+Almería,2011,18.82
+Almería,2012,19.38
+Almería,2013,19.82
+Almería,2014,20.49
+Almería,2015,20.96
+Almería,2016,21.18
+Almería,2017,21.59
+Almería,2018,21.95
+Almería,2019,22.14
+Almería,2020,22.42
+Almería,2021,22.73
+Almería,2022,22.98
+Almería,2023,23.22
+Almería,2024,23.84
+Almería,2025,24.38
+Almería,2026,24.93
+Asturias,1975,17.17
+Asturias,1976,17.69
+Asturias,1977,18.05
+Asturias,1978,18.56
+Asturias,1979,19.14
+Asturias,1980,19.68
+Asturias,1981,20.12
+Asturias,1982,20.52
+Asturias,1983,20.81
+Asturias,1984,21.15
+Asturias,1985,21.5
+Asturias,1986,22.07
+Asturias,1987,22.68
+Asturias,1988,23.41
+Asturias,1989,24.08
+Asturias,1990,24.85
+Asturias,1991,25.52
+Asturias,1992,26.13
+Asturias,1993,26.7
+Asturias,1994,27.38
+Asturias,1995,28.03
+Asturias,1996,28.79
+Asturias,1997,29.4
+Asturias,1998,30.24
+Asturias,1999,30.95
+Asturias,2000,31.6
+Asturias,2001,32.16
+Asturias,2002,32.85
+Asturias,2003,32.87
+Asturias,2004,32.75
+Asturias,2005,32.45
+Asturias,2006,32.49
+Asturias,2007,32.44
+Asturias,2008,32.27
+Asturias,2009,32.49
+Asturias,2010,32.95
+Asturias,2011,33.68
+Asturias,2012,34.46
+Asturias,2013,35.22
+Asturias,2014,36.35
+Asturias,2015,37.42
+Asturias,2016,38.25
+Asturias,2017,39.07
+Asturias,2018,40.08
+Asturias,2019,41.09
+Asturias,2020,42.01
+Asturias,2021,42.79
+Asturias,2022,44.01
+Asturias,2023,44.88
+Asturias,2024,45.76
+Asturias,2025,46.53
+Asturias,2026,47.2
+Badajoz,1975,19.51
+Badajoz,1976,20.15
+Badajoz,1977,20.54
+Badajoz,1978,20.98
+Badajoz,1979,21.26
+Badajoz,1980,21.61
+Badajoz,1981,21.83
+Badajoz,1982,21.62
+Badajoz,1983,21.5
+Badajoz,1984,21.37
+Badajoz,1985,21.37
+Badajoz,1986,21.6
+Badajoz,1987,21.98
+Badajoz,1988,22.35
+Badajoz,1989,22.78
+Badajoz,1990,23.19
+Badajoz,1991,23.57
+Badajoz,1992,23.9
+Badajoz,1993,24.2
+Badajoz,1994,24.61
+Badajoz,1995,25.01
+Badajoz,1996,25.35
+Badajoz,1997,25.82
+Badajoz,1998,26.43
+Badajoz,1999,26.94
+Badajoz,2000,27.29
+Badajoz,2001,27.84
+Badajoz,2002,28.44
+Badajoz,2003,28.43
+Badajoz,2004,27.98
+Badajoz,2005,27.48
+Badajoz,2006,27.49
+Badajoz,2007,26.98
+Badajoz,2008,26.63
+Badajoz,2009,26.86
+Badajoz,2010,27.05
+Badajoz,2011,27.19
+Badajoz,2012,27.19
+Badajoz,2013,27.46
+Badajoz,2014,27.99
+Badajoz,2015,28.33
+Badajoz,2016,28.5
+Badajoz,2017,28.93
+Badajoz,2018,29.35
+Badajoz,2019,29.77
+Badajoz,2020,30.1
+Badajoz,2021,30.4
+Badajoz,2022,30.87
+Badajoz,2023,31.5
+Badajoz,2024,32.4
+Badajoz,2025,33.36
+Badajoz,2026,34.36
+Balears (Illes),1975,19.46
+Balears (Illes),1976,19.67
+Balears (Illes),1977,19.81
+Balears (Illes),1978,19.97
+Balears (Illes),1979,20.26
+Balears (Illes),1980,20.52
+Balears (Illes),1981,20.8
+Balears (Illes),1982,20.93
+Balears (Illes),1983,20.95
+Balears (Illes),1984,21.01
+Balears (Illes),1985,21.07
+Balears (Illes),1986,21.2
+Balears (Illes),1987,21.3
+Balears (Illes),1988,21.47
+Balears (Illes),1989,21.64
+Balears (Illes),1990,21.77
+Balears (Illes),1991,21.88
+Balears (Illes),1992,21.79
+Balears (Illes),1993,21.67
+Balears (Illes),1994,21.53
+Balears (Illes),1995,21.43
+Balears (Illes),1996,21.37
+Balears (Illes),1997,21.33
+Balears (Illes),1998,21.32
+Balears (Illes),1999,21.35
+Balears (Illes),2000,21.28
+Balears (Illes),2001,21.29
+Balears (Illes),2002,21.31
+Balears (Illes),2003,20.65
+Balears (Illes),2004,20.18
+Balears (Illes),2005,19.84
+Balears (Illes),2006,19.7
+Balears (Illes),2007,19.36
+Balears (Illes),2008,19.15
+Balears (Illes),2009,19.27
+Balears (Illes),2010,19.64
+Balears (Illes),2011,20.14
+Balears (Illes),2012,20.62
+Balears (Illes),2013,21.08
+Balears (Illes),2014,21.76
+Balears (Illes),2015,22.18
+Balears (Illes),2016,22.46
+Balears (Illes),2017,22.69
+Balears (Illes),2018,22.91
+Balears (Illes),2019,22.97
+Balears (Illes),2020,23.08
+Balears (Illes),2021,23.44
+Balears (Illes),2022,24.07
+Balears (Illes),2023,24.1
+Balears (Illes),2024,24.26
+Balears (Illes),2025,24.48
+Balears (Illes),2026,24.92
+Barcelona,1975,15.37
+Barcelona,1976,15.63
+Barcelona,1977,15.8
+Barcelona,1978,16.04
+Barcelona,1979,16.25
+Barcelona,1980,16.52
+Barcelona,1981,16.68
+Barcelona,1982,16.96
+Barcelona,1983,17.23
+Barcelona,1984,17.47
+Barcelona,1985,17.72
+Barcelona,1986,18.1
+Barcelona,1987,18.54
+Barcelona,1988,19.05
+Barcelona,1989,19.48
+Barcelona,1990,19.95
+Barcelona,1991,20.37
+Barcelona,1992,20.76
+Barcelona,1993,21.1
+Barcelona,1994,21.48
+Barcelona,1995,21.86
+Barcelona,1996,22.34
+Barcelona,1997,22.79
+Barcelona,1998,23.25
+Barcelona,1999,23.7
+Barcelona,2000,24.02
+Barcelona,2001,24.42
+Barcelona,2002,24.74
+Barcelona,2003,24.54
+Barcelona,2004,24.15
+Barcelona,2005,23.62
+Barcelona,2006,23.88
+Barcelona,2007,23.81
+Barcelona,2008,23.7
+Barcelona,2009,23.97
+Barcelona,2010,24.54
+Barcelona,2011,25.3
+Barcelona,2012,25.97
+Barcelona,2013,26.72
+Barcelona,2014,27.79
+Barcelona,2015,28.53
+Barcelona,2016,28.85
+Barcelona,2017,29.12
+Barcelona,2018,29.29
+Barcelona,2019,29.28
+Barcelona,2020,29.3
+Barcelona,2021,29.23
+Barcelona,2022,29.62
+Barcelona,2023,29.53
+Barcelona,2024,29.68
+Barcelona,2025,29.78
+Barcelona,2026,30.03
+Burgos,1975,18.72
+Burgos,1976,19.06
+Burgos,1977,19.39
+Burgos,1978,19.85
+Burgos,1979,20.35
+Burgos,1980,20.65
+Burgos,1981,21.02
+Burgos,1982,21.36
+Burgos,1983,21.71
+Burgos,1984,22.08
+Burgos,1985,22.21
+Burgos,1986,22.7
+Burgos,1987,23.27
+Burgos,1988,24.06
+Burgos,1989,24.86
+Burgos,1990,25.54
+Burgos,1991,26.16
+Burgos,1992,26.83
+Burgos,1993,27.34
+Burgos,1994,27.98
+Burgos,1995,28.5
+Burgos,1996,29.29
+Burgos,1997,29.89
+Burgos,1998,30.59
+Burgos,1999,31.18
+Burgos,2000,31.63
+Burgos,2001,32.11
+Burgos,2002,32.63
+Burgos,2003,32.42
+Burgos,2004,32.08
+Burgos,2005,31.51
+Burgos,2006,31.37
+Burgos,2007,31.13
+Burgos,2008,30.66
+Burgos,2009,30.84
+Burgos,2010,31.35
+Burgos,2011,32.1
+Burgos,2012,32.69
+Burgos,2013,33.35
+Burgos,2014,34.28
+Burgos,2015,35.06
+Burgos,2016,35.81
+Burgos,2017,36.54
+Burgos,2018,37.2
+Burgos,2019,37.91
+Burgos,2020,38.53
+Burgos,2021,38.8
+Burgos,2022,39.75
+Burgos,2023,40.36
+Burgos,2024,40.99
+Burgos,2025,41.49
+Burgos,2026,42.1
+Cantabria,1975,17.3
+Cantabria,1976,17.65
+Cantabria,1977,17.91
+Cantabria,1978,18.34
+Cantabria,1979,18.81
+Cantabria,1980,19.2
+Cantabria,1981,19.51
+Cantabria,1982,19.76
+Cantabria,1983,20.03
+Cantabria,1984,20.3
+Cantabria,1985,20.5
+Cantabria,1986,20.9
+Cantabria,1987,21.31
+Cantabria,1988,21.93
+Cantabria,1989,22.5
+Cantabria,1990,23.14
+Cantabria,1991,23.75
+Cantabria,1992,24.23
+Cantabria,1993,24.55
+Cantabria,1994,24.97
+Cantabria,1995,25.38
+Cantabria,1996,25.89
+Cantabria,1997,26.23
+Cantabria,1998,26.75
+Cantabria,1999,27.19
+Cantabria,2000,27.54
+Cantabria,2001,27.88
+Cantabria,2002,28.28
+Cantabria,2003,28.21
+Cantabria,2004,27.9
+Cantabria,2005,27.41
+Cantabria,2006,27.4
+Cantabria,2007,27.19
+Cantabria,2008,26.93
+Cantabria,2009,27.01
+Cantabria,2010,27.33
+Cantabria,2011,27.86
+Cantabria,2012,28.46
+Cantabria,2013,29.2
+Cantabria,2014,30.19
+Cantabria,2015,31.03
+Cantabria,2016,31.85
+Cantabria,2017,32.58
+Cantabria,2018,33.4
+Cantabria,2019,34.11
+Cantabria,2020,34.79
+Cantabria,2021,35.43
+Cantabria,2022,36.3
+Cantabria,2023,37.06
+Cantabria,2024,38.03
+Cantabria,2025,38.87
+Cantabria,2026,39.65
+Castellón/Castelló,1975,21.67
+Castellón/Castelló,1976,21.85
+Castellón/Castelló,1977,21.99
+Castellón/Castelló,1978,22.16
+Castellón/Castelló,1979,22.21
+Castellón/Castelló,1980,22.47
+Castellón/Castelló,1981,22.63
+Castellón/Castelló,1982,22.54
+Castellón/Castelló,1983,22.6
+Castellón/Castelló,1984,22.54
+Castellón/Castelló,1985,22.64
+Castellón/Castelló,1986,22.87
+Castellón/Castelló,1987,23.23
+Castellón/Castelló,1988,23.82
+Castellón/Castelló,1989,24.21
+Castellón/Castelló,1990,24.57
+Castellón/Castelló,1991,24.86
+Castellón/Castelló,1992,25.04
+Castellón/Castelló,1993,25.05
+Castellón/Castelló,1994,25.13
+Castellón/Castelló,1995,25.21
+Castellón/Castelló,1996,25.43
+Castellón/Castelló,1997,25.52
+Castellón/Castelló,1998,25.7
+Castellón/Castelló,1999,25.96
+Castellón/Castelló,2000,26.07
+Castellón/Castelló,2001,26.22
+Castellón/Castelló,2002,26.21
+Castellón/Castelló,2003,25.69
+Castellón/Castelló,2004,24.96
+Castellón/Castelló,2005,24.02
+Castellón/Castelló,2006,24.02
+Castellón/Castelló,2007,23.49
+Castellón/Castelló,2008,22.97
+Castellón/Castelló,2009,23.28
+Castellón/Castelló,2010,23.78
+Castellón/Castelló,2011,24.45
+Castellón/Castelló,2012,25.02
+Castellón/Castelló,2013,25.83
+Castellón/Castelló,2014,26.92
+Castellón/Castelló,2015,27.65
+Castellón/Castelló,2016,28.18
+Castellón/Castelló,2017,28.73
+Castellón/Castelló,2018,29.32
+Castellón/Castelló,2019,29.61
+Castellón/Castelló,2020,29.9
+Castellón/Castelló,2021,30.28
+Castellón/Castelló,2022,30.59
+Castellón/Castelló,2023,30.63
+Castellón/Castelló,2024,30.93
+Castellón/Castelló,2025,31.21
+Castellón/Castelló,2026,31.5
+Ceuta,1975,12.35
+Ceuta,1976,12.99
+Ceuta,1977,13.08
+Ceuta,1978,13.3
+Ceuta,1979,13.33
+Ceuta,1980,13.55
+Ceuta,1981,13.48
+Ceuta,1982,13.58
+Ceuta,1983,13.45
+Ceuta,1984,13.56
+Ceuta,1985,13.72
+Ceuta,1986,14.0
+Ceuta,1987,14.14
+Ceuta,1988,14.28
+Ceuta,1989,14.45
+Ceuta,1990,14.56
+Ceuta,1991,14.77
+Ceuta,1992,14.96
+Ceuta,1993,14.91
+Ceuta,1994,15.17
+Ceuta,1995,15.27
+Ceuta,1996,15.57
+Ceuta,1997,15.67
+Ceuta,1998,15.79
+Ceuta,1999,15.81
+Ceuta,2000,15.93
+Ceuta,2001,16.06
+Ceuta,2002,16.41
+Ceuta,2003,16.49
+Ceuta,2004,16.61
+Ceuta,2005,16.77
+Ceuta,2006,16.94
+Ceuta,2007,16.93
+Ceuta,2008,16.88
+Ceuta,2009,16.83
+Ceuta,2010,16.45
+Ceuta,2011,16.31
+Ceuta,2012,16.17
+Ceuta,2013,16.19
+Ceuta,2014,16.3
+Ceuta,2015,16.48
+Ceuta,2016,16.8
+Ceuta,2017,16.92
+Ceuta,2018,17.23
+Ceuta,2019,17.59
+Ceuta,2020,18.06
+Ceuta,2021,18.41
+Ceuta,2022,18.62
+Ceuta,2023,18.99
+Ceuta,2024,19.55
+Ceuta,2025,20.15
+Ceuta,2026,20.86
+Ciudad Real,1975,18.53
+Ciudad Real,1976,19.0
+Ciudad Real,1977,19.53
+Ciudad Real,1978,20.04
+Ciudad Real,1979,20.54
+Ciudad Real,1980,21.04
+Ciudad Real,1981,21.51
+Ciudad Real,1982,21.56
+Ciudad Real,1983,21.63
+Ciudad Real,1984,21.74
+Ciudad Real,1985,21.85
+Ciudad Real,1986,22.31
+Ciudad Real,1987,22.88
+Ciudad Real,1988,23.71
+Ciudad Real,1989,24.39
+Ciudad Real,1990,24.91
+Ciudad Real,1991,25.48
+Ciudad Real,1992,25.99
+Ciudad Real,1993,26.51
+Ciudad Real,1994,27.02
+Ciudad Real,1995,27.63
+Ciudad Real,1996,28.35
+Ciudad Real,1997,28.87
+Ciudad Real,1998,29.49
+Ciudad Real,1999,30.03
+Ciudad Real,2000,30.35
+Ciudad Real,2001,30.78
+Ciudad Real,2002,31.15
+Ciudad Real,2003,31.11
+Ciudad Real,2004,30.63
+Ciudad Real,2005,29.64
+Ciudad Real,2006,29.67
+Ciudad Real,2007,28.81
+Ciudad Real,2008,27.97
+Ciudad Real,2009,27.97
+Ciudad Real,2010,28.09
+Ciudad Real,2011,28.35
+Ciudad Real,2012,28.35
+Ciudad Real,2013,28.52
+Ciudad Real,2014,29.11
+Ciudad Real,2015,29.51
+Ciudad Real,2016,29.78
+Ciudad Real,2017,30.11
+Ciudad Real,2018,30.68
+Ciudad Real,2019,31.24
+Ciudad Real,2020,31.45
+Ciudad Real,2021,31.25
+Ciudad Real,2022,31.73
+Ciudad Real,2023,32.34
+Ciudad Real,2024,33.11
+Ciudad Real,2025,33.94
+Ciudad Real,2026,34.77
+Coruña (A),1975,18.23
+Coruña (A),1976,18.69
+Coruña (A),1977,18.99
+Coruña (A),1978,19.4
+Coruña (A),1979,19.65
+Coruña (A),1980,19.99
+Coruña (A),1981,20.41
+Coruña (A),1982,20.69
+Coruña (A),1983,20.82
+Coruña (A),1984,21.14
+Coruña (A),1985,21.26
+Coruña (A),1986,21.66
+Coruña (A),1987,21.86
+Coruña (A),1988,22.34
+Coruña (A),1989,22.71
+Coruña (A),1990,23.02
+Coruña (A),1991,23.32
+Coruña (A),1992,23.59
+Coruña (A),1993,23.9
+Coruña (A),1994,24.31
+Coruña (A),1995,24.7
+Coruña (A),1996,25.18
+Coruña (A),1997,25.66
+Coruña (A),1998,26.37
+Coruña (A),1999,27.12
+Coruña (A),2000,27.82
+Coruña (A),2001,28.59
+Coruña (A),2002,29.42
+Coruña (A),2003,29.81
+Coruña (A),2004,29.79
+Coruña (A),2005,29.72
+Coruña (A),2006,30.15
+Coruña (A),2007,30.44
+Coruña (A),2008,30.7
+Coruña (A),2009,31.34
+Coruña (A),2010,31.99
+Coruña (A),2011,32.86
+Coruña (A),2012,33.75
+Coruña (A),2013,34.54
+Coruña (A),2014,35.59
+Coruña (A),2015,36.55
+Coruña (A),2016,37.32
+Coruña (A),2017,37.99
+Coruña (A),2018,38.76
+Coruña (A),2019,39.33
+Coruña (A),2020,39.94
+Coruña (A),2021,40.53
+Coruña (A),2022,41.19
+Coruña (A),2023,41.56
+Coruña (A),2024,42.13
+Coruña (A),2025,42.49
+Coruña (A),2026,42.86
+Cuenca,1975,23.65
+Cuenca,1976,24.51
+Cuenca,1977,25.12
+Cuenca,1978,25.71
+Cuenca,1979,26.73
+Cuenca,1980,27.55
+Cuenca,1981,28.42
+Cuenca,1982,28.42
+Cuenca,1983,28.45
+Cuenca,1984,28.58
+Cuenca,1985,28.26
+Cuenca,1986,28.46
+Cuenca,1987,29.15
+Cuenca,1988,29.99
+Cuenca,1989,30.81
+Cuenca,1990,31.52
+Cuenca,1991,32.23
+Cuenca,1992,32.89
+Cuenca,1993,33.76
+Cuenca,1994,34.65
+Cuenca,1995,35.47
+Cuenca,1996,36.49
+Cuenca,1997,37.22
+Cuenca,1998,38.02
+Cuenca,1999,39.22
+Cuenca,2000,40.0
+Cuenca,2001,40.86
+Cuenca,2002,41.62
+Cuenca,2003,41.49
+Cuenca,2004,40.67
+Cuenca,2005,39.03
+Cuenca,2006,39.35
+Cuenca,2007,38.26
+Cuenca,2008,36.8
+Cuenca,2009,36.14
+Cuenca,2010,35.97
+Cuenca,2011,35.83
+Cuenca,2012,35.62
+Cuenca,2013,35.53
+Cuenca,2014,35.89
+Cuenca,2015,36.18
+Cuenca,2016,36.25
+Cuenca,2017,36.34
+Cuenca,2018,36.5
+Cuenca,2019,36.45
+Cuenca,2020,36.21
+Cuenca,2021,35.73
+Cuenca,2022,35.9
+Cuenca,2023,35.94
+Cuenca,2024,36.41
+Cuenca,2025,37.07
+Cuenca,2026,37.77
+Cáceres,1975,20.48
+Cáceres,1976,21.13
+Cáceres,1977,21.71
+Cáceres,1978,22.31
+Cáceres,1979,22.7
+Cáceres,1980,22.93
+Cáceres,1981,23.17
+Cáceres,1982,22.93
+Cáceres,1983,22.86
+Cáceres,1984,22.8
+Cáceres,1985,22.76
+Cáceres,1986,22.95
+Cáceres,1987,23.44
+Cáceres,1988,23.98
+Cáceres,1989,24.55
+Cáceres,1990,25.14
+Cáceres,1991,25.77
+Cáceres,1992,26.33
+Cáceres,1993,26.87
+Cáceres,1994,27.43
+Cáceres,1995,27.99
+Cáceres,1996,28.64
+Cáceres,1997,29.36
+Cáceres,1998,30.15
+Cáceres,1999,30.89
+Cáceres,2000,31.48
+Cáceres,2001,32.23
+Cáceres,2002,32.99
+Cáceres,2003,33.07
+Cáceres,2004,32.74
+Cáceres,2005,32.61
+Cáceres,2006,32.9
+Cáceres,2007,32.61
+Cáceres,2008,32.39
+Cáceres,2009,32.64
+Cáceres,2010,32.85
+Cáceres,2011,33.11
+Cáceres,2012,33.29
+Cáceres,2013,33.27
+Cáceres,2014,33.6
+Cáceres,2015,33.96
+Cáceres,2016,34.21
+Cáceres,2017,34.61
+Cáceres,2018,35.15
+Cáceres,2019,35.8
+Cáceres,2020,36.4
+Cáceres,2021,36.69
+Cáceres,2022,37.39
+Cáceres,2023,38.25
+Cáceres,2024,39.38
+Cáceres,2025,40.59
+Cáceres,2026,41.76
+Cádiz,1975,12.81
+Cádiz,1976,13.04
+Cádiz,1977,13.14
+Cádiz,1978,13.27
+Cádiz,1979,13.45
+Cádiz,1980,13.65
+Cádiz,1981,13.73
+Cádiz,1982,13.65
+Cádiz,1983,13.64
+Cádiz,1984,13.61
+Cádiz,1985,13.57
+Cádiz,1986,13.75
+Cádiz,1987,13.89
+Cádiz,1988,14.08
+Cádiz,1989,14.26
+Cádiz,1990,14.49
+Cádiz,1991,14.62
+Cádiz,1992,14.82
+Cádiz,1993,14.99
+Cádiz,1994,15.2
+Cádiz,1995,15.52
+Cádiz,1996,15.84
+Cádiz,1997,16.18
+Cádiz,1998,16.65
+Cádiz,1999,17.04
+Cádiz,2000,17.34
+Cádiz,2001,17.68
+Cádiz,2002,18.05
+Cádiz,2003,18.19
+Cádiz,2004,18.16
+Cádiz,2005,18.16
+Cádiz,2006,18.45
+Cádiz,2007,18.44
+Cádiz,2008,18.6
+Cádiz,2009,19.12
+Cádiz,2010,19.57
+Cádiz,2011,20.17
+Cádiz,2012,20.66
+Cádiz,2013,21.14
+Cádiz,2014,21.87
+Cádiz,2015,22.47
+Cádiz,2016,22.87
+Cádiz,2017,23.47
+Cádiz,2018,24.15
+Cádiz,2019,24.79
+Cádiz,2020,25.32
+Cádiz,2021,25.88
+Cádiz,2022,26.46
+Cádiz,2023,27.22
+Cádiz,2024,28.1
+Cádiz,2025,29.07
+Cádiz,2026,29.89
+Córdoba,1975,17.44
+Córdoba,1976,17.97
+Córdoba,1977,18.29
+Córdoba,1978,18.7
+Córdoba,1979,19.0
+Córdoba,1980,19.31
+Córdoba,1981,19.49
+Córdoba,1982,19.41
+Córdoba,1983,19.44
+Córdoba,1984,19.42
+Córdoba,1985,19.46
+Córdoba,1986,19.72
+Córdoba,1987,20.02
+Córdoba,1988,20.45
+Córdoba,1989,20.86
+Córdoba,1990,21.3
+Córdoba,1991,21.75
+Córdoba,1992,22.14
+Córdoba,1993,22.54
+Córdoba,1994,23.01
+Córdoba,1995,23.44
+Córdoba,1996,23.9
+Córdoba,1997,24.4
+Córdoba,1998,24.9
+Córdoba,1999,25.43
+Córdoba,2000,25.73
+Córdoba,2001,26.14
+Córdoba,2002,26.57
+Córdoba,2003,26.57
+Córdoba,2004,26.43
+Córdoba,2005,26.1
+Córdoba,2006,26.25
+Córdoba,2007,26.04
+Córdoba,2008,25.91
+Córdoba,2009,26.12
+Córdoba,2010,26.43
+Córdoba,2011,26.8
+Córdoba,2012,26.87
+Córdoba,2013,27.2
+Córdoba,2014,27.81
+Córdoba,2015,28.24
+Córdoba,2016,28.24
+Córdoba,2017,28.53
+Córdoba,2018,28.97
+Córdoba,2019,29.54
+Córdoba,2020,29.95
+Córdoba,2021,30.45
+Córdoba,2022,31.02
+Córdoba,2023,31.63
+Córdoba,2024,32.54
+Córdoba,2025,33.55
+Córdoba,2026,34.47
+Girona,1975,19.14
+Girona,1976,19.44
+Girona,1977,19.69
+Girona,1978,19.99
+Girona,1979,20.3
+Girona,1980,20.56
+Girona,1981,20.64
+Girona,1982,20.75
+Girona,1983,20.83
+Girona,1984,20.96
+Girona,1985,21.1
+Girona,1986,21.43
+Girona,1987,21.99
+Girona,1988,22.42
+Girona,1989,22.84
+Girona,1990,23.32
+Girona,1991,23.72
+Girona,1992,24.07
+Girona,1993,24.28
+Girona,1994,24.52
+Girona,1995,24.72
+Girona,1996,25.03
+Girona,1997,25.3
+Girona,1998,25.63
+Girona,1999,25.95
+Girona,2000,26.2
+Girona,2001,26.46
+Girona,2002,26.73
+Girona,2003,26.08
+Girona,2004,25.13
+Girona,2005,23.95
+Girona,2006,23.7
+Girona,2007,23.19
+Girona,2008,22.72
+Girona,2009,22.74
+Girona,2010,23.14
+Girona,2011,23.65
+Girona,2012,24.18
+Girona,2013,24.78
+Girona,2014,25.72
+Girona,2015,26.34
+Girona,2016,26.77
+Girona,2017,27.17
+Girona,2018,27.52
+Girona,2019,27.67
+Girona,2020,27.82
+Girona,2021,28.07
+Girona,2022,28.55
+Girona,2023,28.62
+Girona,2024,28.94
+Girona,2025,29.31
+Girona,2026,29.83
+Granada,1975,16.41
+Granada,1976,16.89
+Granada,1977,17.19
+Granada,1978,17.5
+Granada,1979,17.75
+Granada,1980,17.99
+Granada,1981,18.17
+Granada,1982,18.06
+Granada,1983,18.1
+Granada,1984,18.05
+Granada,1985,18.06
+Granada,1986,18.25
+Granada,1987,18.45
+Granada,1988,18.83
+Granada,1989,19.17
+Granada,1990,19.56
+Granada,1991,19.98
+Granada,1992,20.32
+Granada,1993,20.7
+Granada,1994,21.11
+Granada,1995,21.52
+Granada,1996,22.09
+Granada,1997,22.56
+Granada,1998,23.13
+Granada,1999,23.63
+Granada,2000,23.98
+Granada,2001,24.41
+Granada,2002,24.91
+Granada,2003,24.9
+Granada,2004,24.65
+Granada,2005,24.14
+Granada,2006,24.16
+Granada,2007,23.92
+Granada,2008,23.61
+Granada,2009,23.76
+Granada,2010,23.94
+Granada,2011,24.34
+Granada,2012,24.59
+Granada,2013,24.86
+Granada,2014,25.39
+Granada,2015,25.81
+Granada,2016,26.02
+Granada,2017,26.37
+Granada,2018,26.73
+Granada,2019,27.08
+Granada,2020,27.4
+Granada,2021,27.59
+Granada,2022,28.18
+Granada,2023,28.78
+Granada,2024,29.6
+Granada,2025,30.41
+Granada,2026,31.13
+Guadalajara,1975,24.82
+Guadalajara,1976,25.13
+Guadalajara,1977,25.57
+Guadalajara,1978,25.97
+Guadalajara,1979,26.56
+Guadalajara,1980,27.15
+Guadalajara,1981,27.62
+Guadalajara,1982,27.76
+Guadalajara,1983,27.84
+Guadalajara,1984,27.81
+Guadalajara,1985,27.56
+Guadalajara,1986,28.01
+Guadalajara,1987,28.54
+Guadalajara,1988,29.14
+Guadalajara,1989,29.94
+Guadalajara,1990,30.55
+Guadalajara,1991,31.04
+Guadalajara,1992,31.18
+Guadalajara,1993,31.26
+Guadalajara,1994,31.31
+Guadalajara,1995,31.32
+Guadalajara,1996,31.42
+Guadalajara,1997,31.4
+Guadalajara,1998,31.63
+Guadalajara,1999,31.61
+Guadalajara,2000,31.51
+Guadalajara,2001,31.51
+Guadalajara,2002,31.2
+Guadalajara,2003,30.03
+Guadalajara,2004,28.42
+Guadalajara,2005,26.71
+Guadalajara,2006,25.65
+Guadalajara,2007,24.12
+Guadalajara,2008,22.59
+Guadalajara,2009,22.07
+Guadalajara,2010,22.06
+Guadalajara,2011,22.16
+Guadalajara,2012,22.06
+Guadalajara,2013,22.18
+Guadalajara,2014,22.7
+Guadalajara,2015,23.21
+Guadalajara,2016,23.46
+Guadalajara,2017,23.54
+Guadalajara,2018,23.82
+Guadalajara,2019,24.0
+Guadalajara,2020,24.19
+Guadalajara,2021,24.11
+Guadalajara,2022,24.49
+Guadalajara,2023,24.57
+Guadalajara,2024,24.92
+Guadalajara,2025,25.15
+Guadalajara,2026,25.49
+Guipúzcoa,1975,13.33
+Guipúzcoa,1976,13.66
+Guipúzcoa,1977,13.88
+Guipúzcoa,1978,14.1
+Guipúzcoa,1979,14.37
+Guipúzcoa,1980,14.67
+Guipúzcoa,1981,14.87
+Guipúzcoa,1982,15.13
+Guipúzcoa,1983,15.44
+Guipúzcoa,1984,15.68
+Guipúzcoa,1985,15.93
+Guipúzcoa,1986,16.35
+Guipúzcoa,1987,16.79
+Guipúzcoa,1988,17.28
+Guipúzcoa,1989,17.73
+Guipúzcoa,1990,18.27
+Guipúzcoa,1991,18.76
+Guipúzcoa,1992,19.31
+Guipúzcoa,1993,19.76
+Guipúzcoa,1994,20.36
+Guipúzcoa,1995,20.92
+Guipúzcoa,1996,21.6
+Guipúzcoa,1997,22.24
+Guipúzcoa,1998,23.0
+Guipúzcoa,1999,23.71
+Guipúzcoa,2000,24.39
+Guipúzcoa,2001,25.06
+Guipúzcoa,2002,25.79
+Guipúzcoa,2003,26.12
+Guipúzcoa,2004,26.23
+Guipúzcoa,2005,26.3
+Guipúzcoa,2006,26.73
+Guipúzcoa,2007,27.02
+Guipúzcoa,2008,27.24
+Guipúzcoa,2009,27.84
+Guipúzcoa,2010,28.63
+Guipúzcoa,2011,29.67
+Guipúzcoa,2012,30.61
+Guipúzcoa,2013,31.5
+Guipúzcoa,2014,32.64
+Guipúzcoa,2015,33.51
+Guipúzcoa,2016,34.15
+Guipúzcoa,2017,34.78
+Guipúzcoa,2018,35.34
+Guipúzcoa,2019,35.77
+Guipúzcoa,2020,36.07
+Guipúzcoa,2021,36.41
+Guipúzcoa,2022,37.1
+Guipúzcoa,2023,37.41
+Guipúzcoa,2024,37.92
+Guipúzcoa,2025,38.51
+Guipúzcoa,2026,39.02
+Huelva,1975,18.64
+Huelva,1976,19.15
+Huelva,1977,19.43
+Huelva,1978,19.87
+Huelva,1979,20.16
+Huelva,1980,20.31
+Huelva,1981,20.45
+Huelva,1982,20.26
+Huelva,1983,20.04
+Huelva,1984,19.94
+Huelva,1985,19.9
+Huelva,1986,19.99
+Huelva,1987,20.17
+Huelva,1988,20.39
+Huelva,1989,20.46
+Huelva,1990,20.59
+Huelva,1991,20.7
+Huelva,1992,20.84
+Huelva,1993,20.83
+Huelva,1994,20.96
+Huelva,1995,21.14
+Huelva,1996,21.33
+Huelva,1997,21.53
+Huelva,1998,21.86
+Huelva,1999,22.21
+Huelva,2000,22.31
+Huelva,2001,22.5
+Huelva,2002,22.69
+Huelva,2003,22.48
+Huelva,2004,22.09
+Huelva,2005,21.79
+Huelva,2006,21.67
+Huelva,2007,21.4
+Huelva,2008,20.96
+Huelva,2009,21.26
+Huelva,2010,21.56
+Huelva,2011,21.95
+Huelva,2012,22.16
+Huelva,2013,22.5
+Huelva,2014,23.08
+Huelva,2015,23.5
+Huelva,2016,23.85
+Huelva,2017,24.24
+Huelva,2018,24.62
+Huelva,2019,24.91
+Huelva,2020,25.2
+Huelva,2021,25.64
+Huelva,2022,25.85
+Huelva,2023,26.36
+Huelva,2024,27.03
+Huelva,2025,27.63
+Huelva,2026,28.2
+Huesca,1975,22.59
+Huesca,1976,22.99
+Huesca,1977,23.32
+Huesca,1978,23.8
+Huesca,1979,24.34
+Huesca,1980,24.94
+Huesca,1981,25.32
+Huesca,1982,25.91
+Huesca,1983,26.31
+Huesca,1984,26.75
+Huesca,1985,27.16
+Huesca,1986,27.89
+Huesca,1987,28.63
+Huesca,1988,29.73
+Huesca,1989,30.63
+Huesca,1990,31.63
+Huesca,1991,32.64
+Huesca,1992,33.36
+Huesca,1993,34.06
+Huesca,1994,34.84
+Huesca,1995,35.42
+Huesca,1996,36.0
+Huesca,1997,36.39
+Huesca,1998,36.91
+Huesca,1999,37.38
+Huesca,2000,37.73
+Huesca,2001,38.15
+Huesca,2002,38.53
+Huesca,2003,37.93
+Huesca,2004,36.9
+Huesca,2005,35.66
+Huesca,2006,34.87
+Huesca,2007,34.04
+Huesca,2008,33.11
+Huesca,2009,32.86
+Huesca,2010,33.08
+Huesca,2011,33.36
+Huesca,2012,33.63
+Huesca,2013,33.73
+Huesca,2014,34.28
+Huesca,2015,34.68
+Huesca,2016,34.71
+Huesca,2017,34.87
+Huesca,2018,35.15
+Huesca,2019,35.42
+Huesca,2020,35.49
+Huesca,2021,35.47
+Huesca,2022,35.8
+Huesca,2023,36.01
+Huesca,2024,36.41
+Huesca,2025,36.87
+Huesca,2026,37.11
+Jaén,1975,18.16
+Jaén,1976,18.64
+Jaén,1977,18.93
+Jaén,1978,19.28
+Jaén,1979,19.55
+Jaén,1980,19.77
+Jaén,1981,19.9
+Jaén,1982,19.72
+Jaén,1983,19.65
+Jaén,1984,19.6
+Jaén,1985,19.5
+Jaén,1986,19.67
+Jaén,1987,19.88
+Jaén,1988,20.29
+Jaén,1989,20.6
+Jaén,1990,21.1
+Jaén,1991,21.56
+Jaén,1992,22.09
+Jaén,1993,22.61
+Jaén,1994,23.27
+Jaén,1995,23.98
+Jaén,1996,24.73
+Jaén,1997,25.34
+Jaén,1998,25.96
+Jaén,1999,26.59
+Jaén,2000,27.06
+Jaén,2001,27.56
+Jaén,2002,28.08
+Jaén,2003,28.43
+Jaén,2004,28.28
+Jaén,2005,27.65
+Jaén,2006,28.01
+Jaén,2007,27.68
+Jaén,2008,27.3
+Jaén,2009,27.34
+Jaén,2010,27.32
+Jaén,2011,27.42
+Jaén,2012,27.19
+Jaén,2013,27.38
+Jaén,2014,27.91
+Jaén,2015,28.22
+Jaén,2016,28.19
+Jaén,2017,28.34
+Jaén,2018,28.78
+Jaén,2019,29.24
+Jaén,2020,29.61
+Jaén,2021,29.88
+Jaén,2022,30.5
+Jaén,2023,31.2
+Jaén,2024,32.17
+Jaén,2025,33.14
+Jaén,2026,34.18
+León,1975,18.19
+León,1976,18.89
+León,1977,19.44
+León,1978,20.02
+León,1979,20.56
+León,1980,21.07
+León,1981,21.7
+León,1982,21.92
+León,1983,22.16
+León,1984,22.39
+León,1985,22.64
+León,1986,23.22
+León,1987,24.0
+León,1988,24.91
+León,1989,25.79
+León,1990,26.69
+León,1991,27.5
+León,1992,28.47
+León,1993,29.37
+León,1994,30.4
+León,1995,31.28
+León,1996,32.26
+León,1997,33.3
+León,1998,34.57
+León,1999,35.61
+León,2000,36.67
+León,2001,37.65
+León,2002,38.76
+León,2003,39.04
+León,2004,38.86
+León,2005,38.52
+León,2006,38.57
+León,2007,38.43
+León,2008,38.11
+León,2009,38.19
+León,2010,38.44
+León,2011,38.85
+León,2012,39.23
+León,2013,39.57
+León,2014,40.36
+León,2015,40.99
+León,2016,41.65
+León,2017,42.31
+León,2018,43.1
+León,2019,43.8
+León,2020,44.6
+León,2021,44.98
+León,2022,46.09
+León,2023,46.96
+León,2024,48.05
+León,2025,49.01
+León,2026,49.89
+Lleida,1975,20.19
+Lleida,1976,20.7
+Lleida,1977,21.03
+Lleida,1978,21.5
+Lleida,1979,21.91
+Lleida,1980,22.34
+Lleida,1981,22.92
+Lleida,1982,23.33
+Lleida,1983,23.71
+Lleida,1984,24.13
+Lleida,1985,24.53
+Lleida,1986,25.11
+Lleida,1987,25.68
+Lleida,1988,26.62
+Lleida,1989,27.31
+Lleida,1990,27.98
+Lleida,1991,28.68
+Lleida,1992,29.21
+Lleida,1993,29.61
+Lleida,1994,30.06
+Lleida,1995,30.43
+Lleida,1996,30.92
+Lleida,1997,31.28
+Lleida,1998,31.62
+Lleida,1999,31.97
+Lleida,2000,32.31
+Lleida,2001,32.62
+Lleida,2002,32.88
+Lleida,2003,32.14
+Lleida,2004,30.99
+Lleida,2005,29.23
+Lleida,2006,28.63
+Lleida,2007,27.94
+Lleida,2008,27.12
+Lleida,2009,26.82
+Lleida,2010,26.98
+Lleida,2011,27.2
+Lleida,2012,27.43
+Lleida,2013,27.88
+Lleida,2014,28.62
+Lleida,2015,29.02
+Lleida,2016,29.28
+Lleida,2017,29.54
+Lleida,2018,29.89
+Lleida,2019,30.05
+Lleida,2020,30.1
+Lleida,2021,30.14
+Lleida,2022,30.39
+Lleida,2023,30.38
+Lleida,2024,30.67
+Lleida,2025,30.88
+Lleida,2026,31.03
+Lugo,1975,24.59
+Lugo,1976,25.39
+Lugo,1977,26.15
+Lugo,1978,27.01
+Lugo,1979,27.6
+Lugo,1980,28.29
+Lugo,1981,28.95
+Lugo,1982,29.53
+Lugo,1983,29.99
+Lugo,1984,30.53
+Lugo,1985,30.99
+Lugo,1986,31.73
+Lugo,1987,32.33
+Lugo,1988,33.28
+Lugo,1989,34.24
+Lugo,1990,35.11
+Lugo,1991,35.99
+Lugo,1992,36.62
+Lugo,1993,37.27
+Lugo,1994,38.15
+Lugo,1995,38.85
+Lugo,1996,39.57
+Lugo,1997,40.26
+Lugo,1998,41.17
+Lugo,1999,42.1
+Lugo,2000,42.89
+Lugo,2001,43.72
+Lugo,2002,44.66
+Lugo,2003,44.99
+Lugo,2004,44.74
+Lugo,2005,44.37
+Lugo,2006,44.63
+Lugo,2007,44.63
+Lugo,2008,44.45
+Lugo,2009,44.55
+Lugo,2010,44.72
+Lugo,2011,45.13
+Lugo,2012,45.57
+Lugo,2013,45.89
+Lugo,2014,46.41
+Lugo,2015,46.98
+Lugo,2016,47.37
+Lugo,2017,47.57
+Lugo,2018,47.94
+Lugo,2019,48.54
+Lugo,2020,49.06
+Lugo,2021,49.6
+Lugo,2022,50.32
+Lugo,2023,50.58
+Lugo,2024,50.83
+Lugo,2025,51.18
+Lugo,2026,51.45
+Madrid,1975,13.39
+Madrid,1976,13.66
+Madrid,1977,13.89
+Madrid,1978,14.17
+Madrid,1979,14.43
+Madrid,1980,14.67
+Madrid,1981,14.87
+Madrid,1982,15.04
+Madrid,1983,15.23
+Madrid,1984,15.4
+Madrid,1985,15.57
+Madrid,1986,15.83
+Madrid,1987,16.17
+Madrid,1988,16.56
+Madrid,1989,16.89
+Madrid,1990,17.21
+Madrid,1991,17.5
+Madrid,1992,17.76
+Madrid,1993,18.0
+Madrid,1994,18.3
+Madrid,1995,18.62
+Madrid,1996,18.96
+Madrid,1997,19.27
+Madrid,1998,19.63
+Madrid,1999,19.96
+Madrid,2000,20.22
+Madrid,2001,20.47
+Madrid,2002,20.64
+Madrid,2003,20.46
+Madrid,2004,20.26
+Madrid,2005,19.99
+Madrid,2006,20.39
+Madrid,2007,20.32
+Madrid,2008,20.28
+Madrid,2009,20.67
+Madrid,2010,21.29
+Madrid,2011,22.04
+Madrid,2012,22.68
+Madrid,2013,23.54
+Madrid,2014,24.67
+Madrid,2015,25.51
+Madrid,2016,26.01
+Madrid,2017,26.47
+Madrid,2018,26.84
+Madrid,2019,27.06
+Madrid,2020,27.14
+Madrid,2021,27.18
+Madrid,2022,27.67
+Madrid,2023,27.75
+Madrid,2024,27.94
+Madrid,2025,28.27
+Madrid,2026,28.79
+Melilla,1975,14.13
+Melilla,1976,14.33
+Melilla,1977,14.56
+Melilla,1978,14.67
+Melilla,1979,14.42
+Melilla,1980,14.11
+Melilla,1981,14.06
+Melilla,1982,14.09
+Melilla,1983,14.02
+Melilla,1984,14.13
+Melilla,1985,14.04
+Melilla,1986,14.17
+Melilla,1987,14.34
+Melilla,1988,14.49
+Melilla,1989,14.57
+Melilla,1990,14.67
+Melilla,1991,14.94
+Melilla,1992,15.32
+Melilla,1993,15.61
+Melilla,1994,15.69
+Melilla,1995,15.7
+Melilla,1996,15.99
+Melilla,1997,15.81
+Melilla,1998,15.88
+Melilla,1999,15.75
+Melilla,2000,15.76
+Melilla,2001,15.73
+Melilla,2002,16.1
+Melilla,2003,16.44
+Melilla,2004,16.53
+Melilla,2005,16.44
+Melilla,2006,16.48
+Melilla,2007,16.15
+Melilla,2008,15.91
+Melilla,2009,15.82
+Melilla,2010,15.58
+Melilla,2011,15.29
+Melilla,2012,14.89
+Melilla,2013,14.73
+Melilla,2014,14.83
+Melilla,2015,14.88
+Melilla,2016,15.0
+Melilla,2017,15.19
+Melilla,2018,15.51
+Melilla,2019,15.76
+Melilla,2020,16.18
+Melilla,2021,16.46
+Melilla,2022,16.99
+Melilla,2023,17.69
+Melilla,2024,18.48
+Melilla,2025,19.11
+Melilla,2026,20.3
+Murcia,1975,17.02
+Murcia,1976,17.26
+Murcia,1977,17.24
+Murcia,1978,17.33
+Murcia,1979,17.27
+Murcia,1980,17.34
+Murcia,1981,17.44
+Murcia,1982,17.21
+Murcia,1983,17.0
+Murcia,1984,16.87
+Murcia,1985,16.86
+Murcia,1986,16.9
+Murcia,1987,17.11
+Murcia,1988,17.55
+Murcia,1989,17.8
+Murcia,1990,18.21
+Murcia,1991,18.59
+Murcia,1992,18.89
+Murcia,1993,19.06
+Murcia,1994,19.32
+Murcia,1995,19.49
+Murcia,1996,19.82
+Murcia,1997,20.06
+Murcia,1998,20.31
+Murcia,1999,20.59
+Murcia,2000,20.78
+Murcia,2001,21.02
+Murcia,2002,21.18
+Murcia,2003,20.99
+Murcia,2004,20.87
+Murcia,2005,20.28
+Murcia,2006,20.3
+Murcia,2007,20.06
+Murcia,2008,19.82
+Murcia,2009,19.91
+Murcia,2010,20.21
+Murcia,2011,20.81
+Murcia,2012,21.31
+Murcia,2013,21.77
+Murcia,2014,22.42
+Murcia,2015,22.87
+Murcia,2016,23.17
+Murcia,2017,23.47
+Murcia,2018,23.58
+Murcia,2019,23.82
+Murcia,2020,23.91
+Murcia,2021,24.18
+Murcia,2022,24.42
+Murcia,2023,24.65
+Murcia,2024,25.13
+Murcia,2025,25.66
+Murcia,2026,26.19
+Málaga,1975,14.9
+Málaga,1976,15.23
+Málaga,1977,15.41
+Málaga,1978,15.63
+Málaga,1979,15.8
+Málaga,1980,15.98
+Málaga,1981,16.22
+Málaga,1982,16.17
+Málaga,1983,16.08
+Málaga,1984,16.04
+Málaga,1985,15.97
+Málaga,1986,16.14
+Málaga,1987,16.28
+Málaga,1988,16.54
+Málaga,1989,16.79
+Málaga,1990,17.05
+Málaga,1991,17.33
+Málaga,1992,17.52
+Málaga,1993,17.65
+Málaga,1994,17.86
+Málaga,1995,18.11
+Málaga,1996,18.47
+Málaga,1997,18.78
+Málaga,1998,19.19
+Málaga,1999,19.5
+Málaga,2000,19.79
+Málaga,2001,20.16
+Málaga,2002,20.65
+Málaga,2003,20.78
+Málaga,2004,20.61
+Málaga,2005,20.37
+Málaga,2006,20.46
+Málaga,2007,20.38
+Málaga,2008,20.47
+Málaga,2009,20.94
+Málaga,2010,21.54
+Málaga,2011,22.23
+Málaga,2012,22.81
+Málaga,2013,23.48
+Málaga,2014,24.3
+Málaga,2015,24.94
+Málaga,2016,25.31
+Málaga,2017,25.68
+Málaga,2018,25.99
+Málaga,2019,26.23
+Málaga,2020,26.58
+Málaga,2021,26.96
+Málaga,2022,27.53
+Málaga,2023,27.76
+Málaga,2024,28.13
+Málaga,2025,28.63
+Málaga,2026,29.07
+Navarra,1975,17.44
+Navarra,1976,17.74
+Navarra,1977,17.97
+Navarra,1978,18.33
+Navarra,1979,18.67
+Navarra,1980,18.92
+Navarra,1981,19.24
+Navarra,1982,19.38
+Navarra,1983,19.54
+Navarra,1984,19.83
+Navarra,1985,20.07
+Navarra,1986,20.51
+Navarra,1987,21.03
+Navarra,1988,21.61
+Navarra,1989,22.24
+Navarra,1990,22.78
+Navarra,1991,23.31
+Navarra,1992,23.66
+Navarra,1993,23.95
+Navarra,1994,24.29
+Navarra,1995,24.61
+Navarra,1996,25.02
+Navarra,1997,25.29
+Navarra,1998,25.68
+Navarra,1999,26.01
+Navarra,2000,26.23
+Navarra,2001,26.55
+Navarra,2002,26.84
+Navarra,2003,26.58
+Navarra,2004,26.23
+Navarra,2005,25.93
+Navarra,2006,25.99
+Navarra,2007,25.88
+Navarra,2008,25.65
+Navarra,2009,25.78
+Navarra,2010,26.13
+Navarra,2011,26.79
+Navarra,2012,27.36
+Navarra,2013,28.03
+Navarra,2014,28.9
+Navarra,2015,29.56
+Navarra,2016,29.99
+Navarra,2017,30.31
+Navarra,2018,30.65
+Navarra,2019,30.78
+Navarra,2020,30.96
+Navarra,2021,31.19
+Navarra,2022,31.77
+Navarra,2023,32.04
+Navarra,2024,32.46
+Navarra,2025,32.83
+Navarra,2026,33.24
+Ourense,1975,21.53
+Ourense,1976,22.28
+Ourense,1977,22.74
+Ourense,1978,23.48
+Ourense,1979,24.01
+Ourense,1980,24.72
+Ourense,1981,25.37
+Ourense,1982,26.2
+Ourense,1983,26.92
+Ourense,1984,27.65
+Ourense,1985,28.4
+Ourense,1986,29.59
+Ourense,1987,30.49
+Ourense,1988,32.09
+Ourense,1989,33.51
+Ourense,1990,34.9
+Ourense,1991,36.12
+Ourense,1992,36.75
+Ourense,1993,37.43
+Ourense,1994,38.19
+Ourense,1995,38.85
+Ourense,1996,39.6
+Ourense,1997,40.19
+Ourense,1998,41.32
+Ourense,1999,42.39
+Ourense,2000,43.4
+Ourense,2001,44.48
+Ourense,2002,45.67
+Ourense,2003,46.05
+Ourense,2004,45.87
+Ourense,2005,45.7
+Ourense,2006,46.09
+Ourense,2007,46.27
+Ourense,2008,46.35
+Ourense,2009,46.83
+Ourense,2010,47.29
+Ourense,2011,48.16
+Ourense,2012,48.82
+Ourense,2013,49.35
+Ourense,2014,50.31
+Ourense,2015,51.32
+Ourense,2016,52.19
+Ourense,2017,52.81
+Ourense,2018,53.53
+Ourense,2019,53.99
+Ourense,2020,54.3
+Ourense,2021,54.44
+Ourense,2022,55.11
+Ourense,2023,55.27
+Ourense,2024,55.65
+Ourense,2025,55.94
+Ourense,2026,56.1
+Palencia,1975,20.09
+Palencia,1976,20.54
+Palencia,1977,20.97
+Palencia,1978,21.44
+Palencia,1979,21.89
+Palencia,1980,22.25
+Palencia,1981,22.69
+Palencia,1982,22.89
+Palencia,1983,22.96
+Palencia,1984,23.14
+Palencia,1985,23.5
+Palencia,1986,23.99
+Palencia,1987,24.77
+Palencia,1988,25.56
+Palencia,1989,26.56
+Palencia,1990,27.42
+Palencia,1991,28.17
+Palencia,1992,29.1
+Palencia,1993,29.9
+Palencia,1994,30.64
+Palencia,1995,31.26
+Palencia,1996,32.09
+Palencia,1997,32.62
+Palencia,1998,33.33
+Palencia,1999,33.82
+Palencia,2000,34.23
+Palencia,2001,34.55
+Palencia,2002,35.11
+Palencia,2003,35.22
+Palencia,2004,34.81
+Palencia,2005,34.43
+Palencia,2006,34.25
+Palencia,2007,34.21
+Palencia,2008,34.13
+Palencia,2009,34.39
+Palencia,2010,34.73
+Palencia,2011,35.18
+Palencia,2012,35.54
+Palencia,2013,35.99
+Palencia,2014,36.77
+Palencia,2015,37.44
+Palencia,2016,38.12
+Palencia,2017,38.73
+Palencia,2018,39.57
+Palencia,2019,40.49
+Palencia,2020,41.36
+Palencia,2021,42.1
+Palencia,2022,43.37
+Palencia,2023,44.53
+Palencia,2024,45.79
+Palencia,2025,46.79
+Palencia,2026,47.66
+Palmas (Las),1975,11.85
+Palmas (Las),1976,12.11
+Palmas (Las),1977,12.18
+Palmas (Las),1978,12.23
+Palmas (Las),1979,12.22
+Palmas (Las),1980,12.39
+Palmas (Las),1981,12.44
+Palmas (Las),1982,12.44
+Palmas (Las),1983,12.4
+Palmas (Las),1984,12.35
+Palmas (Las),1985,12.29
+Palmas (Las),1986,12.32
+Palmas (Las),1987,12.38
+Palmas (Las),1988,12.49
+Palmas (Las),1989,12.58
+Palmas (Las),1990,12.76
+Palmas (Las),1991,12.9
+Palmas (Las),1992,12.99
+Palmas (Las),1993,13.04
+Palmas (Las),1994,13.15
+Palmas (Las),1995,13.32
+Palmas (Las),1996,13.57
+Palmas (Las),1997,13.8
+Palmas (Las),1998,14.17
+Palmas (Las),1999,14.51
+Palmas (Las),2000,14.79
+Palmas (Las),2001,15.08
+Palmas (Las),2002,15.42
+Palmas (Las),2003,15.43
+Palmas (Las),2004,15.4
+Palmas (Las),2005,15.29
+Palmas (Las),2006,15.44
+Palmas (Las),2007,15.54
+Palmas (Las),2008,15.81
+Palmas (Las),2009,16.13
+Palmas (Las),2010,16.72
+Palmas (Las),2011,17.38
+Palmas (Las),2012,17.92
+Palmas (Las),2013,18.4
+Palmas (Las),2014,18.93
+Palmas (Las),2015,19.45
+Palmas (Las),2016,19.99
+Palmas (Las),2017,20.51
+Palmas (Las),2018,21.04
+Palmas (Las),2019,21.4
+Palmas (Las),2020,21.78
+Palmas (Las),2021,22.4
+Palmas (Las),2022,23.13
+Palmas (Las),2023,23.59
+Palmas (Las),2024,24.1
+Palmas (Las),2025,24.71
+Palmas (Las),2026,25.45
+Pontevedra,1975,16.68
+Pontevedra,1976,17.09
+Pontevedra,1977,17.33
+Pontevedra,1978,17.61
+Pontevedra,1979,17.85
+Pontevedra,1980,18.03
+Pontevedra,1981,18.34
+Pontevedra,1982,18.62
+Pontevedra,1983,18.83
+Pontevedra,1984,19.08
+Pontevedra,1985,19.19
+Pontevedra,1986,19.51
+Pontevedra,1987,19.68
+Pontevedra,1988,20.02
+Pontevedra,1989,20.31
+Pontevedra,1990,20.59
+Pontevedra,1991,20.84
+Pontevedra,1992,20.98
+Pontevedra,1993,21.22
+Pontevedra,1994,21.53
+Pontevedra,1995,21.82
+Pontevedra,1996,22.24
+Pontevedra,1997,22.65
+Pontevedra,1998,23.25
+Pontevedra,1999,23.84
+Pontevedra,2000,24.44
+Pontevedra,2001,25.04
+Pontevedra,2002,25.69
+Pontevedra,2003,25.95
+Pontevedra,2004,25.92
+Pontevedra,2005,25.85
+Pontevedra,2006,26.29
+Pontevedra,2007,26.52
+Pontevedra,2008,26.69
+Pontevedra,2009,27.2
+Pontevedra,2010,27.88
+Pontevedra,2011,28.75
+Pontevedra,2012,29.57
+Pontevedra,2013,30.15
+Pontevedra,2014,31.18
+Pontevedra,2015,32.24
+Pontevedra,2016,33.03
+Pontevedra,2017,33.7
+Pontevedra,2018,34.52
+Pontevedra,2019,35.2
+Pontevedra,2020,35.78
+Pontevedra,2021,36.43
+Pontevedra,2022,37.19
+Pontevedra,2023,37.73
+Pontevedra,2024,38.45
+Pontevedra,2025,39.13
+Pontevedra,2026,39.73
+Rioja (La),1975,18.99
+Rioja (La),1976,19.34
+Rioja (La),1977,19.45
+Rioja (La),1978,19.51
+Rioja (La),1979,19.76
+Rioja (La),1980,20.04
+Rioja (La),1981,20.31
+Rioja (La),1982,20.56
+Rioja (La),1983,20.71
+Rioja (La),1984,21.08
+Rioja (La),1985,21.41
+Rioja (La),1986,21.94
+Rioja (La),1987,22.64
+Rioja (La),1988,23.31
+Rioja (La),1989,24.03
+Rioja (La),1990,24.75
+Rioja (La),1991,25.4
+Rioja (La),1992,25.83
+Rioja (La),1993,26.18
+Rioja (La),1994,26.48
+Rioja (La),1995,26.76
+Rioja (La),1996,27.21
+Rioja (La),1997,27.5
+Rioja (La),1998,27.99
+Rioja (La),1999,28.41
+Rioja (La),2000,28.74
+Rioja (La),2001,29.12
+Rioja (La),2002,29.42
+Rioja (La),2003,28.84
+Rioja (La),2004,28.09
+Rioja (La),2005,27.26
+Rioja (La),2006,27.25
+Rioja (La),2007,27.07
+Rioja (La),2008,26.61
+Rioja (La),2009,26.85
+Rioja (La),2010,27.43
+Rioja (La),2011,28.0
+Rioja (La),2012,28.52
+Rioja (La),2013,29.26
+Rioja (La),2014,30.29
+Rioja (La),2015,31.06
+Rioja (La),2016,31.54
+Rioja (La),2017,32.07
+Rioja (La),2018,32.57
+Rioja (La),2019,32.95
+Rioja (La),2020,33.18
+Rioja (La),2021,33.39
+Rioja (La),2022,33.94
+Rioja (La),2023,34.32
+Rioja (La),2024,34.87
+Rioja (La),2025,35.48
+Rioja (La),2026,36.1
+Salamanca,1975,21.65
+Salamanca,1976,22.28
+Salamanca,1977,22.9
+Salamanca,1978,23.56
+Salamanca,1979,24.18
+Salamanca,1980,24.69
+Salamanca,1981,25.26
+Salamanca,1982,25.51
+Salamanca,1983,25.75
+Salamanca,1984,25.83
+Salamanca,1985,25.89
+Salamanca,1986,26.15
+Salamanca,1987,26.66
+Salamanca,1988,27.31
+Salamanca,1989,27.89
+Salamanca,1990,28.38
+Salamanca,1991,28.97
+Salamanca,1992,29.63
+Salamanca,1993,30.17
+Salamanca,1994,30.88
+Salamanca,1995,31.5
+Salamanca,1996,32.3
+Salamanca,1997,32.98
+Salamanca,1998,33.71
+Salamanca,1999,34.41
+Salamanca,2000,35.02
+Salamanca,2001,35.79
+Salamanca,2002,36.64
+Salamanca,2003,36.78
+Salamanca,2004,36.55
+Salamanca,2005,36.36
+Salamanca,2006,36.77
+Salamanca,2007,36.81
+Salamanca,2008,36.72
+Salamanca,2009,37.07
+Salamanca,2010,37.55
+Salamanca,2011,38.17
+Salamanca,2012,38.74
+Salamanca,2013,39.22
+Salamanca,2014,39.97
+Salamanca,2015,40.77
+Salamanca,2016,41.49
+Salamanca,2017,42.04
+Salamanca,2018,42.6
+Salamanca,2019,43.11
+Salamanca,2020,43.63
+Salamanca,2021,43.77
+Salamanca,2022,44.7
+Salamanca,2023,45.19
+Salamanca,2024,46.25
+Salamanca,2025,47.0
+Salamanca,2026,47.83
+Santa Cruz de Tenerife,1975,13.61
+Santa Cruz de Tenerife,1976,14.07
+Santa Cruz de Tenerife,1977,14.34
+Santa Cruz de Tenerife,1978,14.69
+Santa Cruz de Tenerife,1979,14.93
+Santa Cruz de Tenerife,1980,15.24
+Santa Cruz de Tenerife,1981,15.43
+Santa Cruz de Tenerife,1982,15.43
+Santa Cruz de Tenerife,1983,15.44
+Santa Cruz de Tenerife,1984,15.45
+Santa Cruz de Tenerife,1985,15.3
+Santa Cruz de Tenerife,1986,15.29
+Santa Cruz de Tenerife,1987,15.33
+Santa Cruz de Tenerife,1988,15.47
+Santa Cruz de Tenerife,1989,15.61
+Santa Cruz de Tenerife,1990,15.76
+Santa Cruz de Tenerife,1991,15.87
+Santa Cruz de Tenerife,1992,15.95
+Santa Cruz de Tenerife,1993,16.04
+Santa Cruz de Tenerife,1994,16.21
+Santa Cruz de Tenerife,1995,16.42
+Santa Cruz de Tenerife,1996,16.7
+Santa Cruz de Tenerife,1997,16.98
+Santa Cruz de Tenerife,1998,17.4
+Santa Cruz de Tenerife,1999,17.75
+Santa Cruz de Tenerife,2000,18.19
+Santa Cruz de Tenerife,2001,18.65
+Santa Cruz de Tenerife,2002,19.12
+Santa Cruz de Tenerife,2003,19.09
+Santa Cruz de Tenerife,2004,19.04
+Santa Cruz de Tenerife,2005,18.86
+Santa Cruz de Tenerife,2006,19.17
+Santa Cruz de Tenerife,2007,19.4
+Santa Cruz de Tenerife,2008,19.74
+Santa Cruz de Tenerife,2009,20.21
+Santa Cruz de Tenerife,2010,20.82
+Santa Cruz de Tenerife,2011,21.47
+Santa Cruz de Tenerife,2012,22.01
+Santa Cruz de Tenerife,2013,22.45
+Santa Cruz de Tenerife,2014,22.92
+Santa Cruz de Tenerife,2015,23.4
+Santa Cruz de Tenerife,2016,23.69
+Santa Cruz de Tenerife,2017,24.08
+Santa Cruz de Tenerife,2018,24.38
+Santa Cruz de Tenerife,2019,24.59
+Santa Cruz de Tenerife,2020,24.95
+Santa Cruz de Tenerife,2021,25.52
+Santa Cruz de Tenerife,2022,26.32
+Santa Cruz de Tenerife,2023,26.68
+Santa Cruz de Tenerife,2024,27.08
+Santa Cruz de Tenerife,2025,27.66
+Santa Cruz de Tenerife,2026,28.37
+Segovia,1975,22.61
+Segovia,1976,22.97
+Segovia,1977,23.4
+Segovia,1978,23.72
+Segovia,1979,24.0
+Segovia,1980,24.23
+Segovia,1981,24.35
+Segovia,1982,24.4
+Segovia,1983,24.51
+Segovia,1984,24.73
+Segovia,1985,25.04
+Segovia,1986,25.65
+Segovia,1987,26.52
+Segovia,1988,27.52
+Segovia,1989,28.55
+Segovia,1990,29.55
+Segovia,1991,30.32
+Segovia,1992,31.13
+Segovia,1993,31.66
+Segovia,1994,32.51
+Segovia,1995,33.2
+Segovia,1996,34.0
+Segovia,1997,34.65
+Segovia,1998,35.33
+Segovia,1999,35.94
+Segovia,2000,36.39
+Segovia,2001,36.94
+Segovia,2002,37.59
+Segovia,2003,37.05
+Segovia,2004,36.35
+Segovia,2005,35.22
+Segovia,2006,34.82
+Segovia,2007,33.93
+Segovia,2008,32.77
+Segovia,2009,32.82
+Segovia,2010,32.98
+Segovia,2011,33.04
+Segovia,2012,33.15
+Segovia,2013,33.35
+Segovia,2014,34.04
+Segovia,2015,34.42
+Segovia,2016,34.67
+Segovia,2017,35.04
+Segovia,2018,35.29
+Segovia,2019,35.48
+Segovia,2020,35.71
+Segovia,2021,35.37
+Segovia,2022,36.02
+Segovia,2023,36.4
+Segovia,2024,36.99
+Segovia,2025,37.66
+Segovia,2026,37.97
+Sevilla,1975,14.77
+Sevilla,1976,15.14
+Sevilla,1977,15.28
+Sevilla,1978,15.54
+Sevilla,1979,15.7
+Sevilla,1980,15.9
+Sevilla,1981,16.06
+Sevilla,1982,16.03
+Sevilla,1983,15.96
+Sevilla,1984,15.97
+Sevilla,1985,16.02
+Sevilla,1986,16.27
+Sevilla,1987,16.46
+Sevilla,1988,16.74
+Sevilla,1989,16.96
+Sevilla,1990,17.17
+Sevilla,1991,17.37
+Sevilla,1992,17.5
+Sevilla,1993,17.61
+Sevilla,1994,17.81
+Sevilla,1995,18.07
+Sevilla,1996,18.34
+Sevilla,1997,18.62
+Sevilla,1998,18.99
+Sevilla,1999,19.34
+Sevilla,2000,19.51
+Sevilla,2001,19.79
+Sevilla,2002,20.12
+Sevilla,2003,20.12
+Sevilla,2004,20.02
+Sevilla,2005,19.97
+Sevilla,2006,20.14
+Sevilla,2007,20.06
+Sevilla,2008,20.06
+Sevilla,2009,20.44
+Sevilla,2010,20.83
+Sevilla,2011,21.33
+Sevilla,2012,21.64
+Sevilla,2013,22.12
+Sevilla,2014,22.79
+Sevilla,2015,23.31
+Sevilla,2016,23.56
+Sevilla,2017,24.05
+Sevilla,2018,24.54
+Sevilla,2019,25.05
+Sevilla,2020,25.41
+Sevilla,2021,25.79
+Sevilla,2022,26.18
+Sevilla,2023,26.65
+Sevilla,2024,27.23
+Sevilla,2025,27.73
+Sevilla,2026,28.19
+Soria,1975,25.21
+Soria,1976,26.39
+Soria,1977,27.28
+Soria,1978,27.98
+Soria,1979,28.73
+Soria,1980,29.76
+Soria,1981,30.06
+Soria,1982,30.11
+Soria,1983,30.26
+Soria,1984,30.52
+Soria,1985,30.66
+Soria,1986,31.45
+Soria,1987,32.36
+Soria,1988,33.66
+Soria,1989,34.88
+Soria,1990,36.04
+Soria,1991,37.15
+Soria,1992,37.86
+Soria,1993,38.45
+Soria,1994,39.2
+Soria,1995,40.03
+Soria,1996,40.9
+Soria,1997,41.53
+Soria,1998,42.47
+Soria,1999,43.04
+Soria,2000,43.59
+Soria,2001,44.03
+Soria,2002,44.72
+Soria,2003,44.15
+Soria,2004,43.44
+Soria,2005,42.47
+Soria,2006,42.18
+Soria,2007,41.51
+Soria,2008,40.59
+Soria,2009,40.23
+Soria,2010,40.16
+Soria,2011,40.15
+Soria,2012,40.22
+Soria,2013,40.39
+Soria,2014,40.72
+Soria,2015,40.96
+Soria,2016,41.28
+Soria,2017,41.22
+Soria,2018,41.34
+Soria,2019,41.65
+Soria,2020,41.42
+Soria,2021,40.84
+Soria,2022,41.4
+Soria,2023,41.15
+Soria,2024,41.82
+Soria,2025,42.4
+Soria,2026,42.97
+Tarragona,1975,20.35
+Tarragona,1976,20.43
+Tarragona,1977,20.44
+Tarragona,1978,20.41
+Tarragona,1979,20.38
+Tarragona,1980,20.54
+Tarragona,1981,20.56
+Tarragona,1982,20.66
+Tarragona,1983,20.78
+Tarragona,1984,20.93
+Tarragona,1985,21.09
+Tarragona,1986,21.46
+Tarragona,1987,21.97
+Tarragona,1988,22.49
+Tarragona,1989,22.97
+Tarragona,1990,23.41
+Tarragona,1991,23.86
+Tarragona,1992,24.1
+Tarragona,1993,24.28
+Tarragona,1994,24.46
+Tarragona,1995,24.63
+Tarragona,1996,24.87
+Tarragona,1997,25.1
+Tarragona,1998,25.35
+Tarragona,1999,25.64
+Tarragona,2000,25.85
+Tarragona,2001,26.18
+Tarragona,2002,26.47
+Tarragona,2003,25.94
+Tarragona,2004,25.14
+Tarragona,2005,23.91
+Tarragona,2006,23.66
+Tarragona,2007,23.13
+Tarragona,2008,22.6
+Tarragona,2009,22.91
+Tarragona,2010,23.48
+Tarragona,2011,24.14
+Tarragona,2012,24.78
+Tarragona,2013,25.59
+Tarragona,2014,26.66
+Tarragona,2015,27.45
+Tarragona,2016,27.99
+Tarragona,2017,28.59
+Tarragona,2018,29.16
+Tarragona,2019,29.48
+Tarragona,2020,29.64
+Tarragona,2021,29.91
+Tarragona,2022,30.37
+Tarragona,2023,30.45
+Tarragona,2024,30.79
+Tarragona,2025,31.07
+Tarragona,2026,31.4
+Teruel,1975,27.61
+Teruel,1976,27.98
+Teruel,1977,28.45
+Teruel,1978,28.82
+Teruel,1979,29.26
+Teruel,1980,29.59
+Teruel,1981,30.09
+Teruel,1982,29.91
+Teruel,1983,29.9
+Teruel,1984,30.32
+Teruel,1985,30.4
+Teruel,1986,31.01
+Teruel,1987,31.86
+Teruel,1988,32.92
+Teruel,1989,34.04
+Teruel,1990,35.2
+Teruel,1991,36.35
+Teruel,1992,37.29
+Teruel,1993,38.19
+Teruel,1994,39.14
+Teruel,1995,40.14
+Teruel,1996,41.12
+Teruel,1997,42.02
+Teruel,1998,42.85
+Teruel,1999,43.79
+Teruel,2000,44.45
+Teruel,2001,45.23
+Teruel,2002,45.67
+Teruel,2003,44.74
+Teruel,2004,43.44
+Teruel,2005,41.75
+Teruel,2006,41.05
+Teruel,2007,39.46
+Teruel,2008,38.11
+Teruel,2009,37.49
+Teruel,2010,37.54
+Teruel,2011,37.46
+Teruel,2012,37.38
+Teruel,2013,37.62
+Teruel,2014,37.94
+Teruel,2015,38.24
+Teruel,2016,38.37
+Teruel,2017,38.47
+Teruel,2018,38.59
+Teruel,2019,38.67
+Teruel,2020,38.44
+Teruel,2021,38.24
+Teruel,2022,38.73
+Teruel,2023,38.98
+Teruel,2024,39.55
+Teruel,2025,39.83
+Teruel,2026,40.03
+Toledo,1975,20.28
+Toledo,1976,20.75
+Toledo,1977,21.15
+Toledo,1978,21.78
+Toledo,1979,22.15
+Toledo,1980,22.49
+Toledo,1981,22.75
+Toledo,1982,22.96
+Toledo,1983,23.07
+Toledo,1984,23.23
+Toledo,1985,23.19
+Toledo,1986,23.5
+Toledo,1987,24.0
+Toledo,1988,24.75
+Toledo,1989,25.42
+Toledo,1990,26.07
+Toledo,1991,26.65
+Toledo,1992,27.13
+Toledo,1993,27.42
+Toledo,1994,27.82
+Toledo,1995,28.19
+Toledo,1996,28.61
+Toledo,1997,28.87
+Toledo,1998,29.25
+Toledo,1999,29.62
+Toledo,2000,29.85
+Toledo,2001,30.01
+Toledo,2002,30.11
+Toledo,2003,29.53
+Toledo,2004,28.56
+Toledo,2005,27.19
+Toledo,2006,26.79
+Toledo,2007,25.58
+Toledo,2008,24.53
+Toledo,2009,24.34
+Toledo,2010,24.48
+Toledo,2011,24.69
+Toledo,2012,24.82
+Toledo,2013,25.12
+Toledo,2014,25.79
+Toledo,2015,26.33
+Toledo,2016,26.69
+Toledo,2017,27.03
+Toledo,2018,27.38
+Toledo,2019,27.51
+Toledo,2020,27.61
+Toledo,2021,27.42
+Toledo,2022,27.74
+Toledo,2023,27.95
+Toledo,2024,28.38
+Toledo,2025,28.78
+Toledo,2026,28.97
+Total Nacional,1975,16.82
+Total Nacional,1976,17.15
+Total Nacional,1977,17.36
+Total Nacional,1978,17.65
+Total Nacional,1979,17.89
+Total Nacional,1980,18.14
+Total Nacional,1981,18.34
+Total Nacional,1982,18.46
+Total Nacional,1983,18.57
+Total Nacional,1984,18.69
+Total Nacional,1985,18.81
+Total Nacional,1986,19.11
+Total Nacional,1987,19.47
+Total Nacional,1988,19.93
+Total Nacional,1989,20.34
+Total Nacional,1990,20.76
+Total Nacional,1991,21.16
+Total Nacional,1992,21.49
+Total Nacional,1993,21.78
+Total Nacional,1994,22.13
+Total Nacional,1995,22.48
+Total Nacional,1996,22.91
+Total Nacional,1997,23.28
+Total Nacional,1998,23.74
+Total Nacional,1999,24.17
+Total Nacional,2000,24.51
+Total Nacional,2001,24.89
+Total Nacional,2002,25.24
+Total Nacional,2003,25.12
+Total Nacional,2004,24.82
+Total Nacional,2005,24.37
+Total Nacional,2006,24.52
+Total Nacional,2007,24.36
+Total Nacional,2008,24.19
+Total Nacional,2009,24.46
+Total Nacional,2010,24.94
+Total Nacional,2011,25.55
+Total Nacional,2012,26.06
+Total Nacional,2013,26.67
+Total Nacional,2014,27.53
+Total Nacional,2015,28.18
+Total Nacional,2016,28.59
+Total Nacional,2017,29.0
+Total Nacional,2018,29.41
+Total Nacional,2019,29.7
+Total Nacional,2020,29.92
+Total Nacional,2021,30.15
+Total Nacional,2022,30.68
+Total Nacional,2023,30.91
+Total Nacional,2024,31.3
+Total Nacional,2025,31.73
+Total Nacional,2026,32.21
+Valencia/València,1975,17.23
+Valencia/València,1976,17.43
+Valencia/València,1977,17.51
+Valencia/València,1978,17.68
+Valencia/València,1979,17.84
+Valencia/València,1980,17.95
+Valencia/València,1981,18.02
+Valencia/València,1982,18.08
+Valencia/València,1983,18.18
+Valencia/València,1984,18.27
+Valencia/València,1985,18.4
+Valencia/València,1986,18.69
+Valencia/València,1987,19.05
+Valencia/València,1988,19.52
+Valencia/València,1989,19.9
+Valencia/València,1990,20.27
+Valencia/València,1991,20.68
+Valencia/València,1992,21.03
+Valencia/València,1993,21.22
+Valencia/València,1994,21.48
+Valencia/València,1995,21.71
+Valencia/València,1996,22.09
+Valencia/València,1997,22.35
+Valencia/València,1998,22.64
+Valencia/València,1999,23.0
+Valencia/València,2000,23.25
+Valencia/València,2001,23.56
+Valencia/València,2002,23.79
+Valencia/València,2003,23.74
+Valencia/València,2004,23.48
+Valencia/València,2005,22.93
+Valencia/València,2006,23.25
+Valencia/València,2007,23.06
+Valencia/València,2008,22.9
+Valencia/València,2009,23.22
+Valencia/València,2010,23.77
+Valencia/València,2011,24.39
+Valencia/València,2012,24.97
+Valencia/València,2013,25.68
+Valencia/València,2014,26.65
+Valencia/València,2015,27.33
+Valencia/València,2016,27.84
+Valencia/València,2017,28.32
+Valencia/València,2018,28.78
+Valencia/València,2019,29.16
+Valencia/València,2020,29.33
+Valencia/València,2021,29.65
+Valencia/València,2022,29.95
+Valencia/València,2023,30.01
+Valencia/València,2024,30.12
+Valencia/València,2025,30.34
+Valencia/València,2026,30.58
+Valladolid,1975,15.55
+Valladolid,1976,15.72
+Valladolid,1977,15.93
+Valladolid,1978,16.24
+Valladolid,1979,16.54
+Valladolid,1980,16.69
+Valladolid,1981,16.92
+Valladolid,1982,17.1
+Valladolid,1983,17.3
+Valladolid,1984,17.43
+Valladolid,1985,17.55
+Valladolid,1986,17.81
+Valladolid,1987,18.25
+Valladolid,1988,18.7
+Valladolid,1989,19.11
+Valladolid,1990,19.57
+Valladolid,1991,19.94
+Valladolid,1992,20.34
+Valladolid,1993,20.63
+Valladolid,1994,21.02
+Valladolid,1995,21.36
+Valladolid,1996,21.84
+Valladolid,1997,22.27
+Valladolid,1998,22.75
+Valladolid,1999,23.2
+Valladolid,2000,23.69
+Valladolid,2001,24.12
+Valladolid,2002,24.7
+Valladolid,2003,24.85
+Valladolid,2004,24.85
+Valladolid,2005,24.83
+Valladolid,2006,25.33
+Valladolid,2007,25.63
+Valladolid,2008,25.89
+Valladolid,2009,26.63
+Valladolid,2010,27.48
+Valladolid,2011,28.46
+Valladolid,2012,29.23
+Valladolid,2013,30.21
+Valladolid,2014,31.53
+Valladolid,2015,32.63
+Valladolid,2016,33.64
+Valladolid,2017,34.54
+Valladolid,2018,35.55
+Valladolid,2019,36.35
+Valladolid,2020,37.08
+Valladolid,2021,37.58
+Valladolid,2022,38.55
+Valladolid,2023,39.13
+Valladolid,2024,39.78
+Valladolid,2025,40.51
+Valladolid,2026,41.02
+Vizcaya,1975,13.46
+Vizcaya,1976,13.64
+Vizcaya,1977,13.78
+Vizcaya,1978,13.95
+Vizcaya,1979,14.13
+Vizcaya,1980,14.29
+Vizcaya,1981,14.38
+Vizcaya,1982,14.53
+Vizcaya,1983,14.76
+Vizcaya,1984,14.99
+Vizcaya,1985,15.24
+Vizcaya,1986,15.65
+Vizcaya,1987,16.12
+Vizcaya,1988,16.65
+Vizcaya,1989,17.21
+Vizcaya,1990,17.85
+Vizcaya,1991,18.48
+Vizcaya,1992,19.14
+Vizcaya,1993,19.82
+Vizcaya,1994,20.57
+Vizcaya,1995,21.3
+Vizcaya,1996,22.11
+Vizcaya,1997,22.91
+Vizcaya,1998,23.8
+Vizcaya,1999,24.64
+Vizcaya,2000,25.41
+Vizcaya,2001,26.14
+Vizcaya,2002,26.9
+Vizcaya,2003,27.25
+Vizcaya,2004,27.35
+Vizcaya,2005,27.32
+Vizcaya,2006,27.72
+Vizcaya,2007,27.95
+Vizcaya,2008,28.2
+Vizcaya,2009,28.74
+Vizcaya,2010,29.47
+Vizcaya,2011,30.31
+Vizcaya,2012,31.13
+Vizcaya,2013,32.03
+Vizcaya,2014,33.24
+Vizcaya,2015,34.12
+Vizcaya,2016,34.77
+Vizcaya,2017,35.22
+Vizcaya,2018,35.78
+Vizcaya,2019,36.19
+Vizcaya,2020,36.42
+Vizcaya,2021,36.86
+Vizcaya,2022,37.62
+Vizcaya,2023,38.08
+Vizcaya,2024,38.68
+Vizcaya,2025,39.29
+Vizcaya,2026,39.84
+Zamora,1975,23.3
+Zamora,1976,24.08
+Zamora,1977,24.87
+Zamora,1978,25.66
+Zamora,1979,26.6
+Zamora,1980,27.61
+Zamora,1981,28.51
+Zamora,1982,28.87
+Zamora,1983,29.13
+Zamora,1984,29.38
+Zamora,1985,29.76
+Zamora,1986,30.33
+Zamora,1987,31.23
+Zamora,1988,32.26
+Zamora,1989,33.32
+Zamora,1990,34.41
+Zamora,1991,35.37
+Zamora,1992,36.33
+Zamora,1993,37.24
+Zamora,1994,38.33
+Zamora,1995,39.18
+Zamora,1996,40.17
+Zamora,1997,41.13
+Zamora,1998,42.4
+Zamora,1999,43.53
+Zamora,2000,44.55
+Zamora,2001,45.64
+Zamora,2002,47.17
+Zamora,2003,47.49
+Zamora,2004,47.18
+Zamora,2005,46.73
+Zamora,2006,46.81
+Zamora,2007,46.67
+Zamora,2008,46.11
+Zamora,2009,46.42
+Zamora,2010,46.8
+Zamora,2011,47.36
+Zamora,2012,47.42
+Zamora,2013,47.67
+Zamora,2014,48.6
+Zamora,2015,49.27
+Zamora,2016,49.83
+Zamora,2017,50.15
+Zamora,2018,51.06
+Zamora,2019,51.83
+Zamora,2020,52.51
+Zamora,2021,52.79
+Zamora,2022,53.87
+Zamora,2023,54.73
+Zamora,2024,55.52
+Zamora,2025,56.59
+Zamora,2026,57.27
+Zaragoza,1975,18.45
+Zaragoza,1976,18.75
+Zaragoza,1977,19.05
+Zaragoza,1978,19.44
+Zaragoza,1979,19.78
+Zaragoza,1980,20.19
+Zaragoza,1981,20.54
+Zaragoza,1982,20.82
+Zaragoza,1983,21.1
+Zaragoza,1984,21.35
+Zaragoza,1985,21.6
+Zaragoza,1986,22.1
+Zaragoza,1987,22.63
+Zaragoza,1988,23.3
+Zaragoza,1989,23.9
+Zaragoza,1990,24.5
+Zaragoza,1991,25.02
+Zaragoza,1992,25.41
+Zaragoza,1993,25.85
+Zaragoza,1994,26.33
+Zaragoza,1995,26.81
+Zaragoza,1996,27.32
+Zaragoza,1997,27.83
+Zaragoza,1998,28.38
+Zaragoza,1999,28.89
+Zaragoza,2000,29.28
+Zaragoza,2001,29.65
+Zaragoza,2002,29.91
+Zaragoza,2003,29.68
+Zaragoza,2004,29.2
+Zaragoza,2005,28.6
+Zaragoza,2006,28.45
+Zaragoza,2007,28.17
+Zaragoza,2008,27.66
+Zaragoza,2009,27.68
+Zaragoza,2010,28.17
+Zaragoza,2011,28.82
+Zaragoza,2012,29.35
+Zaragoza,2013,29.93
+Zaragoza,2014,30.76
+Zaragoza,2015,31.37
+Zaragoza,2016,31.98
+Zaragoza,2017,32.49
+Zaragoza,2018,33.04
+Zaragoza,2019,33.13
+Zaragoza,2020,33.26
+Zaragoza,2021,33.35
+Zaragoza,2022,33.98
+Zaragoza,2023,34.07
+Zaragoza,2024,34.41
+Zaragoza,2025,34.69
+Zaragoza,2026,34.89
+Álava,1975,12.97
+Álava,1976,13.01
+Álava,1977,13.18
+Álava,1978,13.23
+Álava,1979,13.43
+Álava,1980,13.51
+Álava,1981,13.59
+Álava,1982,13.75
+Álava,1983,13.98
+Álava,1984,14.22
+Álava,1985,14.41
+Álava,1986,14.71
+Álava,1987,15.07
+Álava,1988,15.49
+Álava,1989,15.85
+Álava,1990,16.23
+Álava,1991,16.65
+Álava,1992,16.99
+Álava,1993,17.34
+Álava,1994,17.83
+Álava,1995,18.29
+Álava,1996,18.9
+Álava,1997,19.5
+Álava,1998,20.13
+Álava,1999,20.77
+Álava,2000,21.33
+Álava,2001,21.95
+Álava,2002,22.63
+Álava,2003,22.8
+Álava,2004,22.89
+Álava,2005,22.82
+Álava,2006,23.22
+Álava,2007,23.49
+Álava,2008,23.74
+Álava,2009,24.27
+Álava,2010,25.08
+Álava,2011,25.97
+Álava,2012,26.98
+Álava,2013,28.06
+Álava,2014,29.21
+Álava,2015,30.32
+Álava,2016,31.05
+Álava,2017,31.62
+Álava,2018,32.33
+Álava,2019,32.93
+Álava,2020,33.44
+Álava,2021,33.97
+Álava,2022,34.78
+Álava,2023,35.27
+Álava,2024,35.89
+Álava,2025,36.35
+Álava,2026,36.88
+Ávila,1975,22.1
+Ávila,1976,22.49
+Ávila,1977,23.01
+Ávila,1978,23.62
+Ávila,1979,24.25
+Ávila,1980,24.84
+Ávila,1981,25.73
+Ávila,1982,26.17
+Ávila,1983,26.47
+Ávila,1984,26.91
+Ávila,1985,27.35
+Ávila,1986,28.01
+Ávila,1987,28.91
+Ávila,1988,30.03
+Ávila,1989,31.02
+Ávila,1990,32.16
+Ávila,1991,33.11
+Ávila,1992,33.94
+Ávila,1993,34.71
+Ávila,1994,35.6
+Ávila,1995,36.42
+Ávila,1996,37.47
+Ávila,1997,38.32
+Ávila,1998,39.39
+Ávila,1999,40.07
+Ávila,2000,41.01
+Ávila,2001,41.72
+Ávila,2002,42.55
+Ávila,2003,42.23
+Ávila,2004,41.67
+Ávila,2005,40.58
+Ávila,2006,40.24
+Ávila,2007,39.36
+Ávila,2008,38.21
+Ávila,2009,38.02
+Ávila,2010,38.21
+Ávila,2011,38.55
+Ávila,2012,38.72
+Ávila,2013,39.0
+Ávila,2014,39.67
+Ávila,2015,40.27
+Ávila,2016,40.64
+Ávila,2017,41.08
+Ávila,2018,41.51
+Ávila,2019,42.02
+Ávila,2020,42.39
+Ávila,2021,42.24
+Ávila,2022,42.97
+Ávila,2023,43.43
+Ávila,2024,44.14
+Ávila,2025,44.9
+Ávila,2026,45.52

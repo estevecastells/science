@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pay-As-You-Go vs. Funded Capitalization — Four-Scale Pension Atlas (v2.0)</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+    --navy: #1b365d; --teal: #0f766e; --amber: #d97706; --crimson: #b91c1c; --blue: #1d4ed8; --purple: #6d28d9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1b365d 55%, #0f766e 100%); color: #fff; padding: 26px 24px 20px; border-bottom: 3px solid var(--amber); }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 18px; }
+  .kicker { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #99f6e4; font-weight: 700; margin-bottom: 6px; }
+  header h1 { margin: 0 0 8px; font-size: clamp(1.30rem, 2.5vw, 1.90rem); line-height: 1.22; }
+  header p.sub { margin: 0; color: #cbd5e1; max-width: 980px; font-size: 0.92rem; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 11px 14px; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #cbd5e1; }
+  .kpi .val { font-size: 1.28rem; font-weight: 800; color: #fff; margin: 2px 0; }
+  .kpi .note { font-size: 11.2px; color: #e2e8f0; }
+
+  nav.tabs { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 4px rgba(15,23,42,0.05); }
+  .tab-bar { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; }
+  .tab-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+  .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+  .tab-btn.active { background: var(--navy); color: #fff; }
+
+  main { padding: 20px 0 42px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 16px; }
+  .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
+  .card h3 { margin: 0 0 8px; font-size: 0.94rem; color: #1e293b; }
+  .card p.desc { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
+  .callout { background: #f0fdfa; border-left: 4px solid var(--teal); padding: 10px 14px; border-radius: 4px; font-size: 0.85rem; color: #134e4a; margin: 10px 0 14px; }
+  .callout.warn { background: #fffbeb; border-left-color: var(--amber); color: #78350f; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.80rem; }
+  th, td { padding: 6.5px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 700; cursor: pointer; user-select: none; }
+  th:hover { background: #e2e8f0; }
+  tbody tr:hover { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--crimson); font-weight: 600; }
+  .neg { color: var(--teal); font-weight: 600; }
+
+  .svg-box { width: 100%; overflow-x: auto; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.8px; color: var(--muted); margin-top: 6px; }
+  .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  .sim-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .preset-btn { border: 1px solid #cbd5e1; background: #fff; color: var(--ink); padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+  .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 11px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .s-item label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; }
+  .s-item input[type=range] { width: 100%; accent-color: var(--navy); }
+  .table-scroll { overflow-x: auto; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 0.83rem; }
+  select { padding: 5px 9px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.82rem; }
+  footer { border-top: 1px solid var(--border); padding: 18px 0 32px; color: var(--muted); font-size: 0.79rem; text-align: center; }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Open Science Lab &middot; Investigation #14 (v2.0 Peer-Review Hardened) &middot; Empirical Pension Economics Audit</div>
+    <h1>Pay-As-You-Go vs. Funded Capitalization: 150-Year, 37-Country &amp; Spanish Generational Atlas</h1>
+    <p class="sub">Symmetric empirical evaluation of unfunded PAYG, Swedish NDC, multi-pillar hybrid, and full capitalization systems on JST R6 (1870&ndash;2020), OECD FPS (1981&ndash;2024), General Government COFOG S13, EUROPOP2023, World Bank WDI, and Spain INE PROP / EAES.</p>
+    <div class="kpi-strip" id="kpi-strip"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tab-bar">
+    <button class="tab-btn active" data-tab="tab1">1. 150-Yr Samuelson&ndash;Aaron</button>
+    <button class="tab-btn" data-tab="tab2">2. OECD-37 &amp; COFOG S13 Audit</button>
+    <button class="tab-btn" data-tab="tab3">3. Spain Cohorts &amp; 17 CCAA</button>
+    <button class="tab-btn" data-tab="tab4">4. Real-World Reforms</button>
+    <button class="tab-btn" data-tab="tab5">5. 4-System Live Simulator</button>
+    <button class="tab-btn" data-tab="tab6">6. Synthesis &amp; Provenance</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- TAB 1 -->
+  <section class="panel active" id="tab1">
+    <div class="callout" id="t1-callout"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Regime Reversal &amp; Risk-Matched Safe Assets (JST R6)</h2>
+        <p class="desc">Geometric real annual returns for Global 60/40, Domestic 60/40, Safe Bills+Bonds, and PAYG payroll growth (g + n).</p>
+        <div class="svg-box" id="chart-era"></div>
+        <div class="legend-row">
+          <span><span class="leg-dot" style="background:#1d4ed8"></span>Global 60/40 (20 bp)</span>
+          <span><span class="leg-dot" style="background:#0f766e"></span>Dom. 60/40 (20 bp)</span>
+          <span><span class="leg-dot" style="background:#d97706"></span>Safe Bills+Bonds</span>
+          <span><span class="leg-dot" style="background:#b91c1c"></span>PAYG Base (g + n)</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Country-Level Modern Era Spread (1950&ndash;2020)</h2>
+        <p class="desc" id="t1-wilcox-desc"></p>
+        <div class="svg-box" id="chart-country-spread"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Historical Era Decomposition, Risk-Matched Safe Assets &amp; CRRA Certainty Equivalents</h2>
+      <div class="table-scroll"><table id="tbl-eras"></table></div>
+    </div>
+    <div class="card">
+      <h2 id="t1-cohorts-hdr">35-Year Rolling DCA Cohort Scorecard</h2>
+      <div class="table-scroll"><table id="tbl-cohorts-jst"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="panel" id="tab2">
+    <div class="callout warn" id="t2-callout"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Cross-National Relationship Explorer (OECD FPS 2024 &amp; COFOG S13)</h2>
+        <div class="ctrl-row">
+          <label for="sel-scatter"><strong>Relationship:</strong></label>
+          <select id="sel-scatter">
+            <option value="stress">Funded Assets (% GDP) vs. 2050 Public COFOG S13 Fiscal Stress (+pp GDP)</option>
+            <option value="emp">Funded Assets (% GDP) vs. Late-Career Employment 55-64 (%)</option>
+            <option value="emp25">Placebo Control: Funded Assets (% GDP) vs. Prime-Age Employment 25-54 (%)</option>
+            <option value="pov_cofog">Public COFOG S13 Old-Age Outlays (% GDP) vs. Elderly Poverty 65+ (%)</option>
+            <option value="pov_assets">Funded Assets (% GDP) vs. Elderly Poverty 65+ (%)</option>
+          </select>
+        </div>
+        <div class="svg-box" id="chart-oecd-scatter"></div>
+        <p class="desc" id="oecd-scatter-stat" style="margin-top:6px"></p>
+      </div>
+      <div class="card">
+        <h2>EUROPOP2023 Migration Reality Check (2025 &rarr; 2050)</h2>
+        <p class="desc">Old-age dependency ratio (65+ / 15-64, %) under Baseline, High Migration, and Zero Migration.</p>
+        <div class="svg-box" id="chart-migration"></div>
+        <div class="legend-row">
+          <span><span class="leg-dot" style="background:#475569"></span>2025 Current</span>
+          <span><span class="leg-dot" style="background:#0f766e"></span>2050 High Migration</span>
+          <span><span class="leg-dot" style="background:#d97706"></span>2050 Baseline</span>
+          <span><span class="leg-dot" style="background:#b91c1c"></span>2050 Zero Migration</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>16-Country Pension Architecture Scorecard (COFOG S13 vs. ESSPROS Total)</h2>
+      <p class="desc">Click any column header to sort. Separates true General Government (S13) COFOG old-age outlays from mixed ESSPROS totals.</p>
+      <div class="table-scroll"><table id="tbl-scorecard"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="panel" id="tab3">
+    <div class="callout" id="t3-callout"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Spanish Cohort Real IRR (1950&ndash;2000, Exact LGSS Art. 209 &amp; Continuous Annuity)</h2>
+        <p class="desc">Uncut statutory promises vs. proportional balanced-budget PAYG vs. JST 60/40 and risk-matched bond benchmarks.</p>
+        <div class="svg-box" id="chart-spain-irr"></div>
+        <div class="legend-row">
+          <span><span class="leg-dot" style="background:#1d4ed8"></span>Promised (21.5% Ret.)</span>
+          <span><span class="leg-dot" style="background:#6d28d9"></span>Promised (28.3% Full CC)</span>
+          <span><span class="leg-dot" style="background:#b91c1c"></span>Balanced PAYG (21.5%)</span>
+          <span><span class="leg-dot" style="background:#0f766e"></span>JST 60/40</span>
+          <span><span class="leg-dot" style="background:#d97706"></span>JST Sovereign Bonds</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Spain 17-CCAA Projected Aging Cliff (2026 &rarr; 2041, INE PROP)</h2>
+        <p class="desc" id="t3-ccaa-desc"></p>
+        <div class="svg-box" id="chart-ccaa"></div>
+        <div class="legend-row">
+          <span><span class="leg-dot" style="background:#1d4ed8"></span>2026 Dependency</span>
+          <span><span class="leg-dot" style="background:#b91c1c"></span>2041 Projected (INE PROP)</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="t3-levers-hdr">Four-Lever 2050 Arithmetic &amp; AIReF/EC Calibration Bridge</h2>
+      <div class="table-scroll"><table id="tbl-levers"></table></div>
+    </div>
+    <div class="card">
+      <h2>Spanish Generational Cohort Accounts &amp; Risk-Matched Bond Counterfactual (2024 EUR)</h2>
+      <div class="table-scroll"><table id="tbl-spain-cohorts"></table></div>
+    </div>
+    <div class="card">
+      <h2>1980 Cohort Within-Cohort Heterogeneity (Gender, Age 67 &amp; RD-ley 2/2023 Base M&aacute;xima)</h2>
+      <div class="table-scroll"><table id="tbl-spain-het"></table></div>
+    </div>
+    <div class="card">
+      <h2>17 Autonomous Communities: Aging Cliff, Workers per Senior &amp; EAES Wages</h2>
+      <div class="table-scroll"><table id="tbl-ccaa"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="panel" id="tab4">
+    <div class="callout" id="t4-callout"></div>
+    <div class="card">
+      <h2>Funded Pension Capital Accumulation Across Reform Archetypes (1995&ndash;2024, OECD FPS)</h2>
+      <p class="desc">Compares Sweden (NDC + PPM + quasi-mandatory occupational plans), Netherlands, Switzerland, and Chile (AFP + PGU) against Spain, France, Italy, and Germany.</p>
+      <div class="svg-box" id="chart-reforms"></div>
+      <div class="legend-row" id="reforms-legend"></div>
+    </div>
+    <div class="card">
+      <h2 id="t4-arch-hdr">Three-Architecture Cross-National Group Medians (Explicit Per-Metric n)</h2>
+      <div class="table-scroll"><table id="tbl-arch"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="panel" id="tab5">
+    <div class="callout">
+      <strong>Bit-for-Bit Empirically Anchored Transition Engine (v2.0, 2026&ndash;2070):</strong> Runs the exact Python Module 05 v2.0 equations locally in your browser (verified <code>max_abs_diff = 0</code> across all integer and half-integer slider positions). Includes true cohort-accrued funded phase-in, smooth 10-year retirement-age phase-in, correlated 2048 macro recession shocks, and sovereign debt-interest compounding (<code>r_debt - g</code>).
+    </div>
+    <div class="card">
+      <h2>Scenario Presets &amp; Live Actuarial Controls</h2>
+      <div class="sim-presets" id="sim-presets"></div>
+      <div class="slider-grid">
+        <div class="s-item">
+          <label><span>2050 Old-Age Dependency (%)</span><span id="v-dep">51.8%</span></label>
+          <input type="range" id="s-dep" min="35" max="75" step="0.1" value="51.8" />
+        </div>
+        <div class="s-item">
+          <label><span>Real Wage Growth g (%/yr)</span><span id="v-gw">1.00%</span></label>
+          <input type="range" id="s-gw" min="0.0" max="2.5" step="0.1" value="1.0" />
+        </div>
+        <div class="s-item">
+          <label><span>Return Spread vs. JST (pp)</span><span id="v-rsp">+0.00 pp</span></label>
+          <input type="range" id="s-rsp" min="-3.0" max="2.0" step="0.05" value="0.0" />
+        </div>
+        <div class="s-item">
+          <label><span>Annual Fund Fee (%/yr)</span><span id="v-fee">0.20%</span></label>
+          <input type="range" id="s-fee" min="0.05" max="1.80" step="0.05" value="0.20" />
+        </div>
+        <div class="s-item">
+          <label><span>Target Retirement Age</span><span id="v-age">65.0 yrs</span></label>
+          <input type="range" id="s-age" min="62.0" max="72.0" step="0.5" value="65.0" />
+        </div>
+        <div class="s-item">
+          <label><span>2048 Correlated Crash (%)</span><span id="v-crash">0%</span></label>
+          <input type="range" id="s-crash" min="0" max="45" step="5" value="0" />
+        </div>
+        <div class="s-item">
+          <label><span>Debt Interest Spread r-g (%)</span><span id="v-rg">0.0%</span></label>
+          <input type="range" id="s-rg" min="0.0" max="3.0" step="0.5" value="0.0" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Annual Public Deficit incl. Legacy Transition (% GDP)</h3>
+          <div class="svg-box" id="chart-sim-def"></div>
+        </div>
+        <div>
+          <h3>True Cohort-Accrued Replacement Rate (% Final Wage)</h3>
+          <div class="svg-box" id="chart-sim-repl"></div>
+        </div>
+      </div>
+      <div class="legend-row" style="margin-bottom:12px">
+        <span><span class="leg-dot" style="background:#b91c1c"></span>Pure PAYG Status Quo</span>
+        <span><span class="leg-dot" style="background:#6d28d9"></span>Swedish NDC + 15% Funded</span>
+        <span><span class="leg-dot" style="background:#0f766e"></span>50/50 Multi-Pillar (Floor + Funded)</span>
+        <span><span class="leg-dot" style="background:#d97706"></span>Full Funded (100% + Legacy Debt)</span>
+      </div>
+      <div class="table-scroll"><table id="tbl-sim-live"></table></div>
+    </div>
+    <div class="card">
+      <h2>Sovereign Debt-Interest Reversal: 2070 Debt/GDP vs. 2026 Infinite-Horizon PV (INE Baseline)</h2>
+      <div class="table-scroll"><table id="tbl-debt-matrix"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 6 -->
+  <section class="panel" id="tab6">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Symmetric Four-Scale v2.0 Verdict</h2>
+        <div id="synth-verdict"></div>
+      </div>
+      <div class="card">
+        <h2>Peer-Review Hardening &amp; Caveats</h2>
+        <div id="synth-caveats"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Official Open Data Provenance (100% Real Public APIs &amp; Archives)</h2>
+      <div class="table-scroll"><table id="tbl-sources"></table></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Open Science Lab &middot; Investigation #14 v2.0 (<code>14-pensions-payg-vs-funded-audit</code>) &middot; 100% Reproducible Open Public Data &middot; Research &amp; Educational Scope Only.
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fmt(v, d, suffix) {
+  if (v == null || Number.isNaN(Number(v))) return "—";
+  return Number(v).toFixed(d) + (suffix || "");
+}
+
+function fmtSigned(v, d, suffix) {
+  if (v == null || Number.isNaN(Number(v))) return "—";
+  const n = Number(v);
+  return (n >= 0 ? "+" : "") + n.toFixed(d) + (suffix || "");
+}
+
+function fmtInt(v) {
+  if (v == null || Number.isNaN(Number(v))) return "—";
+  return Math.round(Number(v)).toLocaleString("en-US");
+}
+
+/* =========================================================================
+   EXACT BIT-FOR-BIT JS PORT OF Python Module 05 v2.0 simulate_pension_system()
+   ========================================================================= */
+const SIM_SYSTEMS = {
+  pure_payg_status_quo: { label: "Pure PAYG Status Quo (Spain Ley 21/2021)", funded_share: 0.00, auto_balance_ndc: false, longevity_index: false, transition_share: 0.00 },
+  swedish_ndc_auto:     { label: "Swedish NDC (85% Auto-Balance + 15% Funded)", funded_share: 0.15, auto_balance_ndc: true, longevity_index: true, transition_share: 0.15 },
+  mixed_50_50_pillar:   { label: "50/50 Multi-Pillar (Dutch/Swiss Floor + Funded)", funded_share: 0.50, auto_balance_ndc: true, longevity_index: true, transition_share: 0.50 },
+  full_funded_cap:      { label: "Full Funded Capitalization (100% Funded + Transition)", funded_share: 1.00, auto_balance_ndc: false, longevity_index: true, transition_share: 1.00 }
+};
+
+function roundPy(val, digits) {
+  // Exact IEEE-754 binary64 decimal round-half-to-even matching Python's round(val, digits)
+  if (!Number.isFinite(val) || val === 0) return 0;
+  const sign = val < 0 ? -1 : 1;
+  const av = Math.abs(val);
+  const full = av.toFixed(digits + 14);
+  const dot = full.indexOf(".");
+  const tail = full.slice(dot + 1 + digits);
+  if (tail === "5" + "0".repeat(13)) {
+    const f = Math.pow(10, digits);
+    const fl = Math.floor(av * f + 1e-9);
+    return (sign * ((fl % 2 === 0) ? fl : fl + 1)) / f;
+  }
+  return sign * Number(av.toFixed(digits));
+}
+
+function simulatePensionSystem(sysKey, params, anchors, horizons) {
+  const H = horizons == null ? 44 : horizons;
+  const sys = SIM_SYSTEMS[sysKey];
+  const f_share = Number(sys.funded_share);
+  const is_ndc = Boolean(sys.auto_balance_ndc);
+  const longevity_idx = Boolean(sys.longevity_index);
+  const tr_share = Number(sys.transition_share);
+
+  const base_exp = Number(anchors.spain_base_pens_exp_gdp);
+  const dep_2026 = Number(anchors.spain_ine_dep_2026_pct);
+  const base_le65 = Number(anchors.spain_base_le65_2026_yrs);
+  const r_jst_net20 = Number(anchors.jst_modern_r6040_net20_pct) / 100.0;
+  const r_jst_gross = (1.0 + r_jst_net20) / (1.0 - 0.0020) - 1.0;
+
+  const dep_2050 = params.dep_2050_target_pct != null ? Number(params.dep_2050_target_pct) : 51.8;
+  const g_w = (params.real_wage_g_pct != null ? Number(params.real_wage_g_pct) : 1.0) / 100.0;
+  const r_spread = (params.r_spread_vs_jst_pp != null ? Number(params.r_spread_vs_jst_pp) : 0.0) / 100.0;
+  const fee = (params.annual_fee_pct != null ? Number(params.annual_fee_pct) : 0.20) / 100.0;
+  const r_gross = r_jst_gross + r_spread;
+  const r_net = (1.0 + r_gross) * (1.0 - fee) - 1.0;
+
+  const target_ret_age = params.retire_age != null ? Number(params.retire_age) : 65.0;
+  const crash_pct = (params.crash_shock_pct != null ? Number(params.crash_shock_pct) : 0.0) / 100.0;
+  const r_debt_minus_g = (params.r_debt_minus_g_pct != null ? Number(params.r_debt_minus_g_pct) : 0.0) / 100.0;
+
+  const base_contrib_gdp = base_exp * 0.85;
+  const contrib_rate_ret = 0.215;
+
+  function fundedReplAccrued(accrued_yrs, le_ret_yrs, crash_hit) {
+    if (accrued_yrs <= 0.0) return 0.0;
+    const n_full = Math.floor(accrued_yrs);
+    const frac = accrued_yrs - n_full;
+    let pot_rel = 0.0;
+    for (let k = 0; k < n_full; k++) {
+      const w_rel = Math.pow(1.0 + g_w, k - accrued_yrs + 1.0);
+      pot_rel = (pot_rel + contrib_rate_ret * w_rel) * (1.0 + r_net);
+    }
+    if (frac > 1e-9) {
+      pot_rel = (pot_rel + frac * contrib_rate_ret * 1.0) * Math.pow(1.0 + r_net, frac);
+    }
+    pot_rel *= (1.0 - crash_hit);
+    const r_ann = Math.max(0.005, 0.35 * r_net + 0.004);
+    const le_clamped = Math.max(8.0, le_ret_yrs);
+    const n_af = Math.floor(le_clamped);
+    const f_af = le_clamped - n_af;
+    let ann_due = 0.0;
+    for (let j = 0; j < n_af; j++) {
+      ann_due += 1.0 / Math.pow(1.0 + r_ann, j);
+    }
+    if (f_af > 1e-9) {
+      ann_due += f_af / Math.pow(1.0 + r_ann, n_af);
+    }
+    return 100.0 * (pot_rel / ann_due);
+  }
+
+  let debt_stock_gdp = 0.0;
+  let cum_primary_def_gdp = 0.0;
+  let funded_assets_gdp = Number(anchors.spain_funded_assets_2024_gdp);
+  const path = [];
+
+  for (let t = 0; t <= H; t++) {
+    const yr = 2026 + t;
+    let dep_raw;
+    if (t <= 24) {
+      const s_curve = 0.5 - 0.5 * Math.cos(Math.PI * t / 24.0);
+      dep_raw = dep_2026 + (dep_2050 - dep_2026) * s_curve;
+    } else {
+      dep_raw = dep_2050 * (1.0 - 0.010 * ((t - 24) / 20.0));
+    }
+
+    const age_phase = Math.min(1.0, t / 10.0);
+    const eff_delta_age = (target_ret_age - 65.0) * age_phase;
+    const career_yrs = Math.max(30.0, 38.0 + eff_delta_age);
+
+    const age_dep_factor = Math.max(0.55, (base_le65 - eff_delta_age) / base_le65) * (45.0 / (45.0 + eff_delta_age));
+    const dep_eff = dep_raw * age_dep_factor;
+    const dep_ratio_mult = dep_eff / dep_2026;
+
+    const le_ret = Math.max(10.0, base_le65 + 0.065 * t - eff_delta_age);
+    const longevity_ratio = Math.min(1.0, base_le65 / (base_le65 + 0.065 * t));
+
+    const accrued_funded_yrs = Math.min(career_yrs, t);
+    const legacy_payg_frac = Math.max(0.0, 1.0 - accrued_funded_yrs / career_yrs);
+
+    let crash_active;
+    if (t < 22) crash_active = 0.0;
+    else if (t <= 25) crash_active = crash_pct * (1.0 - 0.12 * (t - 22));
+    else crash_active = crash_pct * 0.30 * Math.exp(-0.15 * (t - 25));
+
+    const base_payg_repl = 82.0 + 1.5 * Math.max(0.0, eff_delta_age);
+    let payg_repl_ongoing;
+    if (is_ndc) {
+      const ndc_bal = Math.min(1.0, 1.0 / dep_ratio_mult);
+      payg_repl_ongoing = base_payg_repl * (0.15 + 0.85 * ndc_bal);
+    } else {
+      payg_repl_ongoing = base_payg_repl * (longevity_idx ? longevity_ratio : 1.0);
+    }
+
+    const funded_repl_part = f_share * fundedReplAccrued(accrued_funded_yrs, le_ret, crash_active);
+    const payg_weight_cohort = (1.0 - f_share) + f_share * legacy_payg_frac;
+    const total_repl_pct = payg_weight_cohort * payg_repl_ongoing + funded_repl_part;
+
+    const repl_ratio_vs_base = payg_repl_ongoing / 82.0;
+    const legacy_phase_out = Math.max(0.0, 1.0 - t / 35.0);
+    let pub_exp_gdp, trans_cost_gdp;
+    if (sysKey === "pure_payg_status_quo") {
+      pub_exp_gdp = base_exp * dep_ratio_mult * repl_ratio_vs_base;
+      trans_cost_gdp = 0.0;
+    } else if (sysKey === "swedish_ndc_auto") {
+      const ongoing_exp = (base_exp * 0.85) * dep_ratio_mult * repl_ratio_vs_base;
+      const legacy_exp = (base_exp * 0.15) * dep_ratio_mult * legacy_phase_out;
+      pub_exp_gdp = ongoing_exp + legacy_exp;
+      trans_cost_gdp = legacy_exp;
+    } else if (sysKey === "mixed_50_50_pillar") {
+      const ongoing_exp = (base_exp * 0.50) * dep_ratio_mult * repl_ratio_vs_base;
+      const legacy_exp = (base_exp * 0.50) * dep_ratio_mult * legacy_phase_out;
+      pub_exp_gdp = ongoing_exp + legacy_exp;
+      trans_cost_gdp = legacy_exp;
+    } else {
+      const legacy_exp = (base_exp - 1.5) * dep_ratio_mult * legacy_phase_out;
+      pub_exp_gdp = 1.5 + legacy_exp;
+      trans_cost_gdp = legacy_exp;
+    }
+
+    const recession_rev_mult = (22 <= t && t <= 25) ? (1.0 - 0.12 * crash_pct) : 1.0;
+    const workforce_rev_mult = (45.0 + eff_delta_age) / 45.0;
+    const pub_rev_gdp = base_contrib_gdp * (1.0 - tr_share) * workforce_rev_mult * recession_rev_mult;
+    const pub_deficit_gdp = pub_exp_gdp - pub_rev_gdp;
+
+    cum_primary_def_gdp += pub_deficit_gdp;
+    debt_stock_gdp = debt_stock_gdp * (1.0 + r_debt_minus_g) + pub_deficit_gdp;
+
+    if (t > 0) {
+      const new_c = tr_share > 0 ? (base_contrib_gdp * tr_share * workforce_rev_mult * recession_rev_mult) : 0.45;
+      const payout_rate = 0.020 + 0.045 * Math.min(1.0, t / 25.0);
+      const crash_step = (t === 22) ? (1.0 - crash_pct) : 1.0;
+      const assets_post_ret = funded_assets_gdp * ((1.0 + r_net) / (1.0 + g_w)) * crash_step;
+      const payouts = assets_post_ret * payout_rate;
+      funded_assets_gdp = Math.max(0.0, assets_post_ret + new_c - payouts);
+    }
+
+    path.push({
+      year: yr,
+      dep_eff_pct: roundPy(dep_eff, 2),
+      pub_exp_gdp: roundPy(pub_exp_gdp, 2),
+      pub_deficit_gdp: roundPy(pub_deficit_gdp, 2),
+      trans_cost_gdp: roundPy(trans_cost_gdp, 2),
+      cum_deficit_gdp: roundPy(cum_primary_def_gdp, 1),
+      debt_stock_gdp: roundPy(debt_stock_gdp, 1),
+      total_repl_pct: roundPy(total_repl_pct, 1),
+      payg_repl_pct: roundPy(payg_repl_ongoing, 1),
+      funded_repl_pct: roundPy(funded_repl_part, 1),
+      funded_assets_gdp: roundPy(funded_assets_gdp, 1)
+    });
+  }
+  return path;
+}
+
+if (typeof window !== "undefined") {
+  window.simulatePensionSystem = simulatePensionSystem;
+}
+
+let DATA = null;
+
+function makeSortableTable(tableEl, columns, rows) {
+  let sortCol = null, sortAsc = false;
+  function render() {
+    const sorted = rows.slice();
+    if (sortCol != null) {
+      sorted.sort((a, b) => {
+        const va = a[sortCol], vb = b[sortCol];
+        if (va == null && vb == null) return 0;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+        return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+      });
+    }
+    let html = "<thead><tr>";
+    for (const c of columns) {
+      const arrow = sortCol === c.key ? (sortAsc ? " &#9650;" : " &#9660;") : "";
+      html += `<th class="${c.num ? "num" : ""}" data-key="${esc(c.key)}">${esc(c.label)}${arrow}</th>`;
+    }
+    html += "</tr></thead><tbody>";
+    for (const r of sorted) {
+      html += "<tr>";
+      for (const c of columns) {
+        const val = c.render ? c.render(r) : esc(r[c.key] == null ? "—" : r[c.key]);
+        html += `<td class="${c.num ? "num" : ""}">${val}</td>`;
+      }
+      html += "</tr>";
+    }
+    html += "</tbody>";
+    tableEl.innerHTML = html;
+    tableEl.querySelectorAll("th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.getAttribute("data-key");
+        if (sortCol === k) sortAsc = !sortAsc;
+        else { sortCol = k; sortAsc = false; }
+        render();
+      });
+    });
+  }
+  render();
+}
+
+function renderKPIs(d) {
+  const k = d.kpis;
+  const items = [
+    { lbl: "1985-2020 vs. Safe Spread", val: fmtSigned(k.aging_aaron_spread_pp, 2, " pp"), note: `1950-2020: ${fmtSigned(k.modern_aaron_spread_pp, 2, " pp")} 60/40 vs. ${fmtSigned(k.modern_safe_spread_pp, 2, " pp")} Safe (CRRA g=3: ${fmtSigned(k.modern_crra3_spread_pp, 2, " pp")})` },
+    { lbl: "Global 60/40 35-Yr Win Rate", val: fmt(k.post50_global_win_rate_pct, 1, "%"), note: `Post-1950 5th-pct ${fmt(k.post50_global_p05_ratio, 2, "x")} (Dom: ${fmt(k.post50_win_rate_pct, 1, "%")}); 100bp fee costs ${fmt(k.fee_drag_100bp_pct, 1, "%")}` },
+    { lbl: "COFOG S13 2050 Stress", val: `r = ${fmtSigned(k.cofog_stress_r, 3, "")}`, note: `p = ${Number(k.cofog_stress_p).toFixed(4)}; 65+ poverty public floor p_t = ${Number(k.elderly_pov_cofog_p_t).toFixed(4)} vs assets ${Number(k.elderly_pov_assets_p_t).toFixed(3)}` },
+    { lbl: "Spain 2050 AIReF / Mech.", val: `${fmt(k.spain_ine_airef_2050_gdp, 1, "%")}–${fmt(k.spain_europop_esspros_2050_gdp, 1, "%")}`, note: `GDP (AIReF-cal vs EUROPOP mech.); COFOG base ${fmt(k.spain_cofog_gdp, 1, "%")}, assets ${fmt(k.spain_funded_assets_gdp, 1, "%")}` },
+    { lbl: "2070 Debt @ r-g = +1%", val: `${fmt(k.ndc_debt_2070_rg1, 0, "%")} vs ${fmt(k.payg_debt_2070_rg1, 0, "%")}`, note: `Swedish NDC vs Pure PAYG (Full Funded front-loads to ${fmt(k.full_debt_2070_rg1, 0, "%")}!)` }
+  ];
+  document.getElementById("kpi-strip").innerHTML = items.map((it) => `
+    <div class="kpi">
+      <div class="lbl">${esc(it.lbl)}</div>
+      <div class="val">${esc(it.val)}</div>
+      <div class="note">${esc(it.note)}</div>
+    </div>`).join("");
+}
+
+function renderTab1(d) {
+  const m2 = d.module02;
+  const w = m2.country_wilcoxon_1950_2020;
+  const boom = m2.era_summary.find((e) => e.era.includes("Post-War Boom"));
+  const age = m2.era_summary.find((e) => e.era.includes("Aging & Globalization"));
+  const mod = m2.era_summary.find((e) => e.era.includes("Modern Era Combined"));
+  const nAll = m2.rolling_35yr_cohorts.all_historical_cohorts.funded_60_40_net20.n_cohorts;
+  const nPost = m2.rolling_35yr_cohorts.post_1950_modern_cohorts.funded_60_40_net20.n_cohorts;
+
+  document.getElementById("t1-callout").innerHTML =
+    `<strong>Regime Reversal &amp; Risk Pricing:</strong> PAYG beat domestic 60/40 during 1914&ndash;1984 (${fmtSigned(boom.aaron_spread_net20_pp, 2, " pp")} in the Baby Boom) before flipping to <strong>${fmtSigned(age.aaron_spread_net20_pp, 2, " pp")}</strong> in 1985&ndash;2020. Crucially, across 1950&ndash;2020 safe bills+bonds (${fmt(mod.r_safe_geom_pct, 2, "%")}) trailed PAYG (${fmt(mod.g_payroll_geom_pct, 2, "%")}, <strong>${fmtSigned(mod.aaron_spread_safe_pp, 2, " pp")}</strong>) and CRRA &gamma;=3 spreads narrowed to <strong>${fmtSigned(mod.crra_gamma3_spread_pp, 2, " pp")}</strong>.`;
+  document.getElementById("t1-wilcox-desc").textContent =
+    `Paired Wilcoxon across ${w.n_countries} JST economies (1950–2020): 60/40 beats PAYG in ${w.n_countries_r_gt_g_net20}/${w.n_countries} (splice-clean: ${w.n_countries_splice_clean_gt_g}/${w.n_countries}, p=${Number(w.wilcoxon_splice_clean_p_two_sided).toFixed(5)}), while Safe Assets beat PAYG in only ${w.n_countries_safe_gt_g}/${w.n_countries} (p=${Number(w.wilcoxon_safe_p_two_sided).toFixed(4)}).`;
+  document.getElementById("t1-cohorts-hdr").textContent = `35-Year Rolling DCA Cohort Scorecard (${nAll.toLocaleString("en-US")} All Historical incl. Hyperinflation Cap vs. ${nPost} Post-1950 Careers)`;
+
+  const eras = m2.era_summary.filter((e) => !e.era.startsWith("All ") && !e.era.startsWith("Peacetime"));
+  const W = 560, H = 265, padL = 44, padR = 14, padT = 22, padB = 46;
+  const yMin = -1.8, yMax = 8.4;
+  const yPx = (v) => padT + (yMax - v) / (yMax - yMin) * (H - padT - padB);
+  const y0 = yPx(0);
+  const grpW = (W - padL - padR) / eras.length;
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let g = 0; g <= 8; g += 2) {
+    const yy = yPx(g);
+    svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL - 6}" y="${yy + 3}" text-anchor="end" font-size="10" fill="#475569">${g}%</text>`;
+  }
+  svg += `<line x1="${padL}" y1="${y0}" x2="${W - padR}" y2="${y0}" stroke="#334155" stroke-width="1.2"/>`;
+  const shortLbls = ["1870-1913", "1914-1949", "1950-1984", "1985-2020", "1950-2020"];
+  eras.forEach((e, i) => {
+    const cx = padL + grpW * (i + 0.5);
+    const bw = 14;
+    const vals = [
+      { v: e.r_global_60_40_net20_pct, c: "#1d4ed8", dx: -1.5 * bw - 2 },
+      { v: e.r_60_40_net20_geom_pct, c: "#0f766e", dx: -0.5 * bw - 1 },
+      { v: e.r_safe_geom_pct, c: "#d97706", dx: 0.5 * bw + 1 },
+      { v: e.g_payroll_geom_pct, c: "#b91c1c", dx: 1.5 * bw + 2 }
+    ];
+    vals.forEach((b) => {
+      const top = Math.min(y0, yPx(b.v));
+      const h = Math.abs(yPx(b.v) - y0);
+      svg += `<rect x="${cx + b.dx - bw / 2}" y="${top}" width="${bw}" height="${h}" fill="${b.c}" rx="1.5"/>`;
+    });
+    const sp = e.aaron_spread_net20_pp;
+    const topV = Math.max(e.r_global_60_40_net20_pct, e.r_60_40_net20_geom_pct, e.g_payroll_geom_pct);
+    svg += `<text x="${cx}" y="${yPx(topV) - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${sp >= 0 ? "#0f766e" : "#b91c1c"}">${fmtSigned(sp, 2, " pp")}</text>`;
+    svg += `<text x="${cx}" y="${H - 16}" text-anchor="middle" font-size="9.8" fill="#1e293b">${esc(shortLbls[i])}</text>`;
+  });
+  svg += "</svg>";
+  document.getElementById("chart-era").innerHTML = svg;
+
+  const ctry = m2.country_table.slice().sort((a, b) => b.aaron_spread_net20_pp - a.aaron_spread_net20_pp);
+  const W2 = 560, H2 = 285, pL2 = 44, pR2 = 44, pT2 = 10, pB2 = 26;
+  const xMin = -3.8, xMax = 5.6;
+  const xPx = (v) => pL2 + (v - xMin) / (xMax - xMin) * (W2 - pL2 - pR2);
+  const x0 = xPx(0);
+  const rowH = (H2 - pT2 - pB2) / ctry.length;
+  let svg2 = `<svg class="chart" viewBox="0 0 ${W2} ${H2}">`;
+  for (let gx = -3; gx <= 5; gx += 2) {
+    const xx = xPx(gx);
+    svg2 += `<line x1="${xx}" y1="${pT2}" x2="${xx}" y2="${H2 - pB2}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg2 += `<text x="${xx}" y="${H2 - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${gx > 0 ? "+" + gx : gx}</text>`;
+  }
+  svg2 += `<line x1="${x0}" y1="${pT2}" x2="${x0}" y2="${H2 - pB2}" stroke="#0f172a" stroke-width="1.2"/>`;
+  ctry.forEach((r, i) => {
+    const yy = pT2 + i * rowH + 2;
+    const v = r.aaron_spread_net20_pp;
+    const sv = r.aaron_spread_safe_pp;
+    const xStart = Math.min(x0, xPx(v));
+    const wBar = Math.abs(xPx(v) - x0);
+    const col = v >= 0 ? "#0f766e" : "#b91c1c";
+    svg2 += `<rect x="${xStart}" y="${yy}" width="${wBar}" height="${rowH - 4}" fill="${col}" rx="2"/>`;
+    svg2 += `<circle cx="${xPx(sv)}" cy="${yy + (rowH - 4) / 2}" r="3.1" fill="#d97706" stroke="#0f172a" stroke-width="0.6"><title>${esc(r.iso)} Safe Spread: ${fmtSigned(sv, 2, " pp")}</title></circle>`;
+    svg2 += `<text x="${pL2 - 5}" y="${yy + rowH * 0.6}" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">${esc(r.iso)}</text>`;
+    const tx = v >= 0 ? xPx(v) + 4 : x0 + 4;
+    svg2 += `<text x="${tx}" y="${yy + rowH * 0.6}" text-anchor="start" font-size="8.9" font-weight="700" fill="${v >= 0 ? "#0f172a" : "#b91c1c"}">${fmtSigned(v, 2, "")}</text>`;
+  });
+  svg2 += "</svg>";
+  document.getElementById("chart-country-spread").innerHTML = svg2;
+
+  makeSortableTable(document.getElementById("tbl-eras"), [
+    { key: "era", label: "Historical Regime" },
+    { key: "n_country_years", label: "Ctry-Yrs", num: true },
+    { key: "r_60_40_net20_geom_pct", label: "Dom 60/40", num: true, render: (r) => fmt(r.r_60_40_net20_geom_pct, 2, "%") },
+    { key: "r_global_60_40_net20_pct", label: "Glob 60/40", num: true, render: (r) => fmt(r.r_global_60_40_net20_pct, 2, "%") },
+    { key: "r_safe_geom_pct", label: "Safe Assets", num: true, render: (r) => fmt(r.r_safe_geom_pct, 2, "%") },
+    { key: "g_payroll_geom_pct", label: "PAYG g+n", num: true, render: (r) => fmt(r.g_payroll_geom_pct, 2, "%") },
+    { key: "aaron_spread_net20_pp", label: "60/40 Spread", num: true, render: (r) => `<span class="${r.aaron_spread_net20_pp >= 0 ? "neg" : "pos"}">${fmtSigned(r.aaron_spread_net20_pp, 2, " pp")}</span>` },
+    { key: "aaron_spread_safe_pp", label: "Safe Spread", num: true, render: (r) => `<span class="${r.aaron_spread_safe_pp >= 0 ? "neg" : "pos"}">${fmtSigned(r.aaron_spread_safe_pp, 2, " pp")}</span>` },
+    { key: "crra_gamma3_spread_pp", label: "CRRA g=3", num: true, render: (r) => fmtSigned(r.crra_gamma3_spread_pp, 2, " pp") }
+  ], m2.era_summary);
+
+  const rRows = [];
+  for (const [grpKey, grpLbl] of [["post_1950_modern_cohorts", `Post-1950 Modern (n=${nPost})`], ["all_historical_cohorts", `All 1870-2020 incl. Hyper Cap (n=${nAll.toLocaleString("en-US")})`]]) {
+    const g = m2.rolling_35yr_cohorts[grpKey];
+    for (const [pk, pl] of [["global_60_40_net20", "Global 60/40 (20 bp)"], ["funded_60_40_net20", "Dom. 60/40 Low-Fee (20 bp)"], ["funded_60_40_net120", "Dom. 60/40 High-Fee (120 bp)"], ["lifecycle_glide_net30", "Lifecycle Glide 20-yr (30 bp)"], ["bonds_100_net15", "100% Sovereign Bonds (15 bp)"]]) {
+      const s = g[pk];
+      rRows.push({ grp: grpLbl, portfolio: pl, win: s.win_rate_beats_payg_pct, med: s.median_ratio, p05: s.p05_tail_ratio, p95: s.p95_ratio, worst: `${s.worst_cohort} (${fmt(s.worst_ratio, 2, "x")})` });
+    }
+  }
+  makeSortableTable(document.getElementById("tbl-cohorts-jst"), [
+    { key: "grp", label: "Cohort Window" },
+    { key: "portfolio", label: "Funded Portfolio" },
+    { key: "win", label: "Beats PAYG %", num: true, render: (r) => fmt(r.win, 1, "%") },
+    { key: "med", label: "Median Wealth", num: true, render: (r) => fmt(r.med, 2, "x") },
+    { key: "p05", label: "5th Pct Tail", num: true, render: (r) => fmt(r.p05, 2, "x") },
+    { key: "p95", label: "95th Pct Upside", num: true, render: (r) => fmt(r.p95, 2, "x") },
+    { key: "worst", label: "Worst Historical Cohort" }
+  ], rRows);
+}
+
+function renderOECDScatter(d, mode) {
+  const cs = d.module03.cross_section;
+  const tests = d.module03.empirical_tests;
+  const cfg = {
+    stress: { x: "funded_assets_gdp", y: "mech_cofog_delta_2050_pp", xl: "Funded Pension Assets (% GDP, OECD FPS)", yl: "2050 Public COFOG S13 Fiscal Stress (+pp GDP)", t: tests.funded_assets_vs_2050_cofog_stress, col: "#1d4ed8" },
+    emp: { x: "funded_assets_gdp", y: "emp_rate_55_64_pct", xl: "Funded Pension Assets (% GDP, OECD FPS)", yl: "Employment Rate Ages 55-64 (%)", t: tests.funded_assets_vs_emp_55_64, col: "#0f766e" },
+    emp25: { x: "funded_assets_gdp", y: "emp_rate_25_54_pct", xl: "Funded Pension Assets (% GDP, OECD FPS)", yl: "Placebo: Prime-Age Employment 25-54 (%)", t: tests.funded_assets_vs_emp_25_54_specificity, col: "#475569" },
+    pov_cofog: { x: "cofog_oldage_gdp", y: "elderly_poverty_65plus_pct", xl: "General Gov. COFOG S13 Old-Age Outlays (% GDP)", yl: "Elderly Poverty Rate 65+ (%)", t: tests.elderly_poverty_biv_cofog, col: "#d97706" },
+    pov_assets: { x: "funded_assets_gdp", y: "elderly_poverty_65plus_pct", xl: "Funded Pension Assets (% GDP, OECD FPS)", yl: "Elderly Poverty Rate 65+ (%)", t: tests.elderly_poverty_biv_assets, col: "#6d28d9" }
+  }[mode];
+  const pts = cs.filter((r) => r[cfg.x] != null && r[cfg.y] != null);
+  if (!pts.length) { document.getElementById("chart-oecd-scatter").innerHTML = "<p>No paired observations.</p>"; return; }
+  const W = 560, H = 290, pL = 48, pR = 20, pT = 16, pB = 38;
+  const xs = pts.map((r) => r[cfg.x]), ys = pts.map((r) => r[cfg.y]);
+  const xMinRaw = Math.min(0, Math.min(...xs) * 0.95), xMaxRaw = Math.max(...xs) * 1.07;
+  const yMinRaw = Math.min(...ys) * 0.90, yMaxRaw = Math.max(...ys) * 1.08;
+  const xSpan = Math.max(1e-6, xMaxRaw - xMinRaw), ySpan = Math.max(1e-6, yMaxRaw - yMinRaw);
+  const xPx = (v) => pL + (v - xMinRaw) / xSpan * (W - pL - pR);
+  const yPx = (v) => pT + (yMaxRaw - v) / ySpan * (H - pT - pB);
+
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let num = 0, den = 0;
+  for (let i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+  const sl = den > 0 ? num / den : 0, ic = my - sl * mx;
+
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMinRaw + ySpan * i / 4;
+    const yy = yPx(yv);
+    svg += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${pL - 6}" y="${yy + 3}" text-anchor="end" font-size="9.5" fill="#475569">${yv.toFixed(0)}</text>`;
+  }
+  svg += `<line x1="${xPx(xMinRaw)}" y1="${yPx(ic + sl * xMinRaw)}" x2="${xPx(xMaxRaw)}" y2="${yPx(ic + sl * xMaxRaw)}" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+  const hi = new Set(["ESP", "DNK", "NLD", "SWE", "CHE", "ISL", "FRA", "ITA", "DEU"]);
+  pts.forEach((r) => {
+    const cx = xPx(r[cfg.x]), cy = yPx(r[cfg.y]);
+    const isEsp = r.iso3 === "ESP";
+    svg += `<circle cx="${cx}" cy="${cy}" r="${isEsp ? 5.5 : 4.2}" fill="${isEsp ? "#b91c1c" : cfg.col}" stroke="#0f172a" stroke-width="0.7" opacity="0.88"><title>${esc(r.country)}: X=${esc(r[cfg.x])}, Y=${esc(r[cfg.y])}</title></circle>`;
+    if (hi.has(r.iso3)) {
+      svg += `<text x="${cx + 6}" y="${cy + 3}" font-size="9" font-weight="${isEsp ? "800" : "600"}" fill="${isEsp ? "#b91c1c" : "#1e293b"}">${esc(r.iso3)}</text>`;
+    }
+  });
+  svg += `<text x="${(pL + W - pR) / 2}" y="${H - 8}" text-anchor="middle" font-size="10.2" fill="#334155">${esc(cfg.xl)}</text>`;
+  svg += `<text x="14" y="${(pT + H - pB) / 2}" text-anchor="middle" font-size="10.2" fill="#334155" transform="rotate(-90 14 ${(pT + H - pB) / 2})">${esc(cfg.yl)}</text>`;
+  svg += "</svg>";
+  document.getElementById("chart-oecd-scatter").innerHTML = svg;
+  document.getElementById("oecd-scatter-stat").innerHTML =
+    `<strong>n = ${cfg.t.n} economies</strong> &middot; Pearson r = <strong>${fmtSigned(cfg.t.pearson_r, 3, "")}</strong> (p = ${Number(cfg.t.pearson_p).toFixed(4)}) &middot; Spearman rho = <strong>${fmtSigned(cfg.t.spearman_rho, 3, "")}</strong> (p = ${Number(cfg.t.spearman_p).toFixed(4)}).`;
+}
+
+function renderTab2(d) {
+  const t = d.module03.empirical_tests;
+  const ep = t.elderly_poverty_ols_cofog_wa.coefs;
+  const cf = t.feldstein_savings_twfe_contrib_flow.coefs.funded_pension_contrib_gdp;
+  const fd = t.feldstein_savings_first_diff.coefs.d_funded_assets_gdp;
+  document.getElementById("t2-callout").innerHTML =
+    `<strong>COFOG S13 Hardened Tests:</strong> Funded assets substitute for public old-age budgets (r = ${fmtSigned(t.funded_assets_vs_cofog_public.pearson_r, 3, "")}, p = ${t.funded_assets_vs_cofog_public.pearson_p.toFixed(4)}), sharply cut 2050 public fiscal stress (<strong>r = ${fmtSigned(t.funded_assets_vs_2050_cofog_stress.pearson_r, 3, "")}, p = ${t.funded_assets_vs_2050_cofog_stress.pearson_p.toFixed(4)}</strong>), and associate specifically with 55&ndash;64 employment (r = ${fmtSigned(t.funded_assets_vs_emp_55_64.pearson_r, 3, "")}; 25&ndash;54 placebo p = ${t.funded_assets_vs_emp_25_54_specificity.pearson_p.toFixed(3)}) &mdash; while <strong>public COFOG outlays</strong> associate with lower 65+ poverty (working-age 18&ndash;64 ctrl Student-t p = ${ep.cofog_oldage_gdp.p_hc3_t.toFixed(4)} vs. assets p = ${ep.funded_assets_gdp.p_hc3_t.toFixed(3)}), and Feldstein savings effects vanish in contribution flows (p = ${cf.p_t_G1.toFixed(3)}) and first differences (p = ${fd.p_t_G1.toFixed(3)}).`;
+
+  renderOECDScatter(d, "stress");
+  document.getElementById("sel-scatter").addEventListener("change", (ev) => renderOECDScatter(d, ev.target.value));
+
+  const mig = d.module03.europop2023_migration_cliff.slice().sort((a, b) => b.olddep1_2050_bsl - a.olddep1_2050_bsl);
+  const W = 560, H = 290, pL = 88, pR = 40, pT = 12, pB = 28;
+  const xPx = (v) => pL + (v / 80.0) * (W - pL - pR);
+  const rowH = (H - pT - pB) / mig.length;
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let gx = 0; gx <= 80; gx += 20) {
+    const xx = xPx(gx);
+    svg += `<line x1="${xx}" y1="${pT}" x2="${xx}" y2="${H - pB}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${xx}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${gx}%</text>`;
+  }
+  mig.forEach((r, i) => {
+    const y0 = pT + i * rowH + 2;
+    const bh = (rowH - 6) / 3;
+    svg += `<rect x="${pL}" y="${y0}" width="${xPx(r.olddep1_2025) - pL}" height="${bh}" fill="#475569" rx="1"/>`;
+    svg += `<rect x="${pL}" y="${y0 + bh}" width="${xPx(r.olddep1_2050_hmigr) - pL}" height="${bh}" fill="#0f766e" rx="1"/>`;
+    svg += `<rect x="${pL}" y="${y0 + 2 * bh}" width="${xPx(r.olddep1_2050_bsl) - pL}" height="${bh}" fill="#d97706" rx="1"/>`;
+    const nx = xPx(r.olddep1_2050_nmigr);
+    svg += `<circle cx="${nx}" cy="${y0 + 1.5 * bh}" r="3.5" fill="#b91c1c"/>`;
+    svg += `<text x="${pL - 6}" y="${y0 + rowH * 0.55}" text-anchor="end" font-size="9.5" font-weight="${r.iso3 === "ESP" ? "800" : "600"}" fill="${r.iso3 === "ESP" ? "#b91c1c" : "#1e293b"}">${esc(r.country)}</text>`;
+    if (r.iso3 === "ESP" || r.iso3 === "ITA" || r.iso3 === "EU27") {
+      svg += `<text x="${nx + 5}" y="${y0 + rowH * 0.55}" font-size="8.8" font-weight="700" fill="#b91c1c">${fmt(r.olddep1_2050_nmigr, 1, "%")}</text>`;
+    }
+  });
+  svg += "</svg>";
+  document.getElementById("chart-migration").innerHTML = svg;
+
+  makeSortableTable(document.getElementById("tbl-scorecard"), [
+    { key: "country", label: "Country" },
+    { key: "funded_assets_gdp", label: "Funded Assets", num: true, render: (r) => fmt(r.funded_assets_gdp, 1, "%") },
+    { key: "cofog_oldage_gdp", label: "Public COFOG S13", num: true, render: (r) => fmt(r.cofog_oldage_gdp, 2, "%") },
+    { key: "esspros_total_pens_gdp", label: "ESSPROS Total", num: true, render: (r) => fmt(r.esspros_total_pens_gdp, 2, "%") },
+    { key: "elderly_poverty_65plus_pct", label: "Elderly Pov. 65+", num: true, render: (r) => fmt(r.elderly_poverty_65plus_pct, 1, "%") },
+    { key: "emp_rate_55_64_pct", label: "Emp. 55-64", num: true, render: (r) => fmt(r.emp_rate_55_64_pct, 1, "%") },
+    { key: "proj_olddep1_2050", label: "2050 Dep. BSL", num: true, render: (r) => fmt(r.proj_olddep1_2050, 1, "%") },
+    { key: "mech_cofog_delta_2050_pp", label: "2050 COFOG Stress", num: true, render: (r) => r.mech_cofog_delta_2050_pp == null ? "—" : `<span class="pos">${fmtSigned(r.mech_cofog_delta_2050_pp, 2, " pp")}</span>` }
+  ], d.module03.scorecard_16);
+}
+
+function renderTab3(d) {
+  const m4 = d.module04;
+  const coh = m4.cohort_actuarial_accounts;
+  const c00 = coh[coh.length - 1];
+  const hMax = m4.heterogeneity_1980_cohort.base_maxima_rdley2_2023;
+  const most = m4.spain_17ccaa_aging.most_aged_2041;
+  const least = m4.spain_17ccaa_aging.least_aged_2041;
+  const lv = m4.four_lever_balancing_2050;
+
+  document.getElementById("t3-callout").innerHTML =
+    `<strong>Exact LGSS Art. 209 &amp; Risk-Matched Bond Reality:</strong> Balanced PAYG real IRR declines monotonically to <strong>${fmtSigned(c00.irr_balanced_ret21_5_pct, 2, "%")}</strong> (-${fmt(c00.balanced_haircut_pct, 1, "%")} cut) for Cohort 2000, while RD-ley 2/2023 Base M&aacute;xima compression drops 1980 top-base IRR to <strong>${fmtSigned(hMax.irr_promised_ret21_5_pct, 2, "%")}</strong>. Yet risk-matched sovereign bonds (${fmt(m4.funded_counterfactual_r_bond_net15_pct, 2, "%")} net) deliver only <strong>${fmt(c00.bond_vs_balanced_ratio, 2, "x")}</strong> balanced PAYG vs. <strong>${fmt(c00.funded_vs_balanced_ratio, 2, "x")}</strong> for 60/40 equities/bonds.`;
+  document.getElementById("t3-ccaa-desc").textContent =
+    `Old-age dependency (65+/16-64, %) showing northwestern divergence (${most.ccaa} ${fmt(most.dep64_2041_pct, 1, "%")} vs. ${least.ccaa} ${fmt(least.dep64_2041_pct, 1, "%")}).`;
+  document.getElementById("t3-levers-hdr").textContent =
+    `Four-Lever 2050 Arithmetic & AIReF/EC Calibration Bridge (ESSPROS Base ${fmt(lv.spain_baseline_esspros_total_gdp, 2, "%")} | COFOG S13 Base ${fmt(lv.spain_baseline_cofog_oldage_gdp, 2, "%")})`;
+
+  const W = 560, H = 265, pL = 44, pR = 18, pT = 18, pB = 34;
+  const xPx = (yr) => pL + (yr - 1950) / 50.0 * (W - pL - pR);
+  const yPx = (v) => pT + (5.4 - v) / 4.8 * (H - pT - pB);
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let gy = 1; gy <= 5; gy++) {
+    const yy = yPx(gy);
+    svg += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${pL - 6}" y="${yy + 3}" text-anchor="end" font-size="9.5" fill="#475569">${gy}%</text>`;
+  }
+  const r60 = m4.funded_counterfactual_r_6040_pct, rBnd = m4.funded_counterfactual_r_bond_net15_pct;
+  svg += `<line x1="${pL}" y1="${yPx(r60)}" x2="${W - pR}" y2="${yPx(r60)}" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4,4"/>`;
+  svg += `<text x="${W - pR}" y="${yPx(r60) - 4}" text-anchor="end" font-size="9" font-weight="700" fill="#0f766e">JST 60/40 (${fmt(r60, 2, "%")})</text>`;
+  svg += `<line x1="${pL}" y1="${yPx(rBnd)}" x2="${W - pR}" y2="${yPx(rBnd)}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6,3"/>`;
+  svg += `<text x="${W - pR}" y="${yPx(rBnd) - 4}" text-anchor="end" font-size="9" font-weight="700" fill="#b45309">JST Bond (${fmt(rBnd, 2, "%")})</text>`;
+  [{ key: "irr_promised_ret21_5_pct", col: "#1d4ed8", dash: "" }, { key: "irr_promised_full_cc28_3_pct", col: "#6d28d9", dash: "5,3" }, { key: "irr_balanced_ret21_5_pct", col: "#b91c1c", dash: "" }].forEach((ln) => {
+    const pts = coh.map((r) => `${xPx(r.birth_cohort)},${yPx(r[ln.key])}`).join(" ");
+    svg += `<polyline fill="none" stroke="${ln.col}" stroke-width="2.3" stroke-dasharray="${ln.dash}" points="${pts}"/>`;
+    coh.forEach((r) => { svg += `<circle cx="${xPx(r.birth_cohort)}" cy="${yPx(r[ln.key])}" r="4" fill="${ln.col}"/>`; });
+  });
+  coh.forEach((r) => { svg += `<text x="${xPx(r.birth_cohort)}" y="${H - 10}" text-anchor="middle" font-size="9.5" fill="#334155">${r.birth_cohort}</text>`; });
+  svg += "</svg>";
+  document.getElementById("chart-spain-irr").innerHTML = svg;
+
+  const ccaa = m4.spain_17ccaa_aging.ccaa_17_table.slice();
+  const Wc = 560, Hc = 340, pLc = 132, pRc = 46, pTc = 10, pBc = 24;
+  const xC = (v) => pLc + (v - 20) / 55.0 * (Wc - pLc - pRc);
+  const rHc = (Hc - pTc - pBc) / ccaa.length;
+  let svgc = `<svg class="chart" viewBox="0 0 ${Wc} ${Hc}">`;
+  for (let gx = 20; gx <= 70; gx += 10) {
+    const xx = xC(gx);
+    svgc += `<line x1="${xx}" y1="${pTc}" x2="${xx}" y2="${Hc - pBc}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svgc += `<text x="${xx}" y="${Hc - 6}" text-anchor="middle" font-size="9.5" fill="#475569">${gx}%</text>`;
+  }
+  ccaa.forEach((r, i) => {
+    const yy = pTc + (i + 0.5) * rHc;
+    svgc += `<line x1="${xC(r.dep64_2026_pct)}" y1="${yy}" x2="${xC(r.dep64_2041_pct)}" y2="${yy}" stroke="#cbd5e1" stroke-width="2.6"/>`;
+    svgc += `<circle cx="${xC(r.dep64_2026_pct)}" cy="${yy}" r="3.6" fill="#1d4ed8"/>`;
+    svgc += `<circle cx="${xC(r.dep64_2041_pct)}" cy="${yy}" r="4.2" fill="#b91c1c"/>`;
+    svgc += `<text x="${pLc - 6}" y="${yy + 3}" text-anchor="end" font-size="9.2" fill="#1e293b">${esc(r.ccaa)}</text>`;
+    svgc += `<text x="${xC(r.dep64_2041_pct) + 6}" y="${yy + 3}" font-size="8.8" font-weight="600" fill="#0f172a">${fmt(r.dep64_2041_pct, 1, "%")}</text>`;
+  });
+  svgc += "</svg>";
+  document.getElementById("chart-ccaa").innerHTML = svgc;
+
+  const lvRows = [lv.ine_2026_2050_baseline, lv.europop_2025_2050_high_mig, lv.europop_2025_2050_baseline, lv.europop_2025_2050_no_mig];
+  makeSortableTable(document.getElementById("tbl-levers"), [
+    { key: "scenario", label: "Demographic Scenario" },
+    { key: "dep_2050_pct", label: "2050 Dep %", num: true, render: (r) => fmt(r.dep_2050_pct, 1, "%") },
+    { key: "unchanged_esspros_2050_gdp", label: "ESSPROS Mech.", num: true, render: (r) => fmt(r.unchanged_esspros_2050_gdp, 2, "%") },
+    { key: "unchanged_cofog_2050_gdp", label: "COFOG S13 Mech.", num: true, render: (r) => fmt(r.unchanged_cofog_2050_gdp, 2, "%") },
+    { key: "airef_ec_calibrated_2050_gdp", label: "AIReF/EC Cal. (0.8x)", num: true, render: (r) => `<strong>${fmt(r.airef_ec_calibrated_2050_gdp, 2, "%")}</strong>` },
+    { key: "lever2_benefit_cut_pct", label: "Benefit Cut Alone", num: true, render: (r) => `-${fmt(r.lever2_benefit_cut_pct, 1, "%")}` },
+    { key: "lever3_implied_retire_age", label: "Retire Age Alone", num: true, render: (r) => `${fmt(r.lever3_implied_retire_age, 1, " yrs")}` }
+  ], lvRows);
+
+  makeSortableTable(document.getElementById("tbl-spain-cohorts"), [
+    { key: "birth_cohort", label: "Cohort", num: true },
+    { key: "life_exp_at_ret_yrs", label: "LE at 65", num: true, render: (r) => fmt(r.life_exp_at_ret_yrs, 2, " y") },
+    { key: "promised_pension_2024eur", label: "Promised (EUR)", num: true, render: (r) => fmtInt(r.promised_pension_2024eur) },
+    { key: "balanced_pension_2024eur", label: "Balanced PAYG", num: true, render: (r) => fmtInt(r.balanced_pension_2024eur) },
+    { key: "balanced_haircut_pct", label: "Bal. Cut %", num: true, render: (r) => `<span class="pos">-${fmt(r.balanced_haircut_pct, 1, "%")}</span>` },
+    { key: "funded_60_40_pension_2024eur", label: "Funded 60/40", num: true, render: (r) => fmtInt(r.funded_60_40_pension_2024eur) },
+    { key: "funded_bond_pension_2024eur", label: "Funded Bonds", num: true, render: (r) => fmtInt(r.funded_bond_pension_2024eur) },
+    { key: "irr_promised_ret21_5_pct", label: "IRR Prom 21.5%", num: true, render: (r) => fmtSigned(r.irr_promised_ret21_5_pct, 2, "%") },
+    { key: "irr_balanced_ret21_5_pct", label: "IRR Bal 21.5%", num: true, render: (r) => fmtSigned(r.irr_balanced_ret21_5_pct, 2, "%") }
+  ], coh);
+
+  const hetMap = [
+    ["baseline_avg_age65", "1980 Mean Earner (Age 65, 38-yr Career)"],
+    ["male_age65", "1980 Male LE65 (Unisex Annuity Transfer)"],
+    ["female_age65", "1980 Female LE65 (Unisex Annuity Transfer)"],
+    ["career_40yr_age67", "1980 Extended Career (Age 67, 40-yr Career)"],
+    ["base_maxima_rdley2_2023", "1980 Top Earner (Base Maxima / Pension Maxima RD-ley 2/2023)"]
+  ];
+  const hetRows = hetMap.map(([k, lbl]) => ({ profile: lbl, ...m4.heterogeneity_1980_cohort[k] }));
+  makeSortableTable(document.getElementById("tbl-spain-het"), [
+    { key: "profile", label: "1980 Cohort Worker Profile" },
+    { key: "life_exp_at_ret_yrs", label: "LE at Ret.", num: true, render: (r) => fmt(r.life_exp_at_ret_yrs, 2, " y") },
+    { key: "irr_promised_ret21_5_pct", label: "IRR Prom 21.5%", num: true, render: (r) => fmtSigned(r.irr_promised_ret21_5_pct, 2, "%") },
+    { key: "irr_balanced_ret21_5_pct", label: "IRR Bal 21.5%", num: true, render: (r) => fmtSigned(r.irr_balanced_ret21_5_pct, 2, "%") },
+    { key: "funded_vs_balanced_ratio", label: "60/40 vs Bal.", num: true, render: (r) => fmt(r.funded_vs_balanced_ratio, 2, "x") },
+    { key: "bond_vs_balanced_ratio", label: "Bond vs Bal.", num: true, render: (r) => fmt(r.bond_vs_balanced_ratio, 2, "x") }
+  ], hetRows);
+
+  makeSortableTable(document.getElementById("tbl-ccaa"), [
+    { key: "ccaa", label: "Autonomous Community" },
+    { key: "dep64_2026_pct", label: "2026 Dep %", num: true, render: (r) => fmt(r.dep64_2026_pct, 1, "%") },
+    { key: "dep64_2041_pct", label: "2041 Dep %", num: true, render: (r) => `<strong>${fmt(r.dep64_2041_pct, 1, "%")}</strong>` },
+    { key: "delta_dep64_2026_41_pp", label: "Change (pp)", num: true, render: (r) => fmtSigned(r.delta_dep64_2026_41_pp, 1, " pp") },
+    { key: "workers_per_senior_2041", label: "2041 Workers/Senior", num: true, render: (r) => fmt(r.workers_per_senior_2041, 2, "") },
+    { key: "aging_index_latest_pct", label: "Aging Index %", num: true, render: (r) => fmt(r.aging_index_latest_pct, 1, "%") },
+    { key: "mean_wage_eur", label: "Mean Wage (EUR)", num: true, render: (r) => fmtInt(r.mean_wage_eur) }
+  ], ccaa);
+}
+
+function renderTab4(d) {
+  const rh = d.module03.reform_highlights;
+  document.getElementById("t4-callout").innerHTML =
+    `<strong>Reform Governance Lessons:</strong> Sweden scaled total funded assets from <strong>${fmt(rh.sweden.assets_1995_gdp, 1, "%")}</strong> (${rh.sweden.year_start}) to <strong>${fmt(rh.sweden.assets_2024_gdp, 1, "%")}</strong> of GDP (${rh.sweden.year_end}) via NDC + PPM + quasi-mandatory occupational schemes. Chile built AFP assets to <strong>${fmt(rh.chile.assets_peak_gdp, 1, "%")}</strong> (${rh.chile.peak_year}) before political COVID-19 raids erased <strong>${fmtSigned(rh.chile.post_covid_drawdown_pp, 1, " pp")}</strong> of GDP.`;
+  document.getElementById("t4-arch-hdr").textContent =
+    `Three-Architecture Cross-National Group Medians (n = ${d.module03.n_oecd_with_funded_assets} OECD Countries with Funded Assets; Explicit EU/COFOG Overlap n)`;
+
+  const traj = d.module03.reform_trajectories;
+  const styles = [
+    ["NLD", "Netherlands", "#0f766e", ""], ["CHE", "Switzerland", "#1d4ed8", ""], ["SWE", "Sweden (NDC+PPM+Occ.)", "#6d28d9", ""], ["CHL", "Chile (AFP+PGU)", "#d97706", ""],
+    ["ESP", "Spain (PAYG)", "#b91c1c", "6,3"], ["FRA", "France", "#64748b", "3,3"], ["ITA", "Italy", "#475569", "4,2"], ["DEU", "Germany", "#94a3b8", "2,3"]
+  ];
+  const W = 1040, H = 310, pL = 50, pR = 88, pT = 16, pB = 34;
+  const xPx = (yr) => pL + (yr - 1995) / 29.0 * (W - pL - pR);
+  const yPx = (v) => pT + (215 - v) / 215.0 * (H - pT - pB);
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (let gy = 0; gy <= 200; gy += 50) {
+    const yy = yPx(gy);
+    svg += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${pL - 6}" y="${yy + 3}" text-anchor="end" font-size="10" fill="#475569">${gy}%</text>`;
+  }
+  [1995, 2000, 2005, 2010, 2015, 2020, 2024].forEach((gx) => {
+    svg += `<text x="${xPx(gx)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#475569">${gx}</text>`;
+  });
+  const yNudge = { FRA: -10, ITA: -2, ESP: 8, DEU: 16 };
+  styles.forEach(([iso, lbl, col, dash]) => {
+    const arr = traj[iso] || [];
+    if (!arr.length) return;
+    const pts = arr.map((r) => `${xPx(r.year)},${yPx(r.assets_gdp)}`).join(" ");
+    svg += `<polyline fill="none" stroke="${col}" stroke-width="${iso === "ESP" || iso === "SWE" ? 2.6 : 2.1}" stroke-dasharray="${dash}" points="${pts}"/>`;
+    const last = arr[arr.length - 1];
+    svg += `<text x="${xPx(last.year) + 6}" y="${yPx(last.assets_gdp) + (yNudge[iso] || 3)}" font-size="10" font-weight="700" fill="${col}">${esc(iso)} ${fmt(last.assets_gdp, 1, "%")}</text>`;
+  });
+  svg += "</svg>";
+  document.getElementById("chart-reforms").innerHTML = svg;
+  document.getElementById("reforms-legend").innerHTML = styles.map(([, lbl, col]) => `<span><span class="leg-dot" style="background:${col}"></span>${esc(lbl)}</span>`).join("");
+
+  makeSortableTable(document.getElementById("tbl-arch"), [
+    { key: "architecture", label: "Architecture Tier" },
+    { key: "n_oecd_assets", label: "n (OECD)", num: true },
+    { key: "n_eu_cofog", label: "n (COFOG)", num: true },
+    { key: "median_funded_assets_gdp", label: "Med. Assets", num: true, render: (r) => fmt(r.median_funded_assets_gdp, 1, "%") },
+    { key: "median_cofog_oldage_gdp", label: "Med. COFOG S13", num: true, render: (r) => fmt(r.median_cofog_oldage_gdp, 2, "%") },
+    { key: "median_mech_cofog_delta_2050_pp", label: "Med. 2050 Stress", num: true, render: (r) => fmtSigned(r.median_mech_cofog_delta_2050_pp, 2, " pp") },
+    { key: "median_elderly_pov_pct", label: "Med. Elderly Pov.", num: true, render: (r) => fmt(r.median_elderly_pov_pct, 1, "%") },
+    { key: "median_emp_55_64_pct", label: "Med. Emp. 55-64", num: true, render: (r) => fmt(r.median_emp_55_64_pct, 1, "%") }
+  ], d.module03.architecture_comparison);
+}
+
+function renderSimulator(d) {
+  const m5 = d.module05;
+  const presetsEl = document.getElementById("sim-presets");
+  const scKeys = Object.keys(m5.scenarios);
+  const sDep = document.getElementById("s-dep"), sGw = document.getElementById("s-gw"), sRsp = document.getElementById("s-rsp"),
+        sFee = document.getElementById("s-fee"), sAge = document.getElementById("s-age"), sCrash = document.getElementById("s-crash"), sRg = document.getElementById("s-rg");
+
+  function drawLineMulti(containerId, pathsBySys, field, allowNegative, yMaxFloor, unit) {
+    const W = 540, H = 250, pL = 46, pR = 16, pT = 14, pB = 30;
+    const order = [
+      ["pure_payg_status_quo", "#b91c1c", ""],
+      ["swedish_ndc_auto", "#6d28d9", "6,3"],
+      ["mixed_50_50_pillar", "#0f766e", ""],
+      ["full_funded_cap", "#d97706", "5,4"]
+    ];
+    const allVals = [];
+    order.forEach(([sk]) => pathsBySys[sk].forEach((r) => allVals.push(r[field])));
+    const rawMin = Math.min(...allVals), rawMax = Math.max(...allVals);
+    const yMin = allowNegative ? Math.min(0, Math.floor(rawMin - 1)) : Math.min(35, Math.floor(rawMin - 5));
+    const yMax = Math.max(yMaxFloor, Math.ceil(rawMax * 1.07));
+    const xPx = (yr) => pL + (yr - 2026) / 44.0 * (W - pL - pR);
+    const yPx = (v) => pT + (yMax - v) / Math.max(1e-6, yMax - yMin) * (H - pT - pB);
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+    for (let i = 0; i <= 4; i++) {
+      const yv = yMin + (yMax - yMin) * i / 4;
+      const yy = yPx(yv);
+      svg += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+      svg += `<text x="${pL - 6}" y="${yy + 3}" text-anchor="end" font-size="9.5" fill="#475569">${yv.toFixed(0)}${unit}</text>`;
+    }
+    if (yMin < 0 && yMax > 0) {
+      svg += `<line x1="${pL}" y1="${yPx(0)}" x2="${W - pR}" y2="${yPx(0)}" stroke="#334155" stroke-width="1.1"/>`;
+    }
+    for (let yr = 2030; yr <= 2070; yr += 10) {
+      svg += `<text x="${xPx(yr)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${yr}</text>`;
+    }
+    order.forEach(([sk, col, dash]) => {
+      const pts = pathsBySys[sk].map((r) => `${xPx(r.year)},${yPx(r[field])}`).join(" ");
+      svg += `<polyline fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="${dash}" points="${pts}"/>`;
+    });
+    svg += "</svg>";
+    document.getElementById(containerId).innerHTML = svg;
+  }
+
+  function updateSim() {
+    const params = {
+      dep_2050_target_pct: Number(sDep.value),
+      real_wage_g_pct: Number(sGw.value),
+      r_spread_vs_jst_pp: Number(sRsp.value),
+      annual_fee_pct: Number(sFee.value),
+      retire_age: Number(sAge.value),
+      crash_shock_pct: Number(sCrash.value),
+      r_debt_minus_g_pct: Number(sRg.value)
+    };
+    document.getElementById("v-dep").textContent = params.dep_2050_target_pct.toFixed(1) + "%";
+    document.getElementById("v-gw").textContent = params.real_wage_g_pct.toFixed(2) + "%";
+    document.getElementById("v-rsp").textContent = fmtSigned(params.r_spread_vs_jst_pp, 2, " pp");
+    document.getElementById("v-fee").textContent = params.annual_fee_pct.toFixed(2) + "%";
+    document.getElementById("v-age").textContent = params.retire_age.toFixed(1) + " yrs";
+    document.getElementById("v-crash").textContent = params.crash_shock_pct.toFixed(0) + "%";
+    document.getElementById("v-rg").textContent = fmtSigned(params.r_debt_minus_g_pct, 1, "%");
+
+    const pathsBySys = {}, rows = [];
+    for (const sk of Object.keys(SIM_SYSTEMS)) {
+      const p = simulatePensionSystem(sk, params, m5.anchors, 44);
+      pathsBySys[sk] = p;
+      const r50 = p.find((x) => x.year === 2050);
+      const r70 = p[p.length - 1];
+      rows.push({
+        system: SIM_SYSTEMS[sk].label,
+        exp50: r50.pub_exp_gdp,
+        def50: r50.pub_deficit_gdp,
+        cum70: r70.cum_deficit_gdp,
+        debt70: r70.debt_stock_gdp,
+        repl50: r50.total_repl_pct,
+        repl70: r70.total_repl_pct,
+        assets70: r70.funded_assets_gdp
+      });
+    }
+    drawLineMulti("chart-sim-def", pathsBySys, "pub_deficit_gdp", true, 14, "%");
+    drawLineMulti("chart-sim-repl", pathsBySys, "total_repl_pct", false, 105, "%");
+
+    makeSortableTable(document.getElementById("tbl-sim-live"), [
+      { key: "system", label: "Pension Architecture" },
+      { key: "exp50", label: "2050 Spend", num: true, render: (r) => fmt(r.exp50, 2, "%") },
+      { key: "def50", label: "2050 Deficit", num: true, render: (r) => fmtSigned(r.def50, 2, "%") },
+      { key: "cum70", label: "Primary Cum. Def.", num: true, render: (r) => fmtSigned(r.cum70, 1, "%") },
+      { key: "debt70", label: "2070 Debt @ r-g", num: true, render: (r) => `<strong>${fmtSigned(r.debt70, 1, "%")}</strong>` },
+      { key: "repl50", label: "2050 Repl.", num: true, render: (r) => fmt(r.repl50, 1, "%") },
+      { key: "repl70", label: "2070 Repl.", num: true, render: (r) => fmt(r.repl70, 1, "%") },
+      { key: "assets70", label: "2070 Assets", num: true, render: (r) => fmt(r.assets70, 1, "%") }
+    ], rows);
+  }
+
+  presetsEl.innerHTML = scKeys.map((k, idx) =>
+    `<button class="preset-btn ${idx === 0 ? "active" : ""}" data-sc="${esc(k)}">${esc(m5.scenarios[k].meta.label)}</button>`
+  ).join("");
+  presetsEl.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      presetsEl.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const meta = m5.scenarios[btn.getAttribute("data-sc")].meta;
+      sDep.value = meta.dep_2050_target_pct;
+      sGw.value = meta.real_wage_g_pct;
+      sRsp.value = meta.r_spread_vs_jst_pp;
+      sFee.value = meta.annual_fee_pct;
+      sAge.value = meta.retire_age;
+      sCrash.value = meta.crash_shock_pct;
+      sRg.value = meta.r_debt_minus_g_pct;
+      updateSim();
+    });
+  });
+  [sDep, sGw, sRsp, sFee, sAge, sCrash, sRg].forEach((el) => el.addEventListener("input", () => {
+    presetsEl.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+    updateSim();
+  }));
+  updateSim();
+
+  const dm = m5.debt_interest_matrix_ine_base;
+  const dmRows = [
+    ["r_minus_g_0.0pct", "r_debt - g = 0.0% (Primary Sum)"],
+    ["r_minus_g_1.0pct", "r_debt - g = +1.0%"],
+    ["r_minus_g_2.0pct", "r_debt - g = +2.0%"]
+  ].map(([k, lbl]) => ({
+    rg: lbl,
+    payg_d: dm[k].pure_payg_status_quo.debt_2070_gdp, payg_pv: dm[k].pure_payg_status_quo.pv_infinite_2026_gdp,
+    ndc_d: dm[k].swedish_ndc_auto.debt_2070_gdp, ndc_pv: dm[k].swedish_ndc_auto.pv_infinite_2026_gdp,
+    mix_d: dm[k].mixed_50_50_pillar.debt_2070_gdp, mix_pv: dm[k].mixed_50_50_pillar.pv_infinite_2026_gdp,
+    ful_d: dm[k].full_funded_cap.debt_2070_gdp, ful_pv: dm[k].full_funded_cap.pv_infinite_2026_gdp
+  }));
+  makeSortableTable(document.getElementById("tbl-debt-matrix"), [
+    { key: "rg", label: "Interest-Growth Differential" },
+    { key: "payg_d", label: "PAYG 2070 Debt", num: true, render: (r) => fmt(r.payg_d, 1, "%") },
+    { key: "payg_pv", label: "PAYG PV_inf", num: true, render: (r) => fmt(r.payg_pv, 1, "%") },
+    { key: "ndc_d", label: "NDC 2070 Debt", num: true, render: (r) => fmt(r.ndc_d, 1, "%") },
+    { key: "ndc_pv", label: "NDC PV_inf", num: true, render: (r) => fmt(r.ndc_pv, 1, "%") },
+    { key: "mix_d", label: "50/50 2070 Debt", num: true, render: (r) => fmt(r.mix_d, 1, "%") },
+    { key: "mix_pv", label: "50/50 PV_inf", num: true, render: (r) => fmt(r.mix_pv, 1, "%") },
+    { key: "ful_d", label: "Full 2070 Debt", num: true, render: (r) => fmt(r.ful_d, 1, "%") },
+    { key: "ful_pv", label: "Full PV_inf", num: true, render: (r) => fmt(r.ful_pv, 1, "%") }
+  ], dmRows);
+}
+
+function renderTab6(d) {
+  const k = d.kpis;
+  const rh = d.module03.reform_highlights;
+  const boom = d.module02.era_summary.find((e) => e.era.includes("Post-War Boom"));
+  const lvNm = d.module04.four_lever_balancing_2050.europop_2025_2050_no_mig;
+  const c00 = d.module04.cohort_actuarial_accounts[d.module04.cohort_actuarial_accounts.length - 1];
+  document.getElementById("synth-verdict").innerHTML = `
+    <ul style="font-size:0.85rem;padding-left:18px;margin-top:4px">
+      <li><strong>Scale 1 (JST 150-Yr):</strong> Historical regime reversal from ${fmtSigned(boom.aaron_spread_net20_pp, 2, " pp")} (1950&ndash;1984) to <strong>${fmtSigned(k.aging_aaron_spread_pp, 2, " pp")}</strong> (1985&ndash;2020). Global 60/40 lifts post-1950 win rate to ${fmt(k.post50_global_win_rate_pct, 1, "%")} (5th-pct ${fmt(k.post50_global_p05_ratio, 2, "x")}), yet safe bills+bonds trail PAYG (${fmtSigned(k.modern_safe_spread_pp, 2, " pp")}) and 100 bp fees confiscate ${fmt(k.fee_drag_100bp_pct, 1, "%")} of wealth.</li>
+      <li><strong>Scale 2 (OECD-37 / COFOG S13):</strong> Funded assets sharply cut 2050 public COFOG stress (r = ${fmtSigned(k.cofog_stress_r, 3, "")}, p = ${Number(k.cofog_stress_p).toFixed(4)}), while General Gov old-age outlays—not funded assets alone—associate with lower 65+ poverty (Student-t p = ${Number(k.elderly_pov_cofog_p_t).toFixed(4)} vs. ${Number(k.elderly_pov_assets_p_t).toFixed(3)}).</li>
+      <li><strong>Scale 3 (Spain INE):</strong> AIReF/EC-calibrated 2050 spending reaches ${fmt(k.spain_ine_airef_2050_gdp, 1, "%")} GDP (mechanical ESSPROS ${fmt(k.spain_ine_esspros_2050_gdp, 1, "%")}&ndash;${fmt(lvNm.unchanged_esspros_2050_gdp, 1, "%")}). Balanced PAYG cuts Cohort 2000 pensions by -${fmt(c00.balanced_haircut_pct, 1, "%")}, while risk-matched bonds yield ${fmt(c00.bond_vs_balanced_ratio, 2, "x")} balanced PAYG.</li>
+      <li><strong>Scale 4 (Debt-Interest Frontier):</strong> At r_debt - g = +1%, overnight Full Funded front-loads 2070 debt to ${fmt(k.full_debt_2070_rg1, 1, "%")} GDP (above Pure PAYG ${fmt(k.payg_debt_2070_rg1, 1, "%")}), while <strong>Swedish NDC (${fmt(k.ndc_debt_2070_rg1, 1, "%")})</strong> and <strong>50/50 Multi-Pillar (${fmt(k.mixed_debt_2070_rg1, 1, "%")})</strong> outperform both extremes across finite and infinite horizons.</li>
+    </ul>`;
+  document.getElementById("synth-caveats").innerHTML = `
+    <ul style="font-size:0.85rem;padding-left:18px;margin-top:4px">
+      <li><strong>Equity Risk Premium vs. Safe Assets:</strong> The funded advantage relies on bearing equity risk; safe bills+bonds do not beat PAYG g+n, and political withdrawals can raid funded pots (Chile ${fmtSigned(rh.chile.post_covid_drawdown_pp, 1, " pp")} GDP).</li>
+      <li><strong>EU-SILC Measurement Caveat:</strong> Income-based 65+ poverty excludes lump-sum Pillar 2 drawdowns (important in Switzerland) and imputed housing rent.</li>
+      <li><strong>Feldstein Savings Falsification:</strong> Positive stock 2WFE vanishes in contribution flows and first differences—reported openly as inconclusive.</li>
+      <li><strong>Research &amp; Educational Scope Only:</strong> Not financial, investment, tax, or retirement planning advice.</li>
+    </ul>`;
+  const srcRows = Object.entries(d.meta.sources || {}).map(([key, val]) => ({
+    dataset: key,
+    source: val.source || JSON.stringify(val)
+  }));
+  makeSortableTable(document.getElementById("tbl-sources"), [
+    { key: "dataset", label: "Dataset Module" },
+    { key: "source", label: "Official Public Provenance & Series Codes" }
+  ], srcRows);
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+  });
+});
+
+fetch("data.json")
+  .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then((d) => {
+    DATA = d;
+    renderKPIs(d);
+    renderTab1(d);
+    renderTab2(d);
+    renderTab3(d);
+    renderTab4(d);
+    renderSimulator(d);
+    renderTab6(d);
+  })
+  .catch((err) => {
+    document.getElementById("kpi-strip").innerHTML = `<div class="kpi"><div class="val">Data load error</div><div class="note">${esc(err.message)}</div></div>`;
+  });
+</script>
+</body>
+</html>

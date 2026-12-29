@@ -1,0 +1,321 @@
+ccaa,year,dep64_proj_pct
+Andalucía,2026,29.626578
+Andalucía,2027,30.363622
+Andalucía,2028,31.148752
+Andalucía,2029,32.068592
+Andalucía,2030,33.173325
+Andalucía,2031,34.193862
+Andalucía,2032,35.2281
+Andalucía,2033,36.369424
+Andalucía,2034,37.477893
+Andalucía,2035,38.610113
+Andalucía,2036,39.765071
+Andalucía,2037,40.957234
+Andalucía,2038,42.198057
+Andalucía,2039,43.451745
+Andalucía,2040,44.788082
+Andalucía,2041,46.157191
+Aragón,2026,35.799726
+Aragón,2027,36.261631
+Aragón,2028,36.761557
+Aragón,2029,37.330796
+Aragón,2030,38.004806
+Aragón,2031,38.593515
+Aragón,2032,39.243788
+Aragón,2033,39.956015
+Aragón,2034,40.671414
+Aragón,2035,41.417959
+Aragón,2036,42.273224
+Aragón,2037,43.168543
+Aragón,2038,44.146713
+Aragón,2039,45.093319
+Aragón,2040,46.119874
+Aragón,2041,47.208751
+Asturias,2026,47.235753
+Asturias,2027,48.138318
+Asturias,2028,49.046906
+Asturias,2029,49.938041
+Asturias,2030,51.016866
+Asturias,2031,51.995963
+Asturias,2032,52.979379
+Asturias,2033,54.084651
+Asturias,2034,55.102665
+Asturias,2035,56.25059
+Asturias,2036,57.465561
+Asturias,2037,58.891343
+Asturias,2038,60.427261
+Asturias,2039,61.924161
+Asturias,2040,63.649353
+Asturias,2041,65.446229
+Canarias,2026,26.878646
+Canarias,2027,27.668697
+Canarias,2028,28.561393
+Canarias,2029,29.500492
+Canarias,2030,30.595562
+Canarias,2031,31.667362
+Canarias,2032,32.745962
+Canarias,2033,33.862866
+Canarias,2034,34.966817
+Canarias,2035,36.174331
+Canarias,2036,37.461545
+Canarias,2037,38.817589
+Canarias,2038,40.206511
+Canarias,2039,41.598476
+Canarias,2040,42.963942
+Canarias,2041,44.267101
+Cantabria,2026,39.688529
+Cantabria,2027,40.526783
+Cantabria,2028,41.370692
+Cantabria,2029,42.307508
+Cantabria,2030,43.233512
+Cantabria,2031,44.262384
+Cantabria,2032,45.380897
+Cantabria,2033,46.533871
+Cantabria,2034,47.670433
+Cantabria,2035,48.901898
+Cantabria,2036,50.290185
+Cantabria,2037,51.628342
+Cantabria,2038,53.137841
+Cantabria,2039,54.673522
+Cantabria,2040,56.300267
+Cantabria,2041,58.071652
+Castilla y León,2026,45.426489
+Castilla y León,2027,46.334998
+Castilla y León,2028,47.306498
+Castilla y León,2029,48.342957
+Castilla y León,2030,49.544967
+Castilla y León,2031,50.67563
+Castilla y León,2032,51.77771
+Castilla y León,2033,52.960186
+Castilla y León,2034,54.171107
+Castilla y León,2035,55.448635
+Castilla y León,2036,56.690699
+Castilla y León,2037,58.018577
+Castilla y León,2038,59.345013
+Castilla y León,2039,60.692949
+Castilla y León,2040,62.140729
+Castilla y León,2041,63.56226
+Castilla-La Mancha,2026,31.373291
+Castilla-La Mancha,2027,32.066432
+Castilla-La Mancha,2028,32.748325
+Castilla-La Mancha,2029,33.543447
+Castilla-La Mancha,2030,34.509301
+Castilla-La Mancha,2031,35.393595
+Castilla-La Mancha,2032,36.278012
+Castilla-La Mancha,2033,37.244595
+Castilla-La Mancha,2034,38.253393
+Castilla-La Mancha,2035,39.283427
+Castilla-La Mancha,2036,40.348639
+Castilla-La Mancha,2037,41.400476
+Castilla-La Mancha,2038,42.498829
+Castilla-La Mancha,2039,43.632654
+Castilla-La Mancha,2040,44.835073
+Castilla-La Mancha,2041,46.044598
+Cataluña,2026,30.218455
+Cataluña,2027,30.368066
+Cataluña,2028,30.577085
+Cataluña,2029,30.842153
+Cataluña,2030,31.274938
+Cataluña,2031,31.688072
+Cataluña,2032,32.144857
+Cataluña,2033,32.672189
+Cataluña,2034,33.205165
+Cataluña,2035,33.793025
+Cataluña,2036,34.465452
+Cataluña,2037,35.194303
+Cataluña,2038,35.985657
+Cataluña,2039,36.812488
+Cataluña,2040,37.731249
+Cataluña,2041,38.669184
+Ceuta,2026,20.870413
+Ceuta,2027,21.367644
+Ceuta,2028,22.050946
+Ceuta,2029,22.624548
+Ceuta,2030,23.504376
+Ceuta,2031,24.036856
+Ceuta,2032,24.690152
+Ceuta,2033,25.368053
+Ceuta,2034,25.941696
+Ceuta,2035,26.612411
+Ceuta,2036,27.374144
+Ceuta,2037,28.131125
+Ceuta,2038,29.012276
+Ceuta,2039,29.7983
+Ceuta,2040,30.668476
+Ceuta,2041,31.695873
+Comunidad de Madrid,2026,28.75446
+Comunidad de Madrid,2027,28.969225
+Comunidad de Madrid,2028,29.259052
+Comunidad de Madrid,2029,29.628704
+Comunidad de Madrid,2030,30.117684
+Comunidad de Madrid,2031,30.608796
+Comunidad de Madrid,2032,31.126505
+Comunidad de Madrid,2033,31.727393
+Comunidad de Madrid,2034,32.369439
+Comunidad de Madrid,2035,33.071148
+Comunidad de Madrid,2036,33.827104
+Comunidad de Madrid,2037,34.67761
+Comunidad de Madrid,2038,35.569859
+Comunidad de Madrid,2039,36.495647
+Comunidad de Madrid,2040,37.514121
+Comunidad de Madrid,2041,38.530384
+Comunitat Valenciana,2026,31.492112
+Comunitat Valenciana,2027,31.857124
+Comunitat Valenciana,2028,32.278071
+Comunitat Valenciana,2029,32.778188
+Comunitat Valenciana,2030,33.426579
+Comunitat Valenciana,2031,34.028659
+Comunitat Valenciana,2032,34.679694
+Comunitat Valenciana,2033,35.42826
+Comunitat Valenciana,2034,36.17456
+Comunitat Valenciana,2035,36.979507
+Comunitat Valenciana,2036,37.831593
+Comunitat Valenciana,2037,38.740166
+Comunitat Valenciana,2038,39.677767
+Comunitat Valenciana,2039,40.636112
+Comunitat Valenciana,2040,41.710094
+Comunitat Valenciana,2041,42.785471
+Extremadura,2026,37.041742
+Extremadura,2027,38.238199
+Extremadura,2028,39.506436
+Extremadura,2029,40.896772
+Extremadura,2030,42.504957
+Extremadura,2031,43.964428
+Extremadura,2032,45.418412
+Extremadura,2033,46.911706
+Extremadura,2034,48.41716
+Extremadura,2035,49.933389
+Extremadura,2036,51.399677
+Extremadura,2037,52.958246
+Extremadura,2038,54.530948
+Extremadura,2039,56.117246
+Extremadura,2040,57.684766
+Extremadura,2041,59.297817
+Galicia,2026,44.166449
+Galicia,2027,44.804374
+Galicia,2028,45.417808
+Galicia,2029,46.065607
+Galicia,2030,46.858068
+Galicia,2031,47.668289
+Galicia,2032,48.571816
+Galicia,2033,49.58709
+Galicia,2034,50.672179
+Galicia,2035,51.854003
+Galicia,2036,53.070288
+Galicia,2037,54.384642
+Galicia,2038,55.811809
+Galicia,2039,57.269109
+Galicia,2040,58.912152
+Galicia,2041,60.711586
+Illes Balears,2026,24.981722
+Illes Balears,2027,25.273804
+Illes Balears,2028,25.606899
+Illes Balears,2029,26.02423
+Illes Balears,2030,26.549642
+Illes Balears,2031,27.047162
+Illes Balears,2032,27.579722
+Illes Balears,2033,28.163866
+Illes Balears,2034,28.7593
+Illes Balears,2035,29.398907
+Illes Balears,2036,30.095143
+Illes Balears,2037,30.862655
+Illes Balears,2038,31.679355
+Illes Balears,2039,32.500373
+Illes Balears,2040,33.383415
+Illes Balears,2041,34.242154
+La Rioja,2026,36.126324
+La Rioja,2027,36.69711
+La Rioja,2028,37.228356
+La Rioja,2029,37.777557
+La Rioja,2030,38.480626
+La Rioja,2031,39.109988
+La Rioja,2032,39.767934
+La Rioja,2033,40.568464
+La Rioja,2034,41.296886
+La Rioja,2035,42.141863
+La Rioja,2036,42.953808
+La Rioja,2037,43.858513
+La Rioja,2038,44.849815
+La Rioja,2039,45.844435
+La Rioja,2040,46.957053
+La Rioja,2041,48.134746
+Melilla,2026,20.257324
+Melilla,2027,20.789195
+Melilla,2028,21.345459
+Melilla,2029,21.916786
+Melilla,2030,22.604848
+Melilla,2031,23.288549
+Melilla,2032,24.017492
+Melilla,2033,24.779009
+Melilla,2034,25.413823
+Melilla,2035,26.201051
+Melilla,2036,26.912936
+Melilla,2037,27.731967
+Melilla,2038,28.522661
+Melilla,2039,29.216649
+Melilla,2040,30.110775
+Melilla,2041,30.983753
+Navarra,2026,33.276734
+Navarra,2027,33.747609
+Navarra,2028,34.224962
+Navarra,2029,34.767721
+Navarra,2030,35.418843
+Navarra,2031,36.038211
+Navarra,2032,36.706182
+Navarra,2033,37.41738
+Navarra,2034,38.133387
+Navarra,2035,38.965943
+Navarra,2036,39.82731
+Navarra,2037,40.741268
+Navarra,2038,41.643199
+Navarra,2039,42.585863
+Navarra,2040,43.631081
+Navarra,2041,44.726538
+País Vasco,2026,39.138051
+País Vasco,2027,39.697409
+País Vasco,2028,40.284461
+País Vasco,2029,40.964598
+País Vasco,2030,41.813321
+País Vasco,2031,42.587542
+País Vasco,2032,43.362994
+País Vasco,2033,44.173763
+País Vasco,2034,44.979867
+País Vasco,2035,45.868955
+País Vasco,2036,46.796637
+País Vasco,2037,47.854119
+País Vasco,2038,48.965831
+País Vasco,2039,50.087497
+País Vasco,2040,51.293344
+País Vasco,2041,52.542826
+Región de Murcia,2026,26.216173
+Región de Murcia,2027,26.695541
+Región de Murcia,2028,27.170685
+Región de Murcia,2029,27.79493
+Región de Murcia,2030,28.539855
+Región de Murcia,2031,29.261096
+Región de Murcia,2032,30.068515
+Región de Murcia,2033,30.924345
+Región de Murcia,2034,31.767246
+Región de Murcia,2035,32.634094
+Región de Murcia,2036,33.547044
+Región de Murcia,2037,34.472983
+Región de Murcia,2038,35.439866
+Región de Murcia,2039,36.448719
+Región de Murcia,2040,37.557728
+Región de Murcia,2041,38.670637
+Total Nacional,2026,32.229804
+Total Nacional,2027,32.696645
+Total Nacional,2028,33.209257
+Total Nacional,2029,33.803939
+Total Nacional,2030,34.55031
+Total Nacional,2031,35.253698
+Total Nacional,2032,35.987658
+Total Nacional,2033,36.801143
+Total Nacional,2034,37.618589
+Total Nacional,2035,38.490829
+Total Nacional,2036,39.411209
+Total Nacional,2037,40.394584
+Total Nacional,2038,41.426754
+Total Nacional,2039,42.479809
+Total Nacional,2040,43.62279
+Total Nacional,2041,44.78332
