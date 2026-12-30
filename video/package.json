@@ -1,0 +1,10 @@
+{
+ "name": "how-do-you-know-video",
+ "private": true,
+ "license": "MIT",
+ "dependencies": {
+  "@fontsource/bricolage-grotesque": "^5",
+  "@fontsource/shantell-sans": "^5",
+  "@napi-rs/canvas": "^0.1"
+ }
+}
