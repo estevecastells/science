@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Anti-Crystal Revolution — Amorphous Dual-Polyhedral Superionic Glass Atlas</title>
+  <meta name="description" content="Interactive 3Dmol.js open-science atlas (v2.0): 96-system meta-GGA MATPES-r2SCAN-L melt-quench MD, 132,752-phase Materials Project DFT windows, 3-architecture cross-MLIP parity, and earth-abundant cold-press-conformable Na+ & divalent glass discovery." />
+  <script src="https://3dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --bg: #070d1b;
+      --panel: #0f172a;
+      --panel2: #16223b;
+      --line: #233354;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #0c1932 0%, #10243e 55%, #191438 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.72rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 960px; margin: 0 0 16px; font-size: 0.94rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--ink);
+    }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: transparent; color: #fff; }
+    .btn:hover { opacity: 0.92; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi strong { display: block; font-size: 1.35rem; color: var(--amber); margin-bottom: 2px; }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      border-color: transparent;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.14rem; color: var(--cyan); }
+    .card h3 { margin: 12px 0 8px; font-size: 0.96rem; color: var(--ink); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(370px, 1fr)); gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+    th { color: var(--cyan); font-weight: 700; background: #12203a; position: sticky; top: 0; z-index: 2; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .scroll-tbl { max-height: 450px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .pill-bad { background: rgba(244,63,94,0.18); color: #fb7185; }
+    .pill-warn { background: rgba(251,191,36,0.18); color: #fcd34d; }
+    .pill-blue { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .pill-soft { background: rgba(167,139,250,0.20); color: #c4b5fd; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    select, input[type="text"], input[type="number"] {
+      background: var(--panel2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+    }
+    label.chk { font-size: 0.83rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .viewer-box {
+      width: 100%;
+      height: 500px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      position: relative;
+      background: #040814;
+    }
+    canvas { width: 100%; height: 310px; background: #091122; border-radius: 10px; border: 1px solid var(--line); display: block; }
+    .disclaimer {
+      font-size: 0.80rem;
+      color: var(--muted);
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      background: rgba(251,191,36,0.07);
+      border-radius: 0 8px 8px 0;
+      margin-top: 14px;
+    }
+    code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Open Science Lab &middot; Investigation 18 &middot; Solid-State Electrochemistry &amp; Universal MLIP Glass Physics</div>
+      <h1>The Anti-Crystal Revolution: Earth-Abundant Amorphous Dual-Polyhedral Superionic Glasses</h1>
+      <p class="sub">
+        High-throughput in silico melt-quench discovery across <strong>96 solid electrolytes</strong> using dispersion-accurate meta-GGA
+        <code>MATPES-r2SCAN-L</code> molecular dynamics, <strong>132,752-phase official Materials Project DFT</strong> grand-potential windows,
+        <strong>Stage-2 120 ps direct-300 K MD</strong> + independent melt-quench replicas, and <strong>three-architecture / two-functional</strong>
+        cross-MLIP verification (<code>ILMlip</code>, <code>Orb-v3-conservative-inf</code>, <code>MACE-OMAT-0</code>)—exposing the universal
+        <code>+1.20–1.36 GPa</code> bare-PBE halide aerogel artifact while discovering cold-press-conformable, sub-$15/kg, 4.2 V cathode-compatible earth-abundant <code>Na+</code> glasses.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../">All Open Science Investigations</a>
+        <a class="btn" href="https://github.com/estevecastells/science/blob/main/18-amorphous-superionic-glasses/Amorphous_Superionic_Glasses_Preprint.pdf">Preprint PDF</a>
+        <a class="btn" href="https://github.com/estevecastells/science/tree/main/18-amorphous-superionic-glasses">GitHub Code &amp; 6 Figures</a>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpi-strip"></section>
+
+    <nav class="tabs" id="tab-bar">
+      <button class="tab-btn active" data-tab="tab-explorer">1. 96-Glass Discovery Explorer</button>
+      <button class="tab-btn" data-tab="tab-3d">2. 3D Atomic Glass Viewer</button>
+      <button class="tab-btn" data-tab="tab-cal">3. Anti-Crystal Jump &amp; Calibration</button>
+      <button class="tab-btn" data-tab="tab-deep">4. Direct 300 K MD &amp; Replicas</button>
+      <button class="tab-btn" data-tab="tab-parity">5. 3-Arch Parity &amp; PBE Aerogel Bug</button>
+      <button class="tab-btn" data-tab="tab-mech">6. Dual-Polyhedral Mechanism &amp; Divalent Wall</button>
+    </nav>
+
+    <!-- TAB 1 -->
+    <section class="tab-pane active" id="tab-explorer">
+      <div class="card">
+        <h2>Interactive 96-Glass Screening Atlas (MATPES-r2SCAN-L, 80 ps/glass)</h2>
+        <div class="controls">
+          <select id="f-track">
+            <option value="ALL">All Tracks (96)</option>
+            <option value="Track1_Na_EarthAbundant">Track 1: Earth-Abundant Na+ (48)</option>
+            <option value="Track2_Divalent_Moonshot">Track 2: Mg2+/Ca2+ Moonshot (30)</option>
+            <option value="Track0_Calibration">Track 0: Calibration Controls (18)</option>
+          </select>
+          <select id="f-ion">
+            <option value="ALL">All Carriers</option>
+            <option value="Na">Na+</option>
+            <option value="Li">Li+</option>
+            <option value="Mg">Mg2+</option>
+            <option value="Ca">Ca2+</option>
+          </select>
+          <select id="f-plot-x">
+            <option value="G_VRH_GPa">Plot X: 0 K Static Shear Modulus G (GPa)</option>
+            <option value="precursor_cost_usd_kg">Plot X: Raw Cost ($/kg, log)</option>
+            <option value="dft_V_ox_V">Plot X: DFT V_ox (V)</option>
+            <option value="vol_per_atom_A3">Plot X: Mean Atomic Volume (Å³/atom)</option>
+            <option value="carrier_dual_polyhedral_frac">Plot X: Dual-Polyhedral Frac</option>
+          </select>
+          <input type="text" id="f-search" placeholder="Filter ID / formula / family..." />
+          <label class="chk"><input type="checkbox" id="f-42v" /> 4.2 V DFT-compatible only</label>
+          <label class="chk"><input type="checkbox" id="f-soft" /> Cold-press conformable G &le; 6 GPa only</label>
+        </div>
+        <canvas id="canvas-pareto" width="1160" height="310"></canvas>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#38bdf8"></i>Track 1: Earth-Abundant Na+</span>
+          <span><i class="dot" style="background:#fbbf24"></i>Track 2: Mg2+/Ca2+ Moonshot</span>
+          <span><i class="dot" style="background:#f43f5e"></i>Track 0: Calibration Controls</span>
+          <span id="filter-count" style="margin-left:auto;color:#38bdf8;font-weight:700;"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Full Quantitative Table (Sorted by Solid-State Ionic Conductivity)</h3>
+        <div class="scroll-tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate ID</th>
+                <th>Track</th>
+                <th>Ion</th>
+                <th>Formula</th>
+                <th>Solid 450–600K &sigma; (mS/cm)</th>
+                <th>300K &sigma; (mS/cm)</th>
+                <th>Max MSD (&Aring;&sup2;)</th>
+                <th>G (GPa)</th>
+                <th>&rho; (g/cm&sup3;)</th>
+                <th>S<sub>3D</sub>/N</th>
+                <th>DFT V<sub>red</sub>–V<sub>ox</sub> (V)</th>
+                <th>Cost ($/kg)</th>
+                <th>3D</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-glasses"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="tab-pane" id="tab-3d">
+      <div class="card">
+        <h2>Interactive 3Dmol.js Atomic Glass Viewer (300 K MATPES-r2SCAN-L Equilibrated Supercells)</h2>
+        <div class="controls">
+          <select id="sel-3d"></select>
+          <select id="sel-style">
+            <option value="poly">Ball &amp; Stick + Carrier Spheres (Recommended)</option>
+            <option value="sphere">Space-Filling VdW Spheres</option>
+            <option value="stick">Covalent Stick Network Only</option>
+          </select>
+          <button class="btn" id="btn-pair-am">Compare: a-NaTaOCl4 (Glass)</button>
+          <button class="btn" id="btn-pair-cr">Compare: c-NaTaOCl4 (Crystal)</button>
+          <button class="btn" id="btn-reset-3d">Reset Camera</button>
+        </div>
+        <div id="viewer-3d" class="viewer-box"></div>
+        <div id="meta-3d" style="margin-top:12px;font-size:0.86rem;color:var(--muted);"></div>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#38bdf8"></i>Mobile Carrier (Na+/Li+/Mg2+/Ca2+, enlarged sphere)</span>
+          <span><i class="dot" style="background:#10b981"></i>Halides (Cl/Br/I/F)</span>
+          <span><i class="dot" style="background:#f43f5e"></i>Oxo / Polyanion O</span>
+          <span><i class="dot" style="background:#fbbf24"></i>Polyanion Centers (S/P/B/Si)</span>
+          <span><i class="dot" style="background:#a78bfa"></i>Network Metals (Zr/Al/Ti/Zn/Ta/Nb)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="tab-pane" id="tab-cal">
+      <div class="grid2">
+        <div class="card">
+          <h2>Anti-Crystal Jump Proof (Identical Formula NaTaOCl4)</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            Static composition-only ML predicts identical <code>10<sup>&minus;5</sup> mS/cm</code> for both polymorphs.
+            Full melt-quench <code>MATPES-r2SCAN-L</code> MD separates amorphous <code>a-NaTaOCl4</code>
+            from crystalline <code>c-NaTaOCl4</code> across conductivity, shear modulus, and 3D Bragg order.
+          </p>
+          <canvas id="canvas-anticrystal" width="560" height="310"></canvas>
+        </div>
+        <div class="card">
+          <h2 id="corpus-heading">Experimental Corpus &amp; Polymorphism Ceiling</h2>
+          <div id="corpus-summary" style="font-size:0.86rem;color:var(--muted);"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>18-Control Experimental Calibration Table (Conductor-vs-Insulator Classifier; 4/4 Hard Negatives = 0)</h3>
+        <div class="scroll-tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Benchmark ID</th>
+                <th>Class</th>
+                <th>Phase</th>
+                <th>Exp. RT &sigma; (mS/cm)</th>
+                <th>r2SCAN Solid &sigma; (mS/cm)</th>
+                <th>Max MSD (&Aring;&sup2;)</th>
+                <th>G (GPa)</th>
+                <th>&rho; (g/cm&sup3;)</th>
+                <th>S<sub>3D</sub>/N</th>
+                <th>Melted</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-cal"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section class="tab-pane" id="tab-deep">
+      <div class="card">
+        <h2>Stage-2 120 ps Direct-300 K MD (Zero Arrhenius Extrapolation) &amp; Anti-Liquid-Mirage Audit</h2>
+        <div class="controls">
+          <select id="sel-deep-temp">
+            <option value="300K">Direct 300 K (120 ps)</option>
+            <option value="375K">375 K (60 ps)</option>
+            <option value="450K">450 K (45 ps)</option>
+            <option value="525K">525 K (35 ps)</option>
+          </select>
+        </div>
+        <canvas id="canvas-deep" width="1160" height="310"></canvas>
+        <div class="scroll-tbl" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate ID</th>
+                <th>Formula</th>
+                <th>Direct 300K &sigma; (mS/cm)</th>
+                <th>300K MSD (&Aring;&sup2;)</th>
+                <th>300K &alpha; / R&sup2;</th>
+                <th>FW Cation MSD (&Aring;&sup2;)</th>
+                <th>Haven H<sub>R</sub></th>
+                <th>G / min &lambda; (GPa)</th>
+                <th>&rho; (g/cm&sup3;)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-deep"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Independent Melt-Quench Replicas (Seed Offsets 0 / 101 / 202) &amp; Cross-Functional MD (r2SCAN-XL / OAM-L PBE)</h3>
+        <div class="scroll-tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Validation Suite</th>
+                <th>Candidate ID</th>
+                <th>&rho; (g/cm&sup3;)</th>
+                <th>G (GPa)</th>
+                <th>S<sub>3D</sub>/N</th>
+                <th>MSD (450/525/600K)</th>
+                <th>&sigma;<sub>NE</sub> (450/525/600K)</th>
+                <th>Melted</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-extra"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section class="tab-pane" id="tab-parity">
+      <div class="card">
+        <h2>Three-Architecture, Two-Functional Cross-MLIP Force &amp; Stress Parity</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin-top:0;">
+          Identical thermally perturbed 300 K quenched glasses evaluated across <strong>ILMlip</strong> (4-body multi-ACE),
+          <strong>Orb-v3-conservative-inf-omat</strong> (equigrad GNN), and <strong>MACE-OMAT-0</strong> (higher-order equivariant tensor network)
+          across both meta-GGA <code>r2SCAN</code> and GGA <code>PBE/OMat24</code> functionals.
+        </p>
+        <div class="scroll-tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Model A</th>
+                <th>Model B</th>
+                <th>Comparison Class</th>
+                <th>n</th>
+                <th>Median Force MAE (meV/&Aring;)</th>
+                <th>Median Force RMSE (meV/&Aring;)</th>
+                <th>Cosine Sim</th>
+                <th>Stress RMSE (GPa)</th>
+                <th>Median &Delta;P = P<sub>B</sub>&minus;P<sub>A</sub> (GPa)</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-parity"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Bare-PBE Halide Aerogel Ablation Proof (Without Cold-Press / r2SCAN Dispersion)</h3>
+        <div class="scroll-tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Bare-PBE Vol Ratio</th>
+                <th>Bare-PBE &rho; (g/cm&sup3;)</th>
+                <th>r2SCAN &rho; (g/cm&sup3;)</th>
+                <th>Bare-PBE K / G (GPa)</th>
+                <th>r2SCAN K / G (GPa)</th>
+                <th>Bare-PBE Melted</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-aerogel"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6 -->
+    <section class="tab-pane" id="tab-mech">
+      <div class="grid2">
+        <div class="card">
+          <h2>Confounder-Controlled Mechanistic Audit (Amorphous Na+ Glasses)</h2>
+          <p style="font-size:0.80rem;color:var(--muted);margin-top:0;">
+            Spearman correlations against Max MSD, density-independent tracer <code>D<sub>tr</sub></code>, and <code>&sigma;<sub>solid</sub></code>,
+            plus partial Spearman controlling for carrier density (<code>n<sub>Na</sub></code>) and chemical family.
+            Only mean atomic volume (<code>V/atom</code>) survives confounding controls.
+          </p>
+          <div class="scroll-tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>Structural Descriptor</th>
+                  <th>n</th>
+                  <th>&rho; vs MSD (p)</th>
+                  <th>&rho; vs D<sub>tr</sub> (p)</th>
+                  <th>Partial &rho; | n<sub>Na</sub>+Fam (p)</th>
+                  <th>&rho; vs &sigma; (p)</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-mech-corr"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Monovalent (Na+) vs. Divalent (Mg2+/Ca2+) Coulomb Wall Audit</h2>
+          <div id="divalent-box" style="font-size:0.86rem;color:var(--muted);"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Full 96-Glass Local Coordination &amp; Covalent Polyanion Retention Table</h3>
+        <div class="scroll-tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate ID</th>
+                <th>Ion</th>
+                <th>CN Mean &plusmn; SD</th>
+                <th>H<sub>CN</sub></th>
+                <th>Dual-Poly %</th>
+                <th>Baur D<sub>poly</sub> (%)</th>
+                <th>Min M–X (&Aring;)</th>
+                <th>M–M Hop (&Aring;)</th>
+                <th>V/Atom (&Aring;&sup3;)</th>
+                <th>Polyanion CNs</th>
+                <th>Intact</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-mech-all"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Open-Science Computational Scope:</strong> All conductivities, 0 K static elastic moduli, DFT windows, and atomic structures in this atlas are computational physics hypotheses derived from public Materials Project DFT data and universal MLIP molecular dynamics (<code>MATPES-r2SCAN-L/XL</code>, <code>OAM-L-omat</code>, <code>Orb-v3</code>, <code>MACE-OMAT-0</code>). High-voltage halide glasses act as catholytes (reducing against bare Na/Mg metal at 0 V) and require mechanochemical synthesis, XRD/PDF verification, EIS, and an anode protection buffer before practical cell integration.
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    let DATA = null;
+    let viewer3d = null;
+    let current3dId = null;
+
+    function fmt(v, d = 2) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+      return Number(v).toFixed(d);
+    }
+
+    function fmtP(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+      return Number(v).toExponential(1);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderKPIs() {
+      const m4 = DATA.module04 || {};
+      const cal = m4.calibration_18 || {};
+      const tv = m4.track1_vs_track2 || {};
+      const par = DATA.three_arch_parity_summary || [];
+      const pbeRow = par.find((r) => r.comparison_type === "cross_arch_and_func_r2SCAN_vs_MACE") || {};
+      const polyPct = m4.polyanion_intact_rate_bearing !== undefined && m4.polyanion_intact_rate_bearing !== null
+        ? fmt(m4.polyanion_intact_rate_bearing * 100, 1) + "% Intact"
+        : fmt((m4.polyanion_intact_rate_all || 0) * 100, 1) + "% Intact";
+      const items = [
+        [String(m4.n_completed_screen30 || DATA.glasses_96.length) + " Glasses", "MATPES-r2SCAN-L 80 ps melt-quench MD (Tracks 0–2)"],
+        ["ρ = " + fmt(cal.spearman_rho_all18_solid_hiT, 3), "18-control classifier (4/4 hard negatives = 0; cond-only ρ=" + fmt(cal.spearman_rho_conductors_only, 2) + ")"],
+        [String(tv.track1_n_strict_gold ?? "—") + " Gold Na+", "Non-melting, sub-$20/kg, G ≤ 6 GPa, 4.2 V DFT-stable Na+ hits"],
+        [String(m4.n_stage2_deep || Object.keys(DATA.stage2_deep_300K || {}).length) + " Deep 300K", "120 ps direct-300 K MD + independent replicas + XL/PBE"],
+        [(pbeRow.median_delta_P_GPa !== undefined ? "+" + fmt(pbeRow.median_delta_P_GPa, 2) + " GPa" : "+1.35 GPa"), "Universal PBE expansive pressure bias across 3 archs"],
+        [polyPct, "Covalent polyanion retention (" + (m4.polyanion_intact_count_bearing ?? "—") + "/" + (m4.polyanion_bearing_count ?? "—") + " polyanion glasses)"],
+      ];
+      document.getElementById("kpi-strip").innerHTML = items.map(([k, v]) => `<div class="kpi"><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("");
+    }
+
+    function getFilteredGlasses() {
+      const trk = document.getElementById("f-track").value;
+      const ion = document.getElementById("f-ion").value;
+      const q = document.getElementById("f-search").value.trim().toLowerCase();
+      const only42 = document.getElementById("f-42v").checked;
+      const onlySoft = document.getElementById("f-soft").checked;
+      return (DATA.glasses_96 || []).filter((g) => {
+        if (trk !== "ALL" && g.track !== trk) return false;
+        if (ion !== "ALL" && g.carrier_ion !== ion) return false;
+        if (only42 && !g.dft_cathode_4p2V_compatible) return false;
+        if (onlySoft && !(g.G_VRH_GPa !== null && g.G_VRH_GPa <= 6.0)) return false;
+        if (q && !(String(g.candidate_id).toLowerCase().includes(q) || String(g.reduced_formula).toLowerCase().includes(q) || String(g.family).toLowerCase().includes(q))) return false;
+        return true;
+      }).sort((a, b) => (b.sigma_solid_mean_mS_cm || 0) - (a.sigma_solid_mean_mS_cm || 0));
+    }
+
+    function drawPareto(rows) {
+      const cv = document.getElementById("canvas-pareto");
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 64, r: 24, t: 20, b: 44 };
+      const xKey = document.getElementById("f-plot-x").value;
+      const isLogX = xKey === "precursor_cost_usd_kg";
+      const pts = rows.filter((r) => r[xKey] !== null && r[xKey] !== undefined).map((r) => ({
+        x: isLogX ? Math.log10(Math.max(Number(r[xKey]), 0.1)) : Number(r[xKey]),
+        y: Math.log10(Math.max(Number(r.sigma_solid_mean_mS_cm || 0), 0.01)),
+        r,
+      }));
+      if (!pts.length) return;
+      const xs = pts.map((p) => p.x);
+      let xmin = Math.min(...xs), xmax = Math.max(...xs);
+      if (xmax - xmin < 1e-6) { xmin -= 1; xmax += 1; }
+      const xpad = (xmax - xmin) * 0.06;
+      xmin -= xpad; xmax += xpad;
+      const ymin = -2.2, ymax = 3.0;
+      const sx = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (W - pad.l - pad.r);
+      const sy = (v) => H - pad.b - ((v - ymin) / (ymax - ymin)) * (H - pad.t - pad.b);
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      for (let yv = -2; yv <= 3; yv += 1) {
+        const py = sy(yv);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(W - pad.r, py); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText("10^" + yv, pad.l - 8, py + 4);
+      }
+      for (let i = 0; i <= 5; i++) {
+        const xv = xmin + (i / 5) * (xmax - xmin);
+        const px = sx(xv);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, H - pad.b); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(isLogX ? "$" + Math.pow(10, xv).toFixed(0) : xv.toFixed(1), px, H - pad.b + 16);
+      }
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(document.getElementById("f-plot-x").selectedOptions[0].text, (pad.l + W - pad.r) / 2, H - 10);
+      ctx.save(); ctx.translate(16, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText("log10 Solid σ (450–600K, mS/cm)", 0, 0); ctx.restore();
+
+      pts.forEach((p) => {
+        const col = p.r.track === "Track1_Na_EarthAbundant" ? "#38bdf8" : (p.r.track === "Track2_Divalent_Moonshot" ? "#fbbf24" : "#f43f5e");
+        ctx.beginPath();
+        ctx.arc(sx(p.x), sy(p.y), 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.fill();
+        ctx.globalAlpha = 1.0; ctx.strokeStyle = "#070d1b"; ctx.lineWidth = 1.0; ctx.stroke();
+      });
+    }
+
+    function renderExplorer() {
+      const rows = getFilteredGlasses();
+      document.getElementById("filter-count").textContent = `Showing ${rows.length} / ${DATA.glasses_96.length} glasses`;
+      drawPareto(rows);
+      const has3d = DATA.structures_3d || {};
+      document.getElementById("tbl-glasses").innerHTML = rows.map((g) => {
+        const trkPill = g.track === "Track1_Na_EarthAbundant" ? '<span class="pill pill-blue">Track 1 Na+</span>' : (g.track === "Track2_Divalent_Moonshot" ? '<span class="pill pill-warn">Track 2 Div</span>' : '<span class="pill pill-soft">Track 0 Cal</span>');
+        const btn3d = has3d[g.candidate_id] ? `<button class="btn" style="padding:2px 8px;font-size:0.74rem;" data-open3d="${esc(g.candidate_id)}">View 3D</button>` : "—";
+        const vwin = g.dft_V_ox_V !== null ? `${fmt(g.dft_V_red_V, 2)}–${fmt(g.dft_V_ox_V, 2)}` : "—";
+        return `<tr>
+          <td><code>${esc(g.candidate_id)}</code></td>
+          <td>${trkPill}</td>
+          <td><strong>${esc(g.carrier_ion)}</strong></td>
+          <td>${esc(g.reduced_formula)}</td>
+          <td><strong>${fmt(g.sigma_solid_mean_mS_cm, 1)}</strong></td>
+          <td>${fmt(g.sigma_300K_unified_mS_cm, 2)}</td>
+          <td>${fmt(g.msd_solid_max_A2, 1)}</td>
+          <td>${fmt(g.G_VRH_GPa, 2)}</td>
+          <td>${fmt(g.density_300K_g_cm3, 2)}</td>
+          <td>${fmt(g.S_q_over_N, 3)}</td>
+          <td>${vwin}</td>
+          <td>$${fmt(g.precursor_cost_usd_kg, 1)}</td>
+          <td>${btn3d}</td>
+        </tr>`;
+      }).join("");
+      document.querySelectorAll("[data-open3d]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab("tab-3d");
+          document.getElementById("sel-3d").value = btn.getAttribute("data-open3d");
+          render3D(btn.getAttribute("data-open3d"));
+        });
+      });
+    }
+
+    function render3D(cid) {
+      const structs = DATA.structures_3d || {};
+      const item = structs[cid];
+      if (!item) return;
+      current3dId = cid;
+      const box = document.getElementById("viewer-3d");
+      if (!viewer3d && window.$3Dmol) {
+        viewer3d = window.$3Dmol.createViewer(box, { backgroundColor: "#040814" });
+      }
+      if (viewer3d) {
+        viewer3d.clear();
+        viewer3d.addModel(item.xyz, "xyz");
+        const mode = document.getElementById("sel-style").value;
+        const colorMap = {
+          Na: "#38bdf8", Li: "#22d3ee", Mg: "#fbbf24", Ca: "#f59e0b",
+          Cl: "#10b981", Br: "#059669", I: "#0d9488", F: "#34d399",
+          O: "#f43f5e", H: "#e2e8f0", S: "#facc15", P: "#fb923c", B: "#f472b6", Si: "#94a3b8",
+          Zr: "#a78bfa", Al: "#c084fc", Ti: "#818cf8", Zn: "#60a5fa", Ta: "#e879f9", Nb: "#c084fc", Sc: "#a78bfa", Se: "#fb7185"
+        };
+        if (mode === "sphere") {
+          viewer3d.setStyle({}, { sphere: { scale: 0.42 } });
+        } else if (mode === "stick") {
+          viewer3d.setStyle({}, { stick: { radius: 0.14 } });
+        } else {
+          viewer3d.setStyle({}, { stick: { radius: 0.12 }, sphere: { scale: 0.24 } });
+        }
+        Object.entries(colorMap).forEach(([el, col]) => {
+          const isCarrier = el === item.carrier_ion;
+          if (mode === "poly" && isCarrier) {
+            viewer3d.setStyle({ elem: el }, { sphere: { color: col, radius: 0.62 } });
+          } else {
+            const st = mode === "sphere" ? { sphere: { color: col, scale: 0.42 } } : (mode === "stick" ? { stick: { color: col, radius: 0.14 } } : { stick: { color: col, radius: 0.12 }, sphere: { color: col, scale: 0.24 } });
+            viewer3d.setStyle({ elem: el }, st);
+          }
+        });
+        viewer3d.zoomTo();
+        viewer3d.render();
+      }
+      document.getElementById("meta-3d").innerHTML =
+        `<strong>${esc(item.candidate_id)}</strong> (<code>${esc(item.reduced_formula)}</code>, ${esc(item.phase_state)}) &middot; ` +
+        `Carrier: <strong>${esc(item.carrier_ion)}</strong> &middot; Solid 450–600K &sigma;: <strong>${fmt(item.sigma_solid_mean_mS_cm, 1)} mS/cm</strong> &middot; ` +
+        `300K &sigma;: <strong>${fmt(item.sigma_300K_unified_mS_cm, 2)} mS/cm</strong> &middot; ` +
+        `G<sub>VRH</sub>: <strong>${fmt(item.G_VRH_GPa, 2)} GPa</strong> &middot; &rho;: <strong>${fmt(item.density_300K_g_cm3, 2)} g/cm&sup3;</strong> &middot; ` +
+        `S<sub>3D</sub>/N: <strong>${fmt(item.S_q_over_N, 3)}</strong> &middot; DFT V<sub>ox</sub>: <strong>${fmt(item.dft_V_ox_V, 2)} V</strong> &middot; ` +
+        `Cost: <strong>$${fmt(item.precursor_cost_usd_kg, 1)}/kg</strong>`;
+    }
+
+    function drawCurvesCanvas(canvasId, seriesList, xLabel, yLabel) {
+      const cv = document.getElementById(canvasId);
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 58, r: 22, t: 22, b: 42 };
+      const allX = seriesList.flatMap((s) => s.x);
+      const allY = seriesList.flatMap((s) => s.y);
+      if (!allX.length) {
+        ctx.fillStyle = "#94a3b8"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("Data pending completion", W / 2, H / 2);
+        return;
+      }
+      const xmax = Math.max(...allX, 1), ymax = Math.max(...allY, 1) * 1.12;
+      const sx = (v) => pad.l + (v / xmax) * (W - pad.l - pad.r);
+      const sy = (v) => H - pad.b - (v / ymax) * (H - pad.t - pad.b);
+
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const yv = (i / 4) * ymax;
+        const py = sy(yv);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(W - pad.r, py); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(yv.toFixed(1), pad.l - 8, py + 4);
+      }
+      for (let i = 0; i <= 5; i++) {
+        const xv = (i / 5) * xmax;
+        const px = sx(xv);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, H - pad.b); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(xv.toFixed(0), px, H - pad.b + 16);
+      }
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(xLabel, (pad.l + W - pad.r) / 2, H - 8);
+      ctx.save(); ctx.translate(15, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText(yLabel, 0, 0); ctx.restore();
+
+      seriesList.forEach((s, idx) => {
+        ctx.save();
+        ctx.strokeStyle = s.color; ctx.lineWidth = s.dashed ? 1.6 : 2.3;
+        if (s.dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        s.x.forEach((xv, i) => {
+          const px = sx(xv), py = sy(s.y[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.restore();
+        const lx = pad.l + 12 + (idx % 3) * 180;
+        const ly = pad.t + 14 + Math.floor(idx / 3) * 16;
+        ctx.fillStyle = s.color; ctx.fillRect(lx, ly - 8, 12, 3);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "11px sans-serif"; ctx.textAlign = "left";
+        ctx.fillText(s.label, lx + 16, ly);
+      });
+    }
+
+    function renderCalibrationTab() {
+      const ac = DATA.anticrystal_msd_curves || {};
+      const series = [];
+      const cols = { "600K": "#f43f5e", "525K": "#fbbf24", "450K": "#38bdf8" };
+      ["600K", "525K", "450K"].forEach((tk) => {
+        if (ac.CAL_01_a_NaTaOCl4 && ac.CAL_01_a_NaTaOCl4[tk]) {
+          series.push({ x: ac.CAL_01_a_NaTaOCl4[tk].tau_ps, y: ac.CAL_01_a_NaTaOCl4[tk].msd_A2, color: cols[tk], dashed: false, label: "a-NaTaOCl4 " + tk });
+        }
+        if (ac.CAL_02_c_NaTaOCl4 && ac.CAL_02_c_NaTaOCl4[tk]) {
+          series.push({ x: ac.CAL_02_c_NaTaOCl4[tk].tau_ps, y: ac.CAL_02_c_NaTaOCl4[tk].msd_A2, color: cols[tk], dashed: true, label: "c-NaTaOCl4 " + tk });
+        }
+      });
+      drawCurvesCanvas("canvas-anticrystal", series, "Lag Time τ (ps)", "Na+ MSD (Å²)");
+
+      const m01 = DATA.module01 || {};
+      const ec = m01.experimental_corpus || {};
+      const fa = m01.filter_audit || {};
+      const m2b = DATA.module02b || {};
+      const poly = m2b.polymorphism_ceiling || {};
+      const cf = (m2b.cv_by_formula || {}).models?.Ensemble_Mean || {};
+      const cc = (m2b.cv_by_chemsys || {}).models?.Ensemble_Mean || {};
+      const heading = document.getElementById("corpus-heading");
+      if (heading) heading.textContent = `Verified-RT Experimental Corpus & Polymorphism Ceiling (n=${ec.total_records || "—"})`;
+      document.getElementById("corpus-summary").innerHTML = `
+        <p><strong>Strictly Verified-RT Corpus:</strong> <code>${esc(ec.total_records)}</code> clean inorganic SSE measurements (<code>${esc(ec.unique_reduced_formulas)}</code> unique formulas; <code>${esc(ec.superionic_earth_abundant_ge_10ppm_no_Li_S)}</code> non-Li earth-abundant S-free &ge; 1 mS/cm) after excluding <code>${esc(fa.excluded_iwakiri_obx_duplicates)}</code> OBX overlaps, <code>${esc(fa.excluded_iwakiri_t4_unverified_textmined)}</code> T4 text-mined rows, <code>${esc(fa.excluded_missing_temperature_rows)}</code> missing-temperature rows, <code>${esc(fa.excluded_non_rt_measurements_outside_15_35C)}</code> non-RT rows, and <code>${esc(fa.excluded_within_and_cross_source_duplicates)}</code> duplicates.</p>
+        <p><strong>Polymorphism Wall:</strong> <code>${esc(poly.n_formulas_spanning_ge2_decades)} / ${esc(poly.n_formulas_with_ge2_measurements)}</code> multi-measurement formulas span &ge; 2 decades (100&times;) at room temperature, imposing an irreducible formula-only RMSE of <code>${fmt(poly.irreducible_formula_only_rmse_multi_rows_log10, 3)} log10</code> units (OBELiX-only: <code>${fmt(poly.obelix_only_irreducible_rmse_multi_log10, 3)}</code>).</p>
+        <p><strong>Static ML Blindness:</strong> Zero-leakage 3-model ensemble (${esc(m2b.n_descriptors || 43)} descriptors) hits Formula-CV <code>ρ = ${fmt(cf.spearman_rho, 4)}</code> and ChemSys-CV <code>ρ = ${fmt(cc.spearman_rho, 4)}</code> (3-model permuted nulls ~0.00), yet predicts identical <code>10<sup>&minus;5</sup> mS/cm</code> for both <code>a-NaTaOCl4</code> and <code>c-NaTaOCl4</code>.</p>
+      `;
+
+      const byId = Object.fromEntries((DATA.glasses_96 || []).map((g) => [g.candidate_id, g]));
+      document.getElementById("tbl-cal").innerHTML = (DATA.calibration_ref || []).map((c) => {
+        const g = byId[c.benchmark_id] || {};
+        const melted = g.any_melted ? '<span class="pill pill-warn">High-T Melt</span>' : '<span class="pill pill-ok">Solid</span>';
+        return `<tr>
+          <td><code>${esc(c.benchmark_id)}</code></td>
+          <td>${esc(c.control_class)}</td>
+          <td>${esc(c.phase_state)}</td>
+          <td>${Number(c.exp_sigma_rt_mS_cm).toExponential(1)}</td>
+          <td><strong>${fmt(g.sigma_solid_mean_mS_cm, 1)}</strong></td>
+          <td>${fmt(g.msd_solid_max_A2, 1)}</td>
+          <td>${fmt(g.G_VRH_GPa, 2)}</td>
+          <td>${fmt(g.density_300K_g_cm3, 2)}</td>
+          <td>${fmt(g.S_q_over_N, 3)}</td>
+          <td>${melted}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderDeepTab() {
+      const deep = DATA.stage2_deep_300K || {};
+      const selT = document.getElementById("sel-deep-temp").value;
+      const entries = Object.entries(deep).sort((a, b) => ((b[1].temperatures[selT]?.msd_end_A2 || 0) - (a[1].temperatures[selT]?.msd_end_A2 || 0)));
+      const palette = ["#38bdf8", "#10b981", "#fbbf24", "#a78bfa", "#f43f5e", "#14b8a6", "#fb923c", "#94a3b8"];
+      const series = entries.slice(0, 6).map(([cid, obj], idx) => {
+        const tv = obj.temperatures[selT];
+        if (!tv || !tv.msd_curve) return null;
+        return {
+          x: tv.msd_curve.tau_ps,
+          y: tv.msd_curve.msd_A2,
+          color: palette[idx % palette.length],
+          dashed: cid.includes("c_NaTaOCl4"),
+          label: cid.replace("NA_", "").replace("CAL_01_", "").replace("CAL_02_", "").slice(0, 18),
+        };
+      }).filter(Boolean);
+      drawCurvesCanvas("canvas-deep", series, `Lag Time τ (ps) at ${selT}`, "Carrier MSD (Å²)");
+
+      document.getElementById("tbl-deep").innerHTML = entries.map(([cid, obj]) => {
+        const t3 = obj.temperatures["300K"] || {};
+        let st = '<span class="pill pill-warn">Slow / Caged 300K</span>';
+        if (t3.melted) {
+          st = '<span class="pill pill-bad">Melted</span>';
+        } else if (obj.strict_born_stable === false && (obj.min_eigenvalue_GPa !== null && obj.min_eigenvalue_GPa < -0.5)) {
+          st = '<span class="pill pill-bad">Born-Unstable (λ&lt;0)</span>';
+        } else if (obj.mobile_300K_strict && obj.multiT_consistent === false) {
+          st = '<span class="pill pill-warn">300K Anomaly (375–525K Caged)</span>';
+        } else if (obj.mobile_300K_strict) {
+          st = '<span class="pill pill-ok">Direct 300K Mobile</span>';
+        } else if ((t3.msd_end_A2 || 0) >= 3.0 && (t3.alpha || 0) < 0.45) {
+          st = '<span class="pill pill-warn">Sub-diffusive (α&lt;0.45)</span>';
+        }
+        return `<tr>
+          <td><code>${esc(cid)}</code></td>
+          <td>${esc(obj.reduced_formula)}</td>
+          <td><strong>${fmt(t3.sigma_NE_mS_cm, 2)}</strong></td>
+          <td>${fmt(t3.msd_end_A2, 2)}</td>
+          <td>${fmt(t3.alpha, 2)} / ${fmt(t3.r2, 2)}</td>
+          <td>${fmt(t3.fw_msd_A2, 3)}</td>
+          <td>${fmt(t3.haven_ratio, 2)}</td>
+          <td>${fmt(obj.G_VRH_GPa, 2)} / ${fmt(obj.min_eigenvalue_GPa, 2)}</td>
+          <td>${fmt(obj.density_g_cm3, 2)}</td>
+          <td>${st}</td>
+        </tr>`;
+      }).join("");
+
+      const extraRows = [];
+      Object.entries(DATA.stage2_extra || {}).forEach(([suite, list]) => {
+        if (suite === "pbe_nocoldpress_ablation") return;
+        list.forEach((r) => {
+          const mstr = ["450K", "525K", "600K"].map((k) => fmt(r.msds?.[k], 1)).join(" / ");
+          const sstr = ["450K", "525K", "600K"].map((k) => fmt(r.sigmas?.[k], 1)).join(" / ");
+          const mel = Object.entries(r.melted_flags || {}).filter(([, v]) => v).map(([k]) => k).join(",") || "None";
+          extraRows.push(`<tr><td><code>${esc(suite)}</code></td><td><code>${esc(r.candidate_id)}</code></td><td>${fmt(r.density_g_cm3, 2)}</td><td>${fmt(r.G_VRH_GPa, 2)}</td><td>${fmt(r.S_q_over_N, 3)}</td><td>${mstr}</td><td>${sstr}</td><td>${esc(mel)}</td></tr>`);
+        });
+      });
+      document.getElementById("tbl-extra").innerHTML = extraRows.join("") || '<tr><td colspan="8">No additional replica runs exported yet.</td></tr>';
+    }
+
+    function renderParityTab() {
+      document.getElementById("tbl-parity").innerHTML = (DATA.three_arch_parity_summary || []).map((r) => `<tr>
+        <td><code>${esc(r.model_a)}</code></td>
+        <td><code>${esc(r.model_b)}</code></td>
+        <td>${esc(r.comparison_type)}</td>
+        <td>${esc(r.n)}</td>
+        <td><strong>${fmt(r.median_force_mae_meV_A, 1)}</strong></td>
+        <td>${fmt(r.median_force_rmse_meV_A, 1)}</td>
+        <td><strong>${fmt(r.median_cosine_sim, 4)}</strong></td>
+        <td>${fmt(r.median_stress_rmse_GPa, 3)}</td>
+        <td><strong>${Number(r.median_delta_P_GPa) >= 0 ? "+" : ""}${fmt(r.median_delta_P_GPa, 3)}</strong></td>
+      </tr>`).join("");
+
+      const byId = Object.fromEntries((DATA.glasses_96 || []).map((g) => [g.candidate_id, g]));
+      const aero = (DATA.stage2_extra || {}).pbe_nocoldpress_ablation || [];
+      document.getElementById("tbl-aerogel").innerHTML = aero.map((r) => {
+        const g = byId[r.candidate_id] || {};
+        const mel = Object.entries(r.melted_flags || {}).filter(([, v]) => v).map(([k]) => k).join(",") || "None";
+        return `<tr>
+          <td><code>${esc(r.candidate_id)}</code></td>
+          <td><strong>${fmt(r.npt_vol_ratio, 3)}&times;</strong></td>
+          <td>${fmt(r.density_g_cm3, 2)}</td>
+          <td><strong>${fmt(g.density_300K_g_cm3, 2)}</strong></td>
+          <td>${fmt(r.K_VRH_GPa, 2)} / ${fmt(r.G_VRH_GPa, 2)}</td>
+          <td>${fmt(g.K_VRH_GPa, 2)} / ${fmt(g.G_VRH_GPa, 2)}</td>
+          <td>${esc(mel)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderMechTab() {
+      const mc = (DATA.module04 || {}).mechanistic_correlations_Na_amorphous || {};
+      document.getElementById("tbl-mech-corr").innerHTML = Object.entries(mc).map(([k, v]) => `<tr>
+        <td><code>${esc(k)}</code></td>
+        <td>${esc(v.n_Na_amorphous)}</td>
+        <td><strong>${fmt(v.rho_vs_msd_max, 3)}</strong> (${fmtP(v.p_vs_msd_max)})</td>
+        <td>${fmt(v.rho_vs_D_solid, 3)} (${fmtP(v.p_vs_D_solid)})</td>
+        <td><strong>${fmt(v.partial_rho_vs_msd_ctrl_nNa_fam, 3)}</strong> (${fmtP(v.partial_p_vs_msd_ctrl_nNa_fam)})</td>
+        <td>${fmt(v.rho_vs_sigma_solid, 3)} (${fmtP(v.p_vs_sigma_solid)})</td>
+      </tr>`).join("");
+
+      const tv = (DATA.module04 || {}).track1_vs_track2 || {};
+      document.getElementById("divalent-box").innerHTML = `
+        <p><strong>Track 1 (Earth-Abundant Na+, z = +1, n = ${esc(tv.n_track1_Na)}):</strong> Median solid-state max MSD = <code>${fmt(tv.track1_median_msd_max_A2, 2)} &Aring;&sup2;</code>, median solid &sigma; = <code>${fmt(tv.track1_median_sigma_solid_mS, 1)} mS/cm</code>, hopping fraction = <code>${esc(tv.track1_n_solid_hopping)}/${esc(tv.n_track1_Na)}</code>, median 0 K shear modulus G = <code>${fmt(tv.track1_median_G_GPa, 2)} GPa</code>.</p>
+        <p><strong>Track 2 (Divalent Mg2+/Ca2+, z = +2, n = ${esc(tv.n_track2_divalent)}):</strong> Median solid-state max MSD = <code>${fmt(tv.track2_median_msd_max_A2, 2)} &Aring;&sup2;</code>, median solid &sigma; = <code>${fmt(tv.track2_median_sigma_solid_mS, 1)} mS/cm</code>, hopping fraction = <code>${esc(tv.track2_n_solid_hopping)}/${esc(tv.n_track2_divalent)}</code>, median 0 K shear modulus G = <code>${fmt(tv.track2_median_G_GPa, 2)} GPa</code>.</p>
+        <p><strong>Statistical Separation (One-Sided Mann–Whitney U):</strong> Track 1 vs. Track 2 Max MSD <code>p = ${tv.mwu_msd_p ? Number(tv.mwu_msd_p).toExponential(2) : "—"}</code>; Solid &sigma; <code>p = ${tv.mwu_sigma_p ? Number(tv.mwu_sigma_p).toExponential(2) : "—"}</code>.</p>
+      `;
+
+      document.getElementById("tbl-mech-all").innerHTML = (DATA.glasses_96 || []).map((g) => `<tr>
+        <td><code>${esc(g.candidate_id)}</code></td>
+        <td>${esc(g.carrier_ion)}</td>
+        <td>${fmt(g.carrier_CN_mean, 2)} &plusmn; ${fmt(g.carrier_CN_std, 2)}</td>
+        <td>${fmt(g.carrier_CN_entropy, 3)}</td>
+        <td>${g.carrier_dual_polyhedral_frac !== null && g.carrier_dual_polyhedral_frac !== undefined ? fmt(g.carrier_dual_polyhedral_frac * 100, 1) + "%" : "—"}</td>
+        <td>${g.carrier_baur_distortion !== null && g.carrier_baur_distortion !== undefined ? fmt(g.carrier_baur_distortion * 100, 2) + "%" : "—"}</td>
+        <td>${fmt(g.carrier_min_anion_dist_A, 2)}</td>
+        <td>${fmt(g.carrier_nn_hop_dist_A, 2)}</td>
+        <td>${fmt(g.vol_per_atom_A3, 2)}</td>
+        <td><code>${esc(g.polyanion_CNs || "{}")}</code></td>
+        <td>${g.polyanion_intact === true ? '<span class="pill pill-ok">Yes</span>' : (g.polyanion_intact === false ? '<span class="pill pill-bad">No</span>' : "—")}</td>
+      </tr>`).join("");
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === id));
+      if (id === "tab-3d" && current3dId) {
+        setTimeout(() => render3D(current3dId), 60);
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    ["f-track", "f-ion", "f-plot-x", "f-42v", "f-soft"].forEach((id) => document.getElementById(id).addEventListener("change", renderExplorer));
+    document.getElementById("f-search").addEventListener("input", renderExplorer);
+    document.getElementById("sel-3d").addEventListener("change", (e) => render3D(e.target.value));
+    document.getElementById("sel-style").addEventListener("change", () => { if (current3dId) render3D(current3dId); });
+    document.getElementById("btn-pair-am").addEventListener("click", () => { document.getElementById("sel-3d").value = "CAL_01_a_NaTaOCl4"; render3D("CAL_01_a_NaTaOCl4"); });
+    document.getElementById("btn-pair-cr").addEventListener("click", () => { document.getElementById("sel-3d").value = "CAL_02_c_NaTaOCl4"; render3D("CAL_02_c_NaTaOCl4"); });
+    document.getElementById("btn-reset-3d").addEventListener("click", () => { if (viewer3d) { viewer3d.zoomTo(); viewer3d.render(); } });
+    document.getElementById("sel-deep-temp").addEventListener("change", renderDeepTab);
+
+    fetch("./data.json")
+      .then((r) => r.json())
+      .then((json) => {
+        DATA = json;
+        renderKPIs();
+        renderExplorer();
+        const sel3d = document.getElementById("sel-3d");
+        const keys3d = Object.keys(DATA.structures_3d || {});
+        sel3d.innerHTML = keys3d.map((k) => `<option value="${esc(k)}">${esc(k)} (${esc(DATA.structures_3d[k].reduced_formula)})</option>`).join("");
+        if (keys3d.length) current3dId = keys3d[0];
+        renderCalibrationTab();
+        renderDeepTab();
+        renderParityTab();
+        renderMechTab();
+      })
+      .catch((err) => {
+        document.getElementById("kpi-strip").innerHTML = `<div class="kpi"><strong>Data Error</strong><span>${esc(err)}</span></div>`;
+      });
+  })();
+  </script>
+</body>
+</html>

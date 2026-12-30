@@ -1,0 +1,13 @@
+candidate_id,deep_sigma_300K_direct_mS_cm,deep_msd_300K_A2,deep_alpha_300K,deep_r2_300K,deep_fw_msd_300K_A2,deep_is_diffusive_300K,deep_300K_mobile_strict,deep_n_hiT_solid_diffusive,deep_multiT_consistent,deep_haven_300K,deep_sigma_300K_unified_mS_cm,deep_sigma_300K_unified_method,deep_Ea_eV,deep_G_VRH_GPa,deep_min_eigenvalue_GPa,deep_strict_born_stable,deep_density_g_cm3,deep_S_q_over_N
+CAL_01_a_NaTaOCl4,21.041336,4.3226,0.7687,0.9931,1.1839,False,True,3,True,,21.04134,direct_300K_MD,0.1138,3.034,1.465,True,3.0135,0.0911
+CAL_02_c_NaTaOCl4,27.847795,4.4548,0.9065,0.9866,0.097,False,True,0,False,3.613,27.8478,direct_300K_MD,,11.235,0.599,True,3.4787,0.3328
+CAL_04_a_NaBF4_ZrCl4,2.405152,2.6748,0.2863,0.4252,0.4482,False,False,0,True,15.083,0.0,direct_300K_caged_or_melted,,2.871,0.964,True,2.1786,0.0594
+CAL_05_a_LiZrCl4_SO4,13.632231,3.6566,0.7632,0.9911,0.567,False,False,0,True,0.501,0.0,direct_300K_caged_or_melted,,6.561,3.69,True,2.1801,0.0514
+CA_2D_10_CaBr2_2AlBr3,28.745161,3.1072,0.7935,0.8642,0.8386,False,True,0,False,0.953,28.74516,direct_300K_MD,,3.321,-2.256,False,3.0825,0.0784
+MG_2C_04_MgI2_ZrBr4,2.153038,0.7271,0.1708,0.7721,0.5601,False,False,1,True,0.649,0.0,direct_300K_caged_or_melted,,3.088,2.061,True,3.106,0.0791
+NA_1A_03_050Na2SO4_ZrCl4,30.008187,7.2177,0.8053,0.9588,1.166,True,True,3,True,0.397,30.00819,direct_300K_MD,0.0689,5.403,4.139,True,2.2028,0.0398
+NA_1B_03_050NaPO3_ZrCl4,4.345691,3.4374,0.3478,0.8654,0.4863,False,False,1,True,1.091,0.0,direct_300K_caged_or_melted,,4.026,3.257,True,2.2739,0.0427
+NA_1C_06_050Na2B4O7_AlCl3,6.96617,1.9045,0.6189,0.7933,1.0465,False,False,1,True,1.083,0.0,direct_300K_caged_or_melted,,7.304,6.344,True,1.7908,0.0522
+NA_1E_02_100Na2O_ZrCl4,32.193552,3.1294,0.8509,0.998,0.2488,False,True,2,True,3.603,32.19355,direct_300K_MD,0.0708,4.824,3.231,True,2.4237,0.1008
+NA_1F_01_NaF_Na2O_ZrCl4,23.573975,3.3266,0.7101,0.9961,0.3993,False,True,3,True,0.861,23.57398,direct_300K_MD,0.1084,5.205,3.959,True,2.4672,0.0625
+NA_1F_08_PO4_BF4_AlCl3,0.606266,0.5665,0.1015,0.4316,0.3081,False,False,1,True,4.108,0.0,direct_300K_caged_or_melted,,5.243,3.823,True,2.0295,0.038

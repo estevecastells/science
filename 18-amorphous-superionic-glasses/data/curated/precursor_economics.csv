@@ -1,0 +1,55 @@
+formula,role,usd_per_kg,earth_abundant,notes,reduced_formula,molar_mass_g_mol,min_crustal_ppm,bottleneck_element
+AlCl3,network_former,1.8,True,Industrial anhydrous AlCl3 bulk,AlCl3,133.341,145.0,Cl
+AlBr3,network_former,18.0,True,Industrial anhydrous AlBr3,AlBr3,266.694,2.4,Br
+ZrCl4,network_former,16.0,True,Industrial ZrCl4 (~$12-20/kg; Zhang 2026 / Zhu 2026),ZrCl4,233.036,145.0,Cl
+ZrBr4,network_former,48.0,True,Specialty ZrBr4,ZrBr4,410.84,2.4,Br
+TiCl4,network_former,2.5,True,Industrial commodity TiCl4,TiCl4,189.679,145.0,Cl
+ZnCl2,network_former,2.2,True,Industrial anhydrous ZnCl2,ZnCl2,136.315,70.0,Zn
+ZnBr2,network_former,9.5,True,Industrial anhydrous ZnBr2,ZnBr2,225.217,2.4,Br
+SiCl4,network_former,3.5,True,Industrial silicon tetrachloride,SiCl4,169.898,145.0,Cl
+SnCl4,network_former,26.0,False,Sn crustal abundance 2.3 ppm (moderate),SnCl4,260.522,2.3,Sn
+MgCl2,modifier_or_carrier,0.6,True,Industrial anhydrous MgCl2,MgCl2,95.211,145.0,Cl
+MgBr2,modifier_or_carrier,8.0,True,Industrial anhydrous MgBr2,MgBr2,184.113,2.4,Br
+MgI2,modifier_or_carrier,45.0,True,Anhydrous MgI2,MgI2,278.114,0.45,I
+CaCl2,modifier_or_carrier,0.4,True,Industrial anhydrous CaCl2,CaCl2,110.984,145.0,Cl
+CaBr2,modifier_or_carrier,5.5,True,Industrial anhydrous CaBr2,CaBr2,199.886,2.4,Br
+B2O3,glass_former,3.5,True,Industrial boric oxide,B2O3,69.62,10.0,B
+P2O5,glass_former,2.8,True,Industrial phosphorus pentoxide,P2O5,141.945,1050.0,P
+SiO2,glass_former,0.3,True,Fumed/quartz silica,SiO2,60.084,282000.0,Si
+NaCl,carrier_salt,0.15,True,Rock salt commodity,NaCl,58.443,145.0,Cl
+NaF,carrier_salt,2.0,True,Industrial NaF,NaF,41.988,585.0,F
+NaBr,carrier_salt,4.0,True,Industrial NaBr,NaBr,102.894,2.4,Br
+Na2O,carrier_salt,5.0,True,Sodium oxide / via Na2CO3 decarboxylation,Na2O,61.979,23600.0,Na
+Na2SO4,carrier_salt,0.25,True,Industrial anhydrous sodium sulfate,Na2SO4,142.042,350.0,S
+Na3PO4,carrier_salt,1.6,True,Industrial trisodium phosphate,Na3PO4,163.941,1050.0,P
+NaPO3,carrier_salt,2.2,True,Industrial sodium metaphosphate,NaPO3,101.962,1050.0,P
+Na3BO3,carrier_salt,4.5,True,Sodium orthoborate,Na3BO3,127.779,10.0,B
+Na2B4O7,carrier_salt,1.2,True,Anhydrous borax commodity,Na2B4O7,201.219,10.0,B
+NaBF4,carrier_salt,14.0,True,Industrial NaBF4 (lab-grade higher; Zhu 2026),NaBF4,109.794,10.0,B
+NaPF6,carrier_salt,28.0,True,Battery-grade NaPF6,NaPF6,167.954,585.0,F
+Na2SiO3,carrier_salt,0.6,True,Anhydrous sodium metasilicate,Na2SiO3,122.063,23600.0,Na
+NaAlO2,carrier_salt,1.5,True,Industrial sodium aluminate,NaAlO2,81.97,23600.0,Na
+NaBH4,carrier_salt,25.0,True,Industrial sodium borohydride,NaBH4,37.833,10.0,B
+MgO,carrier_salt,0.5,True,Industrial magnesia,MgO,40.304,23300.0,Mg
+MgSO4,carrier_salt,0.4,True,Anhydrous magnesium sulfate,MgSO4,120.368,350.0,S
+Mg3(PO4)2,carrier_salt,3.5,True,Industrial magnesium phosphate,Mg3(PO4)2,262.858,1050.0,P
+Mg(PO3)2,carrier_salt,4.5,True,Magnesium metaphosphate,Mg(PO3)2,182.249,1050.0,P
+Mg3(BO3)2,carrier_salt,6.0,True,Magnesium borate,Mg3(BO3)2,190.533,10.0,B
+Mg(BF4)2,carrier_salt,32.0,True,Anhydrous magnesium tetrafluoroborate,MgB2F8,197.914,10.0,B
+Mg(BH4)2,carrier_salt,65.0,True,Specialty magnesium borohydride,Mg(BH4)2,53.991,10.0,B
+CaO,carrier_salt,0.15,True,Quicklime commodity,CaO,56.077,41500.0,Ca
+CaF2,carrier_salt,0.6,True,Fluorspar commodity,CaF2,78.075,585.0,F
+CaSO4,carrier_salt,0.2,True,Anhydrous gypsum commodity,CaSO4,136.141,350.0,S
+Ca(PO3)2,carrier_salt,3.5,True,Calcium metaphosphate,Ca(PO3)2,198.022,1050.0,P
+Ca(BF4)2,carrier_salt,28.0,True,Calcium tetrafluoroborate,CaB2F8,213.687,10.0,B
+Ca(BH4)2,carrier_salt,60.0,True,Specialty calcium borohydride,Ca(BH4)2,69.764,10.0,B
+LiCl,benchmark_only,24.0,False,Lithium benchmark precursor,LiCl,42.394,20.0,Li
+Li2SO4,benchmark_only,26.0,False,Lithium benchmark precursor,Li2SO4,109.945,20.0,Li
+Li2S,benchmark_only,350.0,False,Sulfide benchmark precursor,Li2S,45.947,20.0,Li
+P2S5,benchmark_only,4.0,True,Sulfide benchmark (H2S hazard),P2S5,222.273,350.0,S
+Na2S,benchmark_only,3.0,True,Sulfide benchmark (H2S hazard),Na2S,78.045,350.0,S
+TaCl5,benchmark_only,420.0,False,Scarce Ta reference (2 ppm crust),TaCl5,358.213,2.0,Ta
+TaOCl3,benchmark_only,460.0,False,Oxychloride benchmark precursor (NaCl+TaOCl3=NaTaOCl4),TaCl3O,303.306,2.0,Ta
+NbCl5,benchmark_only,115.0,False,Moderate-scarce Nb reference,NbCl5,270.171,20.0,Nb
+NbOCl3,benchmark_only,130.0,False,Oxychloride benchmark precursor (NaCl+NbOCl3=NaNbOCl4),NbCl3O,215.265,20.0,Nb
+Sc2Se3,benchmark_only,3500.0,False,Ultra-scarce Sc/Se reference,Sc2Se3,326.792,0.05,Se

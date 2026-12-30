@@ -1,0 +1,417 @@
+{
+  "n_corpus_rt_records": 632,
+  "n_unique_formulas": 520,
+  "n_unique_chemsys": 230,
+  "n_descriptors": 43,
+  "descriptor_names": [
+    "n_elements",
+    "mobile_frac",
+    "halide_frac",
+    "oxide_frac",
+    "sulfide_frac",
+    "poly_former_frac",
+    "anion_frac",
+    "mean_anion_pol",
+    "is_oxyhalide_or_mixed",
+    "is_divalent_carrier",
+    "is_Na_carrier",
+    "is_Li_carrier",
+    "mixing_entropy",
+    "mass_mean",
+    "mass_std",
+    "mass_min",
+    "mass_max",
+    "mass_range",
+    "eneg_mean",
+    "eneg_std",
+    "eneg_min",
+    "eneg_max",
+    "eneg_range",
+    "radius_mean",
+    "radius_std",
+    "radius_min",
+    "radius_max",
+    "radius_range",
+    "row_mean",
+    "row_std",
+    "row_min",
+    "row_max",
+    "row_range",
+    "group_mean",
+    "group_std",
+    "group_min",
+    "group_max",
+    "group_range",
+    "mendeleev_mean",
+    "mendeleev_std",
+    "mendeleev_min",
+    "mendeleev_max",
+    "mendeleev_range"
+  ],
+  "polymorphism_ceiling": {
+    "n_formulas_with_ge2_measurements": 66,
+    "median_within_formula_spread_decades": 0.642,
+    "p75_within_formula_spread_decades": 1.718,
+    "p90_within_formula_spread_decades": 2.673,
+    "n_formulas_spanning_ge2_decades": 15,
+    "n_formulas_spanning_ge4_decades": 2,
+    "irreducible_formula_only_rmse_all_rows_log10": 0.4185,
+    "irreducible_formula_only_rmse_multi_rows_log10": 0.7885,
+    "obelix_only_n_formulas_ge2": 58,
+    "obelix_only_median_spread_decades": 0.583,
+    "obelix_only_irreducible_rmse_multi_log10": 0.6499,
+    "top15_polymorph_spread_formulas": [
+      {
+        "reduced_formula": "Li3VO4",
+        "n_meas": 2,
+        "min_log10": -13.036212172654444,
+        "max_log10": -5.777283528852417,
+        "spread_decades": 7.258928643802028,
+        "carrier_ion": "Li",
+        "anion_family": "oxide"
+      },
+      {
+        "reduced_formula": "Li3PO4",
+        "n_meas": 2,
+        "min_log10": -17.3767507096021,
+        "max_log10": -12.756961951313706,
+        "spread_decades": 4.619788758288394,
+        "carrier_ion": "Li",
+        "anion_family": "polyanion_oxide"
+      },
+      {
+        "reduced_formula": "LiZr2(PO4)3",
+        "n_meas": 3,
+        "min_log10": -9.0,
+        "max_log10": -5.481486060122113,
+        "spread_decades": 3.518513939877887,
+        "carrier_ion": "Li",
+        "anion_family": "polyanion_oxide"
+      },
+      {
+        "reduced_formula": "Li2PS3",
+        "n_meas": 2,
+        "min_log10": -9.795880017344075,
+        "max_log10": -6.623423042943488,
+        "spread_decades": 3.1724569744005873,
+        "carrier_ion": "Li",
+        "anion_family": "sulfide_chalcogenide"
+      },
+      {
+        "reduced_formula": "Li3PS4",
+        "n_meas": 3,
+        "min_log10": -6.585026652029182,
+        "max_log10": -3.795880017344075,
+        "spread_decades": 2.789146634685107,
+        "carrier_ion": "Li",
+        "anion_family": "sulfide_chalcogenide"
+      },
+      {
+        "reduced_formula": "Li3BN2",
+        "n_meas": 2,
+        "min_log10": -9.795880017344075,
+        "max_log10": -7.060480747381382,
+        "spread_decades": 2.7353992699626932,
+        "carrier_ion": "Li",
+        "anion_family": "nitride"
+      },
+      {
+        "reduced_formula": "Li6PS5I",
+        "n_meas": 4,
+        "min_log10": -5.8996294548824375,
+        "max_log10": -3.2006594505464183,
+        "spread_decades": 2.698970004336019,
+        "carrier_ion": "Li",
+        "anion_family": "thiohalide_argyrodite"
+      },
+      {
+        "reduced_formula": "Li4SnSe4",
+        "n_meas": 2,
+        "min_log10": -7.346787486224656,
+        "max_log10": -4.698970004336019,
+        "spread_decades": 2.6478174818886373,
+        "carrier_ion": "Li",
+        "anion_family": "sulfide_chalcogenide"
+      },
+      {
+        "reduced_formula": "LiTi2(PO4)3",
+        "n_meas": 6,
+        "min_log10": -6.416801226031377,
+        "max_log10": -3.7931741239681505,
+        "spread_decades": 2.6236271020632267,
+        "carrier_ion": "Li",
+        "anion_family": "polyanion_oxide"
+      },
+      {
+        "reduced_formula": "Li7La3Zr2O12",
+        "n_meas": 5,
+        "min_log10": -5.787812395596042,
+        "max_log10": -3.2448877336049287,
+        "spread_decades": 2.5429246619911132,
+        "carrier_ion": "Li",
+        "anion_family": "oxide"
+      },
+      {
+        "reduced_formula": "Li7La3Hf2O12",
+        "n_meas": 2,
+        "min_log10": -6.006563769502388,
+        "max_log10": -3.619788758288394,
+        "spread_decades": 2.386775011213994,
+        "carrier_ion": "Li",
+        "anion_family": "oxide"
+      },
+      {
+        "reduced_formula": "LiGe2(PO4)3",
+        "n_meas": 4,
+        "min_log10": -8.316052869248487,
+        "max_log10": -6.0,
+        "spread_decades": 2.3160528692484874,
+        "carrier_ion": "Li",
+        "anion_family": "polyanion_oxide"
+      },
+      {
+        "reduced_formula": "Li4Zn(PO4)2",
+        "n_meas": 2,
+        "min_log10": -17.255707016877324,
+        "max_log10": -15.0,
+        "spread_decades": 2.2557070168773237,
+        "carrier_ion": "Li",
+        "anion_family": "polyanion_oxide"
+      },
+      {
+        "reduced_formula": "Li3ClO",
+        "n_meas": 2,
+        "min_log10": -3.85078088734462,
+        "max_log10": -1.6020599913279623,
+        "spread_decades": 2.248720896016658,
+        "carrier_ion": "Li",
+        "anion_family": "oxyhalide_or_polyanion_halide"
+      },
+      {
+        "reduced_formula": "Li7.8Ti10.2Al1.8P18O72",
+        "n_meas": 5,
+        "min_log10": -4.425968732272281,
+        "max_log10": -2.207608310501746,
+        "spread_decades": 2.218360421770535,
+        "carrier_ion": "Li",
+        "anion_family": "polyanion_oxide"
+      }
+    ]
+  },
+  "cv_by_formula": {
+    "split": "GroupKFold_by_ReducedFormula",
+    "n_samples": 520,
+    "n_groups": 520,
+    "models": {
+      "RandomForest": {
+        "spearman_rho": 0.8454,
+        "spearman_ci95": [
+          0.7986,
+          0.8803
+        ],
+        "spearman_p": 3.4399360547137486e-143,
+        "rmse_log10": 2.0537,
+        "rmse_ci95": [
+          1.8389,
+          2.3011
+        ],
+        "mae_log10": 1.232,
+        "superionic_1mS_auroc": 0.8949,
+        "auroc_ci95": [
+          0.8412,
+          0.9406
+        ]
+      },
+      "ExtraTrees": {
+        "spearman_rho": 0.8679,
+        "spearman_ci95": [
+          0.8305,
+          0.8997
+        ],
+        "spearman_p": 1.5265994851051372e-159,
+        "rmse_log10": 1.9786,
+        "rmse_ci95": [
+          1.733,
+          2.2408
+        ],
+        "mae_log10": 1.1583,
+        "superionic_1mS_auroc": 0.904,
+        "auroc_ci95": [
+          0.849,
+          0.9488
+        ]
+      },
+      "HistGBM": {
+        "spearman_rho": 0.8391,
+        "spearman_ci95": [
+          0.7971,
+          0.8721
+        ],
+        "spearman_p": 4.568242765525854e-139,
+        "rmse_log10": 2.0472,
+        "rmse_ci95": [
+          1.843,
+          2.3137
+        ],
+        "mae_log10": 1.2698,
+        "superionic_1mS_auroc": 0.8886,
+        "auroc_ci95": [
+          0.839,
+          0.932
+        ]
+      },
+      "Ensemble_Mean": {
+        "spearman_rho": 0.858,
+        "spearman_ci95": [
+          0.8156,
+          0.8905
+        ],
+        "spearman_p": 5.336548141626374e-152,
+        "rmse_log10": 1.9798,
+        "rmse_ci95": [
+          1.7656,
+          2.2444
+        ],
+        "mae_log10": 1.1858,
+        "superionic_1mS_auroc": 0.9022,
+        "auroc_ci95": [
+          0.8507,
+          0.9471
+        ]
+      }
+    },
+    "permuted_null_Ensemble_Mean": {
+      "spearman_rho": 0.0226,
+      "spearman_ci95": [
+        -0.0813,
+        0.0955
+      ],
+      "spearman_p": 0.6070603838231956,
+      "rmse_log10": 3.7758,
+      "rmse_ci95": [
+        3.4287,
+        4.0592
+      ],
+      "mae_log10": 2.8172,
+      "superionic_1mS_auroc": 0.4573,
+      "auroc_ci95": [
+        0.3863,
+        0.528
+      ]
+    }
+  },
+  "cv_by_chemsys": {
+    "split": "GroupKFold_by_ChemSys",
+    "n_samples": 520,
+    "n_groups": 230,
+    "models": {
+      "RandomForest": {
+        "spearman_rho": 0.7238,
+        "spearman_ci95": [
+          0.6674,
+          0.7743
+        ],
+        "spearman_p": 1.5852008917456355e-85,
+        "rmse_log10": 2.411,
+        "rmse_ci95": [
+          2.1829,
+          2.6516
+        ],
+        "mae_log10": 1.6152,
+        "superionic_1mS_auroc": 0.8039,
+        "auroc_ci95": [
+          0.7495,
+          0.8552
+        ]
+      },
+      "ExtraTrees": {
+        "spearman_rho": 0.6777,
+        "spearman_ci95": [
+          0.6132,
+          0.7319
+        ],
+        "spearman_p": 3.5598319781183894e-71,
+        "rmse_log10": 2.6078,
+        "rmse_ci95": [
+          2.4004,
+          2.8302
+        ],
+        "mae_log10": 1.751,
+        "superionic_1mS_auroc": 0.7983,
+        "auroc_ci95": [
+          0.7395,
+          0.8556
+        ]
+      },
+      "HistGBM": {
+        "spearman_rho": 0.6997,
+        "spearman_ci95": [
+          0.6437,
+          0.7549
+        ],
+        "spearman_p": 1.1480412054423728e-77,
+        "rmse_log10": 2.5065,
+        "rmse_ci95": [
+          2.302,
+          2.732
+        ],
+        "mae_log10": 1.7303,
+        "superionic_1mS_auroc": 0.7698,
+        "auroc_ci95": [
+          0.7124,
+          0.8222
+        ]
+      },
+      "Ensemble_Mean": {
+        "spearman_rho": 0.7129,
+        "spearman_ci95": [
+          0.6537,
+          0.7651
+        ],
+        "spearman_p": 7.440955970013901e-82,
+        "rmse_log10": 2.4445,
+        "rmse_ci95": [
+          2.2394,
+          2.6634
+        ],
+        "mae_log10": 1.6629,
+        "superionic_1mS_auroc": 0.7962,
+        "auroc_ci95": [
+          0.7388,
+          0.8468
+        ]
+      }
+    },
+    "permuted_null_Ensemble_Mean": {
+      "spearman_rho": -0.0106,
+      "spearman_ci95": [
+        -0.1117,
+        0.0672
+      ],
+      "spearman_p": 0.8086073722244447,
+      "rmse_log10": 3.8212,
+      "rmse_ci95": [
+        3.4646,
+        4.1111
+      ],
+      "mae_log10": 2.8508,
+      "superionic_1mS_auroc": 0.4426,
+      "auroc_ci95": [
+        0.3742,
+        0.5234
+      ]
+    }
+  },
+  "anti_crystal_blindness_proof": [
+    {
+      "candidate_id": "CAL_01_a_NaTaOCl4",
+      "phase_state": "amorphous",
+      "static_comp_ml_pred_mS_cm": 1e-05
+    },
+    {
+      "candidate_id": "CAL_02_c_NaTaOCl4",
+      "phase_state": "crystalline",
+      "static_comp_ml_pred_mS_cm": 1e-05
+    }
+  ]
+}

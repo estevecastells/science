@@ -1,0 +1,157 @@
+{
+  "deep_12_ids": [
+    "CAL_01_a_NaTaOCl4",
+    "CAL_02_c_NaTaOCl4",
+    "CAL_04_a_NaBF4_ZrCl4",
+    "CAL_05_a_LiZrCl4_SO4",
+    "NA_1F_01_NaF_Na2O_ZrCl4",
+    "NA_1A_03_050Na2SO4_ZrCl4",
+    "NA_1E_02_100Na2O_ZrCl4",
+    "NA_1C_06_050Na2B4O7_AlCl3",
+    "NA_1B_03_050NaPO3_ZrCl4",
+    "NA_1F_08_PO4_BF4_AlCl3",
+    "MG_2C_04_MgI2_ZrBr4",
+    "CA_2D_10_CaBr2_2AlBr3"
+  ],
+  "replica_6_ids": [
+    "CAL_01_a_NaTaOCl4",
+    "CAL_04_a_NaBF4_ZrCl4",
+    "NA_1F_01_NaF_Na2O_ZrCl4",
+    "NA_1A_03_050Na2SO4_ZrCl4",
+    "NA_1E_02_100Na2O_ZrCl4",
+    "NA_1C_06_050Na2B4O7_AlCl3"
+  ],
+  "xfunc_4_ids": [
+    "CAL_01_a_NaTaOCl4",
+    "NA_1F_01_NaF_Na2O_ZrCl4",
+    "NA_1A_03_050Na2SO4_ZrCl4",
+    "NA_1E_02_100Na2O_ZrCl4"
+  ],
+  "parity_24_ids": [
+    "CAL_01_a_NaTaOCl4",
+    "CAL_02_c_NaTaOCl4",
+    "CAL_04_a_NaBF4_ZrCl4",
+    "CAL_05_a_LiZrCl4_SO4",
+    "CAL_10_c_Li6PS5Cl",
+    "CAL_15_c_NaCl_NEG",
+    "NA_1F_01_NaF_Na2O_ZrCl4",
+    "NA_1A_03_050Na2SO4_ZrCl4",
+    "NA_1E_02_100Na2O_ZrCl4",
+    "NA_1C_06_050Na2B4O7_AlCl3",
+    "NA_1F_08_PO4_BF4_AlCl3",
+    "NA_1F_03_Na2O_ZrMgCl",
+    "NA_1B_03_050NaPO3_ZrCl4",
+    "NA_1C_04_050Na2B4O7_ZrCl4",
+    "NA_1C_03_025Na2B4O7_ZrCl4",
+    "NA_1A_08_040Na2SO4_ZrBr4",
+    "NA_1A_06_040Na2SO4_ZrAlCl",
+    "NA_1D_08_050NaBF4_ZrBr4",
+    "MG_2C_04_MgI2_ZrBr4",
+    "MG_2C_03_MgI2_2AlBr3",
+    "MG_2B_01_050MgSO4_ZrCl4",
+    "MG_2B_05_050MgO_ZrBr4",
+    "CA_2D_10_CaBr2_2AlBr3",
+    "MG_2C_02_MgBr2_2AlBr3"
+  ],
+  "top6_na_summary": [
+    {
+      "candidate_id": "NA_1A_03_050Na2SO4_ZrCl4",
+      "family": "1A_Sulfate_Halide",
+      "reduced_formula": "Na2Zr2S(Cl2O)4",
+      "sigma_solid_mean_mS_cm": 73.8653,
+      "sigma_300K_unified_mS_cm": 3.27742,
+      "G_VRH_GPa": 3.77,
+      "min_eigenvalue_GPa": 2.031,
+      "strict_born_stable": true,
+      "precursor_cost_usd_kg": 12.32,
+      "dft_V_ox_V": 4.04
+    },
+    {
+      "candidate_id": "NA_1B_03_050NaPO3_ZrCl4",
+      "family": "1B_Phosphate_Halide",
+      "reduced_formula": "NaZr2PCl8O3",
+      "sigma_solid_mean_mS_cm": 46.978,
+      "sigma_300K_unified_mS_cm": 2.00079,
+      "G_VRH_GPa": 2.246,
+      "min_eigenvalue_GPa": 0.539,
+      "strict_born_stable": true,
+      "precursor_cost_usd_kg": 13.52,
+      "dft_V_ox_V": 4.16
+    },
+    {
+      "candidate_id": "NA_1C_06_050Na2B4O7_AlCl3",
+      "family": "1C_Borate_Halide",
+      "reduced_formula": "Na2Al2B4Cl6O7",
+      "sigma_solid_mean_mS_cm": 82.7802,
+      "sigma_300K_unified_mS_cm": 1.22279,
+      "G_VRH_GPa": 1.411,
+      "min_eigenvalue_GPa": -18.521,
+      "strict_born_stable": false,
+      "precursor_cost_usd_kg": 1.54,
+      "dft_V_ox_V": 4.1
+    },
+    {
+      "candidate_id": "NA_1E_02_100Na2O_ZrCl4",
+      "family": "1E_Oxyhalide_Silicate",
+      "reduced_formula": "Na2ZrCl4O",
+      "sigma_solid_mean_mS_cm": 104.8884,
+      "sigma_300K_unified_mS_cm": 1.88045,
+      "G_VRH_GPa": 4.983,
+      "min_eigenvalue_GPa": 3.36,
+      "strict_born_stable": true,
+      "precursor_cost_usd_kg": 13.69,
+      "dft_V_ox_V": 3.92
+    },
+    {
+      "candidate_id": "NA_1F_01_NaF_Na2O_ZrCl4",
+      "family": "1F_Mixed_HighEntropy",
+      "reduced_formula": "Na3Zr2Cl8OF",
+      "sigma_solid_mean_mS_cm": 132.3696,
+      "sigma_300K_unified_mS_cm": 4.61981,
+      "G_VRH_GPa": 3.489,
+      "min_eigenvalue_GPa": 1.376,
+      "strict_born_stable": true,
+      "precursor_cost_usd_kg": 13.77,
+      "dft_V_ox_V": 3.93
+    },
+    {
+      "candidate_id": "NA_1F_08_PO4_BF4_AlCl3",
+      "family": "1F_Mixed_HighEntropy",
+      "reduced_formula": "Na5Al4B2PCl12(OF2)4",
+      "sigma_solid_mean_mS_cm": 61.5697,
+      "sigma_300K_unified_mS_cm": 2.78702,
+      "G_VRH_GPa": 1.768,
+      "min_eigenvalue_GPa": -0.893,
+      "strict_born_stable": false,
+      "precursor_cost_usd_kg": 4.69,
+      "dft_V_ox_V": 4.2
+    }
+  ],
+  "top2_div_summary": [
+    {
+      "candidate_id": "CA_2D_10_CaBr2_2AlBr3",
+      "family": "2D_Ca_Moonshot",
+      "reduced_formula": "Ca(AlBr4)2",
+      "sigma_solid_mean_mS_cm": 0.0,
+      "msd_solid_max_A2": 2.442,
+      "G_VRH_GPa": 6.902,
+      "min_eigenvalue_GPa": 6.814,
+      "strict_born_stable": true,
+      "precursor_cost_usd_kg": 14.59,
+      "dft_V_ox_V": 3.08
+    },
+    {
+      "candidate_id": "MG_2C_04_MgI2_ZrBr4",
+      "family": "2C_Mg_HeavyHalide",
+      "reduced_formula": "MgZr(IBr2)2",
+      "sigma_solid_mean_mS_cm": 129.2647,
+      "msd_solid_max_A2": 4.667,
+      "G_VRH_GPa": 5.24,
+      "min_eigenvalue_GPa": 4.446,
+      "strict_born_stable": true,
+      "precursor_cost_usd_kg": 46.79,
+      "dft_V_ox_V": 1.72
+    }
+  ],
+  "schema_version": "v2.0"
+}

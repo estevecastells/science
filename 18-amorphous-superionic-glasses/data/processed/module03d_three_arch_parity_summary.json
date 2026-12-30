@@ -1,0 +1,79 @@
+[
+  {
+    "model_a": "ILMlip_OAM_L_omat",
+    "model_b": "MACE_OMAT_0",
+    "comparison_type": "same_OMat24_cross_arch_ILMlip_vs_MACE",
+    "n": 24,
+    "median_force_rmse_meV_A": 127.815,
+    "median_force_mae_meV_A": 89.235,
+    "median_cosine_sim": 0.99454,
+    "median_stress_rmse_GPa": 0.0726,
+    "median_delta_P_GPa": -0.0153
+  },
+  {
+    "model_a": "ILMlip_OAM_L_omat",
+    "model_b": "Orb_v3_cons_omat",
+    "comparison_type": "same_OMat24_cross_arch_ILMlip_vs_OrbV3",
+    "n": 24,
+    "median_force_rmse_meV_A": 138.03,
+    "median_force_mae_meV_A": 93.42500000000001,
+    "median_cosine_sim": 0.99322,
+    "median_stress_rmse_GPa": 0.13095,
+    "median_delta_P_GPa": -0.17930000000000001
+  },
+  {
+    "model_a": "ILMlip_r2SCAN_L",
+    "model_b": "ILMlip_OAM_L_omat",
+    "comparison_type": "cross_functional_r2SCAN_vs_PBE",
+    "n": 24,
+    "median_force_rmse_meV_A": 236.90499999999997,
+    "median_force_mae_meV_A": 162.69,
+    "median_cosine_sim": 0.975615,
+    "median_stress_rmse_GPa": 0.9601500000000001,
+    "median_delta_P_GPa": 1.3559
+  },
+  {
+    "model_a": "ILMlip_r2SCAN_L",
+    "model_b": "ILMlip_r2SCAN_XL",
+    "comparison_type": "same_functional_r2SCAN_capacity",
+    "n": 24,
+    "median_force_rmse_meV_A": 223.29500000000002,
+    "median_force_mae_meV_A": 141.86,
+    "median_cosine_sim": 0.97803,
+    "median_stress_rmse_GPa": 0.13235,
+    "median_delta_P_GPa": -0.11615
+  },
+  {
+    "model_a": "ILMlip_r2SCAN_L",
+    "model_b": "MACE_OMAT_0",
+    "comparison_type": "cross_arch_and_func_r2SCAN_vs_MACE",
+    "n": 24,
+    "median_force_rmse_meV_A": 264.18,
+    "median_force_mae_meV_A": 176.47,
+    "median_cosine_sim": 0.974405,
+    "median_stress_rmse_GPa": 0.93035,
+    "median_delta_P_GPa": 1.31385
+  },
+  {
+    "model_a": "ILMlip_r2SCAN_L",
+    "model_b": "Orb_v3_cons_omat",
+    "comparison_type": "cross_arch_and_func_r2SCAN_vs_OrbV3",
+    "n": 24,
+    "median_force_rmse_meV_A": 264.63,
+    "median_force_mae_meV_A": 177.7,
+    "median_cosine_sim": 0.974375,
+    "median_stress_rmse_GPa": 0.85375,
+    "median_delta_P_GPa": 1.19835
+  },
+  {
+    "model_a": "Orb_v3_cons_omat",
+    "model_b": "MACE_OMAT_0",
+    "comparison_type": "same_OMat24_cross_arch_OrbV3_vs_MACE",
+    "n": 24,
+    "median_force_rmse_meV_A": 83.025,
+    "median_force_mae_meV_A": 59.25,
+    "median_cosine_sim": 0.99756,
+    "median_stress_rmse_GPa": 0.0825,
+    "median_delta_P_GPa": 0.09865
+  }
+]

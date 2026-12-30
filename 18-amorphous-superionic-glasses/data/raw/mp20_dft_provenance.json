@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "train": {
+      "url": "https://raw.githubusercontent.com/txie-93/cdvae/main/data/mp_20/train.csv",
+      "rows": 27136,
+      "sha256": "133bab58dba02d316f9f91174839f17802dce648be4e8659d1a42b32b97fa01d"
+    },
+    "val": {
+      "url": "https://raw.githubusercontent.com/txie-93/cdvae/main/data/mp_20/val.csv",
+      "rows": 9047,
+      "sha256": "7b5f4085464b3eac9fd2123acee97ec372214004ce7e983b535b33395abc3e29"
+    },
+    "test": {
+      "url": "https://raw.githubusercontent.com/txie-93/cdvae/main/data/mp_20/test.csv",
+      "rows": 9046,
+      "sha256": "dd605c7543cf95a13e150aed630d0915e74edc8dea17e85301ee6fbfeb7f500a"
+    }
+  },
+  "total_rows": 45229
+}

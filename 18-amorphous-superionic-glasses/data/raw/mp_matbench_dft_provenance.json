@@ -1,0 +1,179 @@
+{
+  "source_url": "https://ml.materialsproject.org/projects/matbench_mp_e_form.json.gz",
+  "dataset": "Official Materials Project Matbench mp_e_form (PBE/PBE+U, MP2020Compatibility)",
+  "citation": "Dunn et al., npj Computational Materials 6, 138 (2020)",
+  "download_sha256": "dedcb1d4ba2e3e50dbdd45ba5bc647a00e9c2bcf8f8bf556dc8e92caa39eb21f",
+  "download_bytes": 166734239,
+  "total_mp_phases_scanned": 132752,
+  "matched_22elem_polymorphs": 9028,
+  "unique_lowest_energy_22elem_phases": 4663,
+  "critical_31_phase_audit": {
+    "NaCl": {
+      "e_form": -2.1049,
+      "sites": 2
+    },
+    "MgCl2": {
+      "e_form": -2.251,
+      "sites": 3
+    },
+    "CaCl2": {
+      "e_form": -2.7851,
+      "sites": 6
+    },
+    "ZrCl4": {
+      "e_form": -2.2515,
+      "sites": 10
+    },
+    "AlCl3": {
+      "e_form": -1.9497,
+      "sites": 8
+    },
+    "ZnCl2": {
+      "e_form": -1.5383,
+      "sites": 6
+    },
+    "TiCl4": {
+      "e_form": -2.0641,
+      "sites": 20
+    },
+    "BF3": {
+      "e_form": -3.1309,
+      "sites": 32
+    },
+    "BCl3": {
+      "e_form": -1.4166,
+      "sites": 8
+    },
+    "BBr3": {
+      "e_form": -0.5307,
+      "sites": 8
+    },
+    "PF5": {
+      "e_form": -2.9418,
+      "sites": 12
+    },
+    "PCl5": {
+      "e_form": -1.0665,
+      "sites": 24
+    },
+    "SO3": {
+      "e_form": -1.7609,
+      "sites": 48
+    },
+    "B2O3": {
+      "e_form": -2.8133,
+      "sites": 15
+    },
+    "P2O5": {
+      "e_form": -2.4566,
+      "sites": 14
+    },
+    "SiO2": {
+      "e_form": -3.2847,
+      "sites": 48
+    },
+    "TaCl5": {
+      "e_form": -1.8381,
+      "sites": 36
+    },
+    "NbCl5": {
+      "e_form": -1.7104,
+      "sites": 36
+    },
+    "TaOCl3": "MISSING",
+    "NbOCl3": {
+      "e_form": -2.1032,
+      "sites": 20
+    },
+    "ZrBr4": {
+      "e_form": -1.3701,
+      "sites": 40
+    },
+    "ZnBr2": {
+      "e_form": -0.9116,
+      "sites": 48
+    },
+    "AlBr3": {
+      "e_form": -1.1218,
+      "sites": 16
+    },
+    "NaF": {
+      "e_form": -2.9579,
+      "sites": 2
+    },
+    "Na2SO4": {
+      "e_form": -2.3231,
+      "sites": 14
+    },
+    "NaBF4": {
+      "e_form": -3.2533,
+      "sites": 12
+    },
+    "Na3PS4": {
+      "e_form": -1.2144,
+      "sites": 16
+    },
+    "Li2S": {
+      "e_form": -1.5608,
+      "sites": 3
+    },
+    "ZrO2": {
+      "e_form": -3.8332,
+      "sites": 12
+    },
+    "Al2O3": {
+      "e_form": -3.4421,
+      "sites": 10
+    },
+    "Mg(BH4)2": {
+      "e_form": -0.3348,
+      "sites": 132
+    }
+  },
+  "excluded_dilute_defect_supercells": [
+    "CaMg149",
+    "LiMg149",
+    "Mg149Al",
+    "Mg149Br",
+    "Mg149Cl",
+    "Mg149H",
+    "Mg149I",
+    "Mg149Nb",
+    "Mg149P",
+    "Mg149S",
+    "Mg149Sc",
+    "Mg149Se",
+    "Mg149Si",
+    "Mg149Ta",
+    "Mg149Ti",
+    "Mg149Zn",
+    "Mg149Zr",
+    "NaMg149",
+    "NaSi68"
+  ],
+  "raw_unique_lowest_energy_22elem_phases": 4699,
+  "excluded_dilute_defect_supercells_count": 19,
+  "excluded_nonambient_binary_polyhalides_count": 17,
+  "excluded_nonambient_binary_polyhalides": [
+    "Ca2F",
+    "CaBr",
+    "CaF",
+    "CaF3",
+    "CaI",
+    "LiF3",
+    "Mg3Br",
+    "MgBr6",
+    "MgCl6",
+    "MgF3",
+    "MgI3",
+    "Na2Cl",
+    "Na3Cl",
+    "Na3Cl2",
+    "NaCl3",
+    "NaCl7",
+    "NaF3"
+  ],
+  "critical_31_phase_missing": [
+    "TaOCl3"
+  ]
+}

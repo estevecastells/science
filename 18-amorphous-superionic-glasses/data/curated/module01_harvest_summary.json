@@ -1,0 +1,53 @@
+{
+  "generated_utc": "2026-12-30T02:59:19.550193+00:00",
+  "raw_sources": {
+    "obelix_processed.csv": {
+      "url": "https://raw.githubusercontent.com/NRC-Mila/OBELiX/main/data/processed.csv",
+      "bytes": 62547,
+      "sha256": "2a57b4b4287bd56e774402c8aec313f44c33df74d26a32e4bc3196e40b051474"
+    },
+    "iwakiri_sse_slim.csv": {
+      "url": "https://raw.githubusercontent.com/Iwakirito/sse-conductivity-pipeline/main/data/final/sse_conductivity_slim.csv",
+      "bytes": 173089,
+      "sha256": "00d1052d5464dd2d1b38b194fa577851bd3667eeb6a477adfcd86dcfd4e97650"
+    },
+    "iwakiri_liverpool_raw.csv": {
+      "url": "https://raw.githubusercontent.com/Iwakirito/sse-conductivity-pipeline/main/data/raw/Liverpool%20Ionics%20RAW.csv",
+      "bytes": 74269,
+      "sha256": "b496b81674899b71a828469c7fa6101958fb0947516d0c5c8a25e94379fc9c67"
+    }
+  },
+  "filter_audit": {
+    "excluded_iwakiri_obx_duplicates": 138,
+    "excluded_iwakiri_t4_unverified_textmined": 2532,
+    "excluded_missing_temperature_rows": 348,
+    "excluded_non_rt_measurements_outside_15_35C": 40,
+    "excluded_within_and_cross_source_duplicates": 15
+  },
+  "experimental_corpus": {
+    "total_records": 632,
+    "unique_reduced_formulas": 520,
+    "by_source": {
+      "OBELiX_2026": 598,
+      "Iwakiri_LIV_T2_RT": 31,
+      "Iwakiri_LIV_T3_RT": 3
+    },
+    "by_carrier_ion": {
+      "Li": 632
+    },
+    "by_anion_family": {
+      "oxide": 226,
+      "polyanion_oxide": 180,
+      "sulfide_chalcogenide": 104,
+      "thiohalide_argyrodite": 55,
+      "oxyhalide_or_polyanion_halide": 30,
+      "halide": 25,
+      "nitride": 6,
+      "other": 6
+    },
+    "superionic_ge_1mS_count": 101,
+    "superionic_earth_abundant_ge_10ppm_no_Li_S": 0
+  },
+  "calibration_panel_count": 18,
+  "precursor_catalog_count": 54
+}
