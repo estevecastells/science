@@ -1,0 +1,1301 @@
+{
+  "anchors": {
+    "baseline_private_weekly_hours": 32.85,
+    "oecd_twfe_kaitz_p50_p10_beta": -0.0134,
+    "spain_national_kaitz_2024_pct": 64.81,
+    "spain_max_ccaa_kaitz_2024_pct": 76.95,
+    "spain_min_ccaa_kaitz_2024_pct": 49.75
+  },
+  "architectures": {
+    "flexible_low_floor": {
+      "label": "Flexible Low-Floor Market (US / Anglo)",
+      "short": "Flexible Low-MW",
+      "color": "#2563eb",
+      "kaitz_base": 0.36,
+      "epl_regular": 0.45,
+      "epl_temp": 0.3,
+      "cba_coverage": 0.15,
+      "almp_intensity": 0.2,
+      "sectoral_diff": 0.35,
+      "youth_submin_pp": 0.0
+    },
+    "high_mw_rigid_dual": {
+      "label": "High Uniform MW + Rigid De Facto Dual EPL",
+      "short": "High-MW Rigid Dual",
+      "color": "#b91c1c",
+      "kaitz_base": 0.66,
+      "epl_regular": 2.65,
+      "epl_temp": 1.4,
+      "cba_coverage": 0.8,
+      "almp_intensity": 0.3,
+      "sectoral_diff": 0.0,
+      "youth_submin_pp": 0.0
+    },
+    "single_contract_flexicurity": {
+      "label": "Single Open-Ended Contract + Backpack Flexicurity",
+      "short": "Single-Contract Flex.",
+      "color": "#0f766e",
+      "kaitz_base": 0.5,
+      "epl_regular": 1.35,
+      "epl_temp": 1.35,
+      "cba_coverage": 0.6,
+      "almp_intensity": 0.55,
+      "sectoral_diff": 0.25,
+      "youth_submin_pp": 0.03
+    },
+    "nordic_high_cba_sectoral": {
+      "label": "Zero Statutory MW + Nordic High-CBA & Apprenticeship",
+      "short": "Nordic High-CBA",
+      "color": "#7c3aed",
+      "kaitz_base": 0.55,
+      "epl_regular": 1.9,
+      "epl_temp": 1.75,
+      "cba_coverage": 0.85,
+      "almp_intensity": 0.9,
+      "sectoral_diff": 0.55,
+      "youth_submin_pp": 0.08
+    }
+  },
+  "weight_profiles": {
+    "equal_25_25_25_25": {
+      "emp": 0.25,
+      "youth": 0.25,
+      "pay": 0.25,
+      "stab": 0.25
+    },
+    "pro_employment": {
+      "emp": 0.4,
+      "youth": 0.35,
+      "pay": 0.15,
+      "stab": 0.1
+    },
+    "pro_real_pay": {
+      "emp": 0.15,
+      "youth": 0.15,
+      "pay": 0.55,
+      "stab": 0.15
+    },
+    "pro_stability": {
+      "emp": 0.2,
+      "youth": 0.2,
+      "pay": 0.2,
+      "stab": 0.4
+    }
+  },
+  "scenarios": {
+    "empirical_baseline": {
+      "meta": {
+        "label": "Empirical OECD/EU Baseline",
+        "monopsony_markdown_pct": 10.0,
+        "regional_prod_gap_pct": 15.0,
+        "demand_shock_pct": 0.0,
+        "hours_margin_flex": 0.5,
+        "almp_matching_eff": 0.8,
+        "price_pass_through": 0.35
+      },
+      "winners_composite": [
+        "single_contract_flexicurity"
+      ],
+      "winner_composite": "single_contract_flexicurity",
+      "winners_lowest_youth_unemp": [
+        "nordic_high_cba_sectoral"
+      ],
+      "winner_lowest_youth_unemp": "nordic_high_cba_sectoral",
+      "winners_highest_expected_p10": [
+        "high_mw_rigid_dual"
+      ],
+      "winner_highest_expected_p10": "high_mw_rigid_dual",
+      "weight_sensitivity_winners": {
+        "equal_25_25_25_25": [
+          "single_contract_flexicurity"
+        ],
+        "pro_employment": [
+          "single_contract_flexicurity"
+        ],
+        "pro_real_pay": [
+          "single_contract_flexicurity"
+        ],
+        "pro_stability": [
+          "single_contract_flexicurity"
+        ]
+      },
+      "results": {
+        "flexible_low_floor": {
+          "effective_kaitz_pct": 40.13,
+          "kaitz_opt_pct": 53.0,
+          "total_unemp_pct": 4.2,
+          "youth_unemp_pct": 10.4,
+          "temp_precarious_pct": 5.62,
+          "eff_weekly_hours": 32.82,
+          "hours_cut_pct": 0.11,
+          "low_wage_real_index": 90.88,
+          "expected_p10_index": 92.98,
+          "p50_p10_ratio": 1.775,
+          "pillar_employment": 87.0,
+          "pillar_youth": 83.4,
+          "pillar_real_pay": 49.9,
+          "pillar_stability": 95.5,
+          "composite_welfare_score": 78.95
+        },
+        "high_mw_rigid_dual": {
+          "effective_kaitz_pct": 77.65,
+          "kaitz_opt_pct": 53.0,
+          "total_unemp_pct": 9.24,
+          "youth_unemp_pct": 24.81,
+          "temp_precarious_pct": 20.8,
+          "eff_weekly_hours": 32.15,
+          "hours_cut_pct": 2.12,
+          "low_wage_real_index": 133.76,
+          "expected_p10_index": 121.01,
+          "p50_p10_ratio": 1.228,
+          "pillar_employment": 62.9,
+          "pillar_youth": 50.3,
+          "pillar_real_pay": 82.2,
+          "pillar_stability": 53.0,
+          "composite_welfare_score": 62.1
+        },
+        "single_contract_flexicurity": {
+          "effective_kaitz_pct": 56.62,
+          "kaitz_opt_pct": 53.0,
+          "total_unemp_pct": 3.79,
+          "youth_unemp_pct": 8.95,
+          "temp_precarious_pct": 5.39,
+          "eff_weekly_hours": 32.83,
+          "hours_cut_pct": 0.05,
+          "low_wage_real_index": 107.35,
+          "expected_p10_index": 111.06,
+          "p50_p10_ratio": 1.537,
+          "pillar_employment": 89.0,
+          "pillar_youth": 86.8,
+          "pillar_real_pay": 70.7,
+          "pillar_stability": 96.1,
+          "composite_welfare_score": 85.65
+        },
+        "nordic_high_cba_sectoral": {
+          "effective_kaitz_pct": 59.37,
+          "kaitz_opt_pct": 53.0,
+          "total_unemp_pct": 4.05,
+          "youth_unemp_pct": 8.02,
+          "temp_precarious_pct": 7.56,
+          "eff_weekly_hours": 32.77,
+          "hours_cut_pct": 0.24,
+          "low_wage_real_index": 107.59,
+          "expected_p10_index": 111.85,
+          "p50_p10_ratio": 1.465,
+          "pillar_employment": 87.8,
+          "pillar_youth": 88.9,
+          "pillar_real_pay": 71.6,
+          "pillar_stability": 90.0,
+          "composite_welfare_score": 84.58
+        }
+      }
+    },
+    "high_monopsony_boom": {
+      "meta": {
+        "label": "High Employer Monopsony (24%) + Strong Demand",
+        "monopsony_markdown_pct": 24.0,
+        "regional_prod_gap_pct": 5.0,
+        "demand_shock_pct": 4.0,
+        "hours_margin_flex": 0.3,
+        "almp_matching_eff": 0.75,
+        "price_pass_through": 0.2
+      },
+      "winners_composite": [
+        "nordic_high_cba_sectoral"
+      ],
+      "winner_composite": "nordic_high_cba_sectoral",
+      "winners_lowest_youth_unemp": [
+        "nordic_high_cba_sectoral"
+      ],
+      "winner_lowest_youth_unemp": "nordic_high_cba_sectoral",
+      "winners_highest_expected_p10": [
+        "high_mw_rigid_dual"
+      ],
+      "winner_highest_expected_p10": "high_mw_rigid_dual",
+      "weight_sensitivity_winners": {
+        "equal_25_25_25_25": [
+          "nordic_high_cba_sectoral"
+        ],
+        "pro_employment": [
+          "nordic_high_cba_sectoral"
+        ],
+        "pro_real_pay": [
+          "nordic_high_cba_sectoral"
+        ],
+        "pro_stability": [
+          "single_contract_flexicurity"
+        ]
+      },
+      "results": {
+        "flexible_low_floor": {
+          "effective_kaitz_pct": 37.23,
+          "kaitz_opt_pct": 68.4,
+          "total_unemp_pct": 3.73,
+          "youth_unemp_pct": 9.36,
+          "temp_precarious_pct": 5.62,
+          "eff_weekly_hours": 32.83,
+          "hours_cut_pct": 0.06,
+          "low_wage_real_index": 87.24,
+          "expected_p10_index": 90.05,
+          "p50_p10_ratio": 1.857,
+          "pillar_employment": 89.3,
+          "pillar_youth": 85.8,
+          "pillar_real_pay": 46.6,
+          "pillar_stability": 95.5,
+          "composite_welfare_score": 79.3
+        },
+        "high_mw_rigid_dual": {
+          "effective_kaitz_pct": 69.47,
+          "kaitz_opt_pct": 68.4,
+          "total_unemp_pct": 3.59,
+          "youth_unemp_pct": 11.74,
+          "temp_precarious_pct": 17.97,
+          "eff_weekly_hours": 32.68,
+          "hours_cut_pct": 0.53,
+          "low_wage_real_index": 145.96,
+          "expected_p10_index": 148.42,
+          "p50_p10_ratio": 1.337,
+          "pillar_employment": 90.0,
+          "pillar_youth": 80.3,
+          "pillar_real_pay": 100.0,
+          "pillar_stability": 60.9,
+          "composite_welfare_score": 82.8
+        },
+        "single_contract_flexicurity": {
+          "effective_kaitz_pct": 51.97,
+          "kaitz_opt_pct": 68.4,
+          "total_unemp_pct": 2.52,
+          "youth_unemp_pct": 6.33,
+          "temp_precarious_pct": 4.96,
+          "eff_weekly_hours": 32.85,
+          "hours_cut_pct": 0.0,
+          "low_wage_real_index": 112.75,
+          "expected_p10_index": 119.25,
+          "p50_p10_ratio": 1.6,
+          "pillar_employment": 95.1,
+          "pillar_youth": 92.8,
+          "pillar_real_pay": 80.1,
+          "pillar_stability": 97.3,
+          "composite_welfare_score": 91.33
+        },
+        "nordic_high_cba_sectoral": {
+          "effective_kaitz_pct": 56.3,
+          "kaitz_opt_pct": 68.4,
+          "total_unemp_pct": 2.32,
+          "youth_unemp_pct": 5.33,
+          "temp_precarious_pct": 6.8,
+          "eff_weekly_hours": 32.83,
+          "hours_cut_pct": 0.06,
+          "low_wage_real_index": 117.15,
+          "expected_p10_index": 124.8,
+          "p50_p10_ratio": 1.507,
+          "pillar_employment": 96.1,
+          "pillar_youth": 95.1,
+          "pillar_real_pay": 86.5,
+          "pillar_stability": 92.2,
+          "composite_welfare_score": 92.48
+        }
+      }
+    },
+    "competitive_regional_crunch": {
+      "meta": {
+        "label": "Competitive Market (2%) + High Regional Gap (30%)",
+        "monopsony_markdown_pct": 2.0,
+        "regional_prod_gap_pct": 30.0,
+        "demand_shock_pct": -3.0,
+        "hours_margin_flex": 0.45,
+        "almp_matching_eff": 0.55,
+        "price_pass_through": 0.45
+      },
+      "winners_composite": [
+        "flexible_low_floor"
+      ],
+      "winner_composite": "flexible_low_floor",
+      "winners_lowest_youth_unemp": [
+        "flexible_low_floor"
+      ],
+      "winner_lowest_youth_unemp": "flexible_low_floor",
+      "winners_highest_expected_p10": [
+        "single_contract_flexicurity"
+      ],
+      "winner_highest_expected_p10": "single_contract_flexicurity",
+      "weight_sensitivity_winners": {
+        "equal_25_25_25_25": [
+          "flexible_low_floor"
+        ],
+        "pro_employment": [
+          "flexible_low_floor"
+        ],
+        "pro_real_pay": [
+          "single_contract_flexicurity"
+        ],
+        "pro_stability": [
+          "flexible_low_floor"
+        ]
+      },
+      "results": {
+        "flexible_low_floor": {
+          "effective_kaitz_pct": 46.03,
+          "kaitz_opt_pct": 44.2,
+          "total_unemp_pct": 5.0,
+          "youth_unemp_pct": 13.07,
+          "temp_precarious_pct": 6.0,
+          "eff_weekly_hours": 32.81,
+          "hours_cut_pct": 0.11,
+          "low_wage_real_index": 80.89,
+          "expected_p10_index": 81.02,
+          "p50_p10_ratio": 1.728,
+          "pillar_employment": 83.2,
+          "pillar_youth": 77.3,
+          "pillar_real_pay": 36.2,
+          "pillar_stability": 94.4,
+          "composite_welfare_score": 72.78
+        },
+        "high_mw_rigid_dual": {
+          "effective_kaitz_pct": 94.29,
+          "kaitz_opt_pct": 44.2,
+          "total_unemp_pct": 17.4,
+          "youth_unemp_pct": 45.72,
+          "temp_precarious_pct": 25.17,
+          "eff_weekly_hours": 31.41,
+          "hours_cut_pct": 4.4,
+          "low_wage_real_index": 117.1,
+          "expected_p10_index": 85.36,
+          "p50_p10_ratio": 1.22,
+          "pillar_employment": 23.7,
+          "pillar_youth": 2.2,
+          "pillar_real_pay": 41.2,
+          "pillar_stability": 40.7,
+          "composite_welfare_score": 26.95
+        },
+        "single_contract_flexicurity": {
+          "effective_kaitz_pct": 66.07,
+          "kaitz_opt_pct": 44.2,
+          "total_unemp_pct": 7.36,
+          "youth_unemp_pct": 17.93,
+          "temp_precarious_pct": 7.58,
+          "eff_weekly_hours": 32.55,
+          "hours_cut_pct": 0.92,
+          "low_wage_real_index": 96.84,
+          "expected_p10_index": 92.85,
+          "p50_p10_ratio": 1.411,
+          "pillar_employment": 71.9,
+          "pillar_youth": 66.1,
+          "pillar_real_pay": 49.8,
+          "pillar_stability": 90.0,
+          "composite_welfare_score": 69.45
+        },
+        "nordic_high_cba_sectoral": {
+          "effective_kaitz_pct": 65.61,
+          "kaitz_opt_pct": 44.2,
+          "total_unemp_pct": 7.58,
+          "youth_unemp_pct": 15.86,
+          "temp_precarious_pct": 9.53,
+          "eff_weekly_hours": 32.53,
+          "hours_cut_pct": 0.98,
+          "low_wage_real_index": 93.27,
+          "expected_p10_index": 90.63,
+          "p50_p10_ratio": 1.382,
+          "pillar_employment": 70.8,
+          "pillar_youth": 70.9,
+          "pillar_real_pay": 47.2,
+          "pillar_stability": 84.5,
+          "composite_welfare_score": 68.35
+        }
+      }
+    },
+    "dual_recession_firing_cliff": {
+      "meta": {
+        "label": "Deep Cyclical Downturn (-8%) + Firing-Cliff Stress",
+        "monopsony_markdown_pct": 8.0,
+        "regional_prod_gap_pct": 18.0,
+        "demand_shock_pct": -8.0,
+        "hours_margin_flex": 0.4,
+        "almp_matching_eff": 0.65,
+        "price_pass_through": 0.3
+      },
+      "winners_composite": [
+        "single_contract_flexicurity"
+      ],
+      "winner_composite": "single_contract_flexicurity",
+      "winners_lowest_youth_unemp": [
+        "nordic_high_cba_sectoral"
+      ],
+      "winner_lowest_youth_unemp": "nordic_high_cba_sectoral",
+      "winners_highest_expected_p10": [
+        "high_mw_rigid_dual"
+      ],
+      "winner_highest_expected_p10": "high_mw_rigid_dual",
+      "weight_sensitivity_winners": {
+        "equal_25_25_25_25": [
+          "single_contract_flexicurity"
+        ],
+        "pro_employment": [
+          "single_contract_flexicurity"
+        ],
+        "pro_real_pay": [
+          "single_contract_flexicurity"
+        ],
+        "pro_stability": [
+          "single_contract_flexicurity"
+        ]
+      },
+      "results": {
+        "flexible_low_floor": {
+          "effective_kaitz_pct": 41.14,
+          "kaitz_opt_pct": 50.8,
+          "total_unemp_pct": 5.82,
+          "youth_unemp_pct": 14.67,
+          "temp_precarious_pct": 6.04,
+          "eff_weekly_hours": 32.82,
+          "hours_cut_pct": 0.08,
+          "low_wage_real_index": 89.46,
+          "expected_p10_index": 88.34,
+          "p50_p10_ratio": 1.763,
+          "pillar_employment": 79.3,
+          "pillar_youth": 73.6,
+          "pillar_real_pay": 44.6,
+          "pillar_stability": 94.3,
+          "composite_welfare_score": 72.95
+        },
+        "high_mw_rigid_dual": {
+          "effective_kaitz_pct": 80.49,
+          "kaitz_opt_pct": 50.8,
+          "total_unemp_pct": 13.44,
+          "youth_unemp_pct": 36.08,
+          "temp_precarious_pct": 24.91,
+          "eff_weekly_hours": 32.18,
+          "hours_cut_pct": 2.05,
+          "low_wage_real_index": 135.72,
+          "expected_p10_index": 110.05,
+          "p50_p10_ratio": 1.22,
+          "pillar_employment": 42.7,
+          "pillar_youth": 24.4,
+          "pillar_real_pay": 69.6,
+          "pillar_stability": 41.5,
+          "composite_welfare_score": 44.55
+        },
+        "single_contract_flexicurity": {
+          "effective_kaitz_pct": 58.23,
+          "kaitz_opt_pct": 50.8,
+          "total_unemp_pct": 5.82,
+          "youth_unemp_pct": 14.23,
+          "temp_precarious_pct": 5.85,
+          "eff_weekly_hours": 32.8,
+          "hours_cut_pct": 0.14,
+          "low_wage_real_index": 106.98,
+          "expected_p10_index": 105.95,
+          "p50_p10_ratio": 1.516,
+          "pillar_employment": 79.3,
+          "pillar_youth": 74.6,
+          "pillar_real_pay": 64.8,
+          "pillar_stability": 94.8,
+          "composite_welfare_score": 78.38
+        },
+        "nordic_high_cba_sectoral": {
+          "effective_kaitz_pct": 60.43,
+          "kaitz_opt_pct": 50.8,
+          "total_unemp_pct": 6.37,
+          "youth_unemp_pct": 13.81,
+          "temp_precarious_pct": 8.38,
+          "eff_weekly_hours": 32.75,
+          "hours_cut_pct": 0.3,
+          "low_wage_real_index": 106.47,
+          "expected_p10_index": 105.48,
+          "p50_p10_ratio": 1.451,
+          "pillar_employment": 76.6,
+          "pillar_youth": 75.6,
+          "pillar_real_pay": 64.3,
+          "pillar_stability": 87.7,
+          "composite_welfare_score": 76.05
+        }
+      }
+    },
+    "apprenticeship_high_matching": {
+      "meta": {
+        "label": "High Dual-Apprenticeship & ALMP Matching",
+        "monopsony_markdown_pct": 12.0,
+        "regional_prod_gap_pct": 12.0,
+        "demand_shock_pct": 2.0,
+        "hours_margin_flex": 0.45,
+        "almp_matching_eff": 1.25,
+        "price_pass_through": 0.3
+      },
+      "winners_composite": [
+        "nordic_high_cba_sectoral"
+      ],
+      "winner_composite": "nordic_high_cba_sectoral",
+      "winners_lowest_youth_unemp": [
+        "nordic_high_cba_sectoral"
+      ],
+      "winner_lowest_youth_unemp": "nordic_high_cba_sectoral",
+      "winners_highest_expected_p10": [
+        "high_mw_rigid_dual"
+      ],
+      "winner_highest_expected_p10": "high_mw_rigid_dual",
+      "weight_sensitivity_winners": {
+        "equal_25_25_25_25": [
+          "nordic_high_cba_sectoral"
+        ],
+        "pro_employment": [
+          "nordic_high_cba_sectoral"
+        ],
+        "pro_real_pay": [
+          "nordic_high_cba_sectoral"
+        ],
+        "pro_stability": [
+          "single_contract_flexicurity"
+        ]
+      },
+      "results": {
+        "flexible_low_floor": {
+          "effective_kaitz_pct": 39.19,
+          "kaitz_opt_pct": 55.2,
+          "total_unemp_pct": 3.79,
+          "youth_unemp_pct": 9.17,
+          "temp_precarious_pct": 5.62,
+          "eff_weekly_hours": 32.82,
+          "hours_cut_pct": 0.09,
+          "low_wage_real_index": 92.19,
+          "expected_p10_index": 95.25,
+          "p50_p10_ratio": 1.787,
+          "pillar_employment": 89.0,
+          "pillar_youth": 86.3,
+          "pillar_real_pay": 52.5,
+          "pillar_stability": 95.5,
+          "composite_welfare_score": 80.83
+        },
+        "high_mw_rigid_dual": {
+          "effective_kaitz_pct": 75.0,
+          "kaitz_opt_pct": 55.2,
+          "total_unemp_pct": 7.7,
+          "youth_unemp_pct": 20.7,
+          "temp_precarious_pct": 20.22,
+          "eff_weekly_hours": 32.33,
+          "hours_cut_pct": 1.57,
+          "low_wage_real_index": 138.41,
+          "expected_p10_index": 129.95,
+          "p50_p10_ratio": 1.263,
+          "pillar_employment": 70.3,
+          "pillar_youth": 59.8,
+          "pillar_real_pay": 92.4,
+          "pillar_stability": 54.6,
+          "composite_welfare_score": 69.28
+        },
+        "single_contract_flexicurity": {
+          "effective_kaitz_pct": 55.11,
+          "kaitz_opt_pct": 55.2,
+          "total_unemp_pct": 2.84,
+          "youth_unemp_pct": 5.97,
+          "temp_precarious_pct": 4.96,
+          "eff_weekly_hours": 32.85,
+          "hours_cut_pct": 0.0,
+          "low_wage_real_index": 109.53,
+          "expected_p10_index": 115.95,
+          "p50_p10_ratio": 1.557,
+          "pillar_employment": 93.6,
+          "pillar_youth": 93.6,
+          "pillar_real_pay": 76.3,
+          "pillar_stability": 97.3,
+          "composite_welfare_score": 90.2
+        },
+        "nordic_high_cba_sectoral": {
+          "effective_kaitz_pct": 58.38,
+          "kaitz_opt_pct": 55.2,
+          "total_unemp_pct": 2.77,
+          "youth_unemp_pct": 4.57,
+          "temp_precarious_pct": 7.18,
+          "eff_weekly_hours": 32.81,
+          "hours_cut_pct": 0.13,
+          "low_wage_real_index": 110.9,
+          "expected_p10_index": 118.47,
+          "p50_p10_ratio": 1.479,
+          "pillar_employment": 93.9,
+          "pillar_youth": 96.8,
+          "pillar_real_pay": 79.2,
+          "pillar_stability": 91.1,
+          "composite_welfare_score": 90.25
+        }
+      }
+    },
+    "inflationary_hours_squeeze": {
+      "meta": {
+        "label": "High Pass-Through (75%) + Intensive Hours Squeeze",
+        "monopsony_markdown_pct": 4.0,
+        "regional_prod_gap_pct": 24.0,
+        "demand_shock_pct": -2.0,
+        "hours_margin_flex": 0.9,
+        "almp_matching_eff": 0.6,
+        "price_pass_through": 0.75
+      },
+      "winners_composite": [
+        "flexible_low_floor"
+      ],
+      "winner_composite": "flexible_low_floor",
+      "winners_lowest_youth_unemp": [
+        "flexible_low_floor"
+      ],
+      "winner_lowest_youth_unemp": "flexible_low_floor",
+      "winners_highest_expected_p10": [
+        "single_contract_flexicurity"
+      ],
+      "winner_highest_expected_p10": "single_contract_flexicurity",
+      "weight_sensitivity_winners": {
+        "equal_25_25_25_25": [
+          "flexible_low_floor"
+        ],
+        "pro_employment": [
+          "flexible_low_floor"
+        ],
+        "pro_real_pay": [
+          "single_contract_flexicurity"
+        ],
+        "pro_stability": [
+          "flexible_low_floor"
+        ]
+      },
+      "results": {
+        "flexible_low_floor": {
+          "effective_kaitz_pct": 43.39,
+          "kaitz_opt_pct": 46.4,
+          "total_unemp_pct": 4.7,
+          "youth_unemp_pct": 11.8,
+          "temp_precarious_pct": 5.73,
+          "eff_weekly_hours": 32.79,
+          "hours_cut_pct": 0.19,
+          "low_wage_real_index": 86.11,
+          "expected_p10_index": 87.1,
+          "p50_p10_ratio": 1.739,
+          "pillar_employment": 84.6,
+          "pillar_youth": 80.2,
+          "pillar_real_pay": 43.2,
+          "pillar_stability": 95.2,
+          "composite_welfare_score": 75.8
+        },
+        "high_mw_rigid_dual": {
+          "effective_kaitz_pct": 86.84,
+          "kaitz_opt_pct": 46.4,
+          "total_unemp_pct": 12.57,
+          "youth_unemp_pct": 33.74,
+          "temp_precarious_pct": 23.57,
+          "eff_weekly_hours": 30.67,
+          "hours_cut_pct": 6.65,
+          "low_wage_real_index": 103.6,
+          "expected_p10_index": 86.02,
+          "p50_p10_ratio": 1.22,
+          "pillar_employment": 46.8,
+          "pillar_youth": 29.8,
+          "pillar_real_pay": 41.9,
+          "pillar_stability": 45.2,
+          "composite_welfare_score": 40.93
+        },
+        "single_contract_flexicurity": {
+          "effective_kaitz_pct": 61.84,
+          "kaitz_opt_pct": 46.4,
+          "total_unemp_pct": 5.68,
+          "youth_unemp_pct": 13.82,
+          "temp_precarious_pct": 6.81,
+          "eff_weekly_hours": 32.51,
+          "hours_cut_pct": 1.04,
+          "low_wage_real_index": 94.47,
+          "expected_p10_index": 93.87,
+          "p50_p10_ratio": 1.467,
+          "pillar_employment": 80.0,
+          "pillar_youth": 75.6,
+          "pillar_real_pay": 51.0,
+          "pillar_stability": 92.1,
+          "composite_welfare_score": 74.68
+        },
+        "nordic_high_cba_sectoral": {
+          "effective_kaitz_pct": 62.82,
+          "kaitz_opt_pct": 46.4,
+          "total_unemp_pct": 6.03,
+          "youth_unemp_pct": 12.74,
+          "temp_precarious_pct": 8.87,
+          "eff_weekly_hours": 32.41,
+          "hours_cut_pct": 1.34,
+          "low_wage_real_index": 91.94,
+          "expected_p10_index": 91.89,
+          "p50_p10_ratio": 1.419,
+          "pillar_employment": 78.2,
+          "pillar_youth": 78.1,
+          "pillar_real_pay": 48.7,
+          "pillar_stability": 86.4,
+          "composite_welfare_score": 72.85
+        }
+      }
+    }
+  },
+  "kaitz_sweep_curve": [
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 35,
+      "effective_kaitz_pct": 35.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 4.55,
+      "youth_unemp_pct": 10.03,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 113.4,
+      "expected_p10_index": 116.13,
+      "p50_p10_ratio": 1.653,
+      "pillar_employment": 85.4,
+      "pillar_youth": 84.3,
+      "pillar_real_pay": 76.5,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 84.9
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 40,
+      "effective_kaitz_pct": 40.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 4.55,
+      "youth_unemp_pct": 10.14,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 113.4,
+      "expected_p10_index": 116.05,
+      "p50_p10_ratio": 1.653,
+      "pillar_employment": 85.4,
+      "pillar_youth": 84.0,
+      "pillar_real_pay": 76.5,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 84.83
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 45,
+      "effective_kaitz_pct": 45.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 4.63,
+      "youth_unemp_pct": 10.87,
+      "temp_precarious_pct": 6.72,
+      "eff_weekly_hours": 32.8,
+      "hours_cut_pct": 0.14,
+      "low_wage_real_index": 113.36,
+      "expected_p10_index": 115.41,
+      "p50_p10_ratio": 1.653,
+      "pillar_employment": 85.0,
+      "pillar_youth": 82.4,
+      "pillar_real_pay": 75.7,
+      "pillar_stability": 92.4,
+      "composite_welfare_score": 83.88
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 50,
+      "effective_kaitz_pct": 50.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 4.97,
+      "youth_unemp_pct": 12.07,
+      "temp_precarious_pct": 7.32,
+      "eff_weekly_hours": 32.75,
+      "hours_cut_pct": 0.3,
+      "low_wage_real_index": 116.7,
+      "expected_p10_index": 117.7,
+      "p50_p10_ratio": 1.626,
+      "pillar_employment": 83.3,
+      "pillar_youth": 79.6,
+      "pillar_real_pay": 78.4,
+      "pillar_stability": 90.7,
+      "composite_welfare_score": 83.0
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 55,
+      "effective_kaitz_pct": 55.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 5.5,
+      "youth_unemp_pct": 13.66,
+      "temp_precarious_pct": 7.92,
+      "eff_weekly_hours": 32.67,
+      "hours_cut_pct": 0.54,
+      "low_wage_real_index": 124.91,
+      "expected_p10_index": 124.36,
+      "p50_p10_ratio": 1.559,
+      "pillar_employment": 80.8,
+      "pillar_youth": 75.9,
+      "pillar_real_pay": 86.0,
+      "pillar_stability": 89.0,
+      "composite_welfare_score": 82.93
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 60,
+      "effective_kaitz_pct": 60.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 6.18,
+      "youth_unemp_pct": 15.6,
+      "temp_precarious_pct": 8.52,
+      "eff_weekly_hours": 32.57,
+      "hours_cut_pct": 0.85,
+      "low_wage_real_index": 132.58,
+      "expected_p10_index": 129.88,
+      "p50_p10_ratio": 1.492,
+      "pillar_employment": 77.5,
+      "pillar_youth": 71.5,
+      "pillar_real_pay": 92.4,
+      "pillar_stability": 87.3,
+      "composite_welfare_score": 82.18
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 65,
+      "effective_kaitz_pct": 65.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 7.0,
+      "youth_unemp_pct": 17.84,
+      "temp_precarious_pct": 9.12,
+      "eff_weekly_hours": 32.45,
+      "hours_cut_pct": 1.22,
+      "low_wage_real_index": 139.73,
+      "expected_p10_index": 134.29,
+      "p50_p10_ratio": 1.425,
+      "pillar_employment": 73.6,
+      "pillar_youth": 66.3,
+      "pillar_real_pay": 97.4,
+      "pillar_stability": 85.7,
+      "composite_welfare_score": 80.75
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 70,
+      "effective_kaitz_pct": 70.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 7.94,
+      "youth_unemp_pct": 20.38,
+      "temp_precarious_pct": 9.72,
+      "eff_weekly_hours": 32.31,
+      "hours_cut_pct": 1.64,
+      "low_wage_real_index": 146.39,
+      "expected_p10_index": 137.6,
+      "p50_p10_ratio": 1.358,
+      "pillar_employment": 69.1,
+      "pillar_youth": 60.5,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 84.0,
+      "composite_welfare_score": 78.4
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 75,
+      "effective_kaitz_pct": 75.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 9.01,
+      "youth_unemp_pct": 23.18,
+      "temp_precarious_pct": 10.32,
+      "eff_weekly_hours": 32.15,
+      "hours_cut_pct": 2.12,
+      "low_wage_real_index": 152.59,
+      "expected_p10_index": 139.85,
+      "p50_p10_ratio": 1.291,
+      "pillar_employment": 64.0,
+      "pillar_youth": 54.0,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 82.3,
+      "composite_welfare_score": 75.08
+    },
+    {
+      "monopsony_pct": 0,
+      "kaitz_pct": 80,
+      "effective_kaitz_pct": 80.0,
+      "kaitz_opt_pct": 42.0,
+      "total_unemp_pct": 10.18,
+      "youth_unemp_pct": 26.25,
+      "temp_precarious_pct": 10.92,
+      "eff_weekly_hours": 31.98,
+      "hours_cut_pct": 2.65,
+      "low_wage_real_index": 158.33,
+      "expected_p10_index": 141.05,
+      "p50_p10_ratio": 1.224,
+      "pillar_employment": 58.3,
+      "pillar_youth": 47.0,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 80.6,
+      "composite_welfare_score": 71.48
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 35,
+      "effective_kaitz_pct": 35.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 4.55,
+      "youth_unemp_pct": 10.03,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 104.28,
+      "expected_p10_index": 106.79,
+      "p50_p10_ratio": 1.705,
+      "pillar_employment": 85.4,
+      "pillar_youth": 84.3,
+      "pillar_real_pay": 65.8,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 82.23
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 40,
+      "effective_kaitz_pct": 40.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 4.36,
+      "youth_unemp_pct": 9.73,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 104.28,
+      "expected_p10_index": 107.09,
+      "p50_p10_ratio": 1.705,
+      "pillar_employment": 86.3,
+      "pillar_youth": 85.0,
+      "pillar_real_pay": 66.1,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 82.7
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 45,
+      "effective_kaitz_pct": 45.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 4.13,
+      "youth_unemp_pct": 9.35,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 105.81,
+      "expected_p10_index": 109.03,
+      "p50_p10_ratio": 1.693,
+      "pillar_employment": 87.4,
+      "pillar_youth": 85.9,
+      "pillar_real_pay": 68.4,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 83.78
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 50,
+      "effective_kaitz_pct": 50.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 3.9,
+      "youth_unemp_pct": 8.97,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 114.41,
+      "expected_p10_index": 118.29,
+      "p50_p10_ratio": 1.626,
+      "pillar_employment": 88.5,
+      "pillar_youth": 86.7,
+      "pillar_real_pay": 79.0,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 86.9
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 55,
+      "effective_kaitz_pct": 55.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 3.68,
+      "youth_unemp_pct": 8.9,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 122.55,
+      "expected_p10_index": 126.9,
+      "p50_p10_ratio": 1.559,
+      "pillar_employment": 89.6,
+      "pillar_youth": 86.9,
+      "pillar_real_pay": 88.9,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 89.7
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 60,
+      "effective_kaitz_pct": 60.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 3.84,
+      "youth_unemp_pct": 9.79,
+      "temp_precarious_pct": 6.94,
+      "eff_weekly_hours": 32.79,
+      "hours_cut_pct": 0.19,
+      "low_wage_real_index": 130.17,
+      "expected_p10_index": 133.92,
+      "p50_p10_ratio": 1.492,
+      "pillar_employment": 88.8,
+      "pillar_youth": 84.8,
+      "pillar_real_pay": 97.0,
+      "pillar_stability": 91.8,
+      "composite_welfare_score": 90.6
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 65,
+      "effective_kaitz_pct": 65.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 4.24,
+      "youth_unemp_pct": 11.13,
+      "temp_precarious_pct": 7.54,
+      "eff_weekly_hours": 32.73,
+      "hours_cut_pct": 0.38,
+      "low_wage_real_index": 137.25,
+      "expected_p10_index": 139.73,
+      "p50_p10_ratio": 1.425,
+      "pillar_employment": 86.8,
+      "pillar_youth": 81.8,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 90.1,
+      "composite_welfare_score": 89.68
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 70,
+      "effective_kaitz_pct": 70.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 4.81,
+      "youth_unemp_pct": 12.85,
+      "temp_precarious_pct": 8.14,
+      "eff_weekly_hours": 32.64,
+      "hours_cut_pct": 0.64,
+      "low_wage_real_index": 143.84,
+      "expected_p10_index": 144.43,
+      "p50_p10_ratio": 1.358,
+      "pillar_employment": 84.1,
+      "pillar_youth": 77.8,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 88.4,
+      "composite_welfare_score": 87.58
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 75,
+      "effective_kaitz_pct": 75.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 5.54,
+      "youth_unemp_pct": 14.9,
+      "temp_precarious_pct": 8.74,
+      "eff_weekly_hours": 32.53,
+      "hours_cut_pct": 0.97,
+      "low_wage_real_index": 149.96,
+      "expected_p10_index": 148.04,
+      "p50_p10_ratio": 1.291,
+      "pillar_employment": 80.6,
+      "pillar_youth": 73.1,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 86.7,
+      "composite_welfare_score": 85.1
+    },
+    {
+      "monopsony_pct": 12,
+      "kaitz_pct": 80,
+      "effective_kaitz_pct": 80.0,
+      "kaitz_opt_pct": 55.2,
+      "total_unemp_pct": 6.4,
+      "youth_unemp_pct": 17.25,
+      "temp_precarious_pct": 9.34,
+      "eff_weekly_hours": 32.4,
+      "hours_cut_pct": 1.36,
+      "low_wage_real_index": 155.64,
+      "expected_p10_index": 150.61,
+      "p50_p10_ratio": 1.224,
+      "pillar_employment": 76.5,
+      "pillar_youth": 67.7,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 85.1,
+      "composite_welfare_score": 82.33
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 35,
+      "effective_kaitz_pct": 35.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 4.55,
+      "youth_unemp_pct": 10.03,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 95.17,
+      "expected_p10_index": 97.45,
+      "p50_p10_ratio": 1.756,
+      "pillar_employment": 85.4,
+      "pillar_youth": 84.3,
+      "pillar_real_pay": 55.1,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 79.55
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 40,
+      "effective_kaitz_pct": 40.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 4.18,
+      "youth_unemp_pct": 9.43,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 95.17,
+      "expected_p10_index": 97.99,
+      "p50_p10_ratio": 1.756,
+      "pillar_employment": 87.2,
+      "pillar_youth": 85.7,
+      "pillar_real_pay": 55.7,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 80.5
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 45,
+      "effective_kaitz_pct": 45.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 3.72,
+      "youth_unemp_pct": 8.67,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 103.35,
+      "expected_p10_index": 107.14,
+      "p50_p10_ratio": 1.693,
+      "pillar_employment": 89.3,
+      "pillar_youth": 87.4,
+      "pillar_real_pay": 66.2,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 84.08
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 50,
+      "effective_kaitz_pct": 50.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 3.28,
+      "youth_unemp_pct": 7.94,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 111.53,
+      "expected_p10_index": 116.4,
+      "p50_p10_ratio": 1.626,
+      "pillar_employment": 91.4,
+      "pillar_youth": 89.1,
+      "pillar_real_pay": 76.9,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 87.7
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 55,
+      "effective_kaitz_pct": 55.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 2.87,
+      "youth_unemp_pct": 7.21,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 119.26,
+      "expected_p10_index": 125.26,
+      "p50_p10_ratio": 1.559,
+      "pillar_employment": 93.4,
+      "pillar_youth": 90.8,
+      "pillar_real_pay": 87.0,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 91.15
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 60,
+      "effective_kaitz_pct": 60.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 2.5,
+      "youth_unemp_pct": 6.51,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 126.57,
+      "expected_p10_index": 133.73,
+      "p50_p10_ratio": 1.492,
+      "pillar_employment": 95.2,
+      "pillar_youth": 92.4,
+      "pillar_real_pay": 96.8,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 94.45
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 65,
+      "effective_kaitz_pct": 65.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 2.18,
+      "youth_unemp_pct": 5.86,
+      "temp_precarious_pct": 6.36,
+      "eff_weekly_hours": 32.82,
+      "hours_cut_pct": 0.11,
+      "low_wage_real_index": 133.49,
+      "expected_p10_index": 141.82,
+      "p50_p10_ratio": 1.425,
+      "pillar_employment": 96.7,
+      "pillar_youth": 93.9,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 93.4,
+      "composite_welfare_score": 96.0
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 70,
+      "effective_kaitz_pct": 70.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 2.01,
+      "youth_unemp_pct": 5.9,
+      "temp_precarious_pct": 6.55,
+      "eff_weekly_hours": 32.81,
+      "hours_cut_pct": 0.12,
+      "low_wage_real_index": 140.04,
+      "expected_p10_index": 148.84,
+      "p50_p10_ratio": 1.358,
+      "pillar_employment": 97.5,
+      "pillar_youth": 93.8,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 92.9,
+      "composite_welfare_score": 96.05
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 75,
+      "effective_kaitz_pct": 75.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 2.17,
+      "youth_unemp_pct": 6.86,
+      "temp_precarious_pct": 7.15,
+      "eff_weekly_hours": 32.77,
+      "hours_cut_pct": 0.25,
+      "low_wage_real_index": 146.09,
+      "expected_p10_index": 154.23,
+      "p50_p10_ratio": 1.291,
+      "pillar_employment": 96.8,
+      "pillar_youth": 91.6,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 91.2,
+      "composite_welfare_score": 94.9
+    },
+    {
+      "monopsony_pct": 24,
+      "kaitz_pct": 80,
+      "effective_kaitz_pct": 80.0,
+      "kaitz_opt_pct": 68.4,
+      "total_unemp_pct": 2.49,
+      "youth_unemp_pct": 8.26,
+      "temp_precarious_pct": 7.75,
+      "eff_weekly_hours": 32.7,
+      "hours_cut_pct": 0.46,
+      "low_wage_real_index": 151.68,
+      "expected_p10_index": 158.5,
+      "p50_p10_ratio": 1.224,
+      "pillar_employment": 95.2,
+      "pillar_youth": 88.4,
+      "pillar_real_pay": 100.0,
+      "pillar_stability": 89.5,
+      "composite_welfare_score": 93.28
+    }
+  ]
+}

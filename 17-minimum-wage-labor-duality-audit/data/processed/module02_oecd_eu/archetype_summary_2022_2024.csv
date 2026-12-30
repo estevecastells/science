@@ -1,0 +1,5 @@
+archetype,n_countries,n_eu_efta_neet_temp,n_epl,n_cbc,countries,mean_kaitz_pct,mean_unemp_youth_pct,mean_unemp_total_pct,mean_neet_15_29_pct,mean_temp_total_pct,mean_temp_youth_pct,mean_epl_regular,mean_epl_duality_gap,mean_p50_p10_ratio,mean_cbc_pct
+Zero Statutory MW (High-CBA Nordic/Alpine),8,8,8,8,"['AUT', 'CHE', 'DNK', 'FIN', 'ISL', 'ITA', 'NOR', 'SWE']",,13.89,5.56,8.94,12.32,41.28,2.02,0.4,1.45,83.74
+Low-Kaitz Statutory (<48%),9,7,9,8,"['CZE', 'EST', 'GRC', 'HRV', 'IRL', 'JPN', 'LVA', 'NLD', 'USA']",43.16,12.88,5.25,10.14,9.95,28.93,2.15,0.74,1.81,29.2
+Moderate-Kaitz Statutory (48-55%),11,8,10,10,"['AUS', 'BEL', 'BGR', 'CAN', 'DEU', 'ESP', 'HUN', 'ISR', 'LTU', 'LUX', 'SVK']",50.66,14.09,5.47,11.03,7.74,30.77,1.97,0.32,1.69,51.11
+High-Kaitz Statutory (>=55%),8,5,7,7,"['FRA', 'GBR', 'KOR', 'NZL', 'POL', 'PRT', 'ROU', 'SVN']",60.17,14.03,4.59,11.63,12.17,46.55,2.21,0.56,1.55,50.17

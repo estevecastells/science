@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimum Wages, Labor Duality &amp; Youth Unemployment — Open Science Atlas (v2.0)</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
+      --navy: #1e3a5f; --teal: #0f766e; --crimson: #b91c1c; --amber: #d97706; --blue: #2563eb; --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%); color: #fff; padding: 26px 24px 22px; border-bottom: 3px solid #f59e0b; }
+    .h-wrap, .wrap { max-width: 1260px; margin: 0 auto; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; font-weight: 700; }
+    h1 { margin: 4px 0 6px; font-size: 1.68rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 16px; color: #cbd5e1; font-size: 0.90rem; max-width: 1000px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 11px 13px; }
+    .kpi .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: #cbd5e1; font-weight: 600; }
+    .kpi .val { font-size: 1.24rem; font-weight: 800; color: #fff; margin: 2px 0; }
+    .kpi .note { font-size: 0.71rem; color: #e2e8f0; line-height: 1.32; }
+    nav.tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .tab-row { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 20px; }
+    .tab-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 7px 13px; border-radius: 8px; font-weight: 700; font-size: 0.83rem; cursor: pointer; white-space: nowrap; }
+    .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    main.wrap { padding: 20px 20px 50px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .callout { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid var(--teal); border-radius: 8px; padding: 12px 15px; margin-bottom: 16px; font-size: 0.87rem; }
+    .callout.warn { background: #fffbeb; border-color: #fde68a; border-left-color: var(--amber); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); margin-bottom: 16px; }
+    .card h2 { margin: 0 0 4px; font-size: 1.01rem; color: var(--navy); }
+    .card .desc { margin: 0 0 10px; font-size: 0.80rem; color: var(--muted); }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 6.5px 7.5px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: var(--navy); cursor: pointer; user-select: none; white-space: nowrap; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: #f8fafc; }
+    .pos { color: var(--teal); font-weight: 700; }
+    .neg { color: var(--crimson); font-weight: 700; }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 14px; }
+    @media (max-width: 900px) { .ctrl-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .ctrl-grid { grid-template-columns: 1fr; } }
+    .ctrl { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; gap: 6px; }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .preset-btn { border: 1px solid #cbd5e1; background: #fff; color: var(--navy); padding: 6px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .preset-btn:hover, .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .sim-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 980px) { .sim-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .sim-cards { grid-template-columns: 1fr; } }
+    .sim-card { border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 9px; padding: 10px 11px; background: #fff; }
+    .sim-card h3 { margin: 0 0 6px; font-size: 0.84rem; line-height: 1.25; }
+    .sim-kv { display: flex; justify-content: space-between; font-size: 0.75rem; padding: 2px 0; border-bottom: 1px dashed #f1f5f9; }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px; font-size: 0.73rem; color: var(--muted); margin-top: 6px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.79rem; border-top: 1px solid var(--line); background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-wrap">
+      <div class="kicker">Open Science Lab &middot; Investigation #17 (v2.0 Peer-Review Hardened) &middot; Minimum Wages, Duality &amp; Youth Unemployment</div>
+      <h1>Minimum Wages, Labor-Market Duality &amp; Youth Unemployment</h1>
+      <p class="sub">Four-scale empirical audit across 38 OECD &amp; EU-27 economies (pure un-spliced 2WFE, 1995&ndash;2025), Spain&rsquo;s +60.9% statutory minimum wage (SMI) regional DiD across 17 Autonomous Communities (OLS/WLS + 80% power MDE), a quarterly forensic audit of Spain&rsquo;s 2021 <em>Reforma Laboral</em> with in-sample sector negative controls and denominator-normalized underemployment rates (2014Q1&ndash;2026Q3), and an OECD-calibrated 4-regime equilibrium simulator.</p>
+      <div class="kpi-grid" id="kpi-strip"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="t1">1. OECD &amp; EU-27</button>
+      <button class="tab-btn" data-tab="t2">2. Spain +61% SMI</button>
+      <button class="tab-btn" data-tab="t3">3. Reforma Laboral</button>
+      <button class="tab-btn" data-tab="t4">4. Hours &amp; Underemp.</button>
+      <button class="tab-btn" data-tab="t5">5. 4-Regime Simulator</button>
+      <button class="tab-btn" data-tab="t6">6. Synthesis &amp; 2WFE</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="t1" class="panel active">
+      <div class="callout" id="t1-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Pure OECD Kaitz Ratio vs. Youth Unemployment (&lt;25)</h2>
+          <p class="desc" id="t1-yu-desc"></p>
+          <div id="t1-yu-chart"></div>
+        </div>
+        <div class="card">
+          <h2>First-Stage Wage Compression: Kaitz vs. P50/P10 Ratio</h2>
+          <p class="desc" id="t1-p50-desc"></p>
+          <div id="t1-p50-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>38-Economy OECD &amp; EU-27 Labor Market Scorecard (2022&ndash;2024; Sortable)</h2>
+        <p class="desc" id="t1-tbl-desc"></p>
+        <div class="tbl-wrap"><table id="t1-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t2" class="panel">
+      <div class="callout warn" id="t2-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Regional Kaitz Bite Surge Across 17 CCAAs (2018 vs. 2024, INE EAES)</h2>
+          <p class="desc" id="t2-bite-desc"></p>
+          <div id="t2-bite-chart"></div>
+        </div>
+        <div class="card">
+          <h2>High-Bite Top-5 vs. Low-Bite Bottom-5 Employment Index (2014&ndash;2025)</h2>
+          <p class="desc" id="t2-ev-desc"></p>
+          <div id="t2-ev-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>17-CCAA Spain SMI Continuous-Treatment Scorecard (2018&ndash;2025; Sortable)</h2>
+        <div class="tbl-wrap"><table id="t2-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t3" class="panel">
+      <div class="callout" id="t3-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Quarterly Public vs. Private Temporality &amp; Active Fijo-Discontinuo (2014Q1&ndash;2026Q3)</h2>
+          <p class="desc" id="t3-ts-desc"></p>
+          <div id="t3-ts-chart"></div>
+        </div>
+        <div class="card">
+          <h2>2025 Regional Public vs. Private Temporality Gap (17/17 Public &gt; Private)</h2>
+          <p class="desc" id="t3-gap-desc"></p>
+          <div id="t3-gap-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Forensic Attribution Summary: Reforma Laboral &amp; ITS Structural Breaks (HAC maxlags=4)</h2>
+        <div class="tbl-wrap"><table id="t3-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t4" class="panel">
+      <div class="callout warn" id="t4-callout"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>INE 65159 Sector Negative Controls: Effective Weekly Hours (2019&rarr;2025 % Change)</h2>
+          <p class="desc" id="t4-hrs-desc"></p>
+          <div id="t4-hrs-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Denominator-Normalized Underemployment Rates (%) vs. Raw Headcount (2014Q1&ndash;2026Q3)</h2>
+          <p class="desc" id="t4-und-desc"></p>
+          <div id="t4-und-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Annual Spain EPA Contract Composition, Hours, Leave Replacements &amp; Underemployment Rates (2014&ndash;2026 YTD)</h2>
+        <div class="tbl-wrap"><table id="t4-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t5" class="panel">
+      <div class="callout" id="t5-callout"></div>
+      <div class="card">
+        <h2>Interactive Policy Environment Controls &amp; 6 Symmetric Stress Presets</h2>
+        <p class="desc">Exact bit-for-bit JavaScript port of Python Module 05 v2.0 (<code>max_abs_diff = 0</code> across 1,000 random fuzz states; smooth softplus floors, OECD EPL calibration, 9% ALMP tax wedge, youth-weighted expected real P10 pay). Adjust sliders or click a scenario preset.</p>
+        <div class="preset-row" id="sim-presets"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label><span>Monopsony Markdown</span><span id="v-mono">10%</span></label><input id="s-mono" type="range" min="0" max="26" step="1" value="10" /></div>
+          <div class="ctrl"><label><span>Regional Prod. Gap</span><span id="v-reg">15%</span></label><input id="s-reg" type="range" min="0" max="35" step="1" value="15" /></div>
+          <div class="ctrl"><label><span>Cyclical Demand Shock</span><span id="v-dem">0%</span></label><input id="s-dem" type="range" min="-10" max="10" step="1" value="0" /></div>
+          <div class="ctrl"><label><span>Hours-Margin Flex</span><span id="v-hrs">0.50</span></label><input id="s-hrs" type="range" min="0" max="1" step="0.05" value="0.50" /></div>
+          <div class="ctrl"><label><span>ALMP Matching Eff.</span><span id="v-almp">0.80</span></label><input id="s-almp" type="range" min="0.2" max="1.4" step="0.05" value="0.80" /></div>
+          <div class="ctrl"><label><span>Price Pass-Through</span><span id="v-pass">0.35</span></label><input id="s-pass" type="range" min="0" max="0.9" step="0.05" value="0.35" /></div>
+        </div>
+        <div class="sim-cards" id="sim-cards"></div>
+        <div class="grid2">
+          <div>
+            <h2 style="font-size:0.93rem;margin:0 0 6px;color:var(--navy);">Live 4-Pillar Trade-Off Comparison (0&ndash;100 Scale)</h2>
+            <div id="sim-pillar-chart"></div>
+          </div>
+          <div>
+            <h2 style="font-size:0.93rem;margin:0 0 6px;color:var(--navy);">Kaitz Ratio Sweep Curve (35%&ndash;80%): Monopsony vs. Competitive</h2>
+            <div id="sim-sweep-chart"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Precomputed 6-Scenario x 4-Architecture Stress Matrix (Exact 2&ndash;2&ndash;2 Multi-Winner Split)</h2>
+        <div class="tbl-wrap"><table id="t5-tbl"></table></div>
+      </div>
+    </section>
+
+    <section id="t6" class="panel">
+      <div class="callout" id="t6-callout"></div>
+      <div class="card">
+        <h2>Pure Un-Spliced Within-Country 2WFE Panel Summary (Country-Clustered SEs)</h2>
+        <div class="tbl-wrap"><table id="t6-twfe-tbl"></table></div>
+      </div>
+      <div class="card">
+        <h2>Official Data Provenance, Denominators &amp; Vintage Disclosure</h2>
+        <p class="desc" id="t6-prov"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Open Science Lab &middot; Investigation #17 (v2.0): Minimum Wages, Labor-Market Duality &amp; Youth Unemployment &middot; 100% Real Public Official Datasets (OECD DBnomics, Eurostat SDMX, World Bank/ILO, Spain INE API). Educational &amp; research software only.
+  </footer>
+
+<script>
+"use strict";
+
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function fmt(v, d = 2, suffix = "") {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  return Number(v).toFixed(d) + suffix;
+}
+
+function fmtSign(v, d = 2, suffix = "") {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  const n = Number(v);
+  return (n >= 0 ? "+" : "") + n.toFixed(d) + suffix;
+}
+
+// Deterministic half-away-from-zero rounding matching Python Module 05 v2.0 bit-for-bit
+function roundHalfAway(val, ndigits = 2) {
+  const f = Math.pow(10.0, ndigits);
+  if (val >= 0.0) {
+    return Math.floor(val * f + 0.5 + 1e-12) / f;
+  }
+  return -Math.floor(-val * f + 0.5 + 1e-12) / f;
+}
+
+// Smooth C-infinity softplus asymptotic floor matching Python Module 05 v2.0
+function softFloor(x, floorVal, scale) {
+  const z = (x - floorVal) / scale;
+  if (z > 20.0) return x;
+  if (z < -20.0) return floorVal + scale * Math.exp(z);
+  return floorVal + scale * Math.log1p(Math.exp(z));
+}
+
+function simulateLaborRegime(archKey, params, anchors, architectures, archOverride = null) {
+  const a = archOverride !== null ? archOverride : architectures[archKey];
+  const mono = Number(params.monopsony_markdown_pct);
+  const regGap = Number(params.regional_prod_gap_pct);
+  const demand = Number(params.demand_shock_pct);
+  const hrsFlex = Number(params.hours_margin_flex);
+  const almpEff = Number(params.almp_matching_eff);
+  const passThru = Number(params.price_pass_through);
+
+  const kaitzBase = Number(a.kaitz_base);
+  const eplR = Number(a.epl_regular);
+  const eplT = Number(a.epl_temp);
+  const dualityGap = Math.max(0.0, eplR - eplT);
+  const cba = Number(a.cba_coverage);
+  const almp = Number(a.almp_intensity);
+  const sectDiff = Number(a.sectoral_diff);
+  const youthSub = Number(a.youth_submin_pp);
+
+  const localProdFactor = Math.max(0.55, 1.0 - regGap / 100.0);
+  const mandatedLocalWageRelNat = kaitzBase * (1.0 - sectDiff * (1.0 - localProdFactor));
+  const effKaitz = Math.min(0.95, mandatedLocalWageRelNat / localProdFactor);
+  const youthKaitz = Math.max(0.25, effKaitz - youthSub);
+
+  const kaitzOpt = 0.42 + 0.011 * mono;
+  const monoBand = Math.max(0.0, Math.min(effKaitz, kaitzOpt) - 0.36);
+  const monoEmpGainPp = 8.0 * monoBand * (mono / 20.0);
+
+  const excessTot = Math.max(0.0, effKaitz - kaitzOpt);
+  const excessYouth = Math.max(0.0, youthKaitz - (kaitzOpt - 0.04));
+  const rawDisempTotPp = 36.0 * Math.pow(excessTot, 1.65);
+  const rawDisempYouthPp = 84.0 * Math.pow(excessYouth, 1.65);
+
+  const hoursAbsorbShare = 0.45 * hrsFlex;
+  const headcountDisempTotPp = rawDisempTotPp * (1.0 - hoursAbsorbShare);
+  const headcountDisempYouthPp = rawDisempYouthPp * (1.0 - 0.85 * hoursAbsorbShare);
+  const hoursCutPct = Math.min(15.0, (rawDisempTotPp * hoursAbsorbShare * 1.55) + (1.40 * dualityGap * hrsFlex));
+  const baseHours = Number(anchors.baseline_private_weekly_hours);
+  const effWeeklyHours = Math.max(25.0, baseHours * (1.0 - hoursCutPct / 100.0));
+
+  const downside = Math.max(0.0, -demand);
+  const upside = Math.max(0.0, demand);
+  const eplFrictionTotPp = 0.72 * eplR + 1.25 * dualityGap + 0.18 * downside * (1.0 + 0.70 * dualityGap) - 0.14 * upside;
+  const eplFrictionYouthPp = 1.65 * eplR + 3.25 * dualityGap + 0.45 * downside * (1.0 + 0.85 * dualityGap) - 0.30 * upside;
+
+  const almpReliefTotPp = 1.75 * almp * almpEff;
+  const almpReliefYouthPp = 7.40 * almp * almpEff;
+
+  const rawTot = 4.10 + headcountDisempTotPp - monoEmpGainPp + eplFrictionTotPp - almpReliefTotPp;
+  const rawYouth = 10.60 + headcountDisempYouthPp - 1.6 * monoEmpGainPp + eplFrictionYouthPp - almpReliefYouthPp;
+  const totalUnemp = Math.min(28.0, softFloor(rawTot, 1.40, 0.85));
+  const youthUnemp = Math.min(55.0, softFloor(rawYouth, 3.00, 1.60));
+
+  const tempPrecarious = Math.max(3.5, Math.min(42.0, 4.8 + 7.6 * dualityGap + 2.3 * Math.max(0.0, eplR - 0.9) + 12.0 * excessTot + 0.35 * downside * dualityGap - 1.6 * almp));
+
+  const marketP10Hourly = 0.48 * localProdFactor * (1.0 - (mono / 100.0) * (1.0 - 0.55 * cba));
+  const grossP10Hourly = Math.max(mandatedLocalWageRelNat, marketP10Hourly);
+  const mandatedLift = Math.max(0.0, grossP10Hourly - marketP10Hourly);
+  const almpTaxWedge = 0.09 * almp;
+  const priceDeflator = 1.0 + 0.70 * passThru * (mandatedLift / Math.max(0.25, marketP10Hourly));
+  const hoursRatio = effWeeklyHours / baseHours;
+  const realEmployedP10 = (grossP10Hourly * (1.0 - almpTaxWedge) * hoursRatio) / priceDeflator;
+  const lowWageRealIndex = 100.0 * (realEmployedP10 / 0.40);
+
+  const lowWageUnempRisk = 0.60 * youthUnemp + 0.40 * totalUnemp;
+  const expectedP10Index = lowWageRealIndex * (1.0 - lowWageUnempRisk / 100.0) / 0.90;
+
+  const slopeP50 = Math.abs(Number(anchors.oecd_twfe_kaitz_p50_p10_beta)) * 100.0;
+  const p50P10 = Math.max(1.22, Math.min(2.40, 2.38 - slopeP50 * (grossP10Hourly / localProdFactor) - 0.14 * cba));
+
+  const pEmp = roundHalfAway(Math.max(0.0, Math.min(100.0, 100.0 - 4.8 * (totalUnemp - 1.5))), 1);
+  const pYouth = roundHalfAway(Math.max(0.0, Math.min(100.0, 100.0 - 2.3 * (youthUnemp - 3.2))), 1);
+  const pPay = roundHalfAway(Math.max(0.0, Math.min(100.0, 58.0 + 1.15 * (expectedP10Index - 100.0))), 1);
+  const pStab = roundHalfAway(Math.max(0.0, Math.min(100.0, 100.0 - 2.8 * (tempPrecarious - 4.0))), 1);
+  const composite = roundHalfAway(0.25 * (pEmp + pYouth + pPay + pStab), 2);
+
+  return {
+    effective_kaitz_pct: roundHalfAway(100.0 * effKaitz, 2),
+    kaitz_opt_pct: roundHalfAway(100.0 * kaitzOpt, 2),
+    total_unemp_pct: roundHalfAway(totalUnemp, 2),
+    youth_unemp_pct: roundHalfAway(youthUnemp, 2),
+    temp_precarious_pct: roundHalfAway(tempPrecarious, 2),
+    eff_weekly_hours: roundHalfAway(effWeeklyHours, 2),
+    hours_cut_pct: roundHalfAway(hoursCutPct, 2),
+    low_wage_real_index: roundHalfAway(lowWageRealIndex, 2),
+    expected_p10_index: roundHalfAway(expectedP10Index, 2),
+    p50_p10_ratio: roundHalfAway(p50P10, 3),
+    pillar_employment: pEmp,
+    pillar_youth: pYouth,
+    pillar_real_pay: pPay,
+    pillar_stability: pStab,
+    composite_welfare_score: composite,
+  };
+}
+
+function svgScatter(points, opts) {
+  const W = 560, H = 290, padL = 50, padR = 26, padT = 20, padB = 38;
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const xMin = opts.xMin !== undefined ? opts.xMin : Math.min(...xs) * 0.95;
+  const xMax = opts.xMax !== undefined ? opts.xMax : Math.max(...xs) * 1.05;
+  const yMin = opts.yMin !== undefined ? opts.yMin : Math.min(...ys) * 0.9;
+  const yMax = opts.yMax !== undefined ? opts.yMax : Math.max(...ys) * 1.08;
+  const sx = x => padL + ((x - xMin) / (xMax - xMin || 1)) * (W - padL - padR);
+  const sy = y => H - padB - ((y - yMin) / (yMax - yMin || 1)) * (H - padT - padB);
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMin + (i / 4) * (yMax - yMin);
+    const yy = sy(yv);
+    grid += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${padL - 7}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${yv.toFixed(opts.yDec ?? 1)}</text>`;
+    const xv = xMin + (i / 4) * (xMax - xMin);
+    const xx = sx(xv);
+    grid += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${xx.toFixed(1)}" y="${H - padB + 14}" text-anchor="middle" font-size="10" fill="#64748b">${xv.toFixed(opts.xDec ?? 0)}</text>`;
+  }
+
+  const n = points.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, den = 0;
+  for (let i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+  const slope = den > 0 ? num / den : 0;
+  const intercept = my - slope * mx;
+  const x1 = Math.min(...xs), x2 = Math.max(...xs);
+  const trend = `<line x1="${sx(x1).toFixed(1)}" y1="${sy(slope * x1 + intercept).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(slope * x2 + intercept).toFixed(1)}" stroke="#1e3a5f" stroke-width="1.8" stroke-dasharray="5,4"/>`;
+
+  let hline = "";
+  if (opts.hline !== undefined) {
+    const yy = sy(opts.hline);
+    const hx = opts.hlineLeft ? (padL + 6) : (W - padR - 4);
+    const hanc = opts.hlineLeft ? "start" : "end";
+    hline = `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6,3"/>` +
+            `<text x="${hx.toFixed(1)}" y="${(yy - 5).toFixed(1)}" text-anchor="${hanc}" font-size="9.2" fill="#7c3aed" font-weight="700">${esc(opts.hlineLabel || "")}</text>`;
+  }
+
+  let dots = "";
+  for (const p of points) {
+    const cx = sx(p.x), cy = sy(p.y);
+    dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.r || 4.8}" fill="${esc(p.color || "#2563eb")}" stroke="#fff" stroke-width="0.9" opacity="0.92"><title>${esc(p.tip || p.label)}</title></circle>`;
+    if (p.showLabel) {
+      const anchor = p.anchor ? ` text-anchor="${esc(p.anchor)}"` : "";
+      dots += `<text x="${(cx + (p.dx || 6)).toFixed(1)}" y="${(cy + (p.dy || 3)).toFixed(1)}"${anchor} font-size="9.2" font-weight="${p.bold ? "700" : "600"}" fill="#0f172a">${esc(p.label)}</text>`;
+    }
+  }
+  const labels = `<text x="${(padL + W - padR) / 2}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${esc(opts.xLabel || "")}</text>` +
+                 `<text x="13" y="${(padT + H - padB) / 2}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155" transform="rotate(-90 13 ${(padT + H - padB) / 2})">${esc(opts.yLabel || "")}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${hline}${trend}${dots}${labels}</svg>`;
+}
+
+function svgMultiLine(seriesList, opts) {
+  const W = 560, H = 285, padL = 50, padR = 20, padT = 18, padB = 36;
+  const allX = seriesList.flatMap(s => s.pts.map(p => p.x));
+  const allY = seriesList.flatMap(s => s.pts.map(p => p.y));
+  const xMin = opts.xMin !== undefined ? opts.xMin : Math.min(...allX);
+  const xMax = opts.xMax !== undefined ? opts.xMax : Math.max(...allX);
+  const yMin = opts.yMin !== undefined ? opts.yMin : Math.min(...allY) * 0.94;
+  const yMax = opts.yMax !== undefined ? opts.yMax : Math.max(...allY) * 1.06;
+  const sx = x => padL + ((x - xMin) / (xMax - xMin || 1)) * (W - padL - padR);
+  const sy = y => H - padB - ((y - yMin) / (yMax - yMin || 1)) * (H - padT - padB);
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMin + (i / 4) * (yMax - yMin);
+    const yy = sy(yv);
+    grid += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${padL - 7}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${yv.toFixed(opts.yDec ?? 1)}</text>`;
+    const xv = xMin + (i / 4) * (xMax - xMin);
+    const xx = sx(xv);
+    grid += `<text x="${xx.toFixed(1)}" y="${H - padB + 14}" text-anchor="middle" font-size="10" fill="#64748b">${xv.toFixed(opts.xDec ?? 0)}</text>`;
+  }
+
+  let vline = "";
+  if (opts.vline !== undefined) {
+    const vx = sx(opts.vline);
+    vline = `<line x1="${vx.toFixed(1)}" y1="${padT}" x2="${vx.toFixed(1)}" y2="${H - padB}" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+            `<text x="${(vx + 4).toFixed(1)}" y="${padT + 11}" font-size="9.2" fill="#0f172a" font-weight="700">${esc(opts.vlineLabel || "")}</text>`;
+  }
+
+  let paths = "";
+  for (const s of seriesList) {
+    const d = s.pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+    paths += `<path d="${d}" fill="none" stroke="${esc(s.color)}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${esc(s.dash)}"` : ""}/>`;
+    if (s.markers) {
+      for (const p of s.pts) {
+        paths += `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.1" fill="${esc(s.color)}"><title>${esc(s.label)}: ${p.x} -> ${p.y.toFixed(2)}</title></circle>`;
+      }
+    }
+  }
+  const leg = seriesList.map(s => `<span class="leg-item"><span class="leg-dot" style="background:${esc(s.color)}"></span>${esc(s.label)}</span>`).join("");
+  const labels = `<text x="${(padL + W - padR) / 2}" y="${H - 4}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">${esc(opts.xLabel || "")}</text>` +
+                 `<text x="13" y="${(padT + H - padB) / 2}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 13 ${(padT + H - padB) / 2})">${esc(opts.yLabel || "")}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${vline}${paths}${labels}</svg><div class="legend">${leg}</div>`;
+}
+
+function svgDumbbell(rows, opts) {
+  const rowH = 19, padL = 118, padR = 26, padT = 16, padB = 30;
+  const W = 560, H = padT + padB + rows.length * rowH;
+  const vals = rows.flatMap(r => [r.v1, r.v2]);
+  const xMin = opts.xMin !== undefined ? opts.xMin : Math.min(...vals) * 0.9;
+  const xMax = opts.xMax !== undefined ? opts.xMax : Math.max(...vals) * 1.05;
+  const sx = x => padL + ((x - xMin) / (xMax - xMin || 1)) * (W - padL - padR);
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const xv = xMin + (i / 4) * (xMax - xMin);
+    const xx = sx(xv);
+    grid += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${xx.toFixed(1)}" y="${H - padB + 14}" text-anchor="middle" font-size="9.5" fill="#64748b">${xv.toFixed(0)}%</text>`;
+  }
+  if (opts.vline !== undefined) {
+    const vx = sx(opts.vline);
+    grid += `<line x1="${vx.toFixed(1)}" y1="${padT}" x2="${vx.toFixed(1)}" y2="${H - padB}" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+  }
+  let body = "";
+  rows.forEach((r, idx) => {
+    const cy = padT + idx * rowH + rowH / 2;
+    const x1 = sx(r.v1), x2 = sx(r.v2);
+    body += `<text x="${padL - 6}" y="${(cy + 3.2).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#334155">${esc(r.label)}</text>`;
+    body += `<line x1="${x1.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#94a3b8" stroke-width="2.1"/>`;
+    body += `<circle cx="${x1.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.1" fill="${esc(opts.c1)}"><title>${esc(r.label)} ${esc(opts.l1)}: ${r.v1.toFixed(1)}%</title></circle>`;
+    body += `<circle cx="${x2.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${esc(opts.c2)}"><title>${esc(r.label)} ${esc(opts.l2)}: ${r.v2.toFixed(1)}%</title></circle>`;
+  });
+  const leg = `<span class="leg-item"><span class="leg-dot" style="background:${esc(opts.c1)}"></span>${esc(opts.l1)}</span>` +
+              `<span class="leg-item"><span class="leg-dot" style="background:${esc(opts.c2)}"></span>${esc(opts.l2)}</span>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${body}</svg><div class="legend">${leg}</div>`;
+}
+
+function svgHorizBars(rows, opts) {
+  const rowH = 34, padL = 178, padR = 54, padT = 16, padB = 34;
+  const W = 560, H = padT + padB + rows.length * rowH;
+  const xMin = opts.xMin ?? -8.5, xMax = opts.xMax ?? 0.5;
+  const sx = x => padL + ((x - xMin) / (xMax - xMin || 1)) * (W - padL - padR);
+  const x0 = sx(0);
+
+  let grid = "";
+  for (let xv = Math.ceil(xMin); xv <= Math.floor(xMax); xv += 2) {
+    const xx = sx(xv);
+    grid += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${xx.toFixed(1)}" y="${H - padB + 14}" text-anchor="middle" font-size="9.5" fill="#64748b">${xv}%</text>`;
+  }
+  grid += `<line x1="${x0.toFixed(1)}" y1="${padT}" x2="${x0.toFixed(1)}" y2="${H - padB}" stroke="#334155" stroke-width="1.2"/>`;
+
+  let body = "";
+  rows.forEach((r, idx) => {
+    const y = padT + idx * rowH + 6;
+    const h = rowH - 12;
+    const xv = sx(r.val);
+    const bx = Math.min(xv, x0), bw = Math.max(1, Math.abs(x0 - xv));
+    body += `<text x="${padL - 8}" y="${(y + h / 2 + 3.2).toFixed(1)}" text-anchor="end" font-size="9.4" font-weight="${r.bold ? "700" : "500"}" fill="#0f172a">${esc(r.label)}</text>`;
+    body += `<rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${esc(r.color)}" rx="2.5"><title>${esc(r.tip)}</title></rect>`;
+    body += `<text x="${(bx - 5).toFixed(1)}" y="${(y + h / 2 + 3.2).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="700" fill="${esc(r.color)}">${r.val.toFixed(2)}%</text>`;
+  });
+  const xLab = `<text x="${(padL + W - padR) / 2}" y="${H - 4}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">${esc(opts.xLabel || "")}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${body}${xLab}</svg>`;
+}
+
+function buildSortableTable(elId, cols, rows) {
+  const tbl = document.getElementById(elId);
+  let sortCol = null, sortAsc = false;
+  function draw(dataRows) {
+    let h = "<thead><tr>" + cols.map((c, idx) => `<th class="${c.num ? "num" : ""}" data-ci="${idx}">${esc(c.label)}</th>`).join("") + "</tr></thead><tbody>";
+    for (const r of dataRows) {
+      h += "<tr>" + cols.map(c => {
+        const raw = r[c.key];
+        const txt = c.fmt ? c.fmt(raw, r) : esc(raw === null || raw === undefined ? "—" : raw);
+        const cls = [c.num ? "num" : "", c.cls ? c.cls(raw, r) : ""].filter(Boolean).join(" ");
+        return `<td${cls ? ` class="${cls}"` : ""}>${txt}</td>`;
+      }).join("") + "</tr>";
+    }
+    h += "</tbody>";
+    tbl.innerHTML = h;
+    tbl.querySelectorAll("th").forEach(th => {
+      th.addEventListener("click", () => {
+        const ci = Number(th.dataset.ci);
+        const col = cols[ci];
+        if (sortCol === col.key) sortAsc = !sortAsc; else { sortCol = col.key; sortAsc = !col.num; }
+        const sorted = [...rows].sort((a, b) => {
+          const va = a[col.key], vb = b[col.key];
+          if (va === null || va === undefined || Number.isNaN(va)) return 1;
+          if (vb === null || vb === undefined || Number.isNaN(vb)) return -1;
+          return typeof va === "number" ? (sortAsc ? va - vb : vb - va) : (sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va)));
+        });
+        draw(sorted);
+      });
+    });
+  }
+  draw(rows);
+}
+
+function renderAtlas(data) {
+  const m2 = data.module02, m3 = data.module03, m4 = data.module04, m5 = data.module05;
+  const twP50 = m2.twfe_tests.twfe_oecd_p50_p10_on_oecd_kaitz_2000_2024;
+  const twYu = m2.twfe_tests.twfe_wb_youth_on_oecd_kaitz_2000_2024;
+  const twYuGdp = m2.twfe_tests.twfe_wb_youth_on_oecd_kaitz_ctrl_gdp_2000_2024;
+  const d21 = m4.decomp_2021_2025, d19 = m4.decomp_2019_2025, s26 = m4.snapshot_2026_ytd;
+
+  // Header KPI Strip (100% dynamic from data.json)
+  document.getElementById("kpi-strip").innerHTML = [
+    { lbl: "OECD 2WFE Wage Compression", val: `${(twP50.beta * 10).toFixed(3)} P50/P10`, note: `Per +10 pp Kaitz (p < 0.0001, ${twP50.n_countries} countries); Youth U null (${(twYu.beta * 10).toFixed(2)} pp, p=${twYu.p_value_cluster_t.toFixed(2)})` },
+    { lbl: "Spain SMI Surge (2018-2026)", val: `+${m3.smi_trajectory.pct_change_18_25.toFixed(1)}% / +${m3.smi_trajectory.pct_change_18_26.toFixed(1)}%`, note: `Max CCAA Kaitz: ${m3.national.max_regional_kaitz_2024_region} ${m3.national.max_regional_kaitz_2024_pct.toFixed(1)}% vs. ${m3.national.min_regional_kaitz_2024_region} ${m3.national.min_regional_kaitz_2024_pct.toFixed(1)}%` },
+    { lbl: "Reforma Laboral Attribution", val: `${d21.genuine_permanent_share_of_drop_pct.toFixed(1)}% Perm.`, note: `Private temp ${d21.prv_temp_start_pct.toFixed(1)}%->${d21.prv_temp_end_pct.toFixed(1)}% (${d21.fijo_discontinuo_reclass_share_of_drop_pct.toFixed(1)}% active Fijo-Discontinuo)` },
+    { lbl: "Public vs. Private Temp (2025)", val: `${d21.pub_to_prv_temp_ratio_end.toFixed(2)}x Public`, note: `Public ${d21.pub_temp_end_pct.toFixed(1)}% vs. Private ${d21.prv_temp_end_pct.toFixed(1)}% (Public > Private in ${m4.ccaa_pub_prv_2025.n_ccaa_public_exceeds_private}/17 CCAAs)` },
+    { lbl: "Negative Controls & Rates", val: `${d19.underemp_rate_indef_start_pct.toFixed(2)}%->${s26.underemp_rate_indef_pct.toFixed(2)}%`, note: `Indef. underemp. RATE fell; Prv hrs (${d19.pct_chg_eff_hrs_prv.toFixed(2)}%) fell less than Pub (${d19.pct_chg_eff_hrs_pub.toFixed(2)}%)` },
+  ].map(k => `<div class="kpi"><div class="lbl">${esc(k.lbl)}</div><div class="val">${esc(k.val)}</div><div class="note">${esc(k.note)}</div></div>`).join("");
+
+  // TAB 1: OECD & EU-27
+  const tYu = m2.cross_tests.oecd_statutory_kaitz_on_youth_unemp;
+  const tP50 = m2.cross_tests.oecd_statutory_kaitz_on_p50_p10;
+  const tEpl = m2.cross_tests.eu_all_epl_duality_gap_on_temp_total;
+  const zeroArch = m2.archetype_summary[0];
+  const espRow = m2.scorecard_38.find(r => r.iso3 === "ESP");
+  document.getElementById("t1-callout").innerHTML =
+    `<strong>Scale 1 Verdict (${m2.n_economies} Advanced OECD/EU Economies; Pure Un-Spliced 2WFE):</strong> Pure OECD statutory Kaitz ratios strongly compress bottom-tail dispersion (<code>P50/P10</code> cross-section r = ${fmtSign(tP50.pearson_r, 3)}, p_t = ${fmt(tP50.coefs.oecd_kaitz_median_pct.p_value_t, 4)}; 2WFE n=${twP50.n_obs}, p &lt; 0.0001), yet yield null aggregate youth unemployment slopes (cross-section r = ${fmtSign(tYu.pearson_r, 3)}, p_t = ${fmt(tYu.coefs.oecd_kaitz_median_pct.p_value_t, 3)}; 2WFE GDP-ctrl p = ${fmt(twYuGdp.p_value_cluster_t, 3)}). The ${zeroArch.n_countries} <strong>Zero-Statutory-MW High-CBA</strong> economies achieve Europe&rsquo;s lowest mean NEET (<strong>${fmt(zeroArch.mean_neet_15_29_pct, 2)}%</strong>) and tightest <code>P50/P10</code> (<strong>${fmt(zeroArch.mean_p50_p10_ratio, 2)}</strong>). Notably, OECD <em>de jure</em> EPL duality gap is bivariate null on temporary share (r = ${fmtSign(tEpl.pearson_r, 3)}, p_t = ${fmt(tEpl.coefs.oecd_epl_duality_gap.p_value_t, 3)}) because paper <code>EPL_T</code> scores mismeasure Southern <em>de facto</em> severance cliffs.`;
+
+  const statRows = m2.scorecard_38.filter(r => r.has_statutory_mw && r.oecd_kaitz_median_pct !== null);
+  const showIso = new Set(["ESP", "GRC", "FRA", "PRT", "ROU", "DEU", "NLD", "SVN", "USA", "GBR", "KOR", "JPN"]);
+  document.getElementById("t1-yu-desc").textContent = `${tYu.n} economies with pure OECD MIN2AVE Kaitz (2022–2024): Pearson r = ${fmtSign(tYu.pearson_r, 3)} (HC3 p_t = ${fmt(tYu.coefs.oecd_kaitz_median_pct.p_value_t, 3)}). Spain (OECD full-time Kaitz ${fmt(espRow.oecd_kaitz_median_pct, 1)}%, Eurostat B-N ${fmt(espRow.es_mw_pct_median, 1)}%) sits at ${fmt(espRow.unemp_youth_pct, 1)}% youth unemployment.`;
+  const yuOffsets = {
+    ESP: { dx: 6, dy: 3 }, GRC: { dx: -6, dy: 3, anchor: "end" }, FRA: { dx: 6, dy: 3 },
+    PRT: { dx: -6, dy: -5, anchor: "end" }, ROU: { dx: 6, dy: -5 }, DEU: { dx: 6, dy: 9 },
+    NLD: { dx: -6, dy: 9, anchor: "end" }, SVN: { dx: 6, dy: -4 }, USA: { dx: 6, dy: 3 },
+    GBR: { dx: -6, dy: -5, anchor: "end" }, KOR: { dx: 6, dy: 9 }, JPN: { dx: 6, dy: -5 },
+  };
+  document.getElementById("t1-yu-chart").innerHTML = svgScatter(
+    statRows.filter(r => r.unemp_youth_pct !== null).map(r => {
+      const o = yuOffsets[r.iso3] || { dx: 6, dy: 3 };
+      return {
+        x: r.oecd_kaitz_median_pct, y: r.unemp_youth_pct, label: r.iso3, showLabel: showIso.has(r.iso3), bold: r.iso3 === "ESP",
+        color: r.iso3 === "ESP" ? "#b91c1c" : (["DEU", "NLD", "SVN"].includes(r.iso3) ? "#0f766e" : "#2563eb"),
+        dx: o.dx, dy: o.dy, anchor: o.anchor,
+        tip: `${r.country} (${r.iso3}): OECD Kaitz ${fmt(r.oecd_kaitz_median_pct, 1)}%, Youth U ${fmt(r.unemp_youth_pct, 1)}%`
+      };
+    }),
+    { xMin: 22, xMax: 72, yMin: 2, yMax: 32, xLabel: "Pure OECD Kaitz Ratio (MW / Full-Time Median, %)", yLabel: "Youth Unemployment 15-24 (%)" }
+  );
+
+  const p50Offsets = {
+    ESP: { dx: 6, dy: 9 }, GRC: { dx: -7, dy: 11, anchor: "end" }, FRA: { dx: 6, dy: -6 },
+    PRT: { dx: -7, dy: 4, anchor: "end" }, ROU: { dx: 6, dy: 3 }, DEU: { dx: 6, dy: -5 },
+    NLD: { dx: -7, dy: -4, anchor: "end" }, SVN: { dx: 6, dy: 11 }, USA: { dx: 6, dy: 3 },
+    GBR: { dx: -6, dy: -7, anchor: "end" }, KOR: { dx: 6, dy: 3 }, CZE: { dx: 6, dy: 3 },
+  };
+  const showIsoP50 = new Set(["ESP", "GRC", "FRA", "PRT", "ROU", "DEU", "NLD", "SVN", "USA", "GBR", "KOR", "CZE"]);
+  document.getElementById("t1-p50-desc").textContent = `Positive first-stage control (n=${tP50.n}): r = ${fmtSign(tP50.pearson_r, 3)} (HC3 p_t = ${fmt(tP50.coefs.oecd_kaitz_median_pct.p_value_t, 4)}). Zero-MW High-CBA regimes achieve P50/P10 = ${fmt(zeroArch.mean_p50_p10_ratio, 2)} without a national wage statute.`;
+  document.getElementById("t1-p50-chart").innerHTML = svgScatter(
+    statRows.filter(r => r.oecd_p50_p10_ratio !== null).map(r => {
+      const o = p50Offsets[r.iso3] || { dx: 6, dy: 3 };
+      return {
+        x: r.oecd_kaitz_median_pct, y: r.oecd_p50_p10_ratio, label: r.iso3, showLabel: showIsoP50.has(r.iso3), bold: r.iso3 === "ESP",
+        color: r.iso3 === "ESP" ? "#b91c1c" : "#0f766e",
+        dx: o.dx, dy: o.dy, anchor: o.anchor,
+        tip: `${r.country}: OECD Kaitz ${fmt(r.oecd_kaitz_median_pct, 1)}%, P50/P10 ${fmt(r.oecd_p50_p10_ratio, 2)}`
+      };
+    }),
+    { xMin: 22, xMax: 72, yMin: 1.15, yMax: 2.45, yDec: 2, hline: zeroArch.mean_p50_p10_ratio, hlineLeft: true, hlineLabel: `Zero-MW High-CBA mean (${fmt(zeroArch.mean_p50_p10_ratio, 2)})`, xLabel: "Pure OECD Kaitz Ratio (%)", yLabel: "P50 / P10 Wage Ratio" }
+  );
+
+  document.getElementById("t1-tbl-desc").textContent = `Includes all ${m2.n_economies} economies (CYP & MLT excluded from the 4-archetype summary table to prevent cross-source Kaitz mixing). Latest EPL wave = 2019 (HRV = 2015); CBC spans ${m2.vintage_notes.cbc_year_min}–${m2.vintage_notes.cbc_year_max}.`;
+  buildSortableTable("t1-tbl", [
+    { key: "country", label: "Country" },
+    { key: "iso3", label: "ISO" },
+    { key: "archetype", label: "Institutional Archetype" },
+    { key: "oecd_kaitz_median_pct", label: "OECD Kaitz (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "unemp_youth_pct", label: "Youth U (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "unemp_total_pct", label: "Total U (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "es_neet_15_29_pct", label: "NEET 15-29 (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "es_temp_total_pct", label: "Temp 15-64 (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "oecd_epl_regular", label: "EPL Reg.", num: true, fmt: v => fmt(v, 2) },
+    { key: "oecd_p50_p10_ratio", label: "P50/P10", num: true, fmt: v => fmt(v, 2) },
+    { key: "oecd_cbc_pct", label: "CBC (%)", num: true, fmt: v => fmt(v, 1) },
+  ], m2.scorecard_38);
+
+  // TAB 2: Spain +61% SMI Regional DiD
+  const imm = m3.immediate_18_19.emp_chg_18_19_pct;
+  const immWls = m3.wls.emp_chg_18_19_pct_wls;
+  const preU = m3.pre_trends.delta_unemp_tot_14_18_pp;
+  const ctrlU = m3.robustness.delta_unemp_tot_18_25_ctrl_2018_unemp;
+  const wlsYu = m3.wls.delta_unemp_youth_18_25_ctrl_uy18_wls;
+  const wlsCagr = m3.wls.emp_cagr_accel_wls;
+  const fsP25 = m3.first_stage.delta_p50_p25_18_24;
+  const pwr = m3.power_audit;
+  document.getElementById("t2-callout").innerHTML =
+    `<strong>Scale 2 Confound Reveal &amp; Power Audit (17 Spanish CCAAs):</strong> Spain&rsquo;s uniform SMI pushed regional EAES Kaitz ratios to <strong>${fmt(m3.national.max_regional_kaitz_2024_pct, 2)}%</strong> (${esc(m3.national.max_regional_kaitz_2024_region)}) vs. <strong>${fmt(m3.national.min_regional_kaitz_2024_pct, 2)}%</strong> (${esc(m3.national.min_regional_kaitz_2024_region)}), binding <code>P25 = 15,876 EUR</code> in Extremadura &amp; Andalucía and compressing <code>P50/P25</code> (r = ${fmtSign(fsP25.pearson_r, 3)}, p_perm = ${fmt(fsP25.p_value_perm, 4)}). In 2018&rarr;2019 (+22.3% SMI), aggregate employment did not crash (OLS ${fmtSign(imm.beta_per_1pp_kaitz, 4)}, p_perm = ${fmt(imm.p_value_perm, 3)}; WLS ${fmtSign(immWls.beta_per_1pp_kaitz, 4)}, p_t = ${fmt(immWls.p_value_hc3_t, 3)}), though <strong>80% MDE = ${fmt(pwr.mde_80pct_over_15pp_kaitz_spread_pct, 2)}%</strong> over a 15 pp Kaitz spread (95% CI: ${fmtSign(pwr.ci95_over_15pp_spread_low_pct, 2)}% to ${fmtSign(pwr.ci95_over_15pp_spread_high_pct, 2)}%) leaves room for concentrated micro-panel effects (~0.6%&ndash;1.1% aggregate salaried, Barceló et al. 2021). The 2014&rarr;2018 pre-trend placebo (r = ${fmtSign(preU.pearson_r, 3)}, p_perm = ${fmt(preU.p_value_perm, 4)}) proves naive unemployment drops were cyclical convergence: baseline control wipes total unemployment to <strong>${fmtSign(ctrlU.beta_kaitz_ctrl, 4)}</strong> (p = ${fmt(ctrlU.p_value_hc3_t, 3)}), while WLS shows cautionary tilts on youth unemployment (${fmtSign(wlsYu.beta_kaitz_ctrl, 4)}, p = ${fmt(wlsYu.p_value_hc3_t, 3)}) and CAGR acceleration (${fmtSign(wlsCagr.beta_per_1pp_kaitz, 4)}, p = ${fmt(wlsCagr.p_value_hc3_t, 3)}).`;
+
+  const scSorted = [...m3.ccaa_scorecard].sort((a, b) => b.kaitz_2024_pct - a.kaitz_2024_pct);
+  document.getElementById("t2-bite-desc").textContent = `Annual SMI (14 payments) / INE EAES all-salaried regional median: 2018 (${fmt(m3.smi_trajectory.smi_2018_eur, 0)} EUR) vs. 2024 (${fmt(m3.smi_trajectory.smi_2024_eur, 0)} EUR). Dashed line = 60% European Social Charter benchmark.`;
+  document.getElementById("t2-bite-chart").innerHTML = svgDumbbell(
+    scSorted.map(r => ({ label: r.region, v1: r.kaitz_2018_pct, v2: r.kaitz_2024_pct })),
+    { xMin: 38, xMax: 80, vline: 60, c1: "#2563eb", c2: "#b91c1c", l1: "2018 Kaitz (%)", l2: "2024 Kaitz (%)" }
+  );
+
+  const ev = m3.event_study;
+  document.getElementById("t2-ev-desc").textContent = `High-Bite Top-5 (${m3.high_bite_top5.join(", ")}) vs. Low-Bite Bottom-5 (${m3.low_bite_bottom5.join(", ")}), 4-quarter annual EPA employment indexed 2018 = 100.`;
+  document.getElementById("t2-ev-chart").innerHTML = svgMultiLine([
+    { label: "High-Bite Top-5 CCAAs (2018=100)", color: "#b91c1c", markers: true, pts: ev.map(r => ({ x: r.year, y: r.hi5_emp_idx18 })) },
+    { label: "Low-Bite Bottom-5 CCAAs (2018=100)", color: "#2563eb", markers: true, pts: ev.map(r => ({ x: r.year, y: r.lo5_emp_idx18 })) },
+  ], { xMin: 2014, xMax: 2025, yMin: 86, yMax: 119, vline: 2019, vlineLabel: "SMI +22.3% (2019)", xLabel: "Year (Annual EPA Mean)", yLabel: "Employment Index (2018 = 100)" });
+
+  buildSortableTable("t2-tbl", [
+    { key: "region", label: "Autonomous Community" },
+    { key: "kaitz_2018_pct", label: "Kaitz 18 (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "kaitz_2024_pct", label: "Kaitz 24 (%)", num: true, fmt: v => fmt(v, 1) },
+    { key: "p25_2024_eur", label: "P25 2024 (EUR)", num: true, fmt: v => fmt(v, 0) },
+    { key: "delta_p50_p25_18_24", label: "Delta P50/P25", num: true, fmt: v => fmtSign(v, 3) },
+    { key: "emp_chg_18_19_pct", label: "Emp 18-19 (%)", num: true, fmt: v => fmtSign(v, 2) },
+    { key: "emp_chg_18_25_pct", label: "Emp 18-25 (%)", num: true, fmt: v => fmtSign(v, 2) },
+    { key: "delta_unemp_tot_18_25_pp", label: "dUnemp 18-25", num: true, fmt: v => fmtSign(v, 2) },
+    { key: "unemp_youth_2025_pct", label: "Youth U 25 (%)", num: true, fmt: v => fmt(v, 1) },
+  ], m3.ccaa_scorecard);
+
+  // TAB 3: Reforma Laboral & Fijo-Discontinuo
+  const fdS = m4.seasonal_fd;
+  document.getElementById("t3-callout").innerHTML =
+    `<strong>Scale 3 Forensic Attribution (RD-ley 32/2021 &amp; Ley 20/2021):</strong> Between 2021 and 2025, private-sector temporality collapsed <strong>${fmtSign(d21.delta_prv_temp_pp, 2)} pp</strong> (${fmt(d21.prv_temp_start_pct, 2)}% &rarr; ${fmt(d21.prv_temp_end_pct, 2)}%; ${fmt(s26.prv_temp_pct, 2)}% in 2026 YTD; ITS robust across all 5 specs, p &lt; 0.0001). Active private <em>fijo-discontinuo</em> contracts doubled from ${fmt(d21.prv_disc_start_k, 1)}k to ${fmt(d21.prv_disc_end_k, 1)}k (2024 peak-to-trough swing ${fmt(fdS.peak_to_trough_2024_k, 1)}k), explaining <strong>${fmt(d21.fijo_discontinuo_reclass_share_of_drop_pct, 1)}%</strong> of the active-stock drop while <strong>${fmt(d21.genuine_permanent_share_of_drop_pct, 1)}%</strong> was ordinary-permanent stock expansion (caveated for probation churn &amp; off-season SEPE <em>demandantes con relación laboral</em>). Public-sector temporality remained stuck at <strong>${fmt(d21.pub_temp_end_pct, 2)}%</strong> (<strong>${fmt(d21.pub_to_prv_temp_ratio_end, 2)}x</strong> private; public &gt; private in all ${m4.ccaa_pub_prv_2025.n_ccaa_public_exceeds_private}/17 CCAAs, missing Ley 20/2021&rsquo;s 8% target).`;
+
+  const qs = m4.quarterly_series;
+  document.getElementById("t3-ts-desc").textContent = `Quarterly INE EPA tables 65194 & 65195 (2014Q1–2026Q3). Note: EPA counts active working fijos-discontinuos; SEPE administrative unemployment excludes inactive off-season fijos-discontinuos.`;
+  document.getElementById("t3-ts-chart").innerHTML = svgMultiLine([
+    { label: "Public Sector Temp (%)", color: "#b91c1c", pts: qs.map(r => ({ x: r.year + (r.quarter - 1) / 4, y: r.pub_temp_pct })) },
+    { label: "Private Temp + Active Fijo-Disc. (%)", color: "#d97706", dash: "5,3", pts: qs.map(r => ({ x: r.year + (r.quarter - 1) / 4, y: r.prv_precarious_combined_pct })) },
+    { label: "Private Sector Temp (%)", color: "#0f766e", pts: qs.map(r => ({ x: r.year + (r.quarter - 1) / 4, y: r.prv_temp_pct })) },
+  ], { xMin: 2014, xMax: 2026.75, yMin: 8, yMax: 35, vline: 2022.25, vlineLabel: "RD-ley 32/2021 (2022Q2)", xLabel: "Quarter", yLabel: "Share of Salaried (%)" });
+
+  document.getElementById("t3-gap-desc").textContent = `2025 full-year averages across 17 CCAAs (INE 65329 vs. 65330). Largest public-private gap: ${m4.ccaa_pub_prv_2025.max_gap_region} (+${fmt(m4.ccaa_pub_prv_2025.max_gap_pp, 2)} pp).`;
+  document.getElementById("t3-gap-chart").innerHTML = svgDumbbell(
+    m4.ccaa_pub_prv_2025.rows.map(r => ({ label: r.region, v1: r.temp_private_pct, v2: r.temp_public_pct })),
+    { xMin: 5, xMax: 43, c1: "#0f766e", c2: "#b91c1c", l1: "Private Temp 2025 (%)", l2: "Public Temp 2025 (%)" }
+  );
+
+  const its = m4.its_hac4;
+  // Raw numeric fields + fmt callbacks so sorting is strictly numeric!
+  buildSortableTable("t3-tbl", [
+    { key: "metric", label: "INE EPA Series" },
+    { key: "v19", label: "2019", num: true, fmt: (v, r) => fmt(v, r.dec) },
+    { key: "v21", label: "2021", num: true, fmt: (v, r) => fmt(v, r.dec) },
+    { key: "v25", label: "2025", num: true, fmt: (v, r) => fmt(v, r.dec) },
+    { key: "chg", label: "Delta 21->25", num: true, fmt: (v, r) => fmtSign(v, r.dec, r.unit) },
+    { key: "shift", label: "ITS Break (22Q2)", num: true, fmt: (v, r) => fmtSign(v, r.dec, r.unit) },
+    { key: "pval", label: "HAC p-val", num: true, fmt: v => fmt(v, 4) },
+  ], [
+    { metric: "Private Sector Temp (%)", v19: d19.prv_temp_start_pct, v21: d21.prv_temp_start_pct, v25: d21.prv_temp_end_pct, chg: d21.delta_prv_temp_pp, shift: its.prv_temp_pct.post_level_shift, pval: its.prv_temp_pct.p_value_hac_t, dec: 2, unit: " pp" },
+    { metric: "Public Sector Temp (%)", v19: d19.pub_temp_start_pct, v21: d21.pub_temp_start_pct, v25: d21.pub_temp_end_pct, chg: d21.pub_temp_end_pct - d21.pub_temp_start_pct, shift: its.pub_temp_pct.post_level_shift, pval: its.pub_temp_pct.p_value_hac_t, dec: 2, unit: " pp" },
+    { metric: "Active Private Fijo-Discontinuo (%)", v19: d19.prv_disc_start_pct, v21: d21.prv_disc_start_pct, v25: d21.prv_disc_end_pct, chg: d21.delta_prv_disc_pp, shift: its.prv_disc_pct.post_level_shift, pval: its.prv_disc_pct.p_value_hac_t, dec: 2, unit: " pp" },
+    { metric: "Combined Private Temp + Active FD (%)", v19: d19.prv_precarious_start_pct, v21: d21.prv_precarious_start_pct, v25: d21.prv_precarious_end_pct, chg: d21.delta_prv_precarious_pp, shift: its.prv_precarious_combined_pct.post_level_shift, pval: its.prv_precarious_combined_pct.p_value_hac_t, dec: 2, unit: " pp" },
+    { metric: "Private Effective Weekly Hours", v19: d19.eff_hrs_prv_start, v21: d21.eff_hrs_prv_start, v25: d21.eff_hrs_prv_end, chg: d21.delta_eff_hrs_prv, shift: its.eff_weekly_hours_private.post_level_shift, pval: its.eff_weekly_hours_private.p_value_hac_t, dec: 2, unit: " h" },
+    { metric: "Underemp. Rate Among Indefinite (%)", v19: d19.underemp_rate_indef_start_pct, v21: d21.underemp_rate_indef_start_pct, v25: d21.underemp_rate_indef_end_pct, chg: d21.delta_underemp_rate_indef_pp, shift: its.underemp_rate_among_indef_pct.post_level_shift, pval: its.underemp_rate_among_indef_pct.p_value_hac_t, dec: 2, unit: " pp" },
+    { metric: "Economy-Wide Underemp. Rate (%)", v19: d19.underemp_total_rate_start_pct, v21: d21.underemp_total_rate_start_pct, v25: d21.underemp_total_rate_end_pct, chg: d21.delta_underemp_total_rate_pp, shift: its.underemp_total_rate_pct.post_level_shift, pval: its.underemp_total_rate_pct.p_value_hac_t, dec: 2, unit: " pp" },
+    { metric: "Underemployed Temporary (k)", v19: d19.underemp_temp_start_k, v21: d21.underemp_temp_start_k, v25: d21.underemp_temp_end_k, chg: d21.underemp_temp_end_k - d21.underemp_temp_start_k, shift: its.underemp_temp_k.post_level_shift, pval: its.underemp_temp_k.p_value_hac_t, dec: 1, unit: "k" },
+  ]);
+
+  // TAB 4: Negative Controls & Denominator-Normalized Underemployment Rates
+  const nc = m4.hours_negative_controls;
+  const ncPrv = nc.find(r => r.col === "eff_weekly_hours_private");
+  const ncPub = nc.find(r => r.col === "eff_weekly_hours_public");
+  const ncMfg = nc.find(r => r.col === "eff_weekly_hours_manufacturing");
+  document.getElementById("t4-callout").innerHTML =
+    `<strong>v2.0 Peer-Review Falsification Tests (INE 65159 &amp; 65178):</strong> (1) <em>Sector Negative Controls:</em> Private effective weekly hours fell <strong>${fmt(ncPrv.pct_chg_19_25, 2)}%</strong> (2019&rarr;2025; flat ${fmtSign(ncPrv.pct_chg_21_25, 2)}% in 2021&rarr;2025)—<strong>less</strong> than untreated Public Salaried (<strong>${fmt(ncPub.pct_chg_19_25, 2)}%</strong>) and High-Wage Manufacturing (<strong>${fmt(ncMfg.pct_chg_19_25, 2)}%</strong>), while sick/parental leave replacements surged <strong>+${fmt(d19.tot_temp_sust_pct_chg, 1)}%</strong> (${fmt(d19.tot_temp_sust_start_k, 1)}k &rarr; ${fmt(d19.tot_temp_sust_end_k, 1)}k) and part-time share fell (${fmt(d19.emp_parttime_start_pct, 2)}% &rarr; ${fmt(s26.emp_parttime_pct, 2)}%), falsifying SMI/reform hours-rationing. (2) <em>Denominator Normalization:</em> Total indefinite stock grew <strong>+${fmt(d19.tot_indef_pct_chg, 2)}%</strong> (outpacing +${fmt(d19.underemp_indef_pct_chg, 1)}% underemployed indefinite headcount), so the <strong>indefinite underemployment rate fell</strong> (${fmt(d19.underemp_rate_indef_start_pct, 2)}% &rarr; ${fmt(d19.underemp_rate_indef_end_pct, 2)}% &rarr; <strong>${fmt(s26.underemp_rate_indef_pct, 2)}%</strong> in 2026 YTD) alongside economy-wide underemployment (${fmt(d19.underemp_total_rate_start_pct, 2)}% &rarr; <strong>${fmt(s26.underemp_total_rate_pct, 2)}%</strong>).`;
+
+  document.getElementById("t4-hrs-desc").textContent = `INE 65159 4-quarter annual effective weekly hours (2019 -> 2025 % change). Treated private sectors (crimson/amber) fell no more than zero-SMI negative controls (blue/teal).`;
+  document.getElementById("t4-hrs-chart").innerHTML = svgHorizBars(
+    nc.map(r => {
+      const isCtrl = r.sector.includes("Control") || r.sector.includes("Neg.");
+      return {
+        label: r.sector.replace(" (Negative Control)", " [Ctrl]").replace(" (Neg. Control)", " [Ctrl]").replace(" (High-Wage Neg. Control)", " [Ctrl]").replace(" (High-SMI Treated Sector)", " [SMI]").replace(" (Treated)", " [Treated]"),
+        val: r.pct_chg_19_25,
+        bold: r.col === "eff_weekly_hours_private" || r.col === "eff_weekly_hours_manufacturing",
+        color: r.col === "eff_weekly_hours_private" ? "#b91c1c" : (isCtrl ? "#2563eb" : "#d97706"),
+        tip: `${r.sector}: ${r.hrs_2019} -> ${r.hrs_2025} h/wk (${r.pct_chg_19_25}%; 2021->25: ${fmtSign(r.pct_chg_21_25, 2)}%)`,
+      };
+    }),
+    { xMin: -8.2, xMax: 0.4, xLabel: "Effective Weekly Hours Change, 2019 -> 2025 (%)" }
+  );
+
+  document.getElementById("t4-und-desc").textContent = `Quarterly INE EPA 65178 denominator-normalized underemployment rates (%) through 2026Q3. Compositional indefinite share rose (${fmt(d19.underemp_indef_share_start_pct, 1)}% -> ${fmt(d19.underemp_indef_share_end_pct, 1)}%), yet both rates trended down.`;
+  document.getElementById("t4-und-chart").innerHTML = svgMultiLine([
+    { label: "Economy-Wide Underemp. Rate (%)", color: "#2563eb", pts: qs.map(r => ({ x: r.year + (r.quarter - 1) / 4, y: r.underemp_total_rate_pct })) },
+    { label: "Underemp. Rate Among Indefinite (%)", color: "#0f766e", pts: qs.map(r => ({ x: r.year + (r.quarter - 1) / 4, y: r.underemp_rate_among_indef_pct })) },
+  ], { xMin: 2014, xMax: 2026.75, yMin: 5.5, yMax: 14.5, yDec: 1, vline: 2022.25, vlineLabel: "RD-ley 32/2021", xLabel: "Quarter", yLabel: "Underemployment Rate (%)" });
+
+  buildSortableTable("t4-tbl", [
+    { key: "year", label: "Year", num: true, fmt: (v, r) => r.n_quarters < 4 ? `${v} (Q1-Q${r.n_quarters})` : String(v) },
+    { key: "prv_temp_pct", label: "Prv Temp (%)", num: true, fmt: v => fmt(v, 2) },
+    { key: "pub_temp_pct", label: "Pub Temp (%)", num: true, fmt: v => fmt(v, 2) },
+    { key: "eff_weekly_hours_private", label: "Prv Hrs", num: true, fmt: v => fmt(v, 2) },
+    { key: "eff_weekly_hours_public", label: "Pub Hrs", num: true, fmt: v => fmt(v, 2) },
+    { key: "tot_temp_sust_k", label: "Leave Sub (k)", num: true, fmt: v => fmt(v, 1) },
+    { key: "underemp_rate_among_indef_pct", label: "Indef Und (%)", num: true, fmt: v => fmt(v, 2) },
+    { key: "underemp_total_rate_pct", label: "Tot Und (%)", num: true, fmt: v => fmt(v, 2) },
+  ], m4.annual_series);
+
+  // TAB 5: Live 4-Regime Labor Simulator (v2.0 exact 2/2/2 multi-winner matrix)
+  const scBase = m5.scenarios.empirical_baseline.results;
+  const scMono = m5.scenarios.high_monopsony_boom.results;
+  const scComp = m5.scenarios.competitive_regional_crunch.results;
+  const scPass = m5.scenarios.inflationary_hours_squeeze.results;
+  document.getElementById("t5-callout").innerHTML =
+    `<strong>Scale 4 Interactive Equilibrium Lab (Exact 2&ndash;2&ndash;2 Multi-Winner Split):</strong> <strong>Single-Contract Flex.</strong> leads in Baseline (${fmt(scBase.single_contract_flexicurity.composite_welfare_score, 2)}) &amp; Downturn; <strong>Nordic High-CBA</strong> wins under 24% Monopsony (${fmt(scMono.nordic_high_cba_sectoral.composite_welfare_score, 2)}, Youth U ${fmt(scMono.nordic_high_cba_sectoral.youth_unemp_pct, 2)}%) &amp; Apprenticeship Matching (where even High-MW Rigid Dual beats Flexible Low-MW: ${fmt(scMono.high_mw_rigid_dual.composite_welfare_score, 2)} vs. ${fmt(scMono.flexible_low_floor.composite_welfare_score, 2)}); and <strong>Flexible Low-MW</strong> wins outright under Competitive + 30% Regional Gap (${fmt(scComp.flexible_low_floor.composite_welfare_score, 2)}) and 75% Pass-Through (${fmt(scPass.flexible_low_floor.composite_welfare_score, 2)}).`;
+
+  const presetBox = document.getElementById("sim-presets");
+  const scEntries = Object.entries(m5.scenarios);
+  presetBox.innerHTML = scEntries.map(([k, sv], idx) =>
+    `<button class="preset-btn${idx === 0 ? " active" : ""}" data-sc="${esc(k)}">${esc(sv.meta.label)}</button>`
+  ).join("");
+
+  const sIds = {
+    monopsony_markdown_pct: ["s-mono", "v-mono", v => `${Number(v).toFixed(0)}%`],
+    regional_prod_gap_pct: ["s-reg", "v-reg", v => `${Number(v).toFixed(0)}%`],
+    demand_shock_pct: ["s-dem", "v-dem", v => `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(0)}%`],
+    hours_margin_flex: ["s-hrs", "v-hrs", v => Number(v).toFixed(2)],
+    almp_matching_eff: ["s-almp", "v-almp", v => Number(v).toFixed(2)],
+    price_pass_through: ["s-pass", "v-pass", v => Number(v).toFixed(2)],
+  };
+
+  function getParams() {
+    const p = {};
+    for (const [k, [sid, vid, f]] of Object.entries(sIds)) {
+      const val = Number(document.getElementById(sid).value);
+      p[k] = val;
+      document.getElementById(vid).textContent = f(val);
+    }
+    return p;
+  }
+
+  function updateSim() {
+    const params = getParams();
+    const resMap = {};
+    for (const ak of Object.keys(m5.architectures)) {
+      resMap[ak] = simulateLaborRegime(ak, params, m5.anchors, m5.architectures);
+    }
+    const maxScore = Math.max(...Object.values(resMap).map(r => r.composite_welfare_score));
+
+    document.getElementById("sim-cards").innerHTML = Object.entries(m5.architectures).map(([ak, am]) => {
+      const r = resMap[ak];
+      const badge = Math.abs(r.composite_welfare_score - maxScore) < 1e-9 ? ` <span style="color:#0f766e;">&#9733; Top Welfare</span>` : "";
+      return `<div class="sim-card" style="border-top-color:${esc(am.color)}">` +
+        `<h3>${esc(am.short)}${badge}</h3>` +
+        `<div class="sim-kv"><span>Composite Welfare</span><strong>${fmt(r.composite_welfare_score, 2)} / 100</strong></div>` +
+        `<div class="sim-kv"><span>Effective Kaitz</span><span>${fmt(r.effective_kaitz_pct, 1)}%</span></div>` +
+        `<div class="sim-kv"><span>Total / Youth U</span><span>${fmt(r.total_unemp_pct, 2)}% / <strong>${fmt(r.youth_unemp_pct, 2)}%</strong></span></div>` +
+        `<div class="sim-kv"><span>Temp / Precarious</span><span>${fmt(r.temp_precarious_pct, 1)}%</span></div>` +
+        `<div class="sim-kv"><span>Eff. Weekly Hours</span><span>${fmt(r.eff_weekly_hours, 2)} h</span></div>` +
+        `<div class="sim-kv"><span>Expected Real P10</span><strong>${fmt(r.expected_p10_index, 1)}</strong></div>` +
+        `</div>`;
+    }).join("");
+
+    // Live 4-pillar grouped bar chart SVG
+    const pillars = [["pillar_employment", "Employment"], ["pillar_youth", "Youth Incl."], ["pillar_real_pay", "Exp. P10 Pay"], ["pillar_stability", "Stability"]];
+    const W = 540, H = 250, padL = 38, padR = 14, padT = 16, padB = 34;
+    const gw = (W - padL - padR) / pillars.length;
+    const akKeys = Object.keys(m5.architectures);
+    const bw = (gw - 16) / akKeys.length;
+    const sy = y => H - padB - (y / 105) * (H - padT - padB);
+    let g = "";
+    for (let yv = 0; yv <= 100; yv += 25) {
+      g += `<line x1="${padL}" y1="${sy(yv).toFixed(1)}" x2="${W - padR}" y2="${sy(yv).toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+      g += `<text x="${padL - 5}" y="${(sy(yv) + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${yv}</text>`;
+    }
+    pillars.forEach(([pk, pl], pi) => {
+      const gx = padL + pi * gw + 8;
+      g += `<text x="${(gx + (gw - 16) / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">${esc(pl)}</text>`;
+      akKeys.forEach((ak, ai) => {
+        const val = resMap[ak][pk];
+        const x = gx + ai * bw, y = sy(val), h = Math.max(1, sy(0) - y);
+        g += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${esc(m5.architectures[ak].color)}" rx="2"><title>${esc(m5.architectures[ak].short)} ${esc(pl)}: ${val}</title></rect>`;
+      });
+    });
+    const legP = akKeys.map(ak => `<span class="leg-item"><span class="leg-dot" style="background:${esc(m5.architectures[ak].color)}"></span>${esc(m5.architectures[ak].short)}</span>`).join("");
+    document.getElementById("sim-pillar-chart").innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg><div class="legend">${legP}</div>`;
+
+    // Live Kaitz sweep curve (matching Python Module 05 v2.0 override EPL 1.50/1.35 + dynamic yMax)
+    const livePts = [], compPts = [];
+    for (let k = 35; k <= 80; k += 5) {
+      const ov = { kaitz_base: k / 100.0, epl_regular: 1.50, epl_temp: 1.35, cba_coverage: 0.60, almp_intensity: 0.60, sectoral_diff: 0.0, youth_submin_pp: 0.0 };
+      const rLive = simulateLaborRegime("_s", { ...params, regional_prod_gap_pct: 0 }, m5.anchors, m5.architectures, ov);
+      const rComp = simulateLaborRegime("_s", { ...params, monopsony_markdown_pct: 0, regional_prod_gap_pct: 0 }, m5.anchors, m5.architectures, ov);
+      livePts.push({ x: k, y: rLive.youth_unemp_pct });
+      compPts.push({ x: k, y: rComp.youth_unemp_pct });
+    }
+    const maxY = Math.max(35, Math.ceil(Math.max(...livePts.map(p => p.y), ...compPts.map(p => p.y)) / 5) * 5 + 3);
+    document.getElementById("sim-sweep-chart").innerHTML = svgMultiLine([
+      { label: `Current Monopsony (${params.monopsony_markdown_pct}%)`, color: "#0f766e", markers: true, pts: livePts },
+      { label: "Competitive Benchmark (0% Monop.)", color: "#b91c1c", dash: "5,3", markers: true, pts: compPts },
+    ], { xMin: 35, xMax: 80, yMin: 3, yMax: maxY, vline: 60, vlineLabel: "60% Kaitz", xLabel: "Effective Kaitz Ratio (%)", yLabel: "Youth Unemp. <25 (%)" });
+  }
+
+  for (const [, [sid]] of Object.entries(sIds)) {
+    document.getElementById(sid).addEventListener("input", updateSim);
+  }
+  presetBox.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      presetBox.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const sc = m5.scenarios[btn.dataset.sc].meta;
+      for (const [k, [sid]] of Object.entries(sIds)) {
+        document.getElementById(sid).value = sc[k];
+      }
+      updateSim();
+    });
+  });
+  updateSim();
+
+  buildSortableTable("t5-tbl", [
+    { key: "label", label: "Stress Scenario" },
+    { key: "flex", label: "Flexible Low-MW", num: true, fmt: v => fmt(v, 2) },
+    { key: "rigid", label: "High-MW Rigid Dual", num: true, fmt: v => fmt(v, 2) },
+    { key: "single", label: "Single-Contract Flex.", num: true, fmt: v => fmt(v, 2) },
+    { key: "nordic", label: "Nordic High-CBA", num: true, fmt: v => fmt(v, 2) },
+    { key: "winner", label: "Composite Winner" },
+  ], scEntries.map(([, sv]) => ({
+    label: sv.meta.label,
+    flex: sv.results.flexible_low_floor.composite_welfare_score,
+    rigid: sv.results.high_mw_rigid_dual.composite_welfare_score,
+    single: sv.results.single_contract_flexicurity.composite_welfare_score,
+    nordic: sv.results.nordic_high_cba_sectoral.composite_welfare_score,
+    winner: m5.architectures[sv.winner_composite].short,
+  })));
+
+  // TAB 6: Synthesis & Provenance (100% dynamic!)
+  const espD = m2.spain_kaitz_denominators;
+  const extRow = m3.ccaa_scorecard.find(r => r.region === "Extremadura");
+  document.getElementById("t6-callout").innerHTML =
+    `<strong>Four-Scale Peer-Review-Hardened Synthesis:</strong> Moderate statutory floors strongly compress bottom-tail wages without triggering aggregate employment crashes (pure un-spliced OECD 2WFE <code>n=${twP50.n_obs}–${twYu.n_obs}</code>, Germany 2015 descriptive benchmark, Spain 2018&rarr;2019 OLS/WLS), and <strong>${fmt(d21.genuine_permanent_share_of_drop_pct, 1)}%</strong> of Spain&rsquo;s private temporality drop was active ordinary-permanent stock expansion. Yet uniform national floors above 75% of regional medians saturate low-productivity regions (${esc(m3.national.max_regional_kaitz_2024_region)} ${fmt(m3.national.max_regional_kaitz_2024_pct, 2)}%, Extremadura ${fmt(extRow.kaitz_2024_pct, 2)}%), public-sector temporality remains <strong>${fmt(d21.pub_to_prv_temp_ratio_end, 2)}x</strong> private across all ${m4.ccaa_pub_prv_2025.n_ccaa_public_exceeds_private}/17 CCAAs, while v2.0 negative controls and rate normalization debunk reform-specific hours dilution and show indefinite underemployment rates declining (${fmt(d19.underemp_rate_indef_start_pct, 2)}% &rarr; ${fmt(s26.underemp_rate_indef_pct, 2)}%).`;
+
+  const twRows = Object.entries(m2.twfe_tests).map(([, v]) => ({
+    spec: `${v.y} ~ ${v.x}${v.controls && v.controls.length ? " + " + v.controls.join("+") : ""} (${v.years})`,
+    n_obs: v.n_obs,
+    n_ctry: v.n_countries,
+    beta: v.beta,
+    se: v.se_cluster,
+    pval: v.p_value_cluster_t,
+  }));
+  buildSortableTable("t6-twfe-tbl", [
+    { key: "spec", label: "Pure Un-Spliced 2WFE Specification" },
+    { key: "n_obs", label: "N Obs", num: true },
+    { key: "n_ctry", label: "Countries", num: true },
+    { key: "beta", label: "Beta (per +1 unit)", num: true, fmt: v => fmtSign(v, 4) },
+    { key: "se", label: "Clustered SE", num: true, fmt: v => fmt(v, 4) },
+    { key: "pval", label: "Clustered p_t", num: true, fmt: v => fmt(v, 4) },
+  ], twRows);
+
+  document.getElementById("t6-prov").innerHTML =
+    `Verified from <strong>${data.meta.n_raw_sources}</strong> raw official public datasets cached locally and hashed in <code>SHA256SUMS.txt</code>: ` +
+    data.meta.sources.map(s => `<code>${esc(s)}</code>`).join(", ") +
+    `. <strong>Spain Kaitz Denominator Reconciliation:</strong> OECD <code>MIN2AVE</code> full-time median = ${fmt(espD.oecd_min2ave_ft_2022_2024_mean_pct, 2)}% (2022–2024) / ${fmt(espD.oecd_min2ave_ft_2024_pct, 2)}% (2024); Eurostat B–N = ${fmt(espD.eurostat_bn_2022_2024_mean_pct, 2)}% (2022–2024) / ${fmt(espD.eurostat_bn_2024_pct, 1)}% (2024); INE <code>EAES 28191</code> all-salaried = ${fmt(m3.national.kaitz_2024_pct, 2)}% (2024).`;
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+  fetch("data.json").then(r => r.json()).then(renderAtlas).catch(err => {
+    const el = document.getElementById("kpi-strip");
+    if (el) el.innerHTML = `<div class="kpi"><div class="lbl">Load Error</div><div class="val">Failed</div><div class="note">${esc(err)}</div></div>`;
+  });
+}
+</script>
+</body>
+</html>

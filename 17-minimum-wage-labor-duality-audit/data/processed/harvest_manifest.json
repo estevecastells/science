@@ -1,0 +1,119 @@
+{
+  "sources": {
+    "oecd_min2ave.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_EARNINGS@MIN2AVE?observations=1",
+      "bytes": 139723,
+      "sha256": "96944b37ebd73b482e15000b724a249fd174d7ea23d00396ed15c6606aa60585"
+    },
+    "oecd_dec_i.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_EARNINGS@DEC_I?observations=1",
+      "bytes": 647377,
+      "sha256": "1260e93b3900a2eb173802c05ef2aeab9231aa94be28814fe151ad5701a4cd19"
+    },
+    "oecd_epl.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_EPL@DF_EPL?observations=1",
+      "bytes": 701003,
+      "sha256": "ab9b5c957966631598bb7ba19059cb1563ffbb67188556bb7a6d67cbd23feb05"
+    },
+    "oecd_cbc.json": {
+      "url": "https://api.db.nomics.world/v22/series/OECD/DSD_TUD_CBC@DF_CBC?observations=1",
+      "bytes": 53364,
+      "sha256": "5b37a81f3490b76050e0589eda3dfaa44a8a758fbdd932b0a2d66380b3e94343"
+    },
+    "eurostat_earn_mw_cur.csv": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_mw_cur/S.EUR.?format=SDMX-CSV&startPeriod=2000",
+      "bytes": 131959,
+      "sha256": "d8cfbe210dd83fa1c07fbbaecc657ca7822128ae00cd5a60060e456aa22c11f1"
+    },
+    "eurostat_earn_mw_avgr2.csv": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_mw_avgr2/A.PC.B-N..?format=SDMX-CSV&startPeriod=2005",
+      "bytes": 50374,
+      "sha256": "3d08bb9891261d2db99e91613725eb16b80bdcf350d1f04fc51835db0327e0ef"
+    },
+    "eurostat_une_rt_a.csv": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-24+Y15-74.PC_ACT.T.?format=SDMX-CSV&startPeriod=2000",
+      "bytes": 89665,
+      "sha256": "fea17fd7757f2fb1579e8782e4069ca1bb160f4a0d71c4540619a1eac9152fe9"
+    },
+    "eurostat_lfsa_etpgan.csv": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsa_etpgan/A.PC.T.Y15-24+Y15-64.TOTAL.?format=SDMX-CSV&startPeriod=2000",
+      "bytes": 142323,
+      "sha256": "09558aa05e4d1d56a5964f94647a3bd7944af9ae75db787cf38255bad90173a9"
+    },
+    "eurostat_edat_lfse_20.csv": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/edat_lfse_20/A.T.Y15-29.NO_FE_NO_NFE.NEMP.PC.?format=SDMX-CSV&startPeriod=2005",
+      "bytes": 68864,
+      "sha256": "6ce7719efc3098032db0973b95d24e0e82ce6d55f2bbab1035faf444e464eff8"
+    },
+    "ine_28191_eaes_ccaa_wages.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/28191?nult=16",
+      "bytes": 593507,
+      "sha256": "5d41a7d581b8279c92de140c17fe16870ebced4437b6eb6bf67757efb6e96cbd"
+    },
+    "ine_65319_epa_emp_ccaa.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65319?nult=52",
+      "bytes": 1990364,
+      "sha256": "23b83c662160b00ebd57faff22a3a533f33978f40c37b56a52fee38066e798ed"
+    },
+    "ine_65334_epa_unemp_ccaa.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65334?nult=52",
+      "bytes": 2328616,
+      "sha256": "8a5e642182a4d86fc6521bbd1f143c3b303f1ea8c296cbcc8c8bd361d76ca41f"
+    },
+    "ine_65328_epa_contract_tot_ccaa.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65328?nult=52",
+      "bytes": 1994624,
+      "sha256": "ccf3e3fcdd0943eb0caa24a1e4fc921a09c02b8bf29dbe72da9b69b6e575bd09"
+    },
+    "ine_65329_epa_contract_prv_ccaa.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65329?nult=52",
+      "bytes": 1994613,
+      "sha256": "8bb3f0924d39e019f68d0e7fc30936833b776bade0f1132baf245950b498c084"
+    },
+    "ine_65330_epa_contract_pub_ccaa.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65330?nult=52",
+      "bytes": 1990291,
+      "sha256": "b6cb7e2572ba151e3a1d71bcb6585e7c594d35ef392ff0042c053afd86ffb9d5"
+    },
+    "ine_65194_epa_nat_contract_detail.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65194?nult=52",
+      "bytes": 465194,
+      "sha256": "9454849b37cc1f6579dd03399ea3a2907b7bdb83a486b48f6a355991a64f7cb3"
+    },
+    "ine_65195_epa_prv_contract_detail.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65195?nult=52",
+      "bytes": 466135,
+      "sha256": "4aa62890f0b19fc20ca2757a2c42fc3e986c6b7806fa30136832603b26e2bc47"
+    },
+    "ine_65159_epa_effective_hours.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65159?nult=52",
+      "bytes": 3709659,
+      "sha256": "b52526ba740e7df32d4949baa4a589e64f942407e561faaf350e56e0b5a1e8cd"
+    },
+    "ine_65178_epa_underemployment.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65178?nult=52",
+      "bytes": 531874,
+      "sha256": "52f8c0722b4a5f18549e3311df9ffeb39d793437ec3c3ca80a115f989b802a34"
+    },
+    "wb_sl_uem_1524_zs.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.1524.ZS?format=json&per_page=20000&date=1995:2025",
+      "bytes": 2233665,
+      "sha256": "c28045a64502b1485a3bdf6dde2019f863601ce91e405996a03306b6b7f7cfc2"
+    },
+    "wb_sl_uem_totl_zs.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1995:2025",
+      "bytes": 2090388,
+      "sha256": "809649e50fa720bd6637396cc362e20e98d1fb69f93d1aaafbe40bee3404a7fb"
+    },
+    "wb_sl_emp_totl_sp_zs.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.EMP.TOTL.SP.ZS?format=json&per_page=20000&date=1995:2025",
+      "bytes": 2136757,
+      "sha256": "7841db0d0af8c20a1ba36703ca50e9b710d4b436ae011fe223743808fb4aec6f"
+    },
+    "wb_ny_gdp_mktp_kd_zg.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1995:2025",
+      "bytes": 1807218,
+      "sha256": "205bebf035c709be96cd9c53ce0b214b15725a1ed24197423021968ca6505c96"
+    }
+  }
+}
